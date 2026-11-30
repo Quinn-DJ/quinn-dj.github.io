@@ -13,7 +13,8 @@ This file is for agents working in this repository, and it doubles as a quick pr
 ```
 quinn-dj.github.io/
 ├── zensical.toml              # single site config: nav, theme, plugins, Markdown extensions
-├── requirements.txt           # build deps (zensical, mkdocs-material, pymdown-extensions, markdown-exec, numpy, matplotlib, Pillow)
+├── requirements.in            # direct build deps (edit this file)
+├── requirements.txt           # generated, fully pinned build lock
 ├── docs/                      # content root (docs_dir)
 │   ├── index.md               # homepage: custom HTML + inline <style>, hides navigation/toc
 │   ├── coding/
@@ -32,7 +33,7 @@ quinn-dj.github.io/
 │   ├── links/index.md         # friend links
 │   ├── tags.md                # tag index page (<!-- material/tags -->)
 │   ├── stylesheets/           # extra.css, link.css, customize.css, rb234.css
-│   ├── javascripts/           # extra.js, mathjax.js, rb234.js (katex.js is not enabled)
+│   ├── javascripts/           # mathjax.js, rb234.js (katex.js is not enabled)
 │   └── overrides/             # theme template overrides: main.html, partials/{meta,footer,copyright,comments}.html
 ├── tools/figures/             # figure generators: build-ads-figures.js, build-ads02-figures.js, build-ads03-figures.js
 ├── .github/workflows/docs.yml # build + deploy GitHub Pages
@@ -63,7 +64,7 @@ zensical build --clean   # full build; always run after changing notes
 zensical serve -o        # local preview, default localhost:8000
 ```
 
-Current version is 0.0.47, installed at `~/.local/bin/zensical` (available on PATH). The repo's `.venv/` does not contain zensical, so do not use `.venv/bin/zensical`. Zensical only has three subcommands: `build`, `serve`, and `new`.
+The project pins Zensical 0.1.4 in `requirements.txt`. The CLI is installed at `~/.local/bin/zensical` (available on PATH), but a pipx environment can lag behind the pinned version, so check `zensical --version` before building. The repo's `.venv/` does not contain zensical, so do not use `.venv/bin/zensical`. Zensical only has three subcommands: `build`, `serve`, and `new`.
 
 ### Config layout (`zensical.toml`)
 
@@ -240,7 +241,7 @@ Interactive component rules (see `rb234`):
 - Standalone HTML files plus iframes (animation, complex layout).
 - Site-wide components: `docs/stylesheets/*.css` and `docs/javascripts/*.js`, registered in `extra_css` / `extra_javascript`.
 - Mermaid code blocks (wired up and ready).
-- Python: scripts can generate figure files offline (`numpy` / `matplotlib` / `Pillow` are in `requirements.txt`). The `markdown-exec` plugin is enabled, but no page currently depends on it. Confirm the payoff before using it; build-time execution adds build time and an environment dependency.
+- Python: scripts can generate figure files offline (`numpy` / `matplotlib` / `Pillow` are in `requirements.txt`). The convolution article uses `markdown-exec`, so changing its version or execution environment requires a full build check.
 - Comments: giscus, only rendered when a page has `comments: true` in front matter.
 
 Figure generators:
@@ -295,6 +296,10 @@ Note: `build-ads-figures.js` needs `mathjax-full`. The script looks in `$MATHJAX
 # Build and preview the site
 zensical build --clean
 zensical serve -o
+
+# Regenerate the fully pinned Python dependency lock
+uv pip compile requirements.in --python-version 3.14 \
+  --python-platform x86_64-manylinux_2_39 --no-annotate -o requirements.txt
 
 # Git workflow
 git status --short
