@@ -1,0 +1,246 @@
+/*
+ * Mathematical theorem environments for ODE notes.
+ *
+ * Markdown convention:
+ *   !!! definition math-env numbered "Definition 2.1"
+ */
+
+:root {
+  --math-env-radius: 0.55rem;
+  --math-env-radius-unnumbered: 1rem;
+  --math-env-pad-x: 0.85rem;
+  --math-env-pad-y: 0.7rem;
+  --math-env-title-gap: 0.65rem;
+  --math-env-shadow: 0 0.2rem 0.65rem rgba(31, 38, 48, 0.055);
+
+  --math-env-neutral-accent: #657589;
+  --math-env-neutral-surface: rgba(101, 117, 137, 0.045);
+  --math-env-neutral-title-surface: rgba(101, 117, 137, 0.075);
+  --math-env-neutral-border: #d3dce5;
+  --math-env-neutral-title: #405064;
+}
+
+[data-md-color-scheme="slate"] {
+  --math-env-shadow: none;
+
+  --math-env-neutral-accent: #9cacbc;
+  --math-env-neutral-surface: rgba(156, 172, 188, 0.045);
+  --math-env-neutral-title-surface: rgba(156, 172, 188, 0.075);
+  --math-env-neutral-border: rgba(199, 211, 223, 0.16);
+  --math-env-neutral-title: #d4dde6;
+}
+
+.md-typeset .admonition.math-env {
+  --math-env-accent: var(--math-env-neutral-accent);
+  --math-env-surface: var(--math-env-neutral-surface);
+  --math-env-title-surface: var(--math-env-neutral-title-surface);
+  --math-env-border-color: var(--math-env-neutral-border);
+  --math-env-title-color: var(--math-env-neutral-title);
+
+  margin: 1.1rem 0;
+  padding: var(--math-env-pad-y) var(--math-env-pad-x);
+  overflow: hidden;
+  border: 1px solid var(--math-env-border-color);
+  border-left: 0.22rem solid var(--math-env-accent);
+  border-radius: var(--math-env-radius);
+  background: var(--math-env-surface);
+  box-shadow: var(--math-env-shadow);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.md-typeset .admonition.math-env.unnumbered {
+  border-radius: var(--math-env-radius-unnumbered);
+}
+
+.md-typeset .math-env > .admonition-title {
+  margin:
+    calc(-1 * var(--math-env-pad-y))
+    calc(-1 * var(--math-env-pad-x))
+    var(--math-env-title-gap);
+  padding: 0.52rem var(--math-env-pad-x);
+  border-bottom: 1px solid var(--math-env-border-color);
+  border-radius: 0;
+  background: var(--math-env-title-surface);
+  color: var(--math-env-title-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.45;
+}
+
+.md-typeset .math-env > .admonition-title::before {
+  display: none;
+}
+
+.md-typeset .math-env > :first-of-type:not(.admonition-title) {
+  margin-top: 0;
+}
+
+.md-typeset .math-env > :last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .math-env :is(ul, ol, dl) {
+  margin-bottom: 0.55rem;
+}
+
+.md-typeset .math-env mjx-container[display="true"] {
+  max-width: 100%;
+  padding-bottom: 0.2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Theorem family */
+.md-typeset .math-env.theorem,
+.md-typeset .math-env.proposition {
+  --math-env-accent: #73539b;
+  --math-env-surface: #f7f3fb;
+  --math-env-title-surface: #eee6f6;
+  --math-env-border-color: #dacce8;
+  --math-env-title-color: #4b3267;
+}
+
+/* Lemma family */
+.md-typeset .math-env.lemma,
+.md-typeset .math-env.corollary,
+.md-typeset .math-env.claim {
+  --math-env-accent: #346b8d;
+  --math-env-surface: #f1f7fb;
+  --math-env-title-surface: #e0edf4;
+  --math-env-border-color: #c7dce8;
+  --math-env-title-color: #254e67;
+}
+
+.md-typeset .math-env.definition {
+  --math-env-accent: #2f7a58;
+  --math-env-surface: #eff8f3;
+  --math-env-title-surface: #dcefe5;
+  --math-env-border-color: #c4e0d1;
+  --math-env-title-color: #245e45;
+}
+
+.md-typeset .math-env.example {
+  --math-env-accent: #a36a23;
+  --math-env-surface: #fbf6ed;
+  --math-env-title-surface: #f5e8d2;
+  --math-env-border-color: #ead4b3;
+  --math-env-title-color: #714815;
+}
+
+.md-typeset .math-env.problem {
+  --math-env-accent: #ad4e73;
+  --math-env-surface: #fdf3f6;
+  --math-env-title-surface: #f7e2e9;
+  --math-env-border-color: #ecc8d5;
+  --math-env-title-color: #7c3451;
+}
+
+.md-typeset .math-env.note {
+  --math-env-accent: #b36c1c;
+  --math-env-surface: #fcf7ee;
+  --math-env-title-surface: #f7ead5;
+  --math-env-border-color: #ead5b5;
+  --math-env-title-color: #754714;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .math-env.theorem,
+[data-md-color-scheme="slate"] .md-typeset .math-env.proposition {
+  --math-env-accent: #b89ae1;
+  --math-env-surface: rgba(120, 83, 170, 0.14);
+  --math-env-title-surface: rgba(120, 83, 170, 0.2);
+  --math-env-border-color: rgba(184, 154, 225, 0.34);
+  --math-env-title-color: #e0d1f6;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .math-env.lemma,
+[data-md-color-scheme="slate"] .md-typeset .math-env.corollary,
+[data-md-color-scheme="slate"] .md-typeset .math-env.claim {
+  --math-env-accent: #79b6d6;
+  --math-env-surface: rgba(52, 107, 141, 0.15);
+  --math-env-title-surface: rgba(52, 107, 141, 0.22);
+  --math-env-border-color: rgba(121, 182, 214, 0.32);
+  --math-env-title-color: #d1eaf7;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .math-env.definition {
+  --math-env-accent: #73c79d;
+  --math-env-surface: rgba(47, 122, 88, 0.15);
+  --math-env-title-surface: rgba(47, 122, 88, 0.22);
+  --math-env-border-color: rgba(115, 199, 157, 0.32);
+  --math-env-title-color: #d3f2e1;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .math-env.example {
+  --math-env-accent: #dda75d;
+  --math-env-surface: rgba(163, 106, 35, 0.15);
+  --math-env-title-surface: rgba(163, 106, 35, 0.22);
+  --math-env-border-color: rgba(221, 167, 93, 0.32);
+  --math-env-title-color: #f4dfc2;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .math-env.problem {
+  --math-env-accent: #df8aaa;
+  --math-env-surface: rgba(173, 78, 115, 0.15);
+  --math-env-title-surface: rgba(173, 78, 115, 0.22);
+  --math-env-border-color: rgba(223, 138, 170, 0.32);
+  --math-env-title-color: #f6d6e2;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .math-env.note {
+  --math-env-accent: #dfaa63;
+  --math-env-surface: rgba(179, 108, 28, 0.14);
+  --math-env-title-surface: rgba(179, 108, 28, 0.21);
+  --math-env-border-color: rgba(223, 170, 99, 0.32);
+  --math-env-title-color: #f3ddbe;
+}
+
+/* Remarks and solutions stay quieter than formal results. */
+.md-typeset .math-env.remark,
+.md-typeset .math-env.solution {
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.md-typeset .math-env.remark > .admonition-title,
+.md-typeset .math-env.solution > .admonition-title {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
+.md-typeset .math-env.solution::after {
+  display: block;
+  margin: -0.15rem 0.1rem 0;
+  color: var(--math-env-accent);
+  content: "□";
+  font-size: 0.82rem;
+  line-height: 1;
+  text-align: right;
+}
+
+@media screen and (max-width: 44.984375em) {
+  :root {
+    --math-env-pad-x: 0.7rem;
+    --math-env-pad-y: 0.6rem;
+    --math-env-title-gap: 0.52rem;
+  }
+
+  .md-typeset .math-env > .admonition-title {
+    font-size: 0.68rem;
+  }
+}
+
+@media print {
+  .md-typeset .admonition.math-env {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

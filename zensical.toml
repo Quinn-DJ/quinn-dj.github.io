@@ -17,6 +17,7 @@ extra_css = [
   "stylesheets/extra.css",
   "stylesheets/link.css",
   "stylesheets/customize.css",
+  "stylesheets/math-env.css",
   "stylesheets/rb234.css",
   # "https://unpkg.com/katex@0/dist/katex.min.css",
   "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css",
