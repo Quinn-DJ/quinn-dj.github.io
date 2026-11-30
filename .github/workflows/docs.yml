@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      - run: pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
       - run: |
           BUILD_DATE=$(TZ='Asia/Shanghai' git log -1 --date=format:'%Y-%m-%d %H:%M:%S' --pretty=format:'%cd')
           sed -i "s|^\[project.extra\]|[project.extra]\nbuild_date = \"$BUILD_DATE\"|" zensical.toml

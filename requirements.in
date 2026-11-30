@@ -1,0 +1,7 @@
+# Direct dependencies. Regenerate requirements.txt after changing this file.
+zensical==0.1.4
+pymdown-extensions==13.1.2
+markdown-exec[ansi]==1.14.0
+numpy==2.5.5
+matplotlib==3.11.2
+Pillow==13.0.0
