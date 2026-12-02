@@ -11,7 +11,8 @@ description: 常微分方程课程笔记
 
 ## 笔记
 
-[常微分方程笔记](./docs/ode.pdf)
+- [第 1 章：基本概念](01-basic-concepts.md)
+- [完整 PDF（旧版）](./docs/ode.pdf)
 
 ## 经验分享
 
