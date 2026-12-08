@@ -41,7 +41,13 @@ nav = [
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
       { "01. 基本概念" = "math/ode/01-basic-concepts.md" },
-      { "02. 一阶常微分方程" = "math/ode/02-first-order-ode.md" }
+      { "02. 一阶常微分方程" = "math/ode/02-first-order-ode.md" },
+      { "03. 线性常微分方程组" = "math/ode/03-lodes.md" },
+      { "04. 线性常微分方程" = "math/ode/04-lode.md" },
+      { "05. 一阶常微分方程的适定性" = "math/ode/05-well-posedness.md" },
+      { "06. 稳定性理论" = "math/ode/06-stability.md" },
+      { "07. 几何理论" = "math/ode/07-geometric-theory.md" },
+      { "08. 一阶偏微分方程" = "math/ode/08-first-order-pde.md" }
     ] }
   ] },
 

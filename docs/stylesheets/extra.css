@@ -586,3 +586,24 @@ button.md-top {
   font-weight: bold; /* 修改字体粗细 */
   color: var(--md-primary-fg-color); /* 跟随当前主题主色 */
 }
+
+/* 原笔记插图随正文宽度缩放，点击图片可查看原尺寸 */
+.md-typeset .ode-figure {
+  margin: 1.1rem 0;
+  text-align: center;
+}
+
+.md-typeset .ode-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.md-typeset .ode-figure figcaption {
+  margin-top: 0.45rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+  text-align: center;
+}

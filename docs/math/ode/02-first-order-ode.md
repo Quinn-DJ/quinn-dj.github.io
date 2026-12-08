@@ -176,34 +176,37 @@ title: "一阶常微分方程"
 
 #### 非齐次方程
 
-1. 初值问题
+初值问题
 
-   $$
-   \begin{cases}
-   y'=p(x)y+q(x),\\[4pt]
-   y(x_0)=y_0
-   \end{cases}
-   $$
+$$
+\begin{cases}
+y'=p(x)y+q(x),\\[4pt]
+y(x_0)=y_0
+\end{cases}
+$$
 
-   存在唯一解。
-2. 若 $p,q\in C(I)$，则解在整个区间 $I$ 上存在。
-3. 非齐次方程的通解等于齐次方程通解与一个特解之和。
-4. 叠加原理：若
+存在唯一解。
 
-   $$
-   \begin{cases}
-   y_1'=p(x)y_1+q_1(x),\\
-   y_2'=p(x)y_2+q_2(x),
-   \end{cases}
-   $$
+若 $p,q\in C(I)$，则解在整个区间 $I$ 上存在。
 
-   则 $c_1y_1+c_2y_2$ 是方程
+非齐次方程的通解等于齐次方程通解与一个特解之和。
 
-   $$
-   y'=p(x)y+\left(c_1q_1(x)+c_2q_2(x)\right)
-   $$
+叠加原理：若
 
-   的解。
+$$
+\begin{cases}
+y_1'=p(x)y_1+q_1(x),\\
+y_2'=p(x)y_2+q_2(x),
+\end{cases}
+$$
+
+则 $c_1y_1+c_2y_2$ 是方程
+
+$$
+y'=p(x)y+\left(c_1q_1(x)+c_2q_2(x)\right)
+$$
+
+的解。
 
 !!! example math-env numbered "例 2.2"
     已知 $f(x)\in C'(I)$，求解积分方程
