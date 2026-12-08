@@ -2,6 +2,11 @@
 title: DS-5 AVL 树的功能扩展
 comments: true
 date: 2025-12-04
+up: chap-03.md
+tags:
+  - DSA
+  - C++
+  - 树
 ---
 
 ### **题目描述**
@@ -571,3 +576,9 @@ class AvlTree
 
 #endif
 ```
+
+---
+
+## 相关笔记
+
+- ADS 的[AVL 树、伸展树与均摊分析](../ads/class01.md)包含 AVL 旋转、树高上界和完整实现。

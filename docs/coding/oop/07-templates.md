@@ -1,3 +1,12 @@
+---
+title: "模板与泛型编程 (Templates & Generic Programming)"
+up: 06-polymorphism.md
+tags:
+  - OOP
+  - C++
+  - 模板
+---
+
 # 07: 模板与泛型编程 (Templates & Generic Programming)
 
 > 泛型让代码适用于多种类型而无需为每种类型重写。C++ 模板是编译期的"多态"——运行期零开销。
@@ -249,3 +258,9 @@ auto getMax(totally_ordered auto a, totally_ordered auto b) {
 | 类型要求 | 模板假设类型支持某些操作（如 `>`），类模板使用者必须确保传入的类型确实支持模板体内用到的所有操作 |
 | 调试困难 | 模板展开后的代码难以阅读 |
 | 头文件约束 | 模板定义必须放在头文件中 |
+
+---
+
+## 相关课程笔记
+
+- DSA 的[树](../dsa/chap-03.md)展示了怎样用类模板实现 AVL 树，并让同一套结构支持不同的元素类型。

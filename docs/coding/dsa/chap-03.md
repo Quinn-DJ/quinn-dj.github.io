@@ -1,3 +1,11 @@
+---
+title: "树"
+up: chap-02.md
+tags:
+  - DSA
+  - 树
+---
+
 # 第三章：树
 
 > 树是非线性数据结构的核心——从文件系统到数据库索引，树形结构无处不在。
@@ -293,3 +301,10 @@ void postOrder(TreeNode* root) {
     cout << root->val;  // 输出后缀表达式
 }
 ```
+
+---
+
+## 相关笔记
+
+- ADS 的[AVL 树、伸展树与均摊分析](../ads/class01.md)给出了平衡树旋转和均摊复杂度的完整推导。
+- ADS 的[红黑树与 B+ 树](../ads/class02.md)可以和这里的 AVL、B 树和 Splay 树对照阅读。

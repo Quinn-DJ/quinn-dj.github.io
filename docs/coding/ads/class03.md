@@ -1,3 +1,11 @@
+---
+title: "倒排索引"
+up: class02.md
+tags:
+  - ADS
+  - 信息检索
+---
+
 # 第三讲：倒排索引（Inverted File Index）
 
 > 上一讲的红黑树、B+ 树解决的是"在一组 key 里快速找一个"。这一讲换了个问题：给定一个词，怎么立刻找出所有包含它的文档？这就是搜索引擎的第一块地基。答案是倒排索引：把"文档里有哪些词"翻过来，记成"每个词出现在哪些文档里"。
@@ -106,7 +114,7 @@ while (读入一篇文档 D) {
 
 ![索引构建流水线](figures/index-construction.svg)
 
-分词器（token analyzer）把文本切词，停用词过滤（stop filter）丢掉没有检索价值的词，词干化（word stemming）把词还原成词根，然后查词典（vocabulary）、插入倒排记录表（insertor）。标着内存管理的那一块，说的是下面 3.1 到 3.3 要处理的问题。
+分词器（token analyzer）把文本切词，停用词过滤（stop filter）丢掉没有检索价值的词，词干化（word stemming）把词还原成词根，然后查词典（vocabulary）、插入倒排记录表（inserter）。标着内存管理的那一块，说的是下面 3.1 到 3.3 要处理的问题。
 
 ### 2.2 词干化与停用词
 
@@ -176,7 +184,7 @@ while (读入一篇文档 D) {
 几个能解释"为什么压缩有用"的统计：
 
 - 停用词能砍掉大约一半的索引体积，`the` 一个词就占了英文文本约 7%；
-- 一半的词只出现一次（hapax legomena），它们的 posting list 只有一条；
+- 一半的词只出现一次（hapax legomenon），它们的 posting list 只有一条；
 - 但另一头有超级长的 posting：Excite 搜索引擎 1997 年统计 `occurs` 一个词出现了 700 万次。
 
 所以压缩的重点是"绝大多数数字都很小，只有少数很大"，编码方案要照顾小数字。

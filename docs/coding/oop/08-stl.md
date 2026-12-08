@@ -1,3 +1,12 @@
+---
+title: "STL：容器、迭代器与算法"
+up: 07-templates.md
+tags:
+  - OOP
+  - C++
+  - STL
+---
+
 # 08: STL：容器、迭代器与算法
 
 > 容器存数据，算法处理逻辑，迭代器串起二者——STL 的核心就这三样。
@@ -365,3 +374,11 @@ adjacent_difference / inner_product / partial_sum / iota
 | C++11 | `all_of`/`any_of`/`none_of`, `move`/`move_backward` |
 | C++17 | **并行算法**：`sort(execution::par, vec.begin(), vec.end())` |
 | C++20 | **Ranges**：`sort(vec)` 直接作用于整个容器 |
+
+---
+
+## 相关课程笔记
+
+- DSA 的[表、栈与队列](../dsa/chap-02.md)对照了顺序容器和容器适配器的底层实现。
+- DSA 的[优先队列与堆](../dsa/chap-05.md)说明了 `priority_queue` 背后的二叉堆操作。
+- DSA 的[排序](../dsa/chap-06.md)可以和 STL 的排序、查找算法一起看。

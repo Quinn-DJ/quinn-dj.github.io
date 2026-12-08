@@ -1,3 +1,11 @@
+---
+title: "优先队列与堆"
+up: chap-04.md
+tags:
+  - DSA
+  - 堆
+---
+
 # 第五章：优先队列与堆
 
 > 优先队列不只关心"谁先来"，更关心"谁更重要"——堆是它最高效的实现。
@@ -187,3 +195,10 @@ void buildHeap(vector<int>& heap) {
 - insert: $O(\log_d N)$（上滤层数更少）
 - deleteMin: $O(d\log_d N)$（下滤时需要比较 $d$ 个子节点）
 - 适用于 insert 频率远高于 deleteMin 的场景
+
+---
+
+## 相关笔记
+
+- ADS 的[左倾堆与斜堆](../ads/class04.md)讨论怎样把两个堆的合并降到 $O(\log N)$。
+- ADS 的[二项队列](../ads/class05.md)从二进制加法的角度组织一组二项树。

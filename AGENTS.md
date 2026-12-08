@@ -22,14 +22,11 @@ quinn-dj.github.io/
 │   │   ├── oop/               # OOP: chapters 01-10 + index
 │   │   ├── dsa/               # Data structures & algorithms: chap-01-07 + DS-1-10 homework reports + index
 │   │   ├── ads/               # Advanced data structures & algorithm analysis: class01-03 + index + figures/
-│   │   ├── pics/              # images
-│   │   └── *.md               # standalone research notes: BPE, Verlet, three-body, Cholesky
+│   │   └── pics/              # images used by coding notes
 │   ├── math/
 │   │   ├── ode/               # ordinary differential equations
-│   │   ├── numalg/            # numerical linear algebra: 01-07 + index
-│   │   ├── convolution/       # article + diagrams/ (standalone HTML)
-│   │   └── eml.md
-│   ├── blog/                  # essays: index.md + posts/ + .authors.yml (blog plugin)
+│   │   └── numalg/            # numerical linear algebra: 01-07 + index
+│   ├── notes/                 # research records: index + independent articles + convolution/
 │   ├── links/index.md         # friend links
 │   ├── tags.md                # tag index page (<!-- material/tags -->)
 │   ├── stylesheets/           # extra.css, link.css, customize.css, rb234.css
@@ -44,16 +41,16 @@ quinn-dj.github.io/
 
 | Type | Location | Front matter | Comments | Reference file |
 |------|----------|--------------|----------|----------------|
-| Course notes | `docs/coding/ads/class0N.md`, `docs/coding/dsa/chap-0N.md`, etc. | none | none | `class02.md`, `chap-03.md` |
-| Course landing page | `index.md` in each course directory | none | none | `docs/coding/ads/index.md` |
-| Articles (rendered by the blog plugin) | `docs/math/convolution/index.md`, `docs/blog/posts/*.md` | yes: `title` / `authors` / `comments` / `date` / `description` | giscus when `comments: true` | `docs/math/convolution/index.md` |
+| Course notes | `docs/coding/ads/class0N.md`, `docs/coding/dsa/chap-0N.md`, etc. | `title`, minimal `up` hierarchy metadata and `tags` | none | `class02.md`, `chap-03.md` |
+| Course landing page | `index.md` in each course directory | `title` and `tags` | none | `docs/coding/ads/index.md` |
+| Research records | `docs/notes/*.md`, `docs/notes/convolution/index.md` | `title` / `comments` / `date` / `description` / `tags` | giscus when `comments: true` | `docs/notes/cholesky_performance_anomaly.md` |
 | Tag page / friend links | `docs/tags.md`, `docs/links/index.md` | depends | none |  |
 
 Navigation rules:
 
-- The nav is written by hand in `zensical.toml`; there is no auto-discovery. Adding one note means changing three places: create the `.md` file, add a nav entry in `zensical.toml`, and add an index entry in the series `index.md`.
+- The nav is written by hand in `zensical.toml`; there is no auto-discovery. A course note needs the `.md` file, a nav entry, and an entry in the course index. A research record needs the `.md` file and an entry in `docs/notes/index.md`; the top-level nav already points to that hub.
 - `use_directory_urls = true`, so use normal relative paths for internal links (`figures/xxx.svg`, `../oop/01-cpp-basics.md`).
-- Front matter on articles feeds the blog plugin: URLs look like `{date}/{slug}`, reading time is estimated at 265 words per minute, and the author list lives in `docs/blog/.authors.yml`.
+- Research records use ordinary directory-style URLs under `notes/`; the static `docs/notes/index.md` page is their navigation hub.
 
 ## 2. Zensical Usage and Site Mechanics
 
@@ -70,7 +67,7 @@ The project pins Zensical 0.1.4 in `requirements.txt`. The CLI is installed at `
 
 - `[project]`: site name, `site_url`, `docs_dir = "docs"`, `site_dir = "site"`, `extra_javascript` / `extra_css`, and `nav`.
 - `[project.theme]`: `variant = "modern"` (Material for MkDocs theme), `custom_dir = "docs/overrides"`, `language = "zh"`, features (tabs/sections/instant/search, etc.), and three palettes (follow system / light indigo / dark slate black).
-- `[project.plugins.*]`: `search` (zh + en, Chinese tokenization uses the `[\s\-\.]+` separator), `tags`, `blog`, `markdown-exec`.
+- `[project.plugins.*]`: `search` (zh + en, Chinese tokenization uses the `[\s\-\.]+` separator), `tags`, `redirects`, `markdown-exec`.
 - `[project.markdown_extensions]`: see section 4.
 - `[project.extra]`: social links, `generator`, and the CI-injected `build_date`.
 
@@ -112,6 +109,15 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
 Course notes (ADS is the representative pattern; adjust for other series per the table above):
 
 ```markdown
+---
+title: 中文主题
+up: class03.md
+tags:
+  - ADS
+  - 堆
+  - 均摊分析
+---
+
 # 第 N 讲：中文标题
 
 > Intro: what problem this lecture solves, how it connects to the previous one, and the one thing worth remembering.
@@ -139,8 +145,9 @@ Body: motivation and intuition first, then formalization, then procedures, with 
 ```
 
 - Separate sections with `---`. When an anchor is needed, use attr_list: `## 3. 红黑树与 2-3-4 树 { #rb-234-tree }`.
-- Articles (`math/convolution`, `blog/posts`) use front matter; the intro should say why you wrote it and how you understand it, not read like an abstract.
-- Articles written by AI and not human-proofread should carry a `> [!WARNING]` AI disclaimer, following `docs/math/eml.md`.
+- Every Markdown content page should declare a `title` in Front Matter. Keep the title focused on the topic, without lecture or chapter numbers; the H1 keeps the series numbering. Course notes also use a minimal `up` hierarchy field and a stable course tag plus two or three reusable topic tags; avoid one-off tags and do not add other display metadata unless the page needs it.
+- Research records (`notes/`) use front matter; the intro should say why you wrote it and how you understand it, not read like an abstract.
+- Research records written by AI and not human-proofread should carry a `> [!WARNING]` AI disclaimer, following `docs/notes/eml.md`.
 
 ### 3.3 Content rules
 
@@ -172,7 +179,7 @@ First ask whether a figure earns its place. Only draw things that are hard to ex
 | Structure, state, process (static) | Hand-written or script-generated SVG | `avl-*-rotation.svg`, `index-construction.svg`, `precision-recall.svg` |
 | Data comparisons, statistical charts | Python generating SVG (not PNG) | No real example in the repo yet; historical plans discussed migrating from matplotlib to HTML/SVG |
 | Simple comparisons and mappings | Markdown tables | Property/complexity comparison tables throughout the notes |
-| Interactive concept demos | HTML + CSS + vanilla JS components, or standalone HTML + iframe | `rb234.js` + `rb234.css` + `class02.md`; `docs/math/convolution/diagrams/*.html` |
+| Interactive concept demos | HTML + CSS + vanilla JS components, or standalone HTML + iframe | `rb234.js` + `rb234.css` + `class02.md`; `docs/notes/convolution/diagrams/*.html` |
 | Draft flowcharts / architecture | Mermaid code blocks (superfences custom fence is configured; not yet used in this project) |  |
 
 SVG rules (from the `svg-math-figure` skill and this project's figure scripts):
@@ -241,7 +248,7 @@ Interactive component rules (see `rb234`):
 - Standalone HTML files plus iframes (animation, complex layout).
 - Site-wide components: `docs/stylesheets/*.css` and `docs/javascripts/*.js`, registered in `extra_css` / `extra_javascript`.
 - Mermaid code blocks (wired up and ready).
-- Python: scripts can generate figure files offline (`numpy` / `matplotlib` / `Pillow` are in `requirements.txt`). The convolution article uses `markdown-exec`, so changing its version or execution environment requires a full build check.
+- Python: scripts can generate figure files offline (`numpy` / `matplotlib` / `Pillow` are in `requirements.txt`). The convolution research record uses `markdown-exec`, so changing its version or execution environment requires a full build check.
 - Comments: giscus, only rendered when a page has `comments: true` in front matter.
 
 Figure generators:

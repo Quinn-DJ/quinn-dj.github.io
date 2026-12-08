@@ -1,3 +1,13 @@
+---
+title: "多态 (Polymorphism)"
+up: 05-inheritance.md
+tags:
+  - OOP
+  - C++
+  - 面向对象
+  - 多态
+---
+
 # 06: 多态 (Polymorphism)
 
 > 多态让同一句代码，在不同对象上表现出不同的行为。

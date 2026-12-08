@@ -1,3 +1,11 @@
+---
+title: "图论算法"
+up: chap-06.md
+tags:
+  - DSA
+  - 图论
+---
+
 # 第七章：图论算法
 
 > 图是一切关系的抽象——从社交网络到交通导航，从任务调度到资源分配。
@@ -332,3 +340,10 @@ struct DSU {
 | Prim (二叉堆) | $O((V+E)\log V)$ |
 | Kruskal | $O(E\log E)$ |
 | 并查集 | $O(\alpha(V))$ 均摊 |
+
+---
+
+## 相关笔记
+
+- ADS 的 [NP 完全性](../ads/class10.md)以图上的 CLIQUE、VERTEX-COVER 和旅行商问题为例讨论多项式归约。
+- ADS 的[近似算法](../ads/class11.md)用 K-center 等问题说明困难图问题在什么条件下仍有可接受的近似解。

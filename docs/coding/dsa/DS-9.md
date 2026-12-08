@@ -2,6 +2,11 @@
 title: DS-9 快速排序
 comments: true
 date: 2025-12-04
+up: chap-06.md
+tags:
+  - DSA
+  - C++
+  - 排序
 ---
 
 ### **题目描述**

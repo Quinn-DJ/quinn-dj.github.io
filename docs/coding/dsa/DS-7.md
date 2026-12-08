@@ -2,6 +2,12 @@
 title: DS-7 二叉搜索树的哈希
 comments: true
 date: 2025-12-04
+up: chap-03.md
+tags:
+  - DSA
+  - C++
+  - 散列
+  - 树
 ---
 
 ### **题目描述**

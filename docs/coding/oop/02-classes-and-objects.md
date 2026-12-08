@@ -1,3 +1,12 @@
+---
+title: "类与对象 (Classes and Objects)"
+up: 01-cpp-basics.md
+tags:
+  - OOP
+  - C++
+  - 面向对象
+---
+
 # 02: 类与对象 (Classes and Objects)
 
 > 从结构化编程到面向对象编程的转变，核心区别在于——过程式关心"怎么做"，面向对象关心"谁来做"。

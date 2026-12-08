@@ -2,6 +2,11 @@
 title: DS-4 二叉搜索树的功能扩展
 comments: true
 date: 2025-10-23
+up: chap-03.md
+tags:
+  - DSA
+  - C++
+  - 树
 ---
 
 ### **题目描述**

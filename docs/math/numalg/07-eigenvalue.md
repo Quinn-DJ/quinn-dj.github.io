@@ -1,3 +1,11 @@
+---
+title: "特征值问题"
+up: 06-conjugate-gradient.md
+tags:
+  - 数值代数
+  - 数值分析
+---
+
 # 07: 特征值问题
 
 > $Ax = \lambda x$ —— 从单特征值的幂法，到全部特征值的 QR 方法，再到对称矩阵特有的 Jacobi 方法和 Sturm 序列二分法。

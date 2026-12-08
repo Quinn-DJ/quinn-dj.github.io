@@ -1,3 +1,12 @@
+---
+title: "现代 C++ 特性 (Modern C++)"
+up: 09-exceptions-and-files.md
+tags:
+  - OOP
+  - C++
+  - 现代 C++
+---
+
 # 10: 现代 C++ 特性 (Modern C++)
 
 > C++11 之后的 C++ 在安全性、简洁性和效率上都有了大幅提升。本章串讲 C++11-23 的核心新特性。

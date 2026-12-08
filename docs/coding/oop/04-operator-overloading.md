@@ -1,3 +1,12 @@
+---
+title: "运算符重载 (Operator Overloading)"
+up: 03-constructors-destructors.md
+tags:
+  - OOP
+  - C++
+  - 运算符重载
+---
+
 # 04: 运算符重载 (Operator Overloading)
 
 > 运算符重载让自定义类型也能用 `+` `==` `<<` 这些操作符，代码读起来更自然。

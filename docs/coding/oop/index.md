@@ -1,6 +1,10 @@
 ---
+title: "C++ How to Program 笔记"
 hide:
   - toc
+tags:
+  - OOP
+  - C++
 ---
 
 # C++ How to Program 笔记
@@ -35,3 +39,18 @@ hide:
 > - 填空题
 > - 程序填空
 > - 简答题
+
+## 课程笔记
+
+| 章节 | 主题 |
+|------|------|
+| 01 | [C++ 语言基础](01-cpp-basics.md) |
+| 02 | [类与对象](02-classes-and-objects.md) |
+| 03 | [构造函数与析构函数](03-constructors-destructors.md) |
+| 04 | [运算符重载](04-operator-overloading.md) |
+| 05 | [继承](05-inheritance.md) |
+| 06 | [多态](06-polymorphism.md) |
+| 07 | [模板与泛型编程](07-templates.md) |
+| 08 | [STL：容器、迭代器与算法](08-stl.md) |
+| 09 | [异常处理与文件操作](09-exceptions-and-files.md) |
+| 10 | [现代 C++ 特性](10-modern-cpp.md) |

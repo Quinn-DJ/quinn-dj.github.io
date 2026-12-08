@@ -1,3 +1,12 @@
+---
+title: "AVL 树、伸展树与均摊分析"
+up: index.md
+tags:
+  - ADS
+  - 树
+  - 算法分析
+---
+
 # 第一讲：AVL 树、伸展树与均摊分析
 
 > 这一讲先看 AVL 树（AVL Trees）怎么用旋转把树高稳住 $O(\log N)$，再看伸展树（Splay Trees）怎么放弃"时刻平衡"，用均摊（amortized）的账换来更简单的实现。均摊分析（Amortized Analysis）的三种方法在最后。

@@ -2,6 +2,11 @@
 title: DS-3 后缀表达式求值
 comments: true
 date: 2025-10-23
+up: chap-02.md
+tags:
+  - DSA
+  - C++
+  - 线性表
 ---
 
 ### **题目描述**

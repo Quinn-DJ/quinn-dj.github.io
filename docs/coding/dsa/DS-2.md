@@ -2,6 +2,11 @@
 title: DS-2 完善 Array List
 comments: true
 date: 2025-09-24
+up: chap-02.md
+tags:
+  - DSA
+  - C++
+  - 线性表
 ---
 
 ### **题目描述**
