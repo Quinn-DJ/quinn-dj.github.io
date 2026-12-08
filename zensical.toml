@@ -31,9 +31,7 @@ nav = [
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
       { "01. 基本概念" = "math/ode/01-basic-concepts.md" }
-    ] },
-    { "初等函数与 EML 算子" = "math/eml.md" },
-    { "卷积" = "math/convolution/index.md" }
+    ] }
   ] },
 
   { "Computing & Coding" = [
@@ -92,16 +90,29 @@ nav = [
         { "10. NP 完全性" = "coding/ads/class10.md" },
         { "11. 近似算法" = "coding/ads/class11.md" }
       ] }
-    ] },
-    { "自己研究的小东西" = [
-      { "三体问题" = "coding/3body.md" },
-      { "Verlet 算法" = "coding/verletalgorithm.md" },
-      { "Cholesky 分解在不同平台上的性能异常" = "coding/cholesky_performance_anomaly.md" },
-      { "字节级 BPE 与中文分词" = "coding/tokenizer_byte_level_bpe.md" }
     ] }
   ] },
 
-  { "随笔" = ["blog/index.md"] },
+  { "研究记录" = [
+    { "index" = "notes/index.md" },
+    { "问题与算法" = [
+      { "泥巴孩子问题" = "notes/muddy-children-puzzle.md" },
+      { "Werewolf 狼人杀：递归剪枝题解" = "notes/werewolf-dfs-pruning.md" }
+    ] },
+    { "数值与性能" = [
+      { "三体问题" = "notes/3body.md" },
+      { "Verlet 算法" = "notes/verletalgorithm.md" },
+      { "Cholesky 分解在不同平台上的性能异常" = "notes/cholesky_performance_anomaly.md" }
+    ] },
+    { "数学与计算" = [
+      { "卷积：从数学到深度学习" = "notes/convolution/index.md" },
+      { "初等函数与 EML 算子" = "notes/eml.md" }
+    ] },
+    { "工具与网络" = [
+      { "字节级 BPE 与中文分词" = "notes/tokenizer_byte_level_bpe.md" },
+      { "Azure Xray IPv6 提速与订阅修复" = "notes/azure-xray-ipv6.md" }
+    ] }
+  ] },
 
   { "标签" = "tags.md" },
   
@@ -168,14 +179,17 @@ link = "mailto:<yv40403@gmail.com>"
 
 [project.plugins.tags]
 
-[project.plugins.blog]
-post_date_format = "full"
-draft_if_future_date = true
-post_readtime = true
-post_readtime_words_per_minute = 265
-post_url_format = "{date}/{slug}"
-pagination_url_format = "page/{page}"
-authors_file = "blog/.authors.yml"
+[project.plugins.redirects.redirect_maps]
+"coding/3body.md" = "notes/3body.md"
+"coding/verletalgorithm.md" = "notes/verletalgorithm.md"
+"coding/tokenizer_byte_level_bpe.md" = "notes/tokenizer_byte_level_bpe.md"
+"coding/cholesky_performance_anomaly.md" = "notes/cholesky_performance_anomaly.md"
+"math/eml.md" = "notes/eml.md"
+"math/convolution/index.md" = "notes/convolution/index.md"
+"blog/index.md" = "notes/index.md"
+"blog/2026/03/09/a-interesting-problem.md" = "notes/muddy-children-puzzle.md"
+"blog/2026/11/02/werewolf-狼人杀递归剪枝题解.md" = "notes/werewolf-dfs-pruning.md"
+"blog/archive/2026.md" = "notes/index.md"
 
 [project.plugins.glightbox]
 auto = true

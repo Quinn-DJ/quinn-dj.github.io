@@ -3,7 +3,10 @@ title: Cholesky 分解在不同平台上的性能异常
 comments: true
 date: 2026-03-21
 tags:
-  - Coding
+  - 研究记录
+  - 数值代数
+  - 矩阵分解
+  - 性能优化
 description: Gauss 消元法、列主元Gauss 消元法和 Cholesky 分解在不同平台上的性能异常分析
 ---
 
@@ -17,7 +20,7 @@ description: Gauss 消元法、列主元Gauss 消元法和 Cholesky 分解在不
 
 教材图 1.1 的基准测试显示，Cholesky 的耗时远低于 Gauss 消元法和列主元 Gauss 消元法的，n 越大差距越明显。理论复杂度也支持这一点：Cholesky 的时间复杂度大约是 $O(\frac{n^3}{3})$，Gauss 是 $O(\frac{2n^3}{3})$，浮点运算量少了一半。
 
-![教材图 1.1](./pics/textbook.png)
+![教材图 1.1](../coding/pics/textbook.png)
 
 ## 测试方式
 
@@ -54,7 +57,7 @@ double time_SOLVE = static_cast<double>(end - start) / CLOCKS_PER_SEC;
 
 **测试环境**: MacBook Air M3，Apple Clang 17.0.0
 
-![Mac 上的结果](./pics/time_consuming(mac).png)
+![Mac 上的结果](../coding/pics/time_consuming(mac).png)
 
 从图上能够看出，Gauss（蓝线） 和 Pgauss（橙线） 的耗时非常接近，而 Cholesky（绿线） 的耗时竟然比 Gauss 还高。
 
@@ -65,7 +68,7 @@ double time_SOLVE = static_cast<double>(end - start) / CLOCKS_PER_SEC;
 **测试环境**： Debian GNU/Linux 13 (trixie) aarch64，GCC 14.2.0 \
 其中硬件为 Raspberry Pi 5 Model B Rev 1.1
 
-![Debian 上的结果](./pics/time_consuming(debian).png)
+![Debian 上的结果](../coding/pics/time_consuming(debian).png)
 
 这个结果完全符合教材的结论，Cholesky 的耗时明显低于 Gauss。
 
@@ -167,3 +170,9 @@ Cholesky 就没这个待遇了——列跳跃访问不连续，SIMD 预取器根
 3. **调用优化库**：直接调用 BLAS（Mac 上可用 Accelerate 框架，Linux 上用 OpenBLAS），这些库已经做了分块、向量化、多线程等全套优化
 4. **循环交换**：尝试交换 Cholesky 的循环嵌套顺序（ijk → jki 等），使内层循环变为行连续访问
 5. **手动优化**：编译器提示（如 `#pragma omp simd`）、手动预取指令（`__builtin_prefetch`）或循环展开
+
+---
+
+## 相关笔记
+
+- DSA 的[算法分析](../coding/dsa/chap-01.md)从渐进复杂度出发，正好解释了为什么理论运算量不能完全代表实际耗时。

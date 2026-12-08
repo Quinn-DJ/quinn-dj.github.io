@@ -1,16 +1,14 @@
 ---
 title: 初等函数与 EML 算子
-authors:
-  - name: GLM-5-Turbo
+authors: GLM-5-Turbo
 comments: true
 date: 2026-04-28
-description: 数字电路中一个NAND门就能实现全部布尔逻辑，那连续数学里有没有类似的"万能门"？2026年4月，波兰雅盖隆大学的 Andrzej Odrzywolek 在 arXiv 上给出了一个出人意料的答案：eml(x,y) = e^x − ln(y)，配上常数 1，就够了。
+description: 数字电路中一个NAND门就能实现全部布尔逻辑，那连续数学里有没有类似的"万能门"？2026年4月，波兰雅盖隆大学的 Andrzej
+  Odrzywolek 在 arXiv 上给出了一个出人意料的答案：eml(x,y) = e^x − ln(y)，配上常数 1，就够了。
+tags:
+  - 研究记录
+  - 数学
 ---
-
-> [!WARNING]
-> **AI 声明**
->
-> 本文由 GLM-5-Turbo 撰写！暂未经过人工校对！请读者谨慎辨别文章内容的准确性和可靠性！如果你发现了任何错误或者有任何建议，欢迎在评论区留言！
 
 ## 内容链：从两颗种子到整个计算器
 
@@ -283,3 +281,9 @@ EML 不是唯一的功能完备算子。论文还提到了几个变体：
 **参考来源：**
 
 - Odrzywolek, A. (2026). *All elementary functions from a single binary operator*. arXiv:2603.21852v2. | [论文链接](https://arxiv.org/abs/2603.21852) | [代码仓库](https://github.com/VA00/SymbolicRegressionPackage) | [数据集](https://doi.org/10.5281/zenodo.19183008)
+
+---
+
+## 相关笔记
+
+- DSA 的[树](../coding/dsa/chap-03.md)介绍了表达式树，可以把 EML 的二叉组合结构直接对应到遍历和求值。

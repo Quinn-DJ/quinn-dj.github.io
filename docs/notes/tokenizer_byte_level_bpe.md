@@ -3,7 +3,9 @@ title: 字节级 BPE：为什么 DeepSeek 的分词表里没有中文？
 comments: true
 date: 2026-08-31
 tags:
-  - Coding
+  - 研究记录
+  - NLP
+  - 分词
 description: 分析 DeepSeek V4 分词器时发现词表里似乎没有中文，于是探究字节级 BPE 如何用"乱码"形态的 token 支持中文，并记录 transformers 5.x 下中文输入返回空 token 的坑。
 ---
 
@@ -126,3 +128,9 @@ print(tok.encode("你好"))  # [30594]
 - [Hugging Face Tokenizers 文档](https://huggingface.co/docs/tokenizers)
 - [Hugging Face NLP Course：BPE 与字节级 BPE](https://huggingface.co/learn/nlp-course/chapter6/5)
 - [OpenAI GPT-2 的 bytes_to_unicode 实现](https://github.com/openai/gpt-2/blob/master/src/encoder.py)
+
+---
+
+## 相关笔记
+
+- ADS 的[倒排索引](../coding/ads/class03.md)从分词、词干化和词典构建的角度继续处理文本。

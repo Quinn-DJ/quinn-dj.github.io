@@ -1,3 +1,11 @@
+---
+title: "正定矩阵的分解"
+up: 01-direct-methods.md
+tags:
+  - 数值代数
+  - 矩阵分解
+---
+
 # 02: 正定矩阵的分解
 
 > 当矩阵对称正定时，LU 分解退化为更高效的 Cholesky 分解——计算量减半、无需选主元。进一步推广到带状矩阵，可以得到 $O(n)$ 的直接法。
@@ -207,3 +215,9 @@ def thomas_algorithm(a, b, c, f):
 | $A = LL^T$ | 对称正定 | $\sim n^3/3$ | 否 | 存储/计算减半 |
 | $A = LDL^T$ | 对称正定 | $\sim n^3/3$ | 否 | 避免开方 |
 | $A = LU$ | 三对角 | $O(8n)$ | 否 | 追赶法 |
+
+---
+
+## 相关笔记
+
+- [Cholesky 分解在不同平台上的性能异常](../../notes/cholesky_performance_anomaly.md)记录了朴素 Cholesky 实现为什么会受到内存访问顺序和编译器优化影响。

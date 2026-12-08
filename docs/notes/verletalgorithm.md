@@ -3,7 +3,11 @@ title: Verlet算法
 comments: true
 date: 2025-08-29
 tags:
-  - Coding
+  - 研究记录
+  - C++
+  - 数值模拟
+  - 常微分方程
+  - 物理
 description: Verlet算法是一种用于数值模拟粒子动力学的积分方法，广泛应用于分子动力学（Molecular Dynamics）模拟中。它由法国物理学家Louise Jean Claude Verlet在1967年提出，因其高精度和良好的能量守恒特性而备受青睐。
 ---
 
@@ -398,3 +402,12 @@ int main(int argc, char* argv[]) {
 **项目地址**： [https://github.com/Quinn-DJ/DoublePendulum](https://github.com/Quinn-DJ/DoublePendulum)
 
 然而，如果我们将`TOTAL_TIME`不断延长，我们很轻易的发现“双摆”的运动似乎违背了自然！经过不断调试，我认为仍然是**精度**在作祟，毕竟前面也提到，我们是忽略了 $\Delta t^4$ 及更高次项，可能这些项的缺失在长时间的模拟后将导致严重后果，届时，我们就要探寻一个精度更高的计算方法了。
+
+---
+
+## 相关笔记
+
+- [三体问题](3body.md)给出了二体、三体问题的运动方程和 Euler 法模拟代码。
+- ODE 的[第一章：基本概念](../math/ode/01-basic-concepts.md)给出了微分方程、初值问题和阶数的定义。
+- ODE 的[第二章：一阶常微分方程](../math/ode/02-first-order-ode.md)整理了线性方程和常见一阶方程的解析解法。
+- OOP 的[类与对象](../coding/oop/02-classes-and-objects.md)可以和双摆程序中的类设计对照阅读。

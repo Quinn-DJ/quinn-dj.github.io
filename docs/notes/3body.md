@@ -3,7 +3,11 @@ title: 三体问题
 comments: true
 date: 2025-08-26
 tags:
-  - Coding
+  - 研究记录
+  - C++
+  - 数值模拟
+  - 常微分方程
+  - 物理
 description: 三体问题（Three-body problem）是经典力学中的一个著名问题，指的是在牛顿引力作用下，研究三个质量有限的物体在彼此之间相互作用时的运动规律。该问题是天体力学中的一个重要课题，涉及行星、恒星、卫星等天体系统的运动。
 ---
 
@@ -958,3 +962,12 @@ int main() {
 | `std::vector` 初始化 | `std::vector<int> v = {1, 2, 3};` | 适用于动态数组 |
 
 介绍运算符重载，内部和外部，friend.
+
+---
+
+## 相关笔记
+
+- [Verlet 算法](verletalgorithm.md)改进了这里使用的 Euler 法，并把它用在双摆模拟中。
+- ODE 的[第一章：基本概念](../math/ode/01-basic-concepts.md)给出了微分方程、初值问题和阶数的定义。
+- ODE 的[第二章：一阶常微分方程](../math/ode/02-first-order-ode.md)整理了线性方程和常见一阶方程的解析解法。
+- OOP 的[类与对象](../coding/oop/02-classes-and-objects.md)可以和本文后半部分的 C++ 类设计对照阅读。
