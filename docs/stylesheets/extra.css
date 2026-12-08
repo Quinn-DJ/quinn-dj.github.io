@@ -1,7 +1,29 @@
-:root>* {
-  --md-primary-fg-color: #518FC1;
-  --md-primary-fg-color--light: #518FC1;
-  --md-primary-fg-color--dark: #518FC1;
+/* 全站配色：牛津靛蓝（Oxford） */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="default"][data-md-color-primary] {
+  --md-default-bg-color: #FFFFFF;
+  --md-code-bg-color: #F4F6FA;
+  --md-primary-fg-color: #284B8C;
+  --md-primary-fg-color--light: #3D64AD;
+  --md-primary-fg-color--dark: #1D3A70;
+  --md-accent-fg-color: #1D3A70;
+  --md-typeset-a-color: #284B8C;
+}
+
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-default-bg-color: #14161A;
+  --md-code-bg-color: #1D2129;
+  --md-primary-fg-color: #74A0F5;
+  --md-primary-fg-color--light: #93B6FA;
+  --md-primary-fg-color--dark: #5483DF;
+  --md-accent-fg-color: #93B6FA;
+  --md-typeset-a-color: #74A0F5;
+}
+
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  background-color: #14161A;
 }
 
 /* 图片样式优化 - 合并相似规则 */
@@ -562,5 +584,5 @@ button.md-top {
   font-family: inherit;
   font-size: 16px; /* 修改字体大小 */
   font-weight: bold; /* 修改字体粗细 */
-  color: #518FC1; /* 修改字体颜色 */
+  color: var(--md-primary-fg-color); /* 跟随当前主题主色 */
 }

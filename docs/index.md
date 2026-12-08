@@ -1,878 +1,711 @@
 ---
+title: "Hi, I'm Quinn."
 hide:
   - navigation
   - toc
 ---
 
 <style>
-/* 增加权重并强制隐藏锚点链接 */
 .md-typeset .headerlink {
   display: none !important;
   pointer-events: none;
 }
 
-/* 基础容器 */
-.md-typeset .home-container {
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 0 1rem;
+.md-content {
+  min-width: 0;
 }
 
-/* 英雄区 */
-.md-typeset .hero-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2.3rem 2.3rem;
-    margin: 0.5rem 0;
-    position: relative;
-    background-image: radial-gradient(var(--md-default-fg-color--lightest) 1.2px, transparent 1.2px);
-    background-size: 18px 18px;
-    border-radius: 16px;
+.md-content__inner {
+  padding-top: 1.1rem !important;
 }
 
-.hero-content {
-    flex: 1;
-    text-align: left;
-    z-index: 2;
+.bp-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  --bp-card: #ffffff;
+  --bp-tint: #f4f6fa;
+  --bp-ink: #141a26;
+  --bp-muted: #4b576d;
+  --bp-faint: #78849a;
+  --bp-border: rgba(20, 26, 38, 0.09);
+  --bp-accent: #284B8C;
+  --bp-accent-soft: rgba(40, 75, 140, 0.11);
+  --bp-cell-0: rgba(20, 26, 38, 0.06);
+  --bp-cell-1: rgba(40, 75, 140, 0.26);
+  --bp-cell-2: rgba(40, 75, 140, 0.50);
+  --bp-cell-3: rgba(40, 75, 140, 0.74);
+  --bp-cell-4: rgba(40, 75, 140, 1.0);
+  --bp-tip-bg: rgba(20, 26, 38, 0.94);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.6rem 0.2rem 1.8rem;
+  color: var(--bp-ink);
 }
 
-.hero-title {
-    font-size: 1.8rem !important;
-    font-weight: 800;
-    margin: 0;
-    color: var(--md-default-fg-color);
-    line-height: 1.3;
+[data-md-color-scheme="slate"] .bp-wrap {
+  --bp-card: #1b1e25;
+  --bp-tint: #222630;
+  --bp-ink: #eef1f7;
+  --bp-muted: #a6b0c3;
+  --bp-faint: #7a8499;
+  --bp-border: rgba(255, 255, 255, 0.09);
+  --bp-accent: #74a0f5;
+  --bp-accent-soft: rgba(116, 160, 245, 0.14);
+  --bp-cell-0: rgba(255, 255, 255, 0.06);
+  --bp-cell-1: rgba(116, 160, 245, 0.26);
+  --bp-cell-2: rgba(116, 160, 245, 0.50);
+  --bp-cell-3: rgba(116, 160, 245, 0.75);
+  --bp-cell-4: rgba(116, 160, 245, 1.0);
+  --bp-tip-bg: rgba(14, 16, 20, 0.96);
 }
 
-/* 加上 .md-typeset 确保优先级最高，博客介绍语 */
-.md-typeset .hero-intro {
-    font-size: 1.2rem !important;
-    margin: 0.8rem 0 1.5rem 0 !important;
-    color: var(--md-default-fg-color--light);
-    font-weight: 500;
+.bp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 14px;
 }
 
-/* 马克笔涂抹高亮背景 */
-.marker-highlight {
-    background: linear-gradient(to bottom, transparent 60%, rgba(100, 108, 255, 0.25) 0%);
-    padding: 0 6px;
-    border-radius: 4px;
-    color: var(--md-primary-fg-color);
+.bp-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bp-card);
+  border: 1px solid var(--bp-border);
+  border-radius: 16px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 
-/* 打字机样式 */
-.typewriter-container {
-    height: 1.8rem;
-    margin: 1.2rem 0;
-    display: flex;
-    align-items: center;
-}
-#typewriter-text {
-    font-family: 'JetBrains Mono', 'Segoe UI', monospace;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--md-default-fg-color--light);
-}
-.cursor {
-    display: inline-block;
-    width: 3px;
-    height: 1.4rem;
-    background-color: var(--md-primary-fg-color);
-    margin-left: 5px;
-    animation: blink 0.8s infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-
-/* 头像 */
-.avatar-glow {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    padding: 6px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);   
-    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
-    flex-shrink: 0;
-    margin-right: 0.3rem;
-}
-.avatar-glow img {
-    width: 100%; height: 100%;
-    border-radius: 50%; object-fit: cover;
-    background: var(--md-default-bg-color);
+.bp-card-tint {
+  background: var(--bp-tint);
 }
 
-/* 按钮组 */
-.hero-btns {
-    display: flex;
-    gap: 15px;
-    margin-top: 1.5rem;
-}
-.custom-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0.5rem 1.0rem;
-    border-radius: 50px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.2s;
-}
-.btn-primary {
-    background-color: var(--md-primary-fg-color);
-    color: var(--md-primary-bg-color) !important;
-}
-.btn-secondary {
-    background-color: var(--md-default-fg-color--lightest);
-    color: var(--md-default-fg-color) !important;
-}
-.custom-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+.bp-full {
+  grid-column: 1 / -1;
 }
 
-/* 调整按钮内图标大小 */
-.custom-btn .twemoji {
-    width: 1.1rem;
-    height: 1.1rem;
+.bp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-/* 四格磁贴布局 - 极简文字风格 */
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin: 1.5rem 0;
+.bp-id-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.grid-card {
-    background: var(--md-default-bg-color);
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
-    position: relative;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.bp-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.05rem;
 }
 
-.grid-card:hover { 
-    border-color: var(--md-primary-fg-color);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transform: translateY(-2px);
+.bp-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid var(--bp-border);
+  flex-shrink: 0;
+  background: var(--bp-tint);
 }
 
-.grid-card h3 { 
-    margin: 0 0 0.4rem 0 !important; 
-    font-size: 0.95rem !important; 
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-    color: var(--md-default-fg-color);
+.bp-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--md-code-font-family), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--bp-accent);
+  background: var(--bp-accent-soft);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.38rem;
 }
 
-.grid-card p { 
-    margin: 0 !important; 
-    font-size: 0.8rem; 
-    line-height: 1.4; 
-    color: var(--md-default-fg-color--light); 
-    flex-grow: 1; 
+.md-typeset .bp-h1 {
+  font-size: 1.85rem !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+  color: var(--bp-ink) !important;
 }
 
-/* 标签容器 */
-.tag-box { 
-    display: flex; 
-    flex-wrap: wrap; 
-    gap: 15px;
-    margin-top: 0.8rem; 
-    align-items: center;
+.bp-bio {
+  font-size: 0.94rem;
+  line-height: 1.78;
+  color: var(--bp-muted);
+  margin: 0 0 1.15rem 0 !important;
 }
 
-/* --- 普通标签：# 风格 --- */
-.tag-box span { 
-    font-size: 0.75rem; 
-    color: var(--md-default-fg-color--light);
-    background: none; 
-    border: none; 
-    padding: 0;   
-    display: inline-flex;
-    align-items: center;
-    cursor: default;
-    font-weight: 400;
-    opacity: 0.8;
+.bp-type-line {
+  font-family: var(--md-code-font-family), ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bp-accent);
+  padding: 0.55rem 0.85rem;
+  border-radius: 9px;
+  background: var(--bp-tint);
+  border: 1px solid var(--bp-border);
+  margin-bottom: 1.2rem;
+  min-height: 2.35rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* 伪元素添加 # 号 */
-.tag-box span::before {
-    content: "#";
-    margin-right: 1px;
-    color: var(--md-default-fg-color--light);
-    font-family: var(--md-code-font-family);
-    opacity: 0.6;
+.bp-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--bp-accent);
+  animation: bpBlink 0.9s infinite;
 }
 
-/* --- 链接标签：纯文字 + 动效 --- */
-.tag-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-size: 0.75rem;
-    color: var(--md-primary-fg-color) !important;
-    background: none;
-    border: none;
-    padding: 0;
-    text-decoration: none !important;
-    font-weight: 700;
-    cursor: pointer;
-    transition: opacity 0.2s;
+@keyframes bpBlink {
+  50% { opacity: 0; }
 }
 
-/* 链接悬停：轻微透明度变化 */
-.tag-link:hover {
-    opacity: 0.8; 
+.bp-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
 }
 
-/* 图标样式 */
-.jump-icon {
-    width: 13px;
-    height: 13px;
-    fill: currentColor;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+.bp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.46rem 0.95rem;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  border: 1px solid var(--bp-border);
+  color: var(--bp-ink) !important;
+  background: var(--bp-tint);
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
-/* 悬停时图标大幅度向右上弹出 */
-.tag-link:hover .jump-icon {
-    transform: translate(3px, -3px);
+.bp-btn:hover {
+  border-color: var(--bp-accent);
+  transform: translateY(-1px);
 }
 
-/* 推荐阅读部分标题 - 居中线条风格 */
-.rec-title {
-    margin: 2rem 0 1.5rem !important;
-    font-weight: 700;
-    color: var(--md-default-fg-color) !important;
-    
-    /* Flex布局实现居中和线条 */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    text-align: center;
+.bp-btn-solid {
+  background: var(--bp-accent);
+  border-color: var(--bp-accent);
+  color: #ffffff !important;
 }
 
-/* 专门针对标题内的图标进行着色（使用主题色）*/
-.rec-title .twemoji {
-    color: var(--md-primary-fg-color);
-    width: 1.2rem;
-    height: 1.2rem;
+.bp-btn-solid:hover {
+  opacity: 0.92;
 }
 
-/* 推荐阅读标题两侧的线条 */
-.rec-title::before,
-.rec-title::after {
-    content: "";
-    display: block;
-    height: 1px;
-    flex: 1; 
-    max-width: 20px; 
-    background: linear-gradient(90deg, transparent, var(--md-default-fg-color--light)); 
-    opacity: 0.6;
+.bp-kicker {
+  font-family: var(--md-code-font-family), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bp-accent);
+  font-weight: 700;
+  margin-bottom: 0.55rem;
 }
 
-/* 右侧线条反向渐变 */
-.rec-title::after {
-    background: linear-gradient(90deg, var(--md-default-fg-color--light), transparent);
+.bp-quote {
+  margin: 0 !important;
+  font-size: 0.88rem;
+  line-height: 1.82;
+  color: var(--bp-muted);
 }
 
-/*卡片网格样式优化*/
-/* 减少分隔线的边距 */
-hr {
-  margin: 0.5rem 0 !important;
+.bp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
 }
 
-/* 减少卡片网格的间距 */
-.grid.cards {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+.bp-tag {
+  font-size: 0.78rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 8px;
+  background: var(--bp-tint);
+  border: 1px solid var(--bp-border);
+  color: var(--bp-ink);
+  font-weight: 500;
 }
 
-/* 减少卡片内部的间距 */
-.grid.cards > ul > li {
-  padding: 0.8rem !important;
+/* GitHub Heatmap */
+.bp-heat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.75rem;
 }
 
-.md-typeset a {
+.bp-heat-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--bp-ink);
+}
+
+.bp-heat-stat {
+  font-family: var(--md-code-font-family), ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--bp-faint);
+}
+
+.bp-heat-stat strong {
+  color: var(--bp-accent);
+  font-weight: 700;
+}
+
+.bp-heat-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bp-heat-svg {
+  width: 100%;
+  min-width: 660px;
+  height: auto;
+  display: block;
+}
+
+.bp-heat-cell {
+  transition: opacity 0.15s ease, stroke 0.15s ease;
+  cursor: pointer;
+}
+
+.bp-heat-cell:hover {
+  stroke: var(--bp-ink);
+  stroke-width: 1px;
+}
+
+.bp-heat-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+  color: var(--bp-faint);
+}
+
+.bp-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bp-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.bp-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  display: none;
+  background: var(--bp-tip-bg);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.bp-tooltip.visible {
+  display: block;
+}
+
+.bp-colophon {
+  margin-top: 14px;
+  padding: 0.78rem 1.25rem;
+  border-radius: 12px;
+  background: var(--bp-card);
+  border: 1px solid var(--bp-border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.77rem;
+  color: var(--bp-faint);
+}
+
+.bp-colophon a {
+  color: var(--bp-accent) !important;
   text-decoration: none;
 }
 
-/* 移动端适配 */
-@media screen and (max-width: 768px) {
-    /* 布局调整 */
-    .hero-wrapper { 
-        flex-direction: column-reverse; 
-        padding: 1.5rem 1rem; 
-        gap: 1.5rem; 
-        text-align: center; 
-    }
-
-    /* 内容区域居中 */
-    .hero-content {
-        text-align: center !important; 
-        width: 100%; 
-    }
-
-    /* 头像区域 */
-    .hero-avatar-area { 
-        width: 100%;
-        display: flex;
-        justify-content: center; 
-        align-items: center;
-    }
-    
-    .avatar-glow { 
-        width: 160px; 
-        height: 160px;
-        margin: 0 auto !important; 
-    }
-
-    /* 标题适配 */
-    .hero-title { 
-        font-size: 1.7rem !important; 
-        text-align: center; 
-        display: block; 
-    }
-
-    /* 介绍语适配 */
-    .md-typeset .hero-intro {
-        font-size: 1.35rem !important;
-        margin: 0.5rem 0 1rem 0 !important;
-        line-height: 1.3;
-        text-align: center; 
-    }
-
-    /* 打字机适配 */
-    #typewriter-text {
-        font-size: 1.1rem; 
-    }
-    .typewriter-container {
-        justify-content: center; 
-        margin: 1rem 0;
-    }
-
-    /* 按钮组适配 */
-    .hero-btns { 
-        justify-content: center; 
-        gap: 10px; 
-        flex-wrap: wrap; 
-    }
-
-    .custom-btn {
-        font-size: 0.75rem;   
-    }
-
-    /* 磁贴网格适配 */
-    .grid-container { 
-        grid-template-columns: 1fr; 
-        gap: 0.7rem; 
-    }
+.bp-colophon a:hover {
+  text-decoration: underline;
 }
 
-.github-heatmap-glass-container {
-    position: relative;
-    margin-bottom: 20px;
-    margin-top: 20px;
+@media (max-width: 820px) {
+  .bp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.github-heatmap-glass-card {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+@media (max-width: 520px) {
+  .bp-card {
+    padding: 1.1rem 1.1rem;
+  }
+
+  .bp-avatar {
+    width: 64px;
+    height: 64px;
     border-radius: 16px;
-    padding: 14px 18px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+
+  .md-typeset .bp-h1 {
+    font-size: 1.55rem !important;
+  }
 }
 
-/* Zensical 深色主题 (slate) 下的专用样式 */
-[data-md-color-scheme="slate"] .github-heatmap-glass-card {
-    background: rgba(17, 24, 39, 0.96); /* #111827 */
-    border-color: rgba(148, 163, 184, 0.55);
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
-}
+@media (prefers-reduced-motion: reduce) {
+  .bp-cursor {
+    animation: none;
+  }
 
-.github-heatmap-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    gap: 10px;
-}
-
-.github-heatmap-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin: 0;
-    color: var(--md-typeset-color);
-    letter-spacing: 0.5px;
-}
-
-.github-heatmap-stats {
-    font-size: 0.8rem;
-    color: var(--md-typeset-color);
-    opacity: 0.6;
-    white-space: nowrap;
-}
-
-.github-heatmap-stats strong {
-    color: #239a3b;
-    font-weight: 700;
-    opacity: 1;
-}
-
-.github-heatmap-content {
-    position: relative;
-    overflow-x: auto;
-    overflow-y: hidden;
-    margin: 0 -12px;
-    padding: 0 12px;
-}
-
-.github-heatmap-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    min-height: 110px;
-    cursor: default;
-}
-
-.github-heatmap-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 10px;
-}
-
-.github-heatmap-legend {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.75rem;
-    color: var(--md-typeset-color);
-    opacity: 0.6;
-}
-
-.legend-label {
-    font-weight: 500;
-}
-
-.legend-cell {
-    width: 11px;
-    height: 11px;
-    border-radius: 2px;
-    background-color: #239a3b;
-    opacity: var(--opacity, 0.5);
-    flex-shrink: 0;
-}
-
-/* Popover 提示框样式（带箭头） */
-.github-heatmap-tooltip {
-    position: fixed;
-    pointer-events: none;
-    z-index: 1000;
-    display: none;
-}
-
-.github-heatmap-tooltip.visible {
-    display: block;
-    animation: tooltipFadeIn 150ms ease-out;
-}
-
-.github-heatmap-tooltip__content {
-    background: rgba(30, 30, 30, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: #fff;
-    white-space: nowrap;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    position: relative;
-}
-
-/* 深色模式适配 */
-[data-md-color-scheme="slate"] .github-heatmap-tooltip__content {
-    background: rgba(17, 24, 39, 0.95);
-}
-
-.github-heatmap-tooltip__arrow {
-    position: absolute;
-    width: 0;
-    height: 0;
-    border-style: solid;
-}
-
-/* 箭头向上（Tooltip 在格子下方时） */
-.github-heatmap-tooltip.arrow-top .github-heatmap-tooltip__arrow {
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 0 6px 6px 6px;
-    border-color: transparent transparent rgba(30, 30, 30, 0.95) transparent;
-    filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.1));
-    margin-bottom: -1px; /* 让箭头和 content 无缝连接 */
-}
-
-[data-md-color-scheme="slate"] .github-heatmap-tooltip.arrow-top .github-heatmap-tooltip__arrow {
-    border-color: transparent transparent rgba(17, 24, 39, 0.95) transparent;
-}
-
-/* 箭头向下（Tooltip 在格子上方时） */
-.github-heatmap-tooltip.arrow-bottom .github-heatmap-tooltip__arrow {
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 6px 6px 0 6px;
-    border-color: rgba(30, 30, 30, 0.95) transparent transparent transparent;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-    margin-top: -1px; /* 让箭头和 content 无缝连接 */
-}
-
-[data-md-color-scheme="slate"] .github-heatmap-tooltip.arrow-bottom .github-heatmap-tooltip__arrow {
-    border-color: rgba(17, 24, 39, 0.95) transparent transparent transparent;
-}
-
-@keyframes tooltipFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  .bp-btn {
+    transition: none;
+  }
 }
 </style>
 
-<div class="home-container" markdown="1">
+<div class="bp-wrap">
+  <div class="bp-grid">
+    <section class="bp-card bp-id-card">
+      <div>
+        <div class="bp-profile-top">
+          <img class="bp-avatar" src="https://avatars.githubusercontent.com/u/184342973" alt="Quinn avatar">
+          <div>
+            <div class="bp-pill-badge">ZJU · A College Student</div>
+            <h1 class="bp-h1">Hi, I'm Quinn.</h1>
+          </div>
+        </div>
+        <p class="bp-bio">
+          欢迎来到我的博客！这里是存放数学笔记、算法推演与编程实验的个人角落。想翻阅具体内容，可以从上方导航栏进入各学科分区。
+        </p>
+        <div class="bp-type-line" aria-live="off">
+          <span>&gt;_</span>
+          <span id="bp-typewriter">生如逆旅，一苇以航。</span><span class="bp-cursor"></span>
+        </div>
+      </div>
+      <div class="bp-btn-row">
+        <a class="bp-btn bp-btn-solid" href="https://github.com/quinn-dj">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a class="bp-btn" href="mailto:yv40403@gmail.com">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Email me
+        </a>
+        <a class="bp-btn" href="links/">友情链接</a>
+      </div>
+    </section>
 
-<div class="hero-wrapper">
-<div class="hero-content">
+    <div class="bp-stack">
+      <section class="bp-card">
+        <div class="bp-kicker">INTERESTS · 关注方向</div>
+        <div class="bp-tags">
+          <span class="bp-tag">数学与推理</span>
+          <span class="bp-tag">数据结构与算法</span>
+          <span class="bp-tag">数值计算</span>
+          <span class="bp-tag">C++ / 系统性能</span>
+          <span class="bp-tag">可视化交互</span>
+        </div>
+      </section>
 
-<div class="hero-title">
-Hi, I'm <span class="marker-highlight">Quinn</span>. 
-</div>
-<h1 class="hero-intro">
-Welcome to my blog! 👋
-</h1>
+      <section class="bp-card bp-card-tint" style="flex: 1;">
+        <div class="bp-kicker">EPIGRAPH</div>
+        <p class="bp-quote">
+          “这些漂亮的数学问题带给我很多思考的乐趣，这些乐趣让我感觉在一生之中稍有所得，比那些在思想真空中挣扎一世的人幸福。”
+        </p>
+      </section>
+    </div>
 
-<div class="typewriter-container">
-<span id="typewriter-text"></span><span class="cursor"></span>
+    <section class="bp-card bp-full">
+      <div class="bp-heat-head">
+        <span class="bp-heat-title">GitHub 编码记录 · @quinn-dj</span>
+        <span class="bp-heat-stat" id="bp-heat-stat" aria-live="polite">过去一年提交记录加载中…</span>
+      </div>
+      <div class="bp-heat-scroll">
+        <svg class="bp-heat-svg" id="bp-heat-svg" viewBox="0 0 760 116" role="img" aria-label="GitHub 过去一年提交热力图"></svg>
+      </div>
+      <div class="bp-heat-foot">
+        <span>Data via github-contributions-api</span>
+        <span class="bp-legend">
+          <span>Less</span>
+          <span class="bp-legend-dot" style="background: var(--bp-cell-0);"></span>
+          <span class="bp-legend-dot" style="background: var(--bp-cell-1);"></span>
+          <span class="bp-legend-dot" style="background: var(--bp-cell-2);"></span>
+          <span class="bp-legend-dot" style="background: var(--bp-cell-3);"></span>
+          <span class="bp-legend-dot" style="background: var(--bp-cell-4);"></span>
+          <span>More</span>
+        </span>
+      </div>
+    </section>
+  </div>
+
+  <div class="bp-colophon">
+    <span>参考资料：在构建本网站的过程中参考了 <a href="https://wcowin.work/Zensical-Chinese-Tutorial/">Wcowin 同学的 Zensical 中文教程</a></span>
+    <span>Just carry on!</span>
+  </div>
 </div>
 
-<div class="hero-btns">
-<a href="https://github.com/quinn-dj" class="custom-btn btn-primary">
-    <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></span>
-    Github
-</a>
-<a href="mailto:yv40403@gmail.com" class="custom-btn btn-secondary">
-    <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-    Email me
-</a>
-</div>
-</div>
-
-<div class="hero-avatar-area">
-<div class="avatar-glow">
-<img src="https://avatars.githubusercontent.com/u/184342973" alt="avatar">
-</div>
-</div>
-</div>
-
-> [!NOTE]
-> 这些漂亮的数学问题带给我很多思考的乐趣
->
-> 这些乐趣让我感觉在一生之中稍有所得
->
-> 比那些在思想真空中挣扎一世的人幸福
-
-<div class="grid cards" markdown>
--   :material-notebook-edit-outline:{ .lg .middle } __参考资料__
-
-    ---
-    
-    - 在构建本网站的过程中参考了[Wcowin 同学的 Zensical 中文教程](https://wcowin.work/Zensical-Chinese-Tutorial/)
-</div>
+<div class="bp-tooltip" id="bp-heat-tooltip" role="tooltip"></div>
 
 <script>
-  (() => {
-    const phrases = ["A College Student!", 
-                    "Creat U Young Story!","生如逆旅，一苇以航。"];
-    let typeTimeout = null; // 用于存储定时器ID，方便清理
+(() => {
+  const PHRASES = [
+    "生如逆旅，一苇以航。",
+    "A College Student!",
+    "Math is a science of patterns."
+  ];
+  let typeTimer = null;
 
-    function runTypewriter() {
-      const textElement = document.getElementById('typewriter-text');
-      
-      // 如果当前页面没有打字机容器（说明不在主页），直接退出
-      if (!textElement) return;
+  function initTypewriter() {
+    const el = document.getElementById("bp-typewriter");
+    if (!el) return;
+    if (typeTimer) clearTimeout(typeTimer);
 
-      // 重置状态
-      let phraseIndex = 0;
-      let charIndex = 0;
-      let isDeleting = false;
-      let typeSpeed = 100;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = PHRASES[0];
+      return;
+    }
 
-      // 清除可能存在的旧定时器，防止冲突
-      if (typeTimeout) clearTimeout(typeTimeout);
+    let phraseIdx = 0;
+    let charIdx = PHRASES[0].length;
+    let deleting = true;
 
-      function type() {
-        // 安全检查：如果元素已经被移除（例如用户快速跳转），停止运行
-        if (!document.body.contains(textElement)) return;
+    function tick() {
+      if (!document.body.contains(el)) return;
+      const phrase = PHRASES[phraseIdx];
+      let delay = 110;
 
-        const currentPhrase = phrases[phraseIndex];
-        
-        if (isDeleting) {
-          textElement.textContent = currentPhrase.substring(0, charIndex - 1);
-          charIndex--;
-          typeSpeed = 50;
-        } else {
-          textElement.textContent = currentPhrase.substring(0, charIndex + 1);
-          charIndex++;
-          typeSpeed = 150;
+      if (deleting) {
+        charIdx--;
+        el.textContent = phrase.slice(0, charIdx);
+        delay = 45;
+        if (charIdx === 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % PHRASES.length;
+          delay = 400;
         }
-
-        if (!isDeleting && charIndex === currentPhrase.length) {
-          isDeleting = true;
-          typeSpeed = 2000; 
-        } else if (isDeleting && charIndex === 0) {
-          isDeleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
-          typeSpeed = 500;
-        }
-
-        typeTimeout = setTimeout(type, typeSpeed);
-      }
-
-      type();
-    }
-
-    // 监听 MkDocs Material/Zensical 的页面加载事件
-    // document$ 是主题提供的 RxJS 对象，每次页面内容更新时都会触发
-    if (typeof document$ !== 'undefined') {
-      document$.subscribe(function() {
-        runTypewriter();
-      });
-    } else {
-      // 降级处理：如果没有开启 Instant Loading，则使用原生事件
-      document.addEventListener('DOMContentLoaded', runTypewriter);
-    }
-  })();
-  
-  (function () {
-    const username = "quinn-dj"; // TODO：换成你的 GitHub 用户名
-
-    const CELL = 11;
-    const GAP = 3;
-    const ROWS = 7;
-    const LEVEL_OPACITY = [0.05, 0.25, 0.5, 0.75, 1.0];
-    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    const DAYS = ["", "Mon", "", "Wed", "", "Fri", ""];
-
-    function formatDate(dateStr) {
-      const d = new Date(dateStr);
-      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
-    }
-
-    async function loadHeatmap() {
-      try {
-        const response = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${username}?y=last`
-        );
-        const data = await response.json();
-        renderHeatmap(data);
-      } catch (error) {
-        console.error("Error loading GitHub contributions:", error);
-        document.getElementById("stats-count").textContent = "--";
-      }
-    }
-
-    function renderHeatmap(data) {
-      const svg = document.getElementById("heatmapSvg");
-      const statsEl = document.getElementById("stats-count");
-      const tooltipEl = document.getElementById("heatmapTooltip");
-
-      if (!svg) return;
-
-      statsEl.textContent = data.total.lastYear;
-
-      const weeks = Math.ceil(data.contributions.length / ROWS);
-      const labelOffset = 28;
-      const headerOffset = 16;
-      const svgWidth = labelOffset + weeks * (CELL + GAP);
-      const svgHeight = headerOffset + ROWS * (CELL + GAP);
-
-      svg.setAttribute("viewBox", `0 0 ${svgWidth} ${svgHeight}`);
-      svg.innerHTML = "";
-
-      const monthLabels = [];
-      let lastMonth = -1;
-      for (let w = 0; w < weeks; w++) {
-        const idx = w * ROWS;
-        if (idx < data.contributions.length) {
-          const month = new Date(data.contributions[idx].date).getMonth();
-          if (month !== lastMonth) {
-            monthLabels.push({
-              label: MONTHS[month],
-              x: labelOffset + w * (CELL + GAP),
-            });
-            lastMonth = month;
-          }
+      } else {
+        charIdx++;
+        el.textContent = phrase.slice(0, charIdx);
+        delay = 115;
+        if (charIdx === phrase.length) {
+          deleting = true;
+          delay = 2200;
         }
       }
 
-      const ns = "http://www.w3.org/2000/svg";
+      typeTimer = setTimeout(tick, delay);
+    }
 
-      // 顶部月份标签
-      monthLabels.forEach((m) => {
-        const text = document.createElementNS(ns, "text");
-        text.setAttribute("x", m.x);
-        text.setAttribute("y", 11);
-        text.setAttribute("class", "heatmap-label");
-        text.setAttribute("font-size", 10);
-        text.textContent = m.label;
-        svg.appendChild(text);
-      });
+    typeTimer = setTimeout(tick, 2200);
+  }
 
-      // 左侧星期标签
-      DAYS.forEach((d, i) => {
-        if (d) {
-          const text = document.createElementNS(ns, "text");
-          text.setAttribute("x", 0);
-          text.setAttribute(
-            "y",
-            headerOffset + i * (CELL + GAP) + CELL - 1
-          );
-          text.setAttribute("class", "heatmap-label");
-          text.setAttribute("font-size", 9);
-          text.textContent = d;
-          svg.appendChild(text);
-        }
-      });
+  const USERNAME = "quinn-dj";
+  const CELL = 11;
+  const GAP = 3;
+  const ROWS = 7;
+  const LEFT = 28;
+  const TOP = 16;
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DAYS = ["", "Mon", "", "Wed", "", "Fri", ""];
+  const FILLS = [
+    "var(--bp-cell-0)",
+    "var(--bp-cell-1)",
+    "var(--bp-cell-2)",
+    "var(--bp-cell-3)",
+    "var(--bp-cell-4)"
+  ];
+  let cachedData = null;
 
-      // 贡献格子
-      data.contributions.forEach((day, idx) => {
-        const col = Math.floor(idx / ROWS);
-        const row = idx % ROWS;
+  function formatDate(dateStr) {
+    const parts = dateStr.split("-");
+    if (parts.length !== 3) return dateStr;
+    return `${parts[0]}年${parseInt(parts[1], 10)}月${parseInt(parts[2], 10)}日`;
+  }
+
+  function drawSkeleton(svg) {
+    const ns = "http://www.w3.org/2000/svg";
+    const cols = 52;
+    svg.setAttribute("viewBox", `0 0 ${LEFT + cols * (CELL + GAP) + 18} ${TOP + ROWS * (CELL + GAP)}`);
+    svg.innerHTML = "";
+
+    for (let m = 0; m < 12; m++) {
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", LEFT + Math.round(m * (cols / 12)) * (CELL + GAP));
+      t.setAttribute("y", 10);
+      t.setAttribute("font-size", "9");
+      t.setAttribute("fill", "currentColor");
+      t.setAttribute("opacity", "0.45");
+      t.textContent = MONTHS[m];
+      svg.appendChild(t);
+    }
+
+    DAYS.forEach((d, r) => {
+      if (!d) return;
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", 0);
+      t.setAttribute("y", TOP + r * (CELL + GAP) + 9);
+      t.setAttribute("font-size", "9");
+      t.setAttribute("fill", "currentColor");
+      t.setAttribute("opacity", "0.45");
+      t.textContent = d;
+      svg.appendChild(t);
+    });
+
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < ROWS; r++) {
         const rect = document.createElementNS(ns, "rect");
-
-        rect.setAttribute("x", labelOffset + col * (CELL + GAP));
-        rect.setAttribute("y", headerOffset + row * (CELL + GAP));
+        rect.setAttribute("x", LEFT + c * (CELL + GAP));
+        rect.setAttribute("y", TOP + r * (CELL + GAP));
         rect.setAttribute("width", CELL);
         rect.setAttribute("height", CELL);
-        rect.setAttribute("rx", 2);
-        rect.setAttribute("ry", 2);
-        rect.setAttribute("class", "heatmap-cell");
-        rect.setAttribute("data-date", day.date);
-        rect.setAttribute("data-count", day.count);
-
-        const opacity = LEVEL_OPACITY[Math.min(day.level, 4)];
-        rect.setAttribute("fill", `rgba(35, 154, 59, ${opacity})`);
-
-        rect.addEventListener("mouseenter", (e) => {
-          tooltip(day.date, day.count, e);
-        });
-
-        rect.addEventListener("mousemove", (e) => {
-          tooltip(day.date, day.count, e);
-        });
-
-        rect.addEventListener("mouseleave", () => {
-          tooltipEl.classList.remove("visible");
-        });
-
+        rect.setAttribute("rx", "2.5");
+        rect.setAttribute("fill", "var(--bp-cell-0)");
         svg.appendChild(rect);
+      }
+    }
+  }
+
+  function renderHeatmap(data) {
+    const svg = document.getElementById("bp-heat-svg");
+    const statEl = document.getElementById("bp-heat-stat");
+    const tipEl = document.getElementById("bp-heat-tooltip");
+    if (!svg || !data || !Array.isArray(data.contributions)) return;
+
+    const total = data.total && typeof data.total.lastYear === "number" ? data.total.lastYear : "--";
+    if (statEl) {
+      statEl.innerHTML = `过去一年共 <strong>${total}</strong> 次提交`;
+    }
+
+    const ns = "http://www.w3.org/2000/svg";
+    const weeks = Math.ceil(data.contributions.length / ROWS);
+    svg.setAttribute("viewBox", `0 0 ${LEFT + weeks * (CELL + GAP) + 18} ${TOP + ROWS * (CELL + GAP)}`);
+    svg.innerHTML = "";
+
+    let lastMonth = -1;
+    for (let w = 0; w < weeks; w++) {
+      const idx = w * ROWS;
+      if (idx < data.contributions.length) {
+        const month = new Date(data.contributions[idx].date).getMonth();
+        if (month !== lastMonth) {
+          const t = document.createElementNS(ns, "text");
+          t.setAttribute("x", LEFT + w * (CELL + GAP));
+          t.setAttribute("y", 10);
+          t.setAttribute("font-size", "9");
+          t.setAttribute("fill", "currentColor");
+          t.setAttribute("opacity", "0.45");
+          t.textContent = MONTHS[month];
+          svg.appendChild(t);
+          lastMonth = month;
+        }
+      }
+    }
+
+    DAYS.forEach((d, r) => {
+      if (!d) return;
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", 0);
+      t.setAttribute("y", TOP + r * (CELL + GAP) + 9);
+      t.setAttribute("font-size", "9");
+      t.setAttribute("fill", "currentColor");
+      t.setAttribute("opacity", "0.45");
+      t.textContent = d;
+      svg.appendChild(t);
+    });
+
+    function showTip(day, target) {
+      if (!tipEl) return;
+      tipEl.textContent = day.count > 0
+        ? `${formatDate(day.date)}：${day.count} 次提交`
+        : `${formatDate(day.date)}：无提交`;
+      tipEl.classList.add("visible");
+      const r = target.getBoundingClientRect();
+      const tr = tipEl.getBoundingClientRect();
+      let x = r.left + r.width / 2 - tr.width / 2;
+      let y = r.top - tr.height - 8;
+      x = Math.max(8, Math.min(x, window.innerWidth - tr.width - 8));
+      if (y < 8) y = r.bottom + 8;
+      tipEl.style.left = `${x}px`;
+      tipEl.style.top = `${y}px`;
+    }
+
+    data.contributions.forEach((day, idx) => {
+      const col = Math.floor(idx / ROWS);
+      const row = idx % ROWS;
+      const rect = document.createElementNS(ns, "rect");
+      rect.setAttribute("x", LEFT + col * (CELL + GAP));
+      rect.setAttribute("y", TOP + row * (CELL + GAP));
+      rect.setAttribute("width", CELL);
+      rect.setAttribute("height", CELL);
+      rect.setAttribute("rx", "2.5");
+      rect.setAttribute("class", "bp-heat-cell");
+      rect.setAttribute("fill", FILLS[Math.min(4, Math.max(0, day.level || 0))]);
+
+      rect.addEventListener("mouseenter", (e) => showTip(day, e.currentTarget));
+      rect.addEventListener("mouseleave", () => {
+        if (tipEl) tipEl.classList.remove("visible");
       });
+      svg.appendChild(rect);
+    });
+  }
 
-      // 标签与 hover 高亮效果
-      if (!document.querySelector("style[data-heatmap-style]")) {
-        const style = document.createElement("style");
-        style.setAttribute("data-heatmap-style", "");
-        style.textContent = `
-        .heatmap-label {
-          fill: rgba(0, 0, 0, 0.4);
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-          font-size: 10px;
-        }
-        [data-md-color-scheme="slate"] .heatmap-label {
-          fill: rgba(255, 255, 255, 0.7);
-        }
-        .heatmap-cell {
-          transition: opacity 150ms, filter 150ms;
-          cursor: default;
-          filter: drop-shadow(0 0 0 rgba(35, 154, 59, 0));
-        }
-        .heatmap-cell:hover {
-          opacity: 1 !important;
-          filter: drop-shadow(0 2px 6px rgba(35, 154, 59, 0.4));
-        }
-      `;
-        document.head.appendChild(style);
-      }
+  async function initHeatmap() {
+    const svg = document.getElementById("bp-heat-svg");
+    const statEl = document.getElementById("bp-heat-stat");
+    if (!svg) return;
 
-      function tooltip(date, count, event) {
-        const text =
-          count > 0
-            ? `${formatDate(date)}: ${count} 次贡献`
-            : `${formatDate(date)}: 无贡献`;
-        const contentEl = tooltipEl.querySelector(".github-heatmap-tooltip__content");
-        if (contentEl) {
-          contentEl.textContent = text;
-        }
-        tooltipEl.classList.add("visible");
-
-        // 按格子定位：显示在对应格子正上方居中，箭头指向格子
-        const target = event.currentTarget;
-        const margin = 8;
-        const gap = 8;
-
-        if (target && target.getBoundingClientRect) {
-          const cellRect = target.getBoundingClientRect();
-          const tooltipRect = tooltipEl.getBoundingClientRect();
-
-          let x = cellRect.left + cellRect.width / 2 - tooltipRect.width / 2;
-          let y = cellRect.top - tooltipRect.height - gap;
-          let arrowPosition = cellRect.left + cellRect.width / 2;
-          let isAbove = true;
-
-          const maxX = window.innerWidth - tooltipRect.width - margin;
-          x = Math.max(margin, Math.min(x, maxX));
-
-          if (y < margin) {
-            y = cellRect.bottom + gap;
-            isAbove = false;
-          }
-
-          tooltipEl.style.left = x + "px";
-          tooltipEl.style.top = y + "px";
-
-          // 设置箭头方向并计算箭头位置
-          tooltipEl.classList.remove("arrow-top", "arrow-bottom");
-          tooltipEl.classList.add(isAbove ? "arrow-bottom" : "arrow-top");
-
-          const arrowEl = tooltipEl.querySelector(".github-heatmap-tooltip__arrow");
-          if (arrowEl) {
-            const arrowOffset = arrowPosition - x;
-            arrowEl.style.left = arrowOffset + "px";
-          }
-        }
-      }
+    if (cachedData) {
+      renderHeatmap(cachedData);
+      return;
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", loadHeatmap);
-    } else {
-      loadHeatmap();
+    drawSkeleton(svg);
+    try {
+      const resp = await fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      cachedData = await resp.json();
+      renderHeatmap(cachedData);
+    } catch (err) {
+      if (statEl) statEl.textContent = "过去一年提交记录（离线暂未加载）";
     }
-  })();
+  }
+
+  function boot() {
+    initTypewriter();
+    initHeatmap();
+  }
+
+  if (typeof document$ !== "undefined") {
+    document$.subscribe(boot);
+  } else if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
 </script>
