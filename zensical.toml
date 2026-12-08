@@ -40,7 +40,8 @@ nav = [
     ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
-      { "01. 基本概念" = "math/ode/01-basic-concepts.md" }
+      { "01. 基本概念" = "math/ode/01-basic-concepts.md" },
+      { "02. 一阶常微分方程" = "math/ode/02-first-order-ode.md" }
     ] }
   ] },
 

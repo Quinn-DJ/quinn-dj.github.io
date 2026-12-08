@@ -1,3 +1,7 @@
+---
+title: "基本概念"
+---
+
 # 第一章：基本概念
 
 !!! note math-env unnumbered "记号约定"
