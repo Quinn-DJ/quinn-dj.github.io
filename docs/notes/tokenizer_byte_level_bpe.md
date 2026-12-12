@@ -15,7 +15,7 @@ description: 分析 DeepSeek V4 分词器时发现词表里似乎没有中文，
 
 ## 省流
 
-这份词表不是没有中文，而是用了**字节级 BPE（byte-level BPE）**。词条不是"字符/词语"，是 UTF-8 字节片段；为了能放进 JSON 又保持可读，每个字节被映射成一个可见字符（GPT-2 风格的 `bytes_to_unicode`）。所以中文字符在词表里，就以"乱码"的形式存在。
+这份词表有中文，分词器用的是**字节级 BPE（byte-level BPE）**。词条是 UTF-8 字节片段；为了能放进 JSON 又保持可读，每个字节被映射成一个可见字符（GPT-2 风格的 `bytes_to_unicode`）。所以中文字符在词表里，就以"乱码"的形式存在。
 
 比如词表里 id 30594 的词条长这样：
 
@@ -23,7 +23,7 @@ description: 分析 DeepSeek V4 分词器时发现词表里似乎没有中文，
 ä½łå¥½
 ```
 
-按同样的映射还原成 UTF-8，就是"你好"。
+按反向映射还原成 UTF-8，就是"你好"。
 
 ## 拆开 tokenizer.json
 
@@ -33,9 +33,9 @@ description: 分析 DeepSeek V4 分词器时发现词表里似乎没有中文，
 128,000 = 3 个特殊 token + 256 个单字节 token + 127,741 个 BPE 合并结果
 ```
 
-256 个单字节 token 全都在，`unk_token` 为 `null`，所以任何 UTF-8 文本都不会出现 OOV。
+256 个单字节 token 全都在，所以任何 UTF-8 文本都不会出现 OOV，`unk_token` 为 `null`。
 
-预切分器（pre-tokenizer）是一个规则序列，其中有一条是专门给中文的：
+预切分器（pre-tokenizer）是一个规则序列，其中有一条是专门给中日文字符的：
 
 ```text
 1. 数字：\p{N}{1,3}，1~3 位数字单独切
@@ -44,7 +44,7 @@ description: 分析 DeepSeek V4 分词器时发现词表里似乎没有中文，
 4. 字节化：ByteLevel，把每个字节映射成可见字符
 ```
 
-把 128,000 个词条按同样映射还原一遍，有 35,334 个含汉字。常用单字也都有独立 token，例如：
+把 128,000 个词条按反向映射还原一遍，有 35,334 个含汉字。常用单字也都有独立 token，例如：
 
 | 汉字 | token id |
 |------|----------|
@@ -71,9 +71,9 @@ description: 分析 DeepSeek V4 分词器时发现词表里似乎没有中文，
 字节级 BPE 的训练流程可以概括成四步：
 
 1. 预切分：先把语料按规则切成"词"，连续的中文片段会被单独切出来，避免和英文、数字混在一起。
-2. 字节化：每个词转成 UTF-8 字节序列，每个字节对应一个基础 token。一个汉字是 3 个字节。
+2. 字节化：每个词转成 UTF-8 字节序列，每个字节对应一个基础 token。一个常用汉字是 3 个字节。
 3. 统计合并：统计相邻 token 对的出现频率，把最高频的一对合并成新 token 加入词表，重复到词表达到目标大小。
-4. 训练完成：所有合并结果就是 `merges`，最终词条就是 `vocab`。
+4. 产出结果：所有合并结果就是 `merges`，最终词条就是 `vocab`。
 
 不需要预先准备一张中文词表。只要语料里"你 + 好"经常相邻出现，BPE 就会把它们合并成 id 30594；"中文""世界""分词器"也一样。反过来，如果语料里完全没有中文，"你好"就永远是 6 个字节 token，不会产生任何合并。
 
@@ -88,9 +88,9 @@ tokenizer = AutoTokenizer.from_pretrained("./", trust_remote_code=True)
 print(tokenizer.encode("你好"))  # [] ?!
 ```
 
-输出是空列表 `[]`。这不是文件编码问题（确认过 `.py` 文件保存为 UTF-8），而是 transformers 5.x 的一个兼容问题。
+输出是空列表 `[]`。这是 transformers 5.x 的一个兼容问题（确认过 `.py` 文件保存为 UTF-8，文件编码没问题）。
 
-原因：`tokenizer_config.json` 里写的 `tokenizer_class` 是 `LlamaTokenizerFast`。transformers 5.x 重构之后，加载这个类时会强制把预切分器换成 `Metaspace("▁")`，丢掉 `tokenizer.json` 里真正的 CJK/ByteLevel 规则。"你好"先变成 `▁你好`，但词表里没有 `你`、`好` 这两个直接字符（它们以字节形态存在），`unk_token` 又是 `null`，匹配不到的内容就被静默丢弃，最终得到空列表。英文还能正常输出，只是碰巧 ASCII 字母在两种规则下的样子完全一样。
+`tokenizer_config.json` 里写的 `tokenizer_class` 是 `LlamaTokenizerFast`。transformers 5.x 重构之后，加载这个类时会强制把预切分器换成 `Metaspace("▁")`，丢掉 `tokenizer.json` 里真正的 CJK/ByteLevel 规则。"你好"先变成 `▁你好`，但词表里没有 `你`、`好` 这两个直接字符（它们以字节形态存在），`unk_token` 又是 `null`，匹配不到的内容就被静默丢弃，最终得到空列表。英文还能正常输出，只是碰巧 ASCII 字母在两种规则下的样子完全一样。
 
 | 加载方式 | `encode("你好")` |
 |----------|------------------|
@@ -120,7 +120,7 @@ print(tok.encode("你好"))  # [30594]
 
 ## 小结
 
-词表含有中文，中文 token 是语料统计出来的，藏在 `merges` 里。以后再遇到 `encode()` 返回空列表，先检查预切分器是不是被换掉了。
+词表含有中文，中文 token 是从语料统计出来的，藏在 `merges` 里。以后再遇到 `encode()` 返回空列表，先检查预切分器是不是被换掉了。
 
 ## 参考资料
 

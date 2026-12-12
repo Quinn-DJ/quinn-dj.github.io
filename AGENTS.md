@@ -21,18 +21,20 @@ quinn-dj.github.io/
 │   │   ├── index.md
 │   │   ├── oop/               # OOP: chapters 01-10 + index
 │   │   ├── dsa/               # Data structures & algorithms: chap-01-07 + DS-1-10 homework reports + index
-│   │   ├── ads/               # Advanced data structures & algorithm analysis: class01-03 + index + figures/
+│   │   ├── ads/               # Advanced data structures & algorithm analysis: class01-11 + index + figures/
 │   │   └── pics/              # images used by coding notes
 │   ├── math/
-│   │   ├── ode/               # ordinary differential equations
+│   │   ├── index.md
+│   │   ├── ode/               # ordinary differential equations: 01-08 + index + figures/ + docs/ode.pdf
 │   │   └── numalg/            # numerical linear algebra: 01-07 + index
 │   ├── notes/                 # research records: index + independent articles + convolution/
 │   ├── links/index.md         # friend links
 │   ├── tags.md                # tag index page (<!-- material/tags -->)
-│   ├── stylesheets/           # extra.css, link.css, customize.css, rb234.css
+│   ├── robots.txt             # crawler rules
+│   ├── stylesheets/           # extra.css, link.css, customize.css, math-env.css, rb234.css
 │   ├── javascripts/           # mathjax.js, rb234.js (katex.js is not enabled)
-│   └── overrides/             # theme template overrides: main.html, partials/{meta,footer,copyright,comments}.html
-├── tools/figures/             # figure generators: build-ads-figures.js, build-ads02-figures.js, build-ads03-figures.js
+│   └── overrides/             # theme overrides: 404.html, main.html, partials/{meta,footer,copyright,comments}.html
+├── tools/figures/             # figure generators: build-ads-figures.js, build-ads02..11-figures.js, build-ode-figures.js
 ├── .github/workflows/docs.yml # build + deploy GitHub Pages
 └── site/                      # build output (gitignored, never edit by hand)
 ```
@@ -48,9 +50,9 @@ quinn-dj.github.io/
 
 Navigation rules:
 
-- The nav is written by hand in `zensical.toml`; there is no auto-discovery. A course note needs the `.md` file, a nav entry, and an entry in the course index. A research record needs the `.md` file and an entry in `docs/notes/index.md`; the top-level nav already points to that hub.
+- The nav is written by hand in `zensical.toml`; there is no auto-discovery. A course note needs the `.md` file, a nav entry, and an entry in the course index. A research record needs the `.md` file, a nav entry under `"研究记录"` in `zensical.toml`, and an entry in `docs/notes/index.md`.
 - `use_directory_urls = true`, so use normal relative paths for internal links (`figures/xxx.svg`, `../oop/01-cpp-basics.md`).
-- Research records use ordinary directory-style URLs under `notes/`; the static `docs/notes/index.md` page is their navigation hub.
+- Research records use ordinary directory-style URLs under `notes/`; `docs/notes/index.md` is their landing hub, and legacy paths (under `coding/`, `math/`, `blog/`) are mapped in `[project.plugins.redirects.redirect_maps]`.
 
 ## 2. Zensical Usage and Site Mechanics
 
@@ -65,22 +67,22 @@ The project pins Zensical 0.1.4 in `requirements.txt`. The CLI is installed at `
 
 ### Config layout (`zensical.toml`)
 
-- `[project]`: site name, `site_url`, `docs_dir = "docs"`, `site_dir = "site"`, `extra_javascript` / `extra_css`, and `nav`.
-- `[project.theme]`: `variant = "modern"` (Material for MkDocs theme), `custom_dir = "docs/overrides"`, `language = "zh"`, features (tabs/sections/instant/search, etc.), and three palettes (follow system / light indigo / dark slate black).
-- `[project.plugins.*]`: `search` (zh + en, Chinese tokenization uses the `[\s\-\.]+` separator), `tags`, `redirects`, `markdown-exec`.
+- `[project]`: site name, `site_url`, `strict = true`, `docs_dir = "docs"`, `site_dir = "site"`, `extra_javascript` / `extra_css` (including the jsDelivr `lxgw-wenkai-webfont@1.7.0` CSS and `math-env.css`), and `nav`.
+- `[project.theme]`: `variant = "modern"` (Material for MkDocs theme), `custom_dir = "docs/overrides"`, `language = "zh"`, features (tabs/sections/instant/search, etc.), and three palettes (follow system / light indigo / dark slate black), refined site-wide to the Oxford Indigo palette in `docs/stylesheets/extra.css`.
+- `[project.plugins.*]`: `tags`, `redirects`, `glightbox` (`auto = true`), `markdown-exec` (plus Zensical's built-in search).
 - `[project.markdown_extensions]`: see section 4.
 - `[project.extra]`: social links, `generator`, and the CI-injected `build_date`.
 
 Theme customization and overrides:
 
 - Extra CSS/JS must be registered in `extra_css` / `extra_javascript` to be loaded site-wide.
-- `docs/overrides/` overrides theme templates: `main.html` pulls in meta tags, `partials/copyright.html` renders the "last updated" line (reads `config.extra.build_date`), and `comments.html` is the giscus integration.
+- `docs/overrides/` overrides theme templates: `404.html`, `main.html` (pulls in meta tags), `partials/copyright.html` (renders the "last updated" line from `config.extra.build_date`), `partials/footer.html`, and `partials/comments.html` (giscus integration).
 - Pages can contain raw HTML directly (`md_in_html` is enabled). The homepage, tag page, friend links, and interactive components all rely on this.
 
 Deployment pipeline (`.github/workflows/docs.yml`):
 
-1. Triggered by a push to `master`.
-2. `pip install -r requirements.txt`.
+1. Triggered by a push to `master` or `main`.
+2. `python -m pip install -r requirements.txt` and `python -m pip check`.
 3. Inject `build_date` into `[project.extra]` using the last commit time (`TZ=Asia/Shanghai`).
 4. `zensical build --clean`, upload `site/`, deploy to GitHub Pages.
 
@@ -101,6 +103,7 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
   | OOP | `# NN: 中文 (English)` | `## 中文` + `### 中文` | `04-operator-overloading.md` |
   | DSA | `# 第 N 章：中文` | `## 中文` (unnumbered) | `chap-06.md` |
   | Numerical linear algebra | `# NN: 中文` | `## 中文: $formula$` | `02-matrix-decomposition.md` |
+  | ODE | `# 第N章：中文` | `## N. 中文` + `math-env` theorem blocks | `01-basic-concepts.md` |
 
 - Notes must be directly usable for review and problem solving (the user works exercises such as 2-3 tree insertions and B+ tree true/false questions from these notes). Definitions, properties, procedures, edge cases, and complexity must all be findable, not just conclusions.
 
@@ -148,6 +151,7 @@ Body: motivation and intuition first, then formalization, then procedures, with 
 - Every Markdown content page should declare a `title` in Front Matter. Keep the title focused on the topic, without lecture or chapter numbers; the H1 keeps the series numbering. Course notes also use a minimal `up` hierarchy field and a stable course tag plus two or three reusable topic tags; avoid one-off tags and do not add other display metadata unless the page needs it.
 - Research records (`notes/`) use front matter; the intro should say why you wrote it and how you understand it, not read like an abstract.
 - Research records written by AI and not human-proofread should carry a `> [!WARNING]` AI disclaimer, following `docs/notes/eml.md`.
+- ODE notes use `math-env` admonition blocks (`!!! definition math-env numbered "定义 1.1"`, `!!! theorem/lemma/example/note math-env ...`) styled by `docs/stylesheets/math-env.css` (see `docs/math/ode/style-preview.md` for variants); other series use GitHub callouts (`> [!NOTE]`, etc.).
 
 ### 3.3 Content rules
 
@@ -158,15 +162,14 @@ Body: motivation and intuition first, then formalization, then procedures, with 
 - Reference sections as "1.1 节" in Chinese prose, never `§1.1`.
 - Mark code blocks with a language fence (`cpp`, `python`, `r`, etc.), and only include code that actually runs. When borrowing an implementation, cite the source (for example OI Wiki) in the references.
 
-### 3.4 Prose style (humanizer-zh hard rules)
+### 3.4 Prose style (humanizer-zh rules)
 
-Before writing, read an existing note in the same series and follow its vocabulary and sentence patterns. When editing someone else's draft, make the smallest possible change.
+Before writing, read an existing note in the same series and follow its vocabulary and sentence patterns. When editing someone else's draft, make the smallest possible change and run through the `humanizer-zh` skill's three-pass workflow (Pass 1: POS & logic audit for subject-verb-object, modifier scope/direction, and causality; Pass 2: 11-item AI-tone whitelist; Pass 3: information conservation).
 
 - Never add Chinese em dashes (`——`).
 - Do not overuse bold. Reserve it for first-mention terms and callout headwords; no bold inside tables.
-- No "本文旨在介绍……" style preambles, no closing zingers, no repeated summary at the end.
-- Do not fall into "首先……其次……最后……" templates. Vary sentence length; short sentences and white space are fine.
-- Avoid promotional language ("至关重要", "革命性的", "无缝的").
+- Cut AI-tone whitelist patterns: fake-contrast framing ("不是……而是……" / "并非……而是……"), dense `、` lists (3+ items in one clause), prompt-colon prefixes ("原因：" / "核心是："), empty list-intro sentences, and translationese triggers.
+- Preserve what is actually natural human prose: passive voice, questions/rhetorical headings, in-sentence parallelism, and fitting metaphors. Do not rewrite untouched sentences just to "polish" them, and never invent or drop facts/qualifiers.
 - Keep the author's voice and imperfections. Phrases like "套路是", "好让", "一直就是" read more like a person's notes than "该机制旨在实现".
 - Before committing, grep as a self-check: `——` should be 0, `§` should be 0, bold density should not spike, and every "值得注意的是/综上所述/不言而喻" should be judged on whether it carries information or just fills space.
 
@@ -216,7 +219,7 @@ Interactive component rules (see `rb234`):
 - When the user says "restore the notes first, then add the new content," restore precisely first, then add. Do not edit other things along the way. This is how the class02 section 3 addition was handled.
 - Check `git status` before starting. Do not touch files the user is editing, and do not mix unrelated changes into your commit.
 - Course materials (`*.ppt`, `*.pptx`, `*.zip`, `*.pdf`, `docs/math/numalg/slides`) are gitignored and must not be committed. The only exception is `docs/math/ode/docs/ode.pdf`.
-- Background decorations (the spider-web canvas, frosted-glass scrim, blue-purple dark palette) were tried and fully reverted. Do not add them back unilaterally; the site keeps the palette in `zensical.toml`.
+- Background decorations (the spider-web canvas, frosted-glass scrim) were tried and fully reverted. Do not add them back unilaterally; the site keeps the Oxford Indigo palette in `docs/stylesheets/extra.css` on top of `zensical.toml`.
 - No large screenshots or PNGs in the repo. Figures should stay vector (SVG, HTML tables, or Mermaid); earlier R-note work replaced about 1.1MB of screenshots this way, and that conclusion still holds.
 
 ## 4. Tools You Can Use on the Site
@@ -225,7 +228,8 @@ Interactive component rules (see `rb234`):
 
 | Tool | Syntax | Purpose |
 |------|--------|---------|
-| GitHub callouts | `> [!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!IMPORTANT]`, `[!QUOTE]`, `[!CAUTION]` | Site-wide callout style. The `!!!` syntax is supported but not used in this project. |
+| GitHub callouts | `> [!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!IMPORTANT]`, `[!QUOTE]`, `[!CAUTION]` | Default callout style across course notes and research records |
+| Math theorem blocks | `!!! definition/theorem/example/note math-env numbered\|unnumbered "标题"` | ODE theorem/definition/example environments (`docs/stylesheets/math-env.css`) |
 | Tables | Standard Markdown tables | Comparisons, mappings, terminology |
 | attr_list | `{ #anchor }`, `{.class}` | Heading anchors and element classes |
 | footnotes | `[^1]` | Footnotes and sources |
@@ -234,7 +238,7 @@ Interactive component rules (see `rb234`):
 | Code blocks | cpp / python / r fences plus `pymdownx.highlight` | Line numbers, anchors, copy button, auto titles |
 | toc | `toc_depth = 3`, `permalink = true` | Table of contents |
 | Raw HTML | `<div>`, `<style>`, `<svg>` directly in Markdown | Homepage, tag page, friend links, interactive components |
-| tags plugin | `tags` in front matter | Tag aggregation into `docs/tags.md` |
+| tags / glightbox | `tags` in front matter; `glightbox` (`auto = true`) | Tag aggregation into `docs/tags.md`; automatic image lightbox zoom |
 
 ### 4.2 Math
 
@@ -253,10 +257,9 @@ Interactive component rules (see `rb234`):
 
 Figure generators:
 
-- Every generated figure has a plain-Node script under `tools/figures/`. The general pattern is `node example.js`, or `node tools/figures/<script>.js` for a script in this repo. Scripts are safe to rerun and write SVG into `docs/coding/ads/figures/`.
-- `build-ads-figures.js` owns `avl-min-nodes`, `avl-{rr,ll,lr,rl}-rotation`, `splay-{zig,zig-zag,zig-zig}`, and `bst-insert-order`. It also normalizes the font stack of every figure it touches to LXGW WenKai.
-- `build-ads02-figures.js` owns the red-black tree and B+ tree figures.
-- `build-ads03-figures.js` owns the inverted-index, index-construction, and precision-recall figures.
+- Every generated figure has a plain-Node script under `tools/figures/`, invoked via `node tools/figures/<script>.js`. Scripts are safe to rerun.
+- `build-ads-figures.js` and `build-ads02-figures.js` through `build-ads11-figures.js` own the ADS lecture figures and write SVG into `docs/coding/ads/figures/`.
+- `build-ode-figures.js` owns the ODE figures and writes SVG into `docs/math/ode/figures/`.
 - Scripts use Node built-ins only, except `build-ads-figures.js`, which needs `mathjax-full` for formulas (search order: `$MATHJAX_FULL`, `~/.cache/tex2svg/node_modules/mathjax-full`, local `node_modules`).
 - To pre-render a formula fragment for a figure: `node /Users/quinn/.agents/skills/svg-math-figure/scripts/tex2svg.js "n_{h-1}" --json`.
 - To rasterize an SVG for a light/dark check with the bundled Node + sharp:
@@ -272,12 +275,10 @@ Figure generators:
 | Tool | Command | Purpose |
 |------|---------|---------|
 | Zensical | `zensical build --clean` / `zensical serve -o` | Build and local preview |
-| Node figure scripts | `node example.js` / `node tools/figures/<script>.js` | Regenerate the SVG figures a script owns (details in 4.3) |
+| Node figure scripts | `node tools/figures/<script>.js` | Regenerate the SVG figures a script owns (details in 4.3) |
 | svg-math-figure skill | `node /Users/quinn/.agents/skills/svg-math-figure/scripts/tex2svg.js "n_{h-1}" --json` | Pre-render formulas for figures |
 | Bundled Node + sharp | see 4.3 | Rasterize SVG to PNG for light/dark inspection |
 | GitHub Actions | runs automatically after a push to `master` | Build and deploy; confirms the page is actually live |
-
-Note: `build-ads-figures.js` needs `mathjax-full`. The script looks in `$MATHJAX_FULL`, then `~/.cache/tex2svg/node_modules/mathjax-full`, then the local `node_modules`. `build-ads02/03-figures.js` only use Node built-ins.
 
 ## 5. Tools You Cannot Use, and Things Not to Do
 
@@ -329,9 +330,9 @@ rg -n '§'   docs/<changed files>   # should be empty; write "N.M 节" instead
 - [ ] Sources are explicit, every example was verified, and any disagreement with the slides is called out
 - [ ] Key terms have English parentheses on first mention, and the series style is consistent
 - [ ] The text passed the humanizer rules: no new `——`, no `§`, restrained bold usage
-- [ ] New pages are registered in `zensical.toml` nav and linked from the series `index.md`
+- [ ] New pages (course notes and research records) are registered in `zensical.toml` nav and linked from their section `index.md`
 - [ ] Figures have generators, both themes were inspected, and in-figure formulas are pre-rendered
 - [ ] Figures use `'LXGW WenKai'` as the first font and were regenerated after any font or style change
-- [ ] `zensical build --clean` passes
+- [ ] `zensical build --clean` passes cleanly (`strict = true` is enabled)
 - [ ] The local preview was checked for formulas, callouts, figures, dark mode, and narrow screens
 - [ ] The change scope is reported clearly, and commit/push happens only after the user confirms
