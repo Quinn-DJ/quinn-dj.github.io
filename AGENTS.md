@@ -209,7 +209,7 @@ Interactive component rules (see `rb234`):
 2. If figures are needed, write the generator first, rebuild every figure it owns, and inspect the output in both themes.
 3. Write the body, verify every example yourself, and keep terms and sources explicit.
 4. Run the text through the humanizer-zh rules.
-5. `zensical build --clean`.
+5. `zensical build --clean`, then inspect the generated HTML in `site/<page>/index.html` to verify every formula is wrapped in an `arithmatex` container (no raw `$$`, leaked TeX, or `<em>`-corrupted subscripts) and that lists/admonitions parsed cleanly.
 6. `zensical serve -o` and check in the browser: formulas, callouts, figures, dark mode, narrow screens.
 7. Report what changed, where the notes disagree with the slides, and what verification was done.
 8. After the user confirms, commit and push (pushing `master` deploys automatically and produces a build result).
@@ -244,6 +244,8 @@ Interactive component rules (see `rb234`):
 
 - In note files, write `$...$` for inline math and `$$...$$` for display math.
 - Pipeline: `pymdownx.arithmatex` (`generic = true`) wraps formulas in an `arithmatex` container, then `docs/javascripts/mathjax.js` plus the unpkg MathJax 3 build renders them at runtime.
+- Indentation inside lists/admonitions: a display `$$...$$` block inside a list item must be indented by 4 spaces relative to the list marker (8 spaces when inside both an `!!!` admonition and a list item). Under-indented `$$` blocks are not recognized by `arithmatex` and have their underscores parsed as `<em>`.
+- After `zensical build --clean`, verify the built `site/<page>/index.html` has zero raw `$$` or unparsed TeX outside `.arithmatex` containers and zero `<em>` tags inside `.arithmatex` containers.
 - In chat replies, follow the global AGENTS.md rule and use `\(...\)` / `\[...\]`; only keep `$...$` when quoting file content.
 
 ### 4.3 Figures and interactivity
@@ -275,6 +277,7 @@ Figure generators:
 | Tool | Command | Purpose |
 |------|---------|---------|
 | Zensical | `zensical build --clean` / `zensical serve -o` | Build and local preview |
+| Built HTML check | `python3` regex scan on `site/<page>/index.html` | Catch raw `$$`, leaked TeX outside `.arithmatex`, or `<em>` inside math blocks |
 | Node figure scripts | `node tools/figures/<script>.js` | Regenerate the SVG figures a script owns (details in 4.3) |
 | svg-math-figure skill | `node /Users/quinn/.agents/skills/svg-math-figure/scripts/tex2svg.js "n_{h-1}" --json` | Pre-render formulas for figures |
 | Bundled Node + sharp | see 4.3 | Rasterize SVG to PNG for light/dark inspection |
@@ -323,6 +326,17 @@ gh run list --limit 1
 # Note-text self-checks
 rg -n '——' docs/<changed files>   # should be empty
 rg -n '§'   docs/<changed files>   # should be empty; write "N.M 节" instead
+
+# Built HTML formula check (run after `zensical build --clean`)
+python3 -c '
+import re, sys
+html = open(sys.argv[1], encoding="utf-8").read()
+bad = [m for m in re.findall(r"<(?:div|span) class=\"arithmatex\">.*?</(?:div|span)>", html, re.S) if "<em>" in m or "$$" in m]
+stripped = re.sub(r"<(?:div|span) class=\"arithmatex\">.*?</(?:div|span)>", "", html, flags=re.S)
+leaked = re.findall(r"\$\$|\\mathbb|\\frac|\\sum|\\prod|\\bigcup|\\bigcap", stripped)
+assert not bad and not leaked, f"bad={len(bad)}, leaked={leaked[:5]}"
+print("HTML math check passed")
+' site/<page>/index.html
 ```
 
 ## 7. Pre-Commit Checklist
@@ -334,5 +348,6 @@ rg -n '§'   docs/<changed files>   # should be empty; write "N.M 节" instead
 - [ ] Figures have generators, both themes were inspected, and in-figure formulas are pre-rendered
 - [ ] Figures use `'LXGW WenKai'` as the first font and were regenerated after any font or style change
 - [ ] `zensical build --clean` passes cleanly (`strict = true` is enabled)
+- [ ] Built HTML (`site/<page>/index.html`) was checked: no raw `$$`, leaked TeX outside `.arithmatex`, or `<em>`-corrupted formulas, and list/admonition nesting is intact
 - [ ] The local preview was checked for formulas, callouts, figures, dark mode, and narrow screens
 - [ ] The change scope is reported clearly, and commit/push happens only after the user confirms

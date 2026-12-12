@@ -48,6 +48,10 @@ nav = [
       { "06. 稳定性理论" = "math/ode/06-stability.md" },
       { "07. 几何理论" = "math/ode/07-geometric-theory.md" },
       { "08. 一阶偏微分方程" = "math/ode/08-first-order-pde.md" }
+    ] },
+    { "概率论" = [
+      { "index" = "math/prob/index.md" },
+      { "01. 事件与概率" = "math/prob/01-events-and-probability.md" }
     ] }
   ] },
 
