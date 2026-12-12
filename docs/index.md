@@ -19,7 +19,78 @@ hide:
   padding-top: 1.1rem !important;
 }
 
+/* Seasonal Botanical Ink Background (Homepage only) */
+.bp-season-bg {
+  position: fixed;
+  top: 98px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  color: #284b8c;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.bp-season-bg.ready {
+  opacity: 0.34;
+}
+
+.bp-season-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+[data-md-color-scheme="slate"] .bp-season-bg {
+  color: #8fb4ff;
+}
+
+[data-md-color-scheme="slate"] .bp-season-bg.ready {
+  opacity: 0.3;
+}
+
+/* Winter Falling Snow Canvas (only active when season === winter) */
+.bp-snow-canvas {
+  position: fixed;
+  top: 98px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 98px);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.bp-snow-canvas.active {
+  opacity: 1;
+}
+
+@media (max-width: 1120px) {
+  .bp-season-bg.ready,
+  [data-md-color-scheme="slate"] .bp-season-bg.ready {
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 768px) {
+  .bp-season-bg,
+  .bp-season-switch {
+    display: none !important;
+  }
+
+  .bp-snow-canvas {
+    top: 48px;
+    height: calc(100vh - 48px);
+  }
+}
+
 .bp-wrap {
+  position: relative;
+  z-index: 1;
   box-sizing: border-box;
   width: 100%;
   --bp-card: #ffffff;
@@ -66,13 +137,134 @@ hide:
 }
 
 .bp-card {
+  position: relative;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   background: var(--bp-card);
   border: 1px solid var(--bp-border);
   border-radius: 16px;
   padding: 1.35rem 1.45rem;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  transition: border-color 280ms ease, box-shadow 280ms ease;
+}
+
+/* Winter Frost & Snow-Cap Styling on Cards */
+.bp-wrap[data-season="winter"] .bp-card {
+  border-color: rgba(110, 158, 224, 0.34);
+  box-shadow:
+    0 2px 12px rgba(40, 75, 140, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 24px rgba(182, 214, 255, 0.16);
+}
+
+[data-md-color-scheme="slate"] .bp-wrap[data-season="winter"] .bp-card {
+  border-color: rgba(186, 218, 255, 0.24);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(220, 238, 255, 0.22),
+    inset 0 0 28px rgba(145, 195, 255, 0.08);
+}
+
+.bp-snow-cap {
+  position: absolute;
+  bottom: 100%;
+  left: 15px;
+  width: calc(100% - 30px);
+  height: 6px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.bp-snow-cap .snow-fill {
+  fill: #e8f1ff;
+}
+
+.bp-snow-cap .snow-ridge {
+  fill: none;
+  stroke: rgba(112, 158, 224, 0.58);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-md-color-scheme="slate"] .bp-snow-cap {
+  filter: drop-shadow(0 -1px 3px rgba(185, 220, 255, 0.28));
+}
+
+[data-md-color-scheme="slate"] .bp-snow-cap .snow-fill {
+  fill: #d8e7fa;
+}
+
+[data-md-color-scheme="slate"] .bp-snow-cap .snow-ridge {
+  stroke: rgba(244, 249, 255, 0.82);
+  stroke-width: 0.9;
+}
+
+.bp-colophon .bp-snow-cap {
+  left: 11px;
+  width: calc(100% - 22px);
+  height: 4.5px;
+}
+
+.bp-frost-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.bp-frost-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(150px 85px at 100% 0%, rgba(160, 205, 255, 0.28), transparent 72%),
+    radial-gradient(125px 72px at 0% 100%, rgba(160, 205, 255, 0.2), transparent 72%);
+}
+
+[data-md-color-scheme="slate"] .bp-frost-layer::before {
+  background:
+    radial-gradient(165px 92px at 100% 0%, rgba(180, 218, 255, 0.16), transparent 72%),
+    radial-gradient(135px 78px at 0% 100%, rgba(170, 212, 255, 0.11), transparent 72%);
+}
+
+.bp-frost-svg {
+  position: absolute;
+  width: 118px;
+  height: 76px;
+  stroke: rgba(82, 134, 210, 0.42);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-md-color-scheme="slate"] .bp-frost-svg {
+  stroke: rgba(212, 234, 255, 0.48);
+}
+
+.bp-frost-tr {
+  top: 0;
+  right: 0;
+}
+
+.bp-frost-bl {
+  bottom: 0;
+  left: 0;
+  width: 96px;
+  height: 62px;
+  transform: rotate(180deg);
+  opacity: 0.78;
+}
+
+.bp-wrap[data-season="winter"] .bp-snow-cap,
+.bp-wrap[data-season="winter"] .bp-frost-layer {
+  opacity: 1;
 }
 
 .bp-card-tint {
@@ -334,6 +526,7 @@ hide:
 }
 
 .bp-colophon {
+  position: relative;
   margin-top: 14px;
   padding: 0.78rem 1.25rem;
   border-radius: 12px;
@@ -341,10 +534,22 @@ hide:
   border: 1px solid var(--bp-border);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 16px;
   font-size: 0.77rem;
   color: var(--bp-faint);
+  transition: border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.bp-wrap[data-season="winter"] .bp-colophon {
+  border-color: rgba(110, 158, 224, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-md-color-scheme="slate"] .bp-wrap[data-season="winter"] .bp-colophon {
+  border-color: rgba(186, 218, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.18);
 }
 
 .bp-colophon a {
@@ -354,6 +559,47 @@ hide:
 
 .bp-colophon a:hover {
   text-decoration: underline;
+}
+
+.bp-colophon-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bp-season-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bp-tint);
+  border: 1px solid var(--bp-border);
+}
+
+.bp-season-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--bp-faint);
+  font-family: inherit;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.bp-season-btn:hover {
+  color: var(--bp-ink);
+}
+
+.bp-season-btn[aria-pressed="true"] {
+  background: var(--bp-card);
+  color: var(--bp-accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
 @media (max-width: 820px) {
@@ -383,13 +629,23 @@ hide:
     animation: none;
   }
 
-  .bp-btn {
+  .bp-btn,
+  .bp-card,
+  .bp-colophon,
+  .bp-season-bg,
+  .bp-season-btn,
+  .bp-snow-cap,
+  .bp-frost-layer,
+  .bp-snow-canvas {
     transition: none;
   }
 }
 </style>
 
-<div class="bp-wrap">
+<div class="bp-season-bg" id="bp-season-bg" aria-hidden="true"></div>
+<canvas class="bp-snow-canvas" id="bp-snow-canvas" aria-hidden="true"></canvas>
+
+<div class="bp-wrap" id="bp-wrap">
   <div class="bp-grid">
     <section class="bp-card bp-id-card">
       <div>
@@ -466,7 +722,15 @@ hide:
 
   <div class="bp-colophon">
     <span>参考资料：在构建本网站的过程中参考了 <a href="https://wcowin.work/Zensical-Chinese-Tutorial/">Wcowin 同学的 Zensical 中文教程</a></span>
-    <span>Just carry on!</span>
+    <span class="bp-colophon-right">
+      <span class="bp-season-switch" role="group" aria-label="背景季节切换">
+        <button class="bp-season-btn" type="button" data-season="spring" aria-pressed="false">春</button>
+        <button class="bp-season-btn" type="button" data-season="summer" aria-pressed="false">夏</button>
+        <button class="bp-season-btn" type="button" data-season="autumn" aria-pressed="false">秋</button>
+        <button class="bp-season-btn" type="button" data-season="winter" aria-pressed="false">冬</button>
+      </span>
+      <span>Just carry on!</span>
+    </span>
   </div>
 </div>
 
@@ -695,7 +959,266 @@ hide:
     }
   }
 
+  const SEASONS = ["spring", "summer", "autumn", "winter"];
+  const SEASON_STORAGE_KEY = "bp-season-preview";
+  const svgCache = {};
+  let activeSeasonReq = 0;
+
+  /* Slim organic snow drift ridges sitting strictly flush on each card's top border */
+  const SNOW_CAPS = [
+    "M 0 6 C 14 2.4, 34 3.6, 58 2.2 C 84 1.0, 112 3.5, 142 2.0 C 174 0.9, 206 3.4, 238 2.1 C 270 1.0, 302 3.6, 334 2.2 C 364 1.1, 386 2.6, 400 6",
+    "M 0 6 C 18 2.0, 44 3.8, 74 2.3 C 104 1.0, 134 3.6, 168 2.2 C 202 1.1, 234 3.5, 268 1.9 C 302 0.9, 332 3.7, 362 2.4 C 380 1.7, 392 3.0, 400 6",
+    "M 0 6 C 16 2.8, 40 1.4, 70 2.7 C 102 3.8, 134 1.5, 168 2.5 C 202 3.6, 234 1.3, 268 2.4 C 300 3.6, 332 1.5, 362 2.6 C 380 3.2, 390 2.8, 400 6",
+    "M 0 6 C 12 2.4, 30 3.4, 52 2.0 C 76 1.0, 100 3.3, 126 2.1 C 152 1.1, 178 3.4, 206 2.0 C 234 0.9, 262 3.3, 290 2.1 C 318 1.0, 346 3.4, 372 2.2 C 386 1.6, 394 3.0, 400 6"
+  ];
+
+  function createSnowCapSvg(ridgePath) {
+    const snowSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    snowSvg.setAttribute("class", "bp-snow-cap");
+    snowSvg.setAttribute("viewBox", "0 0 400 6");
+    snowSvg.setAttribute("preserveAspectRatio", "none");
+    snowSvg.setAttribute("aria-hidden", "true");
+    snowSvg.innerHTML =
+      `<path class="snow-fill" d="${ridgePath} L 400 6 L 0 6 Z"/>` +
+      `<path class="snow-ridge" d="${ridgePath}"/>`;
+    return snowSvg;
+  }
+
+  /* Delicate corner frost dendrites (mirrors icy dialog corner crystals) */
+  const FROST_CORNER_SVG = `
+    <g stroke-width="1">
+      <path d="M 118 0 L 96 14 L 82 20 M 96 14 L 102 28 M 106 8 L 96 6 M 88 18 L 80 12" opacity="0.85"/>
+      <path d="M 118 8 L 98 28 L 86 44 M 98 28 L 112 36 M 92 36 L 78 34 M 106 20 L 104 10" opacity="0.78"/>
+      <path d="M 118 22 L 106 42 L 102 62 M 106 42 L 92 48 M 112 32 L 102 30 M 104 52 L 96 58" opacity="0.65"/>
+      <path d="M 88 0 L 70 10 L 54 14 M 70 10 L 74 22 M 62 12 L 56 6" opacity="0.58"/>
+      <path d="M 60 0 L 42 7 L 26 9 M 42 7 L 46 15" opacity="0.38"/>
+    </g>
+    <g stroke-width="0.7" opacity="0.65">
+      <path d="M 110 14 L 104 22 M 102 22 L 114 26 M 84 26 L 76 30 M 94 42 L 88 52 M 74 16 L 66 22 M 114 46 L 108 56"/>
+      <path d="M 100 4 L 94 10 M 78 4 L 74 10 M 114 16 L 108 18"/>
+    </g>
+    <g fill="currentColor" stroke="none" opacity="0.45">
+      <circle cx="88" cy="26" r="1.1"/>
+      <circle cx="72" cy="18" r="0.9"/>
+      <circle cx="100" cy="48" r="1"/>
+      <circle cx="62" cy="10" r="0.8"/>
+    </g>
+  `;
+
+  function mountWinterDecor() {
+    const cards = Array.from(document.querySelectorAll(".bp-wrap .bp-card"));
+    cards.forEach((card, idx) => {
+      if (card.dataset.winterDecor === "1") return;
+      card.dataset.winterDecor = "1";
+      card.appendChild(createSnowCapSvg(SNOW_CAPS[idx % SNOW_CAPS.length]));
+
+      const frost = document.createElement("div");
+      frost.className = "bp-frost-layer";
+      frost.setAttribute("aria-hidden", "true");
+      frost.innerHTML =
+        `<svg class="bp-frost-svg bp-frost-tr" viewBox="0 0 118 76">${FROST_CORNER_SVG}</svg>` +
+        `<svg class="bp-frost-svg bp-frost-bl" viewBox="0 0 118 76">${FROST_CORNER_SVG}</svg>`;
+      card.appendChild(frost);
+    });
+
+    const colophon = document.querySelector(".bp-wrap .bp-colophon");
+    if (colophon && colophon.dataset.winterDecor !== "1") {
+      colophon.dataset.winterDecor = "1";
+      colophon.appendChild(createSnowCapSvg(SNOW_CAPS[3]));
+    }
+  }
+
+  /* Lightweight Falling Snow Canvas (Winter only, pauses when hidden) */
+  let snowRaf = null;
+  let snowFlakes = [];
+  let snowResizeBound = false;
+
+  function stopSnow() {
+    if (snowRaf) {
+      cancelAnimationFrame(snowRaf);
+      snowRaf = null;
+    }
+    const canvas = document.getElementById("bp-snow-canvas");
+    if (canvas) {
+      canvas.classList.remove("active");
+      const ctx = canvas.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  function startSnow() {
+    const canvas = document.getElementById("bp-snow-canvas");
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stopSnow();
+      return;
+    }
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = rect.width <= 768 ? 24 : 58;
+      snowFlakes = Array.from({ length: count }, () => ({
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        r: 1.0 + Math.random() * 2.1,
+        vy: 0.32 + Math.random() * 0.62,
+        vx: -0.18 + Math.random() * 0.36,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.35 + Math.random() * 0.55
+      }));
+    }
+
+    resize();
+    if (!snowResizeBound) {
+      snowResizeBound = true;
+      window.addEventListener("resize", () => {
+        if (snowRaf && document.getElementById("bp-snow-canvas")) resize();
+      });
+    }
+
+    canvas.classList.add("active");
+    if (snowRaf) cancelAnimationFrame(snowRaf);
+
+    function frame() {
+      if (!document.body.contains(canvas)) {
+        snowRaf = null;
+        return;
+      }
+      const wrap = document.getElementById("bp-wrap");
+      if (!wrap || wrap.dataset.season !== "winter") {
+        stopSnow();
+        return;
+      }
+      if (document.hidden) {
+        snowRaf = requestAnimationFrame(frame);
+        return;
+      }
+
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const isDark = document.body.getAttribute("data-md-color-scheme") === "slate";
+
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < snowFlakes.length; i++) {
+        const f = snowFlakes[i];
+        f.phase += 0.012;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.phase) * 0.28;
+
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x < -6) f.x = w + 6;
+        if (f.x > w + 6) f.x = -6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? `rgba(232, 243, 255, ${f.alpha})`
+          : `rgba(104, 152, 224, ${(f.alpha * 0.62).toFixed(2)})`;
+        ctx.fill();
+      }
+
+      snowRaf = requestAnimationFrame(frame);
+    }
+
+    snowRaf = requestAnimationFrame(frame);
+  }
+
+  function getAutoSeason() {
+    const m = new Date().getMonth() + 1;
+    if (m >= 3 && m <= 5) return "spring";
+    if (m >= 6 && m <= 8) return "summer";
+    if (m >= 9 && m <= 11) return "autumn";
+    return "winter";
+  }
+
+  function resolveInitialSeason() {
+    const q = new URLSearchParams(window.location.search).get("season");
+    if (SEASONS.includes(q)) return q;
+    try {
+      const saved = sessionStorage.getItem(SEASON_STORAGE_KEY);
+      if (SEASONS.includes(saved)) return saved;
+    } catch (_) {}
+    return getAutoSeason();
+  }
+
+  async function loadSeasonSvg(season) {
+    if (svgCache[season]) return svgCache[season];
+    const resp = await fetch(`assets/seasons/${season}.svg`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const text = await resp.text();
+    svgCache[season] = text;
+    return text;
+  }
+
+  function initSeasonalBg() {
+    const bg = document.getElementById("bp-season-bg");
+    const wrap = document.getElementById("bp-wrap");
+    if (!bg || !wrap) return;
+
+    mountWinterDecor();
+
+    const buttons = Array.from(document.querySelectorAll(".bp-season-btn"));
+    let currentSeason = resolveInitialSeason();
+
+    async function applySeason(season, persist) {
+      if (!SEASONS.includes(season)) return;
+      currentSeason = season;
+      wrap.dataset.season = season;
+      if (persist) {
+        try {
+          sessionStorage.setItem(SEASON_STORAGE_KEY, season);
+        } catch (_) {}
+      }
+      buttons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.season === season ? "true" : "false");
+      });
+
+      if (season === "winter") {
+        startSnow();
+      } else {
+        stopSnow();
+      }
+
+      if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) {
+        return;
+      }
+
+      const reqId = ++activeSeasonReq;
+      bg.classList.remove("ready");
+      try {
+        const svgMarkup = await loadSeasonSvg(season);
+        if (reqId !== activeSeasonReq || !document.body.contains(bg)) return;
+        bg.innerHTML = svgMarkup;
+        requestAnimationFrame(() => {
+          if (reqId === activeSeasonReq && document.body.contains(bg)) {
+            bg.classList.add("ready");
+          }
+        });
+      } catch (_) {}
+    }
+
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound === "1") return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => applySeason(btn.dataset.season, true));
+    });
+
+    applySeason(currentSeason, false);
+  }
+
   function boot() {
+    initSeasonalBg();
     initTypewriter();
     initHeatmap();
   }
