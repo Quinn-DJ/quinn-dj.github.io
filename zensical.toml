@@ -51,7 +51,10 @@ nav = [
     ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },
-      { "01. 事件与概率" = "math/prob/01-events-and-probability.md" }
+      { "01. 事件与概率" = "math/prob/01-events-and-probability.md" },
+      { "02. 随机变量与分布函数" = "math/prob/02-random-variables-and-distributions.md" },
+      { "03. 数字特征与特征函数" = "math/prob/03-numerical-characteristics-and-characteristic-functions.md" },
+      { "04. 极限定理" = "math/prob/04-limit-theorems.md" }
     ] }
   ] },
 

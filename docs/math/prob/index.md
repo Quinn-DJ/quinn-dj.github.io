@@ -12,3 +12,6 @@ tags:
 ## 章节目录
 
 - [第一章：事件与概率](01-events-and-probability.md)
+- [第二章：随机变量与分布函数](02-random-variables-and-distributions.md)
+- [第三章：数字特征与特征函数](03-numerical-characteristics-and-characteristic-functions.md)
+- [第四章：极限定理](04-limit-theorems.md)

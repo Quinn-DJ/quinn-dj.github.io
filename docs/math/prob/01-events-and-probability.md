@@ -22,9 +22,9 @@ tags:
 
 ---
 
-## 1. 随机现象与统计规律性
+## 随机现象与统计规律性
 
-### 1.1 随机现象与随机试验
+### 随机现象与随机试验
 
 自然界与人类社会中的现象可分为两类：
 
@@ -46,7 +46,7 @@ tags:
 
 随机试验的某一可能结果称为**随机事件（random event）**，简称事件。必定发生的事件称为**必然事件**，记作 $\Omega$；必定不发生的事件称为**不可能事件**，记作 $\varnothing$。为了处理方便，必然事件与不可能事件均作为随机事件看待。
 
-### 1.2 概率的统计定义
+### 概率的统计定义
 
 在相同条件下重复做 $N$ 次互不影响的试验，记事件 $A$ 出现的次数（频数）为 $n$，则称
 
@@ -70,16 +70,16 @@ $$
 
 ---
 
-## 2. 古典概型与几何概型
+## 古典概型与几何概型
 
-### 2.1 样本空间与样本点
+### 样本空间与样本点
 
 随机试验的每一可能结果称为**样本点（sample point）**（或基本事件），记作 $\omega$。样本点的全体构成**样本空间（sample space）**，记作 $\Omega$。样本空间按元素个数可分为有限集、可列无穷集和不可列无穷集。
 
 !!! remark math-env unnumbered "注"
     即便是同一试验，若试验目的不同，样本空间也可能不同。讨论问题前必须先取定样本空间。
 
-### 2.2 古典概型
+### 古典概型
 
 !!! definition math-env numbered "定义 1.2（古典概型 / 拉普拉斯试验）"
     满足下列两个条件的试验模型称为**古典概型（classical probability model）**：
@@ -113,7 +113,7 @@ $$
 
 这样定义的 $\mathbb{P}(\cdot)$ 仍满足非负性、规范性和可加性。
 
-### 2.3 几何概型
+### 几何概型
 
 当样本空间 $\Omega$ 是包含不可列个点的区域（一维、二维或 $n$ 维）时，用点数度量样本点多少失去意义。此时将“等可能性”理解为：对任意两个子区域，当它们的测度（长度、面积、体积等）相等时，样本点落在两区域上的可能性相等，与形状和位置无关。
 
@@ -128,11 +128,11 @@ $$
 
 ---
 
-## 3. 概率的公理化定义
+## 概率的公理化定义
 
 统计定义属于描述性定义；古典定义和几何定义建立在“等可能性”假设之上，只适用于特定模型，且对“等可能性”的不同理解会导致相互矛盾的结论（如著名的**贝特朗（Bertrand）悖论**）。1933 年，苏联数学家**柯尔莫哥洛夫（A. N. Kolmogorov）**借助测度论给出了概率的公理化定义。
 
-### 3.1 事件的集合论表示与运算
+### 事件的集合论表示与运算
 
 在公理化体系中，将**样本空间 $\Omega$ 的子集**定义为事件，记作 $A, B, C$ 等。在一次试验中样本点 $\omega$ 出现且 $\omega \in A$ 时，称事件 $A$ 发生。全集 $\Omega$ 为必然事件，空集 $\varnothing$ 为不可能事件。
 
@@ -155,7 +155,7 @@ $$
 3. 分配律：$(A \cup B)C = AC \cup BC$，$(AB) \cup C = (A \cup C)(B \cup C)$；
 4. 德摩根（De Morgan）律：$\overline{A \cup B} = \bar{A} \cap \bar{B}$，$\overline{A \cap B} = \bar{A} \cup \bar{B}$。
 
-### 3.2 概率空间与概率公理
+### 概率空间与概率公理
 
 在几何概型中，若子区域 $g$ 的测度不存在，则无法定义 $\mathbb{P}(A_g)$。因此不能把 $\Omega$ 的所有子集都纳入讨论，而是选取一个对集合运算封闭的子集族。
 
@@ -211,7 +211,7 @@ $$
 - 离散概率空间：$\Omega = \{\omega_1, \omega_2, \dots\}$，$\mathscr{F}$ 为全体子集，$\mathbb{P}(\{\omega_i\}) = p_i$ 满足 $\sum_{i=1}^{\infty} p_i = 1$，$\mathbb{P}(A) = \sum_{\omega_i \in A} p_i$（有限且各 $p_i$ 相等时为古典概率空间）。
 - 几何概率空间：$\Omega = [0, 1]$，$\mathscr{F} = \mathscr{B}_{[0, 1]}$，$m$ 为勒贝格（Lebesgue）测度（$m((a, b]) = b - a$）。
 
-### 3.3 概率的基本性质
+### 概率的基本性质
 
 由三条公理可推出以下性质：
 
@@ -239,7 +239,11 @@ $$
 7. **多还少补公式（容斥原理 / inclusion-exclusion）**：
 
     $$
-    \mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = \sum_{i=1}^n \mathbb{P}(A_i) - \sum_{1 \leqslant i < j \leqslant n} \mathbb{P}(A_i A_j) + \sum_{1 \leqslant i < j < k \leqslant n} \mathbb{P}(A_i A_j A_k) - \cdots + (-1)^{n-1}\mathbb{P}(A_1 A_2 \cdots A_n).
+    \begin{aligned}
+    \mathbb{P}\left(\bigcup_{i=1}^n A_i\right)
+    &= \sum_{i=1}^n \mathbb{P}(A_i) - \sum_{1 \leqslant i < j \leqslant n} \mathbb{P}(A_i A_j) \\
+    &\quad + \sum_{1 \leqslant i < j < k \leqslant n} \mathbb{P}(A_i A_j A_k) - \cdots + (-1)^{n-1}\mathbb{P}(A_1 A_2 \cdots A_n).
+    \end{aligned}
     $$
 
     记 $p_k = \sum_{1 \leqslant i_1 < \cdots < i_k \leqslant n} \mathbb{P}(A_{i_1}\cdots A_{i_k})$，上式可写成 Jordan 公式 $\mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = \sum_{k=1}^n (-1)^{k-1} p_k$。
@@ -259,10 +263,14 @@ $$
     由次可加性与德摩根律还可立刻推出常用的交事件下界（Bonferroni 不等式）：
 
     $$
-    \mathbb{P}\left(\bigcap_{i=1}^n A_i\right) = 1 - \mathbb{P}\left(\bigcup_{i=1}^n \bar{A}_i\right) \geqslant 1 - \sum_{i=1}^n \mathbb{P}(\bar{A}_i) = \sum_{i=1}^n \mathbb{P}(A_i) - (n - 1).
+    \begin{aligned}
+    \mathbb{P}\left(\bigcap_{i=1}^n A_i\right)
+    &= 1 - \mathbb{P}\left(\bigcup_{i=1}^n \bar{A}_i\right) \\
+    &\geqslant 1 - \sum_{i=1}^n \mathbb{P}(\bar{A}_i) = \sum_{i=1}^n \mathbb{P}(A_i) - (n - 1).
+    \end{aligned}
     $$
 
-### 3.4 概率测度的连续性
+### 概率测度的连续性
 
 设 $\{A_n \in \mathscr{F}, n \geqslant 1\}$ 是事件序列：
 
@@ -293,9 +301,9 @@ $$
 
 ---
 
-## 4. 条件概率与事件的独立性
+## 条件概率与事件的独立性
 
-### 4.1 条件概率与乘法公式
+### 条件概率与乘法公式
 
 在已知事件 $B$ 发生的前提下，样本空间被压缩为 $B$ 中的样本点，此时事件 $A$ 发生的概率记作 $\mathbb{P}(A \mid B)$。它与原空间的 $\mathbb{P}(A)$ 是在不同概率空间下对 $A$ 的度量，通常不相等。
 
@@ -317,7 +325,7 @@ $$
     \mathbb{P}(A_1 A_2 \cdots A_n) = \mathbb{P}(A_1)\,\mathbb{P}(A_2 \mid A_1)\,\mathbb{P}(A_3 \mid A_1 A_2)\cdots \mathbb{P}(A_n \mid A_1 A_2 \cdots A_{n-1}).
     $$
 
-### 4.2 全概率公式与贝叶斯公式
+### 全概率公式与贝叶斯公式
 
 !!! definition math-env numbered "定义 1.7（完备事件组 / 划分）"
     若事件序列 $\{A_i, i = 1, 2, \dots, n\}$（$n \leqslant \infty$）满足：
@@ -357,7 +365,7 @@ $$
 
 其中 $\mathbb{P}(A_i)$ 是在尚无进一步信息时对 $A_i$ 的初始认知，称为**先验概率（priori probability）**；获得新信息“$B$ 发生”后更新得到的条件概率 $\mathbb{P}(A_i \mid B)$ 称为**后验概率（posteriori probability）**。随着新信息 $B_1, B_2, \dots$ 不断到来，可将上一步的后验概率作为下一步的先验概率持续迭代更新。
 
-### 4.3 事件的独立性
+### 事件的独立性
 
 直观上，两个事件独立是指彼此是否发生互不影响，即 $\mathbb{P}(A \mid B) = \mathbb{P}(A)$。当 $\mathbb{P}(B) > 0$ 时这等价于 $\mathbb{P}(AB) = \mathbb{P}(A)\mathbb{P}(B)$，后者关于 $A, B$ 对称、不要求分母非零，且便于推广到多个事件，因此选作正式定义。
 
@@ -381,10 +389,14 @@ $$
 - 设 $A_1, \dots, A_n$ 相互独立且 $\mathbb{P}(A_i) = p_i$，则全不发生、至少发生一个、恰好发生一个的概率分别为：
 
     $$
-    \mathbb{P}(\bar{A}_1\cdots\bar{A}_n) = \prod_{i=1}^n (1 - p_i), \qquad \mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = 1 - \prod_{i=1}^n (1 - p_i), \qquad \sum_{k=1}^n p_k \prod_{i=1,\, i\neq k}^n (1 - p_i).
+    \begin{aligned}
+    \mathbb{P}(\bar{A}_1\cdots\bar{A}_n) &= \prod_{i=1}^n (1 - p_i), \qquad
+    \mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = 1 - \prod_{i=1}^n (1 - p_i), \\
+    \mathbb{P}(\text{恰有一个发生}) &= \sum_{k=1}^n p_k \prod_{i=1,\, i\neq k}^n (1 - p_i).
+    \end{aligned}
     $$
 
-### 4.4 试验的独立性与伯努利概型
+### 试验的独立性与伯努利概型
 
 设 $E_1, \dots, E_n$ 为 $n$ 个试验，$E_i$ 的样本空间为 $\Omega_i$。构造复合试验 $E = (E_1, \dots, E_n)$，其样本空间为乘积空间
 
@@ -421,7 +433,10 @@ $$
 若将单次试验推广为 $k$（$k \geqslant 3$）个构成完备事件组的结果 $A_1, A_2, \dots, A_k$，且 $\mathbb{P}(A_i) = p_i > 0$（$\sum_{i=1}^k p_i = 1$），则在 $n$ 次独立重复试验中 $A_1, \dots, A_k$ 分别出现 $n_1, \dots, n_k$ 次（$n_1 + \cdots + n_k = n$）的概率为
 
 $$
-\mathrm{C}_n^{n_1} p_1^{n_1} \mathrm{C}_{n-n_1}^{n_2} p_2^{n_2} \cdots \mathrm{C}_{n-n_1-\cdots-n_{k-1}}^{n_k} p_k^{n_k} = \frac{n!}{n_1! n_2! \cdots n_k!}\, p_1^{n_1} p_2^{n_2} \cdots p_k^{n_k}.
+\begin{aligned}
+&\mathrm{C}_n^{n_1} p_1^{n_1} \mathrm{C}_{n-n_1}^{n_2} p_2^{n_2} \cdots \mathrm{C}_{n-n_1-\cdots-n_{k-1}}^{n_k} p_k^{n_k} \\
+&\quad = \frac{n!}{n_1! n_2! \cdots n_k!}\, p_1^{n_1} p_2^{n_2} \cdots p_k^{n_k}.
+\end{aligned}
 $$
 
 这称为参数为 $n, p_1, \dots, p_k$ 的**多项分布（multinomial distribution）**，记作 $\mathrm{Mult}(n, p_1, p_2, \dots, p_k)$。

@@ -10,6 +10,24 @@
 .md-typeset table:not([class]) {
   border-radius: var(--base-border-radius);
 }
+
+/* 表格全宽展示：交由外层 scrollwrap 处理窄屏横向滚动，避免表格自身同时出现横竖滚动条 */
+.md-typeset__table {
+  display: block;
+  width: 100%;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  overflow: visible;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.65em 0.85em;
+  vertical-align: middle;
+}
 .md-typeset .grid.cards > ul > li:hover {
   box-shadow: var(--card-hover-shadow);
 }
