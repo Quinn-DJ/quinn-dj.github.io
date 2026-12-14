@@ -129,7 +129,7 @@ nav = [
       { "Cholesky 分解在不同平台上的性能异常" = "notes/cholesky_performance_anomaly.md" }
     ] },
     { "数学与计算" = [
-      { "卷积：从数学到深度学习" = "notes/convolution/index.md" },
+      { "卷积：从数学到深度学习" = "notes/convolution.md" },
       { "初等函数与 EML 算子" = "notes/eml.md" }
     ] },
     { "工具与网络" = [
@@ -140,7 +140,7 @@ nav = [
 
   { "标签" = "tags.md" },
   
-  { "友情连接" = [
+  { "友情链接" = [
     { "Links" = "links/index.md" }
   ] },
 ]
