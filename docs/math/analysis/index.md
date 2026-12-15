@@ -23,3 +23,4 @@ tags:
 - [第10章：函数项级数](10-function-series.md)
 - [第11章：Euclid 空间上的极限和连续](11-limits-and-continuity-in-euclidean-space.md)
 - [第12章：多元函数的微分学](12-multivariable-differentiation.md)
+- [第13章：重积分](13-multiple-integrals.md)
