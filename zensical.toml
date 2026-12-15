@@ -40,7 +40,8 @@ nav = [
       { "08. 反常积分" = "math/analysis/08-improper-integrals.md" },
       { "09. 数项级数" = "math/analysis/09-numerical-series.md" },
       { "10. 函数项级数" = "math/analysis/10-function-series.md" },
-      { "11. Euclid 空间上的极限和连续" = "math/analysis/11-limits-and-continuity-in-euclidean-space.md" }
+      { "11. Euclid 空间上的极限和连续" = "math/analysis/11-limits-and-continuity-in-euclidean-space.md" },
+      { "12. 多元函数的微分学" = "math/analysis/12-multivariable-differentiation.md" }
     ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
