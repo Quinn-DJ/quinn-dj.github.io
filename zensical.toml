@@ -31,7 +31,8 @@ nav = [
     { "数学分析" = [
       { "index" = "math/analysis/index.md" },
       { "01. 集合与映射" = "math/analysis/01-sets-and-mappings.md" },
-      { "02. 数列极限" = "math/analysis/02-sequence-limits.md" }
+      { "02. 数列极限" = "math/analysis/02-sequence-limits.md" },
+      { "03. 函数极限与连续函数" = "math/analysis/03-function-limits-and-continuity.md" }
     ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
