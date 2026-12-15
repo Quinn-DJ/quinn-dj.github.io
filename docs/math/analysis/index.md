@@ -11,4 +11,5 @@ tags:
 
 ## 章节目录
 
-- [第一章：集合与映射](01-sets-and-mappings.md)
+- [第1章：集合与映射](01-sets-and-mappings.md)
+- [第2章：数列极限](02-sequence-limits.md)
