@@ -14,3 +14,4 @@ tags:
 - [第1章：集合与映射](01-sets-and-mappings.md)
 - [第2章：数列极限](02-sequence-limits.md)
 - [第3章：函数极限与连续函数](03-function-limits-and-continuity.md)
+- [第4章：函数的导数与微分](04-differentiation.md)
