@@ -17,3 +17,4 @@ tags:
 - [第4章：函数的导数与微分](04-differentiation.md)
 - [第5章：微分中值定理及应用](05-mean-value-theorems.md)
 - [第6章：不定积分](06-indefinite-integrals.md)
+- [第7章：定积分](07-definite-integrals.md)
