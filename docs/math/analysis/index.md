@@ -15,3 +15,4 @@ tags:
 - [第2章：数列极限](02-sequence-limits.md)
 - [第3章：函数极限与连续函数](03-function-limits-and-continuity.md)
 - [第4章：函数的导数与微分](04-differentiation.md)
+- [第5章：微分中值定理及应用](05-mean-value-theorems.md)

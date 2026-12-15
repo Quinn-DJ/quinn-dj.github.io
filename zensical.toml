@@ -33,7 +33,8 @@ nav = [
       { "01. 集合与映射" = "math/analysis/01-sets-and-mappings.md" },
       { "02. 数列极限" = "math/analysis/02-sequence-limits.md" },
       { "03. 函数极限与连续函数" = "math/analysis/03-function-limits-and-continuity.md" },
-      { "04. 函数的导数与微分" = "math/analysis/04-differentiation.md" }
+      { "04. 函数的导数与微分" = "math/analysis/04-differentiation.md" },
+      { "05. 微分中值定理及应用" = "math/analysis/05-mean-value-theorems.md" }
     ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
