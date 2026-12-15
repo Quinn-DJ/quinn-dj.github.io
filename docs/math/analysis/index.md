@@ -7,7 +7,7 @@ tags:
 
 # 数学分析
 
-> 课程笔记整理自陈纪修、於崇华、金路《数学分析》（第三版，上册），按章节提炼定义、定理、证明与典型例题。
+> 课程笔记整理自陈纪修、於崇华、金路《数学分析》（第三版，上、下册），按章节提炼定义、定理、证明与典型例题。
 
 ## 章节目录
 
@@ -25,3 +25,4 @@ tags:
 - [第12章：多元函数的微分学](12-multivariable-differentiation.md)
 - [第13章：重积分](13-multiple-integrals.md)
 - [第14章：曲线积分、曲面积分与场论](14-line-surface-integrals-and-field-theory.md)
+- [第15章：含参变量积分](15-parametric-integrals.md)
