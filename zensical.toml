@@ -28,16 +28,6 @@ nav = [
 
   { "Mathematics" = [
     { "index" = "math/index.md" },
-    { "数值代数" = [
-      { "index" = "math/numalg/index.md" },
-      { "01. 三角形方程组与高斯消元" = "math/numalg/01-direct-methods.md" },
-      { "02. 正定矩阵的分解" = "math/numalg/02-matrix-decomposition.md" },
-      { "03. 范数与精度估计" = "math/numalg/03-error-analysis.md" },
-      { "04. 最小二乘问题" = "math/numalg/04-least-squares.md" },
-      { "05. 迭代法" = "math/numalg/05-iterative-methods.md" },
-      { "06. 共轭梯度法" = "math/numalg/06-conjugate-gradient.md" },
-      { "07. 特征值问题" = "math/numalg/07-eigenvalue.md" }
-    ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
       { "01. 基本概念" = "math/ode/01-basic-concepts.md" },
@@ -48,6 +38,16 @@ nav = [
       { "06. 稳定性理论" = "math/ode/06-stability.md" },
       { "07. 几何理论" = "math/ode/07-geometric-theory.md" },
       { "08. 一阶偏微分方程" = "math/ode/08-first-order-pde.md" }
+    ] },
+    { "数值代数" = [
+      { "index" = "math/numalg/index.md" },
+      { "01. 三角形方程组与高斯消元" = "math/numalg/01-direct-methods.md" },
+      { "02. 正定矩阵的分解" = "math/numalg/02-matrix-decomposition.md" },
+      { "03. 范数与精度估计" = "math/numalg/03-error-analysis.md" },
+      { "04. 最小二乘问题" = "math/numalg/04-least-squares.md" },
+      { "05. 迭代法" = "math/numalg/05-iterative-methods.md" },
+      { "06. 共轭梯度法" = "math/numalg/06-conjugate-gradient.md" },
+      { "07. 特征值问题" = "math/numalg/07-eigenvalue.md" }
     ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },
