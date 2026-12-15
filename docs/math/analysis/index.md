@@ -18,3 +18,4 @@ tags:
 - [第5章：微分中值定理及应用](05-mean-value-theorems.md)
 - [第6章：不定积分](06-indefinite-integrals.md)
 - [第7章：定积分](07-definite-integrals.md)
+- [第8章：反常积分](08-improper-integrals.md)

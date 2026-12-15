@@ -36,7 +36,8 @@ nav = [
       { "04. 函数的导数与微分" = "math/analysis/04-differentiation.md" },
       { "05. 微分中值定理及应用" = "math/analysis/05-mean-value-theorems.md" },
       { "06. 不定积分" = "math/analysis/06-indefinite-integrals.md" },
-      { "07. 定积分" = "math/analysis/07-definite-integrals.md" }
+      { "07. 定积分" = "math/analysis/07-definite-integrals.md" },
+      { "08. 反常积分" = "math/analysis/08-improper-integrals.md" }
     ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
