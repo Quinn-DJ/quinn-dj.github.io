@@ -24,3 +24,4 @@ tags:
 - [第11章：Euclid 空间上的极限和连续](11-limits-and-continuity-in-euclidean-space.md)
 - [第12章：多元函数的微分学](12-multivariable-differentiation.md)
 - [第13章：重积分](13-multiple-integrals.md)
+- [第14章：曲线积分、曲面积分与场论](14-line-surface-integrals-and-field-theory.md)

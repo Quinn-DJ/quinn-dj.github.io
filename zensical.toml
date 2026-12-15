@@ -42,7 +42,8 @@ nav = [
       { "10. 函数项级数" = "math/analysis/10-function-series.md" },
       { "11. Euclid 空间上的极限和连续" = "math/analysis/11-limits-and-continuity-in-euclidean-space.md" },
       { "12. 多元函数的微分学" = "math/analysis/12-multivariable-differentiation.md" },
-      { "13. 重积分" = "math/analysis/13-multiple-integrals.md" }
+      { "13. 重积分" = "math/analysis/13-multiple-integrals.md" },
+      { "14. 曲线积分、曲面积分与场论" = "math/analysis/14-line-surface-integrals-and-field-theory.md" }
     ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
