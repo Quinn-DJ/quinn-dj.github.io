@@ -28,6 +28,10 @@ nav = [
 
   { "Mathematics" = [
     { "index" = "math/index.md" },
+    { "数学分析" = [
+      { "index" = "math/analysis/index.md" },
+      { "01. 集合与映射" = "math/analysis/01-sets-and-mappings.md" }
+    ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
       { "01. 基本概念" = "math/ode/01-basic-concepts.md" },
