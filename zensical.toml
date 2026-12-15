@@ -62,58 +62,40 @@ nav = [
     { "index" = "coding/index.md" },
     { "面向对象编程" = [
       { "index" = "coding/oop/index.md" },
-      { "课程笔记" = [
-        { "01. C++ 语言基础" = "coding/oop/01-cpp-basics.md" },
-        { "02. 类与对象" = "coding/oop/02-classes-and-objects.md" },
-        { "03. 构造函数与析构函数" = "coding/oop/03-constructors-destructors.md" },
-        { "04. 运算符重载" = "coding/oop/04-operator-overloading.md" },
-        { "05. 继承" = "coding/oop/05-inheritance.md" },
-        { "06. 多态" = "coding/oop/06-polymorphism.md" },
-        { "07. 模板与泛型编程" = "coding/oop/07-templates.md" },
-        { "08. STL：容器、迭代器与算法" = "coding/oop/08-stl.md" },
-        { "09. 异常处理与文件操作" = "coding/oop/09-exceptions-and-files.md" },
-        { "10. 现代 C++ 特性" = "coding/oop/10-modern-cpp.md" }
-      ] }
+      { "01. C++ 语言基础" = "coding/oop/01-cpp-basics.md" },
+      { "02. 类与对象" = "coding/oop/02-classes-and-objects.md" },
+      { "03. 构造函数与析构函数" = "coding/oop/03-constructors-destructors.md" },
+      { "04. 运算符重载" = "coding/oop/04-operator-overloading.md" },
+      { "05. 继承" = "coding/oop/05-inheritance.md" },
+      { "06. 多态" = "coding/oop/06-polymorphism.md" },
+      { "07. 模板与泛型编程" = "coding/oop/07-templates.md" },
+      { "08. STL：容器、迭代器与算法" = "coding/oop/08-stl.md" },
+      { "09. 异常处理与文件操作" = "coding/oop/09-exceptions-and-files.md" },
+      { "10. 现代 C++ 特性" = "coding/oop/10-modern-cpp.md" }
     ] },
     { "数据结构与算法" = [
       { "index" = "coding/dsa/index.md" },
-      { "课程笔记" = [
-        { "01. 算法分析" = "coding/dsa/chap-01.md" },
-        { "02. 表、栈与队列" = "coding/dsa/chap-02.md" },
-        { "03. 树" = "coding/dsa/chap-03.md" },
-        { "04. 散列" = "coding/dsa/chap-04.md" },
-        { "05. 优先队列与堆" = "coding/dsa/chap-05.md" },
-        { "06. 排序" = "coding/dsa/chap-06.md" },
-        { "07. 图论算法" = "coding/dsa/chap-07.md" }
-      ] },
-      { "课后作业解题报告" = [
-        { "DS-1 斐波那契数列" = "coding/dsa/DS-1.md" },
-        { "DS-2 完善 Array List" = "coding/dsa/DS-2.md" },
-        { "DS-3 后缀表达式求值" = "coding/dsa/DS-3.md" },
-        { "DS-4 二叉搜索树的功能扩展" = "coding/dsa/DS-4.md" },
-        { "DS-5 AVL 树的功能扩展" = "coding/dsa/DS-5.md" },
-        { "DS-6 双重探查散列表" = "coding/dsa/DS-6.md" },
-        { "DS-7 二叉搜索树的哈希" = "coding/dsa/DS-7.md" },
-        { "DS-8 O(n) 建堆" = "coding/dsa/DS-8.md" },
-        { "DS-9 快速排序" = "coding/dsa/DS-9.md" },
-        { "DS-10 动态规划-蛋糕塔" = "coding/dsa/DS-10.md" }
-      ] }
+      { "01. 算法分析" = "coding/dsa/chap-01.md" },
+      { "02. 表、栈与队列" = "coding/dsa/chap-02.md" },
+      { "03. 树" = "coding/dsa/chap-03.md" },
+      { "04. 散列" = "coding/dsa/chap-04.md" },
+      { "05. 优先队列与堆" = "coding/dsa/chap-05.md" },
+      { "06. 排序" = "coding/dsa/chap-06.md" },
+      { "07. 图论算法" = "coding/dsa/chap-07.md" }
     ] },
     { "高级数据结构与算法分析" = [
       { "index" = "coding/ads/index.md" },
-      { "课程笔记" = [
-        { "01. AVL 树、Splay 树与均摊分析" = "coding/ads/class01.md" },
-        { "02. 红黑树与 B+ 树" = "coding/ads/class02.md" },
-        { "03. 倒排索引" = "coding/ads/class03.md" },
-        { "04. 左倾堆与斜堆" = "coding/ads/class04.md" },
-        { "05. 二项队列" = "coding/ads/class05.md" },
-        { "06. 回溯" = "coding/ads/class06.md" },
-        { "07. 分治、最近点对与递归式" = "coding/ads/class07.md" },
-        { "08. 动态规划" = "coding/ads/class08.md" },
-        { "09. 贪心算法" = "coding/ads/class09.md" },
-        { "10. NP 完全性" = "coding/ads/class10.md" },
-        { "11. 近似算法" = "coding/ads/class11.md" }
-      ] }
+      { "01. AVL 树、Splay 树与均摊分析" = "coding/ads/class01.md" },
+      { "02. 红黑树与 B+ 树" = "coding/ads/class02.md" },
+      { "03. 倒排索引" = "coding/ads/class03.md" },
+      { "04. 左倾堆与斜堆" = "coding/ads/class04.md" },
+      { "05. 二项队列" = "coding/ads/class05.md" },
+      { "06. 回溯" = "coding/ads/class06.md" },
+      { "07. 分治、最近点对与递归式" = "coding/ads/class07.md" },
+      { "08. 动态规划" = "coding/ads/class08.md" },
+      { "09. 贪心算法" = "coding/ads/class09.md" },
+      { "10. NP 完全性" = "coding/ads/class10.md" },
+      { "11. 近似算法" = "coding/ads/class11.md" }
     ] }
   ] },
 
@@ -135,6 +117,18 @@ nav = [
     { "工具与网络" = [
       { "字节级 BPE 与中文分词" = "notes/tokenizer_byte_level_bpe.md" },
       { "Azure Xray IPv6 提速与订阅修复" = "notes/azure-xray-ipv6.md" }
+    ] },
+    { "DSA 解题报告" = [
+      { "DS-1 斐波那契数列" = "notes/DS-1.md" },
+      { "DS-2 完善 Array List" = "notes/DS-2.md" },
+      { "DS-3 后缀表达式求值" = "notes/DS-3.md" },
+      { "DS-4 二叉搜索树的功能扩展" = "notes/DS-4.md" },
+      { "DS-5 AVL 树的功能扩展" = "notes/DS-5.md" },
+      { "DS-6 双重探查散列表" = "notes/DS-6.md" },
+      { "DS-7 二叉搜索树的哈希" = "notes/DS-7.md" },
+      { "DS-8 O(n) 建堆" = "notes/DS-8.md" },
+      { "DS-9 快速排序" = "notes/DS-9.md" },
+      { "DS-10 动态规划-蛋糕塔" = "notes/DS-10.md" }
     ] }
   ] },
 
@@ -153,7 +147,7 @@ features = [
   "announce.dismiss",
   "navigation.tracking",
   "navigation.tabs",
-  "navigation.sections",
+  # "navigation.sections",  # 取消以使左侧目录分组可折叠
   "navigation.top",
   "navigation.footer",
   "search.suggest",
@@ -209,11 +203,21 @@ link = "mailto:<yv40403@gmail.com>"
 "coding/tokenizer_byte_level_bpe.md" = "notes/tokenizer_byte_level_bpe.md"
 "coding/cholesky_performance_anomaly.md" = "notes/cholesky_performance_anomaly.md"
 "math/eml.md" = "notes/eml.md"
-"math/convolution/index.md" = "notes/convolution/index.md"
+"math/convolution/index.md" = "notes/convolution.md"
 "blog/index.md" = "notes/index.md"
 "blog/2026/03/09/a-interesting-problem.md" = "notes/muddy-children-puzzle.md"
 "blog/2026/11/02/werewolf-狼人杀递归剪枝题解.md" = "notes/werewolf-dfs-pruning.md"
 "blog/archive/2026.md" = "notes/index.md"
+"coding/dsa/DS-1.md" = "notes/DS-1.md"
+"coding/dsa/DS-2.md" = "notes/DS-2.md"
+"coding/dsa/DS-3.md" = "notes/DS-3.md"
+"coding/dsa/DS-4.md" = "notes/DS-4.md"
+"coding/dsa/DS-5.md" = "notes/DS-5.md"
+"coding/dsa/DS-6.md" = "notes/DS-6.md"
+"coding/dsa/DS-7.md" = "notes/DS-7.md"
+"coding/dsa/DS-8.md" = "notes/DS-8.md"
+"coding/dsa/DS-9.md" = "notes/DS-9.md"
+"coding/dsa/DS-10.md" = "notes/DS-10.md"
 
 [project.plugins.glightbox]
 auto = true

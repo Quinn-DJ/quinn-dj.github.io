@@ -2,7 +2,6 @@
 title: DS-1 斐波那契数列
 comments: true
 date: 2025-09-17
-up: index.md
 tags:
   - DSA
   - C++
@@ -226,4 +225,4 @@ int fibonacci(long long n) {
 
 ## 相关笔记
 
-- ADS 的[动态规划](../ads/class08.md)从重复子问题和状态转移的角度重新分析了斐波那契数列。
+- ADS 的[动态规划](../coding/ads/class08.md)从重复子问题和状态转移的角度重新分析了斐波那契数列。

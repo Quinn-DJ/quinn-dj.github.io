@@ -22,10 +22,23 @@ tags:
 
 ## 数学与计算
 
-- [卷积：从数学到深度学习](convolution/index.md)
+- [卷积：从数学到深度学习](convolution.md)
 - [初等函数与 EML 算子](eml.md)
 
 ## 工具与网络
 
 - [字节级 BPE：为什么 DeepSeek 的分词表里没有中文？](tokenizer_byte_level_bpe.md)
 - [Azure IPv6 提速与订阅修复](azure-xray-ipv6.md)
+
+## DSA 解题报告
+
+- [DS-1 斐波那契数列](DS-1.md)
+- [DS-2 完善 Array List](DS-2.md)
+- [DS-3 后缀表达式求值](DS-3.md)
+- [DS-4 二叉搜索树的功能扩展](DS-4.md)
+- [DS-5 AVL 树的功能扩展](DS-5.md)
+- [DS-6 双重探查散列表](DS-6.md)
+- [DS-7 二叉搜索树的哈希](DS-7.md)
+- [DS-8 O(n) 建堆](DS-8.md)
+- [DS-9 快速排序](DS-9.md)
+- [DS-10 动态规划-蛋糕塔](DS-10.md)

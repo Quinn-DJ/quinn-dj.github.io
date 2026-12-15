@@ -2,7 +2,6 @@
 title: DS-6 双重探查散列表
 comments: true
 date: 2025-12-04
-up: chap-04.md
 tags:
   - DSA
   - C++

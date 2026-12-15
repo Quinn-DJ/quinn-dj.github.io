@@ -2,7 +2,6 @@
 title: DS-8 O(n) 建堆
 comments: true
 date: 2025-12-04
-up: chap-05.md
 tags:
   - DSA
   - C++
