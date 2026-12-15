@@ -20,3 +20,4 @@ tags:
 - [第7章：定积分](07-definite-integrals.md)
 - [第8章：反常积分](08-improper-integrals.md)
 - [第9章：数项级数](09-numerical-series.md)
+- [第10章：函数项级数](10-function-series.md)

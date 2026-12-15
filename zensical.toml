@@ -38,7 +38,8 @@ nav = [
       { "06. 不定积分" = "math/analysis/06-indefinite-integrals.md" },
       { "07. 定积分" = "math/analysis/07-definite-integrals.md" },
       { "08. 反常积分" = "math/analysis/08-improper-integrals.md" },
-      { "09. 数项级数" = "math/analysis/09-numerical-series.md" }
+      { "09. 数项级数" = "math/analysis/09-numerical-series.md" },
+      { "10. 函数项级数" = "math/analysis/10-function-series.md" }
     ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
