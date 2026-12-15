@@ -699,14 +699,13 @@ hide:
 
     <section class="bp-card bp-full">
       <div class="bp-heat-head">
-        <span class="bp-heat-title">GitHub 编码记录 · @quinn-dj</span>
+        <span class="bp-heat-title">GitHub 提交记录</span>
         <span class="bp-heat-stat" id="bp-heat-stat" aria-live="polite">过去一年提交记录加载中…</span>
       </div>
       <div class="bp-heat-scroll">
         <svg class="bp-heat-svg" id="bp-heat-svg" viewBox="0 0 760 116" role="img" aria-label="GitHub 过去一年提交热力图"></svg>
       </div>
       <div class="bp-heat-foot">
-        <span>Data via github-contributions-api</span>
         <span class="bp-legend">
           <span>Less</span>
           <span class="bp-legend-dot" style="background: var(--bp-cell-0);"></span>
@@ -721,7 +720,7 @@ hide:
   </div>
 
   <div class="bp-colophon">
-    <span>参考资料：在构建本网站的过程中参考了 <a href="https://wcowin.work/Zensical-Chinese-Tutorial/">Wcowin 同学的 Zensical 中文教程</a></span>
+    <span>在构建本网站的过程中参考了 <a href="https://wcowin.work/Zensical-Chinese-Tutorial/">Wcowin 同学的 Zensical 中文教程</a></span>
     <span class="bp-colophon-right">
       <span class="bp-season-switch" role="group" aria-label="背景季节切换">
         <button class="bp-season-btn" type="button" data-season="spring" aria-pressed="false">春</button>
@@ -729,7 +728,6 @@ hide:
         <button class="bp-season-btn" type="button" data-season="autumn" aria-pressed="false">秋</button>
         <button class="bp-season-btn" type="button" data-season="winter" aria-pressed="false">冬</button>
       </span>
-      <span>Just carry on!</span>
     </span>
   </div>
 </div>
