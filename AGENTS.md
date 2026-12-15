@@ -211,8 +211,9 @@ Interactive component rules (see `rb234`):
 4. Run the text through the humanizer-zh rules.
 5. `zensical build --clean`, then inspect the generated HTML in `site/<page>/index.html` to verify every formula is wrapped in an `arithmatex` container (no raw `$$`, leaked TeX, or `<em>`-corrupted subscripts) and that lists/admonitions parsed cleanly.
 6. `zensical serve -o` and check in the browser: formulas, callouts, figures, dark mode, narrow screens.
-7. Report what changed, where the notes disagree with the slides, and what verification was done.
-8. After the user confirms, commit and push (pushing `master` deploys automatically and produces a build result).
+7. After each completed article (course note, research record, or other content page) passes build and verification, create a local `git commit` immediately as a backup. Do **not** push automatically.
+8. Report what changed, where the notes disagree with the slides, what verification was done, and the local commit hash.
+9. Push to `master` only after the user explicitly confirms (pushing `master` deploys automatically and produces a build result).
 
 ### 3.7 Boundaries and lessons learned
 
