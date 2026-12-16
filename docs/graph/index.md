@@ -9,8 +9,9 @@ hide:
 .md-content__inner {
   padding-top: 0.6rem !important;
 }
-.md-typeset > h1:first-of-type {
-  display: none;
+.md-typeset > h1:first-of-type,
+.md-top {
+  display: none !important;
 }
 </style>
 
