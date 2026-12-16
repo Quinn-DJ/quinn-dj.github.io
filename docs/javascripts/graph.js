@@ -652,6 +652,7 @@
         .width(Math.max(300, Math.floor(rect.width)))
         .height(Math.max(320, Math.floor(rect.height)))
         .backgroundColor("rgba(0,0,0,0)")
+        .autoPauseRedraw(false)
         .nodeId("id")
         .nodeLabel(function (n) { return n.title + " · " + n.groupLabel; })
         .onRenderFramePre(function (ctx, globalScale) {
@@ -817,6 +818,20 @@
         });
         ro.observe(stage);
       }
+
+      /* 切后台标签页时暂停渲染循环，切回后恢复，避免空耗 CPU */
+      function handleVisibility() {
+        if (!root.isConnected) {
+          document.removeEventListener("visibilitychange", handleVisibility);
+          return;
+        }
+        if (document.hidden) {
+          g.pauseAnimation();
+        } else {
+          g.resumeAnimation();
+        }
+      }
+      document.addEventListener("visibilitychange", handleVisibility);
 
       /* 响应亮/暗主题切换 */
       var mo = new MutationObserver(function () {
