@@ -79,10 +79,10 @@
     return Math.min(13, 5.5 + Math.sqrt(node.degree || 1) * 1.45);
   }
 
-  /* 有机同组引力 + 全局轻向心引力：
-     - 同目录节点自然向本组动态质心靠拢，但不强行画地为牢，允许跨课引用自然穿插
-     - 全局向心引力防止关闭章节脉络时节点四散或中间空心 */
-  function createOrganicClusterForce(cohesion, gravity) {
+  /* 有机同组引力 + 各向异性向心引力：
+     - 同目录节点自然向本组动态质心靠拢，允许跨课引用自然穿插
+     - Y 轴向心引力强于 X 轴，使整体自然舒展为贴合长方形画布的横向分布 */
+  function createOrganicClusterForce(cohesion, gravityX, gravityY) {
     var simNodes = [];
     function force(alpha) {
       var sums = {};
@@ -96,7 +96,8 @@
         sums[g].count += 1;
       }
       var kc = cohesion * alpha;
-      var kg = gravity * alpha;
+      var kx = gravityX * alpha;
+      var ky = gravityY * alpha;
       for (i = 0; i < simNodes.length; i++) {
         n = simNodes[i];
         s = sums[n.group];
@@ -106,8 +107,8 @@
           n.vx += (cx - n.x) * kc;
           n.vy += (cy - n.y) * kc;
         }
-        n.vx += (0 - n.x) * kg;
-        n.vy += (0 - n.y) * kg;
+        n.vx += (0 - n.x) * kx;
+        n.vy += (0 - n.y) * ky;
       }
     }
     force.initialize = function (nodes) {
@@ -179,20 +180,30 @@
 
     function computeGroupCenters(groups) {
       var centers = {};
-      var count = groups.length;
-      if (count <= 1) {
-        if (count === 1) centers[groups[0].id] = { x: 0, y: 0 };
-        return centers;
+      var left = [];
+      var right = [];
+      var mid = [];
+
+      groups.forEach(function (g) {
+        if (g.id.indexOf("math/") === 0 || g.id === "math") left.push(g);
+        else if (g.id.indexOf("coding/") === 0 || g.id === "coding") right.push(g);
+        else mid.push(g);
+      });
+
+      /* 左翼 math/*、右翼 coding/*、中间综合记录，天然呈宽横向分布 */
+      function placeColumn(arr, baseX, spreadY, archX) {
+        for (var i = 0; i < arr.length; i++) {
+          var t = arr.length === 1 ? 0 : (i / (arr.length - 1)) * 2 - 1;
+          centers[arr[i].id] = {
+            x: baseX + archX * (1 - t * t),
+            y: t * spreadY
+          };
+        }
       }
-      /* 轻度初始分布：小半径起手，让真实连线主导拓扑并自然填充中心 */
-      var radius = 48;
-      for (var i = 0; i < count; i++) {
-        var angle = -Math.PI / 2 + (2 * Math.PI * i) / count;
-        centers[groups[i].id] = {
-          x: Math.cos(angle) * radius,
-          y: Math.sin(angle) * radius * 0.82
-        };
-      }
+
+      placeColumn(left, -105, 62, -18);
+      placeColumn(right, 105, 58, 18);
+      placeColumn(mid, 0, 32, 0);
       return centers;
     }
 
@@ -635,12 +646,12 @@
           }
         });
 
-      /* 有机力学参数：允许跨课引用自然穿插，同目录柔和靠拢，整体居中不空心 */
-      g.d3Force("charge").strength(-55).distanceMax(180);
+      /* 有机力学参数：允许跨课引用自然穿插，横向宽展贴合长方形画布 */
+      g.d3Force("charge").strength(-58).distanceMax(190);
       g.d3Force("link")
-        .distance(function (l) { return l.type === "up" ? 28 : 42; })
-        .strength(function (l) { return l.type === "up" ? 0.45 : 0.32; });
-      g.d3Force("cluster", createOrganicClusterForce(0.065, 0.045));
+        .distance(function (l) { return l.type === "up" ? 28 : 44; })
+        .strength(function (l) { return l.type === "up" ? 0.45 : 0.3; });
+      g.d3Force("cluster", createOrganicClusterForce(0.065, 0.022, 0.058));
 
       state.graph = g;
       applyFilterAndRefresh(true);
