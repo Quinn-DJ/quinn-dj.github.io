@@ -7,14 +7,12 @@ hide:
 
 <style>
 .md-content__inner {
-  padding-top: 0.8rem !important;
+  padding-top: 0.6rem !important;
 }
-.md-typeset h1 {
-  margin-bottom: 0.45rem;
+.md-typeset > h1:first-of-type {
+  display: none;
 }
 </style>
-
-# 知识图谱
 
 <div class="kg-shell" data-kg-root data-src="../assets/graph-data.json" data-base="../">
   <div class="kg-toolbar">
