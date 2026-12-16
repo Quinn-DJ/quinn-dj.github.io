@@ -382,7 +382,7 @@
       });
     }
 
-    /* 顶层：静息态清晰突出课程名，悬停/选中节点时退淡让位 */
+    /* 顶层：静息态以圆角胶囊徽章突出课程名，悬停/选中节点时退淡让位 */
     function drawGroupLabels(ctx, globalScale) {
       if (!state.graph || !state.raw) return;
       var current = state.graph.graphData();
@@ -395,27 +395,46 @@
       bounds.forEach(function (b) {
         var col = colorForGroup(b.id);
         var label = state.groupLabelById[b.id] || b.id;
-        var fontSize = 14 / globalScale;
+        var fontSize = 15 / globalScale;
         var alpha;
         if (!focus) {
-          alpha = dark ? 0.9 : 0.92;
+          alpha = 0.96;
         } else if (focus.group === b.id) {
-          alpha = dark ? 0.42 : 0.45;
+          alpha = 0.32;
         } else {
           alpha = 0.14;
         }
 
         ctx.save();
+        ctx.globalAlpha = alpha;
         ctx.font = '700 ' + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
+        var textW = ctx.measureText(label).width;
+        var padX = 10 / globalScale;
+        var padY = 5 / globalScale;
+        var boxW = textW + padX * 2;
+        var boxH = fontSize + padY * 2;
+        var x = b.meanX - boxW / 2;
+        var y = b.meanY - boxH / 2;
+        var radius = boxH / 2;
+
+        /* 圆角胶囊底板 */
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") {
+          ctx.roundRect(x, y, boxW, boxH, radius);
+        } else {
+          ctx.rect(x, y, boxW, boxH);
+        }
+        ctx.fillStyle = dark ? "rgba(20,23,30,0.88)" : "rgba(255,255,255,0.92)";
+        ctx.fill();
+        ctx.lineWidth = 1.35 / globalScale;
+        ctx.strokeStyle = hexToRgba(col, dark ? 0.68 : 0.62);
+        ctx.stroke();
+
+        /* 课程名文字 */
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.globalAlpha = alpha;
-        ctx.lineWidth = 4 / globalScale;
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = dark ? "rgba(22,25,32,0.9)" : "rgba(250,251,253,0.94)";
-        ctx.strokeText(label, b.meanX, b.meanY);
         ctx.fillStyle = col;
-        ctx.fillText(label, b.meanX, b.meanY);
+        ctx.fillText(label, b.meanX, b.meanY + 0.5 / globalScale);
         ctx.restore();
       });
     }
@@ -594,12 +613,12 @@
             : (dark ? "#161920" : "#ffffff");
           ctx.stroke();
 
-          /* 文章名称永久显示：焦点最醒目，1层邻居清晰，静息与无关节点保持淡化可见（不消失） */
-          var fontSize = (isFocus ? 13 : 11) / globalScale;
+          /* 文章名称永久显示：焦点最醒目，1层邻居清晰，静息态压淡以突出课程名徽章，无关节点保持淡化可见 */
+          var fontSize = (isFocus ? 13 : isNeighbor ? 11.5 : 10.5) / globalScale;
           ctx.font = (isFocus ? "600 " : "400 ") + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
-          ctx.globalAlpha = isFocus ? 1 : isNeighbor ? 0.84 : tier === "rest" ? 0.56 : 0.24;
+          ctx.globalAlpha = isFocus ? 1 : isNeighbor ? 0.86 : tier === "rest" ? 0.36 : 0.18;
           var labelY = node.y + r + 3.5 / globalScale;
           ctx.lineWidth = 3 / globalScale;
           ctx.strokeStyle = dark ? "rgba(22,25,32,0.88)" : "rgba(250,251,253,0.92)";
