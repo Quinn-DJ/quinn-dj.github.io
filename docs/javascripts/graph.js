@@ -79,18 +79,35 @@
     return Math.min(13, 5.5 + Math.sqrt(node.degree || 1) * 1.45);
   }
 
-  /* 目录聚类自定义力：把同一课程/目录的节点柔和拉向各自聚心 */
-  function createClusterForce(getCenters, strength) {
+  /* 有机同组引力 + 全局轻向心引力：
+     - 同目录节点自然向本组动态质心靠拢，但不强行画地为牢，允许跨课引用自然穿插
+     - 全局向心引力防止关闭章节脉络时节点四散或中间空心 */
+  function createOrganicClusterForce(cohesion, gravity) {
     var simNodes = [];
     function force(alpha) {
-      var centers = getCenters();
-      var k = strength * alpha;
-      for (var i = 0; i < simNodes.length; i++) {
-        var n = simNodes[i];
-        var c = centers[n.group];
-        if (!c) continue;
-        n.vx += (c.x - n.x) * k;
-        n.vy += (c.y - n.y) * k;
+      var sums = {};
+      var i, n, g, s;
+      for (i = 0; i < simNodes.length; i++) {
+        n = simNodes[i];
+        g = n.group;
+        if (!sums[g]) sums[g] = { x: 0, y: 0, count: 0 };
+        sums[g].x += n.x;
+        sums[g].y += n.y;
+        sums[g].count += 1;
+      }
+      var kc = cohesion * alpha;
+      var kg = gravity * alpha;
+      for (i = 0; i < simNodes.length; i++) {
+        n = simNodes[i];
+        s = sums[n.group];
+        if (s && s.count > 1) {
+          var cx = s.x / s.count;
+          var cy = s.y / s.count;
+          n.vx += (cx - n.x) * kc;
+          n.vy += (cy - n.y) * kc;
+        }
+        n.vx += (0 - n.x) * kg;
+        n.vy += (0 - n.y) * kg;
       }
     }
     force.initialize = function (nodes) {
@@ -128,6 +145,7 @@
     var searchInput = root.querySelector("[data-kg-search]");
     var searchResults = root.querySelector("[data-kg-search-results]");
     var toggleUpBtn = root.querySelector("[data-kg-toggle-up]");
+    var toggleHullsBtn = root.querySelector("[data-kg-toggle-hulls]");
     var toggleLabelsBtn = root.querySelector("[data-kg-toggle-labels]");
     var resetBtn = root.querySelector("[data-kg-reset]");
     var statsEl = root.querySelector("[data-kg-stats]");
@@ -140,6 +158,7 @@
 
     var state = {
       showUp: true,
+      showHulls: false,
       alwaysLabels: false,
       activeGroup: null,
       hoverNode: null,
@@ -174,13 +193,13 @@
         if (count === 1) centers[groups[0].id] = { x: 0, y: 0 };
         return centers;
       }
-      /* 紧凑环形分布：8 个分组半径约 135，保证各簇分明且整体不散 */
-      var radius = Math.max(105, Math.min(165, 55 + count * 10));
+      /* 轻度初始分布：小半径起手，让真实连线主导拓扑并自然填充中心 */
+      var radius = 48;
       for (var i = 0; i < count; i++) {
         var angle = -Math.PI / 2 + (2 * Math.PI * i) / count;
         centers[groups[i].id] = {
           x: Math.cos(angle) * radius,
-          y: Math.sin(angle) * radius * 0.78
+          y: Math.sin(angle) * radius * 0.82
         };
       }
       return centers;
@@ -424,8 +443,8 @@
       return s === focus.id || t === focus.id;
     }
 
-    /* 绘制仿 Typora 的半透明目录分组外壳与分组标签 */
-    function drawGroupHulls(ctx, globalScale) {
+    /* 绘制每组质心的柔和课程名水印；仅在开启「分组外壳」时叠加椭圆框 */
+    function drawGroupOverlay(ctx, globalScale) {
       if (!state.graph || !state.raw) return;
       var current = state.graph.graphData();
       if (!current || !current.nodes) return;
@@ -440,44 +459,50 @@
 
       var dark = isDark();
       var focus = state.hoverNode || state.selectedNode;
-      var pad = 18 / globalScale;
+      var pad = 16 / globalScale;
 
       Object.keys(members).forEach(function (groupId) {
         var arr = members[groupId];
         if (arr.length < 2) return;
 
+        var sumX = 0, sumY = 0;
         var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
         for (var j = 0; j < arr.length; j++) {
+          sumX += arr[j].x;
+          sumY += arr[j].y;
           if (arr[j].x < minX) minX = arr[j].x;
           if (arr[j].x > maxX) maxX = arr[j].x;
           if (arr[j].y < minY) minY = arr[j].y;
           if (arr[j].y > maxY) maxY = arr[j].y;
         }
-        var cx = (minX + maxX) / 2;
-        var cy = (minY + maxY) / 2;
-        var rx = ((maxX - minX) / 2) * 1.18 + pad;
-        var ry = ((maxY - minY) / 2) * 1.18 + pad;
+        var meanX = sumX / arr.length;
+        var meanY = sumY / arr.length;
         var col = colorForGroup(groupId);
         var dimmed = focus && focus.group !== groupId;
 
         ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
-        ctx.fillStyle = hexToRgba(col, dimmed ? 0.025 : (dark ? 0.08 : 0.065));
-        ctx.fill();
-        ctx.lineWidth = 1.1 / globalScale;
-        ctx.strokeStyle = hexToRgba(col, dimmed ? 0.1 : (dark ? 0.3 : 0.28));
-        ctx.stroke();
+        if (state.showHulls) {
+          var cx = (minX + maxX) / 2;
+          var cy = (minY + maxY) / 2;
+          var rx = ((maxX - minX) / 2) * 1.12 + pad;
+          var ry = ((maxY - minY) / 2) * 1.12 + pad;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
+          ctx.fillStyle = hexToRgba(col, dimmed ? 0.02 : (dark ? 0.06 : 0.05));
+          ctx.fill();
+          ctx.lineWidth = 1 / globalScale;
+          ctx.strokeStyle = hexToRgba(col, dimmed ? 0.08 : (dark ? 0.24 : 0.22));
+          ctx.stroke();
+        }
 
-        /* 分组标题（恒定屏幕字号 11.5px） */
+        /* 质心处极淡课程名水印（恒定屏幕字号，不遮挡连线） */
         var label = state.groupLabelById[groupId] || groupId;
-        var fontSize = 11.5 / globalScale;
+        var fontSize = 12.5 / globalScale;
         ctx.font = '600 ' + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
         ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
-        var labelY = cy - ry - 4 / globalScale;
-        ctx.fillStyle = hexToRgba(col, dimmed ? 0.3 : (dark ? 0.88 : 0.92));
-        ctx.fillText(label, cx, labelY);
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = hexToRgba(col, dimmed ? 0.14 : (dark ? 0.42 : 0.48));
+        ctx.fillText(label, meanX, meanY);
         ctx.restore();
       });
     }
@@ -537,6 +562,13 @@
       });
     }
 
+    if (toggleHullsBtn) {
+      toggleHullsBtn.addEventListener("click", function () {
+        state.showHulls = !state.showHulls;
+        toggleHullsBtn.setAttribute("aria-pressed", String(state.showHulls));
+      });
+    }
+
     if (toggleLabelsBtn) {
       toggleLabelsBtn.addEventListener("click", function () {
         state.alwaysLabels = !state.alwaysLabels;
@@ -589,7 +621,7 @@
         .nodeLabel(function (n) { return n.title + " · " + n.groupLabel; })
         .onRenderFramePre(function (ctx, globalScale) {
           state.currentScale = globalScale || 1;
-          drawGroupHulls(ctx, state.currentScale);
+          drawGroupOverlay(ctx, state.currentScale);
         })
         .linkLineDash(function (l) {
           var s = state.currentScale || 1;
@@ -704,12 +736,12 @@
           }
         });
 
-      /* 紧凑力学参数 + 目录聚类引力 */
-      g.d3Force("charge").strength(-38).distanceMax(160);
+      /* 有机力学参数：允许跨课引用自然穿插，同目录柔和靠拢，整体居中不空心 */
+      g.d3Force("charge").strength(-55).distanceMax(180);
       g.d3Force("link")
-        .distance(function (l) { return l.type === "up" ? 24 : 54; })
-        .strength(function (l) { return l.type === "up" ? 0.55 : 0.16; });
-      g.d3Force("cluster", createClusterForce(function () { return state.groupCenters; }, 0.26));
+        .distance(function (l) { return l.type === "up" ? 28 : 42; })
+        .strength(function (l) { return l.type === "up" ? 0.45 : 0.32; });
+      g.d3Force("cluster", createOrganicClusterForce(0.065, 0.045));
 
       state.graph = g;
       renderInspector();

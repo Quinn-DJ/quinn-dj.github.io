@@ -24,6 +24,7 @@ hide:
     </div>
     <div class="kg-controls">
       <button class="kg-btn" type="button" aria-pressed="true" data-kg-toggle-up>章节脉络</button>
+      <button class="kg-btn" type="button" aria-pressed="false" data-kg-toggle-hulls>分组外壳</button>
       <button class="kg-btn" type="button" aria-pressed="false" data-kg-toggle-labels>始终显示标题</button>
       <button class="kg-btn" type="button" data-kg-reset>重置视角</button>
     </div>
