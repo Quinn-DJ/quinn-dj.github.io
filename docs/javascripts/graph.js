@@ -427,12 +427,12 @@
       }
     }
 
-    function isNodeHighlighted(node) {
+    function getNodeTier(node) {
       var focus = state.hoverNode || state.selectedNode;
-      if (!focus) return true;
-      if (node.id === focus.id) return true;
+      if (!focus) return "rest";
+      if (node.id === focus.id) return "focus";
       var set = state.neighbors.get(focus.id);
-      return set ? set.has(node.id) : false;
+      return set && set.has(node.id) ? "neighbor" : "dim";
     }
 
     function isLinkHighlighted(link) {
@@ -443,28 +443,18 @@
       return s === focus.id || t === focus.id;
     }
 
-    /* 绘制每组质心的柔和课程名水印；仅在开启「分组外壳」时叠加椭圆框 */
-    function drawGroupOverlay(ctx, globalScale) {
-      if (!state.graph || !state.raw) return;
-      var current = state.graph.graphData();
-      if (!current || !current.nodes) return;
-
+    function computeGroupBounds(nodes) {
       var members = {};
-      for (var i = 0; i < current.nodes.length; i++) {
-        var n = current.nodes[i];
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
         if (typeof n.x !== "number" || typeof n.y !== "number") continue;
         if (!members[n.group]) members[n.group] = [];
         members[n.group].push(n);
       }
-
-      var dark = isDark();
-      var focus = state.hoverNode || state.selectedNode;
-      var pad = 16 / globalScale;
-
+      var result = [];
       Object.keys(members).forEach(function (groupId) {
         var arr = members[groupId];
         if (arr.length < 2) return;
-
         var sumX = 0, sumY = 0;
         var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
         for (var j = 0; j < arr.length; j++) {
@@ -475,34 +465,79 @@
           if (arr[j].y < minY) minY = arr[j].y;
           if (arr[j].y > maxY) maxY = arr[j].y;
         }
-        var meanX = sumX / arr.length;
-        var meanY = sumY / arr.length;
-        var col = colorForGroup(groupId);
-        var dimmed = focus && focus.group !== groupId;
+        result.push({
+          id: groupId,
+          meanX: sumX / arr.length,
+          meanY: sumY / arr.length,
+          cx: (minX + maxX) / 2,
+          cy: (minY + maxY) / 2,
+          halfW: (maxX - minX) / 2,
+          halfH: (maxY - minY) / 2
+        });
+      });
+      return result;
+    }
 
+    /* 底层：仅在开启「分组外壳」时绘制椭圆框 */
+    function drawGroupHulls(ctx, globalScale) {
+      if (!state.showHulls || !state.graph || !state.raw) return;
+      var current = state.graph.graphData();
+      if (!current || !current.nodes) return;
+
+      var dark = isDark();
+      var focus = state.hoverNode || state.selectedNode;
+      var pad = 16 / globalScale;
+      var bounds = computeGroupBounds(current.nodes);
+
+      bounds.forEach(function (b) {
+        var col = colorForGroup(b.id);
+        var dimmed = focus && focus.group !== b.id;
         ctx.save();
-        if (state.showHulls) {
-          var cx = (minX + maxX) / 2;
-          var cy = (minY + maxY) / 2;
-          var rx = ((maxX - minX) / 2) * 1.12 + pad;
-          var ry = ((maxY - minY) / 2) * 1.12 + pad;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
-          ctx.fillStyle = hexToRgba(col, dimmed ? 0.02 : (dark ? 0.06 : 0.05));
-          ctx.fill();
-          ctx.lineWidth = 1 / globalScale;
-          ctx.strokeStyle = hexToRgba(col, dimmed ? 0.08 : (dark ? 0.24 : 0.22));
-          ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(b.cx, b.cy, b.halfW * 1.12 + pad, b.halfH * 1.12 + pad, 0, 0, 2 * Math.PI);
+        ctx.fillStyle = hexToRgba(col, dimmed ? 0.02 : (dark ? 0.06 : 0.05));
+        ctx.fill();
+        ctx.lineWidth = 1 / globalScale;
+        ctx.strokeStyle = hexToRgba(col, dimmed ? 0.08 : (dark ? 0.24 : 0.22));
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    /* 顶层：静息态清晰突出课程名，悬停/选中节点时退淡让位 */
+    function drawGroupLabels(ctx, globalScale) {
+      if (!state.graph || !state.raw) return;
+      var current = state.graph.graphData();
+      if (!current || !current.nodes) return;
+
+      var dark = isDark();
+      var focus = state.hoverNode || state.selectedNode;
+      var bounds = computeGroupBounds(current.nodes);
+
+      bounds.forEach(function (b) {
+        var col = colorForGroup(b.id);
+        var label = state.groupLabelById[b.id] || b.id;
+        var fontSize = 14 / globalScale;
+        var alpha;
+        if (!focus) {
+          alpha = dark ? 0.9 : 0.92;
+        } else if (focus.group === b.id) {
+          alpha = dark ? 0.42 : 0.45;
+        } else {
+          alpha = 0.14;
         }
 
-        /* 质心处极淡课程名水印（恒定屏幕字号，不遮挡连线） */
-        var label = state.groupLabelById[groupId] || groupId;
-        var fontSize = 12.5 / globalScale;
-        ctx.font = '600 ' + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
+        ctx.save();
+        ctx.font = '700 ' + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = hexToRgba(col, dimmed ? 0.14 : (dark ? 0.42 : 0.48));
-        ctx.fillText(label, meanX, meanY);
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 4 / globalScale;
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = dark ? "rgba(22,25,32,0.9)" : "rgba(250,251,253,0.94)";
+        ctx.strokeText(label, b.meanX, b.meanY);
+        ctx.fillStyle = col;
+        ctx.fillText(label, b.meanX, b.meanY);
         ctx.restore();
       });
     }
@@ -621,7 +656,11 @@
         .nodeLabel(function (n) { return n.title + " · " + n.groupLabel; })
         .onRenderFramePre(function (ctx, globalScale) {
           state.currentScale = globalScale || 1;
-          drawGroupOverlay(ctx, state.currentScale);
+          drawGroupHulls(ctx, state.currentScale);
+        })
+        .onRenderFramePost(function (ctx, globalScale) {
+          state.currentScale = globalScale || 1;
+          drawGroupLabels(ctx, state.currentScale);
         })
         .linkLineDash(function (l) {
           var s = state.currentScale || 1;
@@ -631,18 +670,24 @@
           var s = state.currentScale || 1;
           var focus = state.hoverNode || state.selectedNode;
           if (focus && isLinkHighlighted(l)) return (l.type === "link" ? 2.2 : 1.7) / s;
-          return (l.type === "link" ? 1.25 : 0.95) / s;
+          return (l.type === "link" ? 1.1 : 0.85) / s;
         })
         .linkColor(function (l) {
           var dark = isDark();
           var focus = state.hoverNode || state.selectedNode;
-          if (focus && !isLinkHighlighted(l)) {
-            return dark ? "rgba(150,165,195,0.06)" : "rgba(40,75,140,0.06)";
+          if (focus) {
+            if (!isLinkHighlighted(l)) {
+              return dark ? "rgba(150,165,195,0.05)" : "rgba(40,75,140,0.05)";
+            }
+            if (l.type === "up") {
+              return dark ? "rgba(147,182,250,0.65)" : "rgba(40,75,140,0.6)";
+            }
+            return dark ? "rgba(205,220,248,0.85)" : "rgba(40,75,140,0.78)";
           }
           if (l.type === "up") {
-            return dark ? "rgba(147,182,250,0.34)" : "rgba(40,75,140,0.28)";
+            return dark ? "rgba(147,182,250,0.18)" : "rgba(40,75,140,0.16)";
           }
-          return dark ? "rgba(180,198,230,0.52)" : "rgba(40,75,140,0.44)";
+          return dark ? "rgba(180,198,230,0.28)" : "rgba(40,75,140,0.24)";
         })
         .linkDirectionalArrowLength(function (l) {
           return l.type === "link" ? 4.5 / (state.currentScale || 1) : 0;
@@ -652,19 +697,26 @@
           state.currentScale = globalScale || 1;
           /* 节点半径按屏幕像素固定，不随缩放变小或变大 */
           var r = nodeScreenRadius(node) / globalScale;
-          var highlighted = isNodeHighlighted(node);
-          var isSelected = state.selectedNode && state.selectedNode.id === node.id;
-          var isHovered = state.hoverNode && state.hoverNode.id === node.id;
+          var tier = getNodeTier(node);
+          var isFocus = tier === "focus";
+          var isNeighbor = tier === "neighbor";
           var col = colorForGroup(node.group);
+          var dark = isDark();
+
+          /* 四档透明度：焦点(1.0) > 1层邻居(0.76) > 静息淡态(0.42/0.46) > 其余退隐(0.14) */
+          var alpha = isFocus ? 1
+            : isNeighbor ? 0.76
+            : tier === "rest" ? (dark ? 0.42 : 0.46)
+            : 0.14;
 
           ctx.save();
-          ctx.globalAlpha = highlighted ? 1 : 0.16;
+          ctx.globalAlpha = alpha;
 
-          /* 外光环（选中或悬停） */
-          if (isSelected || isHovered) {
+          /* 外光环（仅焦点节点） */
+          if (isFocus) {
             ctx.beginPath();
-            ctx.arc(node.x, node.y, r + 4.5 / globalScale, 0, 2 * Math.PI, false);
-            ctx.fillStyle = isDark() ? "rgba(116,160,245,0.28)" : "rgba(40,75,140,0.22)";
+            ctx.arc(node.x, node.y, r + 5 / globalScale, 0, 2 * Math.PI, false);
+            ctx.fillStyle = dark ? "rgba(116,160,245,0.32)" : "rgba(40,75,140,0.24)";
             ctx.fill();
           }
 
@@ -673,29 +725,29 @@
           ctx.arc(node.x, node.y, r, 0, 2 * Math.PI, false);
           ctx.fillStyle = col;
           ctx.fill();
-          ctx.lineWidth = (isSelected ? 2.2 : 1.2) / globalScale;
-          ctx.strokeStyle = isSelected
-            ? (isDark() ? "#ffffff" : "#14161a")
-            : (isDark() ? "#161920" : "#ffffff");
+          ctx.lineWidth = (isFocus ? 2.2 : isNeighbor ? 1.4 : 1) / globalScale;
+          ctx.strokeStyle = isFocus
+            ? (dark ? "#ffffff" : "#14161a")
+            : (dark ? "#161920" : "#ffffff");
           ctx.stroke();
 
-          /* 智能文字标签（恒定屏幕字号 12px） */
+          /* 智能文字标签（恒定屏幕字号）：焦点最醒目，1层邻居清晰，静息态仅在开启始终显示或放大时出现 */
           var showLabel = state.alwaysLabels
-            || isSelected
-            || isHovered
-            || (globalScale >= 1.55 && highlighted)
-            || (globalScale >= 1.05 && node.degree >= 5 && highlighted);
+            || isFocus
+            || isNeighbor
+            || (tier === "rest" && globalScale >= 1.65);
 
           if (showLabel) {
-            var fontSize = (isSelected || isHovered ? 13 : 11.5) / globalScale;
-            ctx.font = (isSelected || isHovered ? "600 " : "400 ") + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
+            var fontSize = (isFocus ? 13 : 11.5) / globalScale;
+            ctx.font = (isFocus ? "600 " : "400 ") + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
+            ctx.globalAlpha = isFocus ? 1 : isNeighbor ? 0.82 : 0.72;
             var labelY = node.y + r + 3.5 / globalScale;
             ctx.lineWidth = 3 / globalScale;
-            ctx.strokeStyle = isDark() ? "rgba(22,25,32,0.9)" : "rgba(250,251,253,0.92)";
+            ctx.strokeStyle = dark ? "rgba(22,25,32,0.9)" : "rgba(250,251,253,0.92)";
             ctx.strokeText(node.title, node.x, labelY);
-            ctx.fillStyle = isDark() ? "#e6ebf5" : "#1c2434";
+            ctx.fillStyle = dark ? "#e6ebf5" : "#1c2434";
             ctx.fillText(node.title, node.x, labelY);
           }
 
