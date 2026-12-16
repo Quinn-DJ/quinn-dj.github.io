@@ -382,7 +382,7 @@
       });
     }
 
-    /* 顶层：静息态以圆角胶囊徽章突出课程名，悬停/选中节点时退淡让位 */
+    /* 顶层：静息态以醒目大字突出课程名（无胶囊框），悬停/选中节点时退淡让位 */
     function drawGroupLabels(ctx, globalScale) {
       if (!state.graph || !state.raw) return;
       var current = state.graph.graphData();
@@ -395,12 +395,12 @@
       bounds.forEach(function (b) {
         var col = colorForGroup(b.id);
         var label = state.groupLabelById[b.id] || b.id;
-        var fontSize = 15 / globalScale;
+        var fontSize = 16 / globalScale;
         var alpha;
         if (!focus) {
           alpha = 0.96;
         } else if (focus.group === b.id) {
-          alpha = 0.32;
+          alpha = 0.36;
         } else {
           alpha = 0.14;
         }
@@ -408,33 +408,14 @@
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.font = '700 ' + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
-        var textW = ctx.measureText(label).width;
-        var padX = 10 / globalScale;
-        var padY = 5 / globalScale;
-        var boxW = textW + padX * 2;
-        var boxH = fontSize + padY * 2;
-        var x = b.meanX - boxW / 2;
-        var y = b.meanY - boxH / 2;
-        var radius = boxH / 2;
-
-        /* 圆角胶囊底板 */
-        ctx.beginPath();
-        if (typeof ctx.roundRect === "function") {
-          ctx.roundRect(x, y, boxW, boxH, radius);
-        } else {
-          ctx.rect(x, y, boxW, boxH);
-        }
-        ctx.fillStyle = dark ? "rgba(20,23,30,0.88)" : "rgba(255,255,255,0.92)";
-        ctx.fill();
-        ctx.lineWidth = 1.35 / globalScale;
-        ctx.strokeStyle = hexToRgba(col, dark ? 0.68 : 0.62);
-        ctx.stroke();
-
-        /* 课程名文字 */
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
+        ctx.lineWidth = 5 / globalScale;
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = dark ? "rgba(22,25,32,0.94)" : "rgba(250,251,253,0.96)";
+        ctx.strokeText(label, b.meanX, b.meanY);
         ctx.fillStyle = col;
-        ctx.fillText(label, b.meanX, b.meanY + 0.5 / globalScale);
+        ctx.fillText(label, b.meanX, b.meanY);
         ctx.restore();
       });
     }
@@ -618,7 +599,7 @@
           ctx.font = (isFocus ? "600 " : "400 ") + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
-          ctx.globalAlpha = isFocus ? 1 : isNeighbor ? 0.86 : tier === "rest" ? 0.36 : 0.18;
+          ctx.globalAlpha = isFocus ? 1 : isNeighbor ? 0.86 : tier === "rest" ? 0.45 : 0.18;
           var labelY = node.y + r + 3.5 / globalScale;
           ctx.lineWidth = 3 / globalScale;
           ctx.strokeStyle = dark ? "rgba(22,25,32,0.88)" : "rgba(250,251,253,0.92)";
