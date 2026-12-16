@@ -25,6 +25,7 @@ jobs:
       - run: |
           BUILD_DATE=$(TZ='Asia/Shanghai' git log -1 --date=format:'%Y-%m-%d %H:%M:%S' --pretty=format:'%cd')
           sed -i "s|^\[project.extra\]|[project.extra]\nbuild_date = \"$BUILD_DATE\"|" zensical.toml
+      - run: python3 tools/build-graph-data.py
       - run: zensical build --clean
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,0 +1,1855 @@
+{
+  "generatedAt": "2026-12-16T03:09:24Z",
+  "stats": {
+    "nodes": 81,
+    "links": 115,
+    "upLinks": 55,
+    "refLinks": 60,
+    "groups": 8
+  },
+  "groups": [
+    {
+      "id": "coding/ads",
+      "label": "高级数据结构与算法分析",
+      "count": 11,
+      "colorIndex": 0
+    },
+    {
+      "id": "coding/dsa",
+      "label": "数据结构与算法",
+      "count": 7,
+      "colorIndex": 1
+    },
+    {
+      "id": "coding/oop",
+      "label": "面向对象编程",
+      "count": 10,
+      "colorIndex": 2
+    },
+    {
+      "id": "math/analysis",
+      "label": "数学分析",
+      "count": 15,
+      "colorIndex": 3
+    },
+    {
+      "id": "math/numalg",
+      "label": "数值代数",
+      "count": 7,
+      "colorIndex": 4
+    },
+    {
+      "id": "math/ode",
+      "label": "常微分方程",
+      "count": 8,
+      "colorIndex": 5
+    },
+    {
+      "id": "math/prob",
+      "label": "概率论",
+      "count": 4,
+      "colorIndex": 6
+    },
+    {
+      "id": "notes",
+      "label": "研究记录",
+      "count": 19,
+      "colorIndex": 7
+    }
+  ],
+  "nodes": [
+    {
+      "id": "coding/ads/class01.md",
+      "title": "AVL 树、伸展树与均摊分析",
+      "url": "coding/ads/class01/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "树",
+        "算法分析"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class02.md",
+      "title": "红黑树与 B+ 树",
+      "url": "coding/ads/class02/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "树"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class03.md",
+      "title": "倒排索引",
+      "url": "coding/ads/class03/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "信息检索"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class04.md",
+      "title": "左倾堆与斜堆",
+      "url": "coding/ads/class04/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "堆"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class05.md",
+      "title": "二项队列",
+      "url": "coding/ads/class05/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "堆"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class06.md",
+      "title": "回溯",
+      "url": "coding/ads/class06/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "搜索"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class07.md",
+      "title": "分治算法",
+      "url": "coding/ads/class07/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "算法分析"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class08.md",
+      "title": "动态规划",
+      "url": "coding/ads/class08/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "动态规划"
+      ],
+      "inDegree": 3,
+      "outDegree": 1,
+      "degree": 4
+    },
+    {
+      "id": "coding/ads/class09.md",
+      "title": "贪心算法",
+      "url": "coding/ads/class09/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "贪心算法"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "coding/ads/class10.md",
+      "title": "NP 完全性",
+      "url": "coding/ads/class10/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "图论",
+        "算法分析"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "coding/ads/class11.md",
+      "title": "近似算法",
+      "url": "coding/ads/class11/",
+      "group": "coding/ads",
+      "groupLabel": "高级数据结构与算法分析",
+      "tags": [
+        "ADS",
+        "图论",
+        "算法分析"
+      ],
+      "inDegree": 2,
+      "outDegree": 0,
+      "degree": 2
+    },
+    {
+      "id": "coding/dsa/chap-01.md",
+      "title": "算法分析",
+      "url": "coding/dsa/chap-01/",
+      "group": "coding/dsa",
+      "groupLabel": "数据结构与算法",
+      "tags": [
+        "DSA",
+        "算法分析"
+      ],
+      "inDegree": 1,
+      "outDegree": 2,
+      "degree": 3
+    },
+    {
+      "id": "coding/dsa/chap-02.md",
+      "title": "表、栈与队列",
+      "url": "coding/dsa/chap-02/",
+      "group": "coding/dsa",
+      "groupLabel": "数据结构与算法",
+      "tags": [
+        "DSA",
+        "线性表"
+      ],
+      "inDegree": 4,
+      "outDegree": 1,
+      "degree": 5
+    },
+    {
+      "id": "coding/dsa/chap-03.md",
+      "title": "树",
+      "url": "coding/dsa/chap-03/",
+      "group": "coding/dsa",
+      "groupLabel": "数据结构与算法",
+      "tags": [
+        "DSA",
+        "树"
+      ],
+      "inDegree": 6,
+      "outDegree": 3,
+      "degree": 9
+    },
+    {
+      "id": "coding/dsa/chap-04.md",
+      "title": "散列",
+      "url": "coding/dsa/chap-04/",
+      "group": "coding/dsa",
+      "groupLabel": "数据结构与算法",
+      "tags": [
+        "DSA",
+        "散列"
+      ],
+      "inDegree": 3,
+      "outDegree": 1,
+      "degree": 4
+    },
+    {
+      "id": "coding/dsa/chap-05.md",
+      "title": "优先队列与堆",
+      "url": "coding/dsa/chap-05/",
+      "group": "coding/dsa",
+      "groupLabel": "数据结构与算法",
+      "tags": [
+        "DSA",
+        "堆"
+      ],
+      "inDegree": 3,
+      "outDegree": 3,
+      "degree": 6
+    },
+    {
+      "id": "coding/dsa/chap-06.md",
+      "title": "排序",
+      "url": "coding/dsa/chap-06/",
+      "group": "coding/dsa",
+      "groupLabel": "数据结构与算法",
+      "tags": [
+        "DSA",
+        "排序"
+      ],
+      "inDegree": 3,
+      "outDegree": 1,
+      "degree": 4
+    },
+    {
+      "id": "coding/dsa/chap-07.md",
+      "title": "图论算法",
+      "url": "coding/dsa/chap-07/",
+      "group": "coding/dsa",
+      "groupLabel": "数据结构与算法",
+      "tags": [
+        "DSA",
+        "图论"
+      ],
+      "inDegree": 1,
+      "outDegree": 2,
+      "degree": 3
+    },
+    {
+      "id": "coding/oop/01-cpp-basics.md",
+      "title": "C++ 语言基础 (C++ Basics)",
+      "url": "coding/oop/01-cpp-basics/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "coding/oop/02-classes-and-objects.md",
+      "title": "类与对象 (Classes and Objects)",
+      "url": "coding/oop/02-classes-and-objects/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "面向对象"
+      ],
+      "inDegree": 3,
+      "outDegree": 1,
+      "degree": 4
+    },
+    {
+      "id": "coding/oop/03-constructors-destructors.md",
+      "title": "构造函数与析构函数 (Constructors & Destructors)",
+      "url": "coding/oop/03-constructors-destructors/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "面向对象"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "coding/oop/04-operator-overloading.md",
+      "title": "运算符重载 (Operator Overloading)",
+      "url": "coding/oop/04-operator-overloading/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "运算符重载"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "coding/oop/05-inheritance.md",
+      "title": "继承 (Inheritance)",
+      "url": "coding/oop/05-inheritance/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "面向对象",
+        "继承"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "coding/oop/06-polymorphism.md",
+      "title": "多态 (Polymorphism)",
+      "url": "coding/oop/06-polymorphism/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "面向对象",
+        "多态"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "coding/oop/07-templates.md",
+      "title": "模板与泛型编程 (Templates & Generic Programming)",
+      "url": "coding/oop/07-templates/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "模板"
+      ],
+      "inDegree": 1,
+      "outDegree": 2,
+      "degree": 3
+    },
+    {
+      "id": "coding/oop/08-stl.md",
+      "title": "STL：容器、迭代器与算法",
+      "url": "coding/oop/08-stl/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "STL"
+      ],
+      "inDegree": 1,
+      "outDegree": 4,
+      "degree": 5
+    },
+    {
+      "id": "coding/oop/09-exceptions-and-files.md",
+      "title": "异常处理与文件操作",
+      "url": "coding/oop/09-exceptions-and-files/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "异常处理"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "coding/oop/10-modern-cpp.md",
+      "title": "现代 C++ 特性 (Modern C++)",
+      "url": "coding/oop/10-modern-cpp/",
+      "group": "coding/oop",
+      "groupLabel": "面向对象编程",
+      "tags": [
+        "OOP",
+        "C++",
+        "现代 C++"
+      ],
+      "inDegree": 1,
+      "outDegree": 0,
+      "degree": 1
+    },
+    {
+      "id": "math/analysis/01-sets-and-mappings.md",
+      "title": "集合与映射",
+      "url": "math/analysis/01-sets-and-mappings/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "集合论",
+        "映射与函数",
+        "不等式"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "math/analysis/02-sequence-limits.md",
+      "title": "数列极限",
+      "url": "math/analysis/02-sequence-limits/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "实数完备性",
+        "数列极限",
+        "收敛准则"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "math/analysis/03-function-limits-and-continuity.md",
+      "title": "函数极限与连续函数",
+      "url": "math/analysis/03-function-limits-and-continuity/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "函数极限",
+        "连续性",
+        "一致连续"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/analysis/04-differentiation.md",
+      "title": "微分",
+      "url": "math/analysis/04-differentiation/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "微分",
+        "导数",
+        "高阶导数"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/analysis/05-mean-value-theorems.md",
+      "title": "微分中值定理及其应用",
+      "url": "math/analysis/05-mean-value-theorems/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "中值定理",
+        "Taylor 公式",
+        "凸函数"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/analysis/06-indefinite-integrals.md",
+      "title": "不定积分",
+      "url": "math/analysis/06-indefinite-integrals/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "不定积分",
+        "换元与分部积分",
+        "有理函数积分"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/analysis/07-definite-integrals.md",
+      "title": "定积分",
+      "url": "math/analysis/07-definite-integrals/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "定积分",
+        "数值积分"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/analysis/08-improper-integrals.md",
+      "title": "反常积分",
+      "url": "math/analysis/08-improper-integrals/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "反常积分",
+        "收敛判别法"
+      ],
+      "inDegree": 1,
+      "outDegree": 3,
+      "degree": 4
+    },
+    {
+      "id": "math/analysis/09-numerical-series.md",
+      "title": "数项级数",
+      "url": "math/analysis/09-numerical-series/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "数项级数",
+        "无穷乘积"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "math/analysis/10-function-series.md",
+      "title": "函数项级数",
+      "url": "math/analysis/10-function-series/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "函数项级数",
+        "幂级数"
+      ],
+      "inDegree": 2,
+      "outDegree": 3,
+      "degree": 5
+    },
+    {
+      "id": "math/analysis/11-limits-and-continuity-in-euclidean-space.md",
+      "title": "Euclid 空间上的极限和连续",
+      "url": "math/analysis/11-limits-and-continuity-in-euclidean-space/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "Euclid 空间",
+        "多元函数连续性"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/analysis/12-multivariable-differentiation.md",
+      "title": "多元函数的微分学",
+      "url": "math/analysis/12-multivariable-differentiation/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "多元微分学",
+        "隐函数定理"
+      ],
+      "inDegree": 1,
+      "outDegree": 3,
+      "degree": 4
+    },
+    {
+      "id": "math/analysis/13-multiple-integrals.md",
+      "title": "重积分",
+      "url": "math/analysis/13-multiple-integrals/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "重积分",
+        "微分形式"
+      ],
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
+    },
+    {
+      "id": "math/analysis/14-line-surface-integrals-and-field-theory.md",
+      "title": "曲线积分、曲面积分与场论",
+      "url": "math/analysis/14-line-surface-integrals-and-field-theory/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "曲线积分",
+        "曲面积分",
+        "场论"
+      ],
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
+    },
+    {
+      "id": "math/analysis/15-parametric-integrals.md",
+      "title": "含参变量积分",
+      "url": "math/analysis/15-parametric-integrals/",
+      "group": "math/analysis",
+      "groupLabel": "数学分析",
+      "tags": [
+        "数学分析",
+        "含参变量积分",
+        "一致收敛",
+        "Euler积分"
+      ],
+      "inDegree": 4,
+      "outDegree": 1,
+      "degree": 5
+    },
+    {
+      "id": "math/numalg/01-direct-methods.md",
+      "title": "三角形方程组与高斯消元",
+      "url": "math/numalg/01-direct-methods/",
+      "group": "math/numalg",
+      "groupLabel": "数值代数",
+      "tags": [
+        "数值代数",
+        "线性方程组",
+        "矩阵分解"
+      ],
+      "inDegree": 0,
+      "outDegree": 2,
+      "degree": 2
+    },
+    {
+      "id": "math/numalg/02-matrix-decomposition.md",
+      "title": "正定矩阵的分解",
+      "url": "math/numalg/02-matrix-decomposition/",
+      "group": "math/numalg",
+      "groupLabel": "数值代数",
+      "tags": [
+        "数值代数",
+        "矩阵分解"
+      ],
+      "inDegree": 1,
+      "outDegree": 2,
+      "degree": 3
+    },
+    {
+      "id": "math/numalg/03-error-analysis.md",
+      "title": "范数与精度估计",
+      "url": "math/numalg/03-error-analysis/",
+      "group": "math/numalg",
+      "groupLabel": "数值代数",
+      "tags": [
+        "数值代数",
+        "数值分析"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/numalg/04-least-squares.md",
+      "title": "最小二乘问题",
+      "url": "math/numalg/04-least-squares/",
+      "group": "math/numalg",
+      "groupLabel": "数值代数",
+      "tags": [
+        "数值代数",
+        "数值分析"
+      ],
+      "inDegree": 3,
+      "outDegree": 1,
+      "degree": 4
+    },
+    {
+      "id": "math/numalg/05-iterative-methods.md",
+      "title": "迭代法",
+      "url": "math/numalg/05-iterative-methods/",
+      "group": "math/numalg",
+      "groupLabel": "数值代数",
+      "tags": [
+        "数值代数",
+        "迭代法",
+        "线性方程组"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/numalg/06-conjugate-gradient.md",
+      "title": "共轭梯度法",
+      "url": "math/numalg/06-conjugate-gradient/",
+      "group": "math/numalg",
+      "groupLabel": "数值代数",
+      "tags": [
+        "数值代数",
+        "线性方程组",
+        "迭代法"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/numalg/07-eigenvalue.md",
+      "title": "特征值问题",
+      "url": "math/numalg/07-eigenvalue/",
+      "group": "math/numalg",
+      "groupLabel": "数值代数",
+      "tags": [
+        "数值代数",
+        "数值分析"
+      ],
+      "inDegree": 2,
+      "outDegree": 0,
+      "degree": 2
+    },
+    {
+      "id": "math/ode/01-basic-concepts.md",
+      "title": "基本概念",
+      "url": "math/ode/01-basic-concepts/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "微分方程基础"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "math/ode/02-first-order-ode.md",
+      "title": "一阶常微分方程",
+      "url": "math/ode/02-first-order-ode/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "一阶方程",
+        "初等积分法"
+      ],
+      "inDegree": 4,
+      "outDegree": 1,
+      "degree": 5
+    },
+    {
+      "id": "math/ode/03-lodes.md",
+      "title": "线性常微分方程组",
+      "url": "math/ode/03-lodes/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "线性系统",
+        "矩阵指数"
+      ],
+      "inDegree": 1,
+      "outDegree": 2,
+      "degree": 3
+    },
+    {
+      "id": "math/ode/04-lode.md",
+      "title": "线性常微分方程",
+      "url": "math/ode/04-lode/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "线性系统",
+        "幂级数解"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/ode/05-well-posedness.md",
+      "title": "一阶常微分方程的适定性",
+      "url": "math/ode/05-well-posedness/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "存在唯一性",
+        "适定性"
+      ],
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
+    },
+    {
+      "id": "math/ode/06-stability.md",
+      "title": "稳定性理论",
+      "url": "math/ode/06-stability/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "稳定性",
+        "Lyapunov方法"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/ode/07-geometric-theory.md",
+      "title": "几何理论",
+      "url": "math/ode/07-geometric-theory/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "相图",
+        "极限环"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/ode/08-first-order-pde.md",
+      "title": "一阶偏微分方程",
+      "url": "math/ode/08-first-order-pde/",
+      "group": "math/ode",
+      "groupLabel": "常微分方程",
+      "tags": [
+        "常微分方程",
+        "偏微分方程",
+        "特征线法"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "math/prob/01-events-and-probability.md",
+      "title": "事件与概率",
+      "url": "math/prob/01-events-and-probability/",
+      "group": "math/prob",
+      "groupLabel": "概率论",
+      "tags": [
+        "概率论",
+        "古典概型",
+        "公理化定义",
+        "条件概率"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "math/prob/02-random-variables-and-distributions.md",
+      "title": "随机变量与分布函数",
+      "url": "math/prob/02-random-variables-and-distributions/",
+      "group": "math/prob",
+      "groupLabel": "概率论",
+      "tags": [
+        "概率论",
+        "随机变量",
+        "分布函数",
+        "条件分布"
+      ],
+      "inDegree": 3,
+      "outDegree": 3,
+      "degree": 6
+    },
+    {
+      "id": "math/prob/03-numerical-characteristics-and-characteristic-functions.md",
+      "title": "数字特征与特征函数",
+      "url": "math/prob/03-numerical-characteristics-and-characteristic-functions/",
+      "group": "math/prob",
+      "groupLabel": "概率论",
+      "tags": [
+        "概率论",
+        "数学期望",
+        "特征函数",
+        "多元正态分布"
+      ],
+      "inDegree": 2,
+      "outDegree": 3,
+      "degree": 5
+    },
+    {
+      "id": "math/prob/04-limit-theorems.md",
+      "title": "极限定理",
+      "url": "math/prob/04-limit-theorems/",
+      "group": "math/prob",
+      "groupLabel": "概率论",
+      "tags": [
+        "概率论",
+        "大数定律",
+        "中心极限定理",
+        "收敛性"
+      ],
+      "inDegree": 1,
+      "outDegree": 2,
+      "degree": 3
+    },
+    {
+      "id": "notes/3body.md",
+      "title": "三体问题",
+      "url": "notes/3body/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "C++",
+        "数值模拟",
+        "常微分方程",
+        "物理"
+      ],
+      "inDegree": 1,
+      "outDegree": 4,
+      "degree": 5
+    },
+    {
+      "id": "notes/DS-1.md",
+      "title": "DS-1 斐波那契数列",
+      "url": "notes/DS-1/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "算法分析"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/DS-10.md",
+      "title": "DS-10 动态规划-蛋糕塔",
+      "url": "notes/DS-10/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "动态规划"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/DS-2.md",
+      "title": "DS-2 完善 Array List",
+      "url": "notes/DS-2/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "线性表"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/DS-3.md",
+      "title": "DS-3 后缀表达式求值",
+      "url": "notes/DS-3/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "线性表"
+      ],
+      "inDegree": 0,
+      "outDegree": 2,
+      "degree": 2
+    },
+    {
+      "id": "notes/DS-4.md",
+      "title": "DS-4 二叉搜索树的功能扩展",
+      "url": "notes/DS-4/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "树"
+      ],
+      "inDegree": 0,
+      "outDegree": 2,
+      "degree": 2
+    },
+    {
+      "id": "notes/DS-5.md",
+      "title": "DS-5 AVL 树的功能扩展",
+      "url": "notes/DS-5/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "树"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "notes/DS-6.md",
+      "title": "DS-6 双重探查散列表",
+      "url": "notes/DS-6/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "散列"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/DS-7.md",
+      "title": "DS-7 二叉搜索树的哈希",
+      "url": "notes/DS-7/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "散列",
+        "树"
+      ],
+      "inDegree": 0,
+      "outDegree": 2,
+      "degree": 2
+    },
+    {
+      "id": "notes/DS-8.md",
+      "title": "DS-8 O(n) 建堆",
+      "url": "notes/DS-8/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "堆"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/DS-9.md",
+      "title": "DS-9 快速排序",
+      "url": "notes/DS-9/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "DSA",
+        "C++",
+        "排序"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/azure-xray-ipv6.md",
+      "title": "Azure IPv6 提速操作记录",
+      "url": "notes/azure-xray-ipv6/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "网络",
+        "运维",
+        "Azure"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/cholesky_performance_anomaly.md",
+      "title": "Cholesky 分解在不同平台上的性能异常",
+      "url": "notes/cholesky_performance_anomaly/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "数值代数",
+        "矩阵分解",
+        "性能优化"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "notes/convolution.md",
+      "title": "卷积：从数学到深度学习",
+      "url": "notes/convolution/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "数学",
+        "卷积"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "notes/eml.md",
+      "title": "初等函数与 EML 算子",
+      "url": "notes/eml/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "数学"
+      ],
+      "inDegree": 0,
+      "outDegree": 1,
+      "degree": 1
+    },
+    {
+      "id": "notes/muddy-children-puzzle.md",
+      "title": "泥巴孩子问题",
+      "url": "notes/muddy-children-puzzle/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "逻辑",
+        "公共知识"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "notes/tokenizer_byte_level_bpe.md",
+      "title": "字节级 BPE：为什么 DeepSeek 的分词表里没有中文？",
+      "url": "notes/tokenizer_byte_level_bpe/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "NLP",
+        "分词"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "notes/verletalgorithm.md",
+      "title": "Verlet算法",
+      "url": "notes/verletalgorithm/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "C++",
+        "数值模拟",
+        "常微分方程",
+        "物理"
+      ],
+      "inDegree": 1,
+      "outDegree": 4,
+      "degree": 5
+    },
+    {
+      "id": "notes/werewolf-dfs-pruning.md",
+      "title": "Werewolf 狼人杀：递归剪枝题解",
+      "url": "notes/werewolf-dfs-pruning/",
+      "group": "notes",
+      "groupLabel": "研究记录",
+      "tags": [
+        "研究记录",
+        "题解",
+        "C++",
+        "搜索",
+        "剪枝"
+      ],
+      "inDegree": 1,
+      "outDegree": 2,
+      "degree": 3
+    }
+  ],
+  "links": [
+    {
+      "source": "coding/ads/class01.md",
+      "target": "coding/ads/class02.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class02.md",
+      "target": "coding/ads/class03.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class03.md",
+      "target": "coding/ads/class04.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class04.md",
+      "target": "coding/ads/class05.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class05.md",
+      "target": "coding/ads/class06.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class06.md",
+      "target": "coding/ads/class07.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class07.md",
+      "target": "coding/ads/class08.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class08.md",
+      "target": "coding/ads/class09.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class09.md",
+      "target": "coding/ads/class10.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/ads/class10.md",
+      "target": "coding/ads/class11.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/dsa/chap-01.md",
+      "target": "coding/ads/class07.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/dsa/chap-01.md",
+      "target": "coding/dsa/chap-02.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/dsa/chap-02.md",
+      "target": "coding/dsa/chap-03.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/dsa/chap-03.md",
+      "target": "coding/ads/class01.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/dsa/chap-03.md",
+      "target": "coding/ads/class02.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/dsa/chap-03.md",
+      "target": "coding/dsa/chap-04.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/dsa/chap-04.md",
+      "target": "coding/dsa/chap-05.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/dsa/chap-05.md",
+      "target": "coding/ads/class04.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/dsa/chap-05.md",
+      "target": "coding/ads/class05.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/dsa/chap-05.md",
+      "target": "coding/dsa/chap-06.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/dsa/chap-06.md",
+      "target": "coding/dsa/chap-07.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/dsa/chap-07.md",
+      "target": "coding/ads/class10.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/dsa/chap-07.md",
+      "target": "coding/ads/class11.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/oop/01-cpp-basics.md",
+      "target": "coding/oop/02-classes-and-objects.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/02-classes-and-objects.md",
+      "target": "coding/oop/03-constructors-destructors.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/03-constructors-destructors.md",
+      "target": "coding/oop/04-operator-overloading.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/04-operator-overloading.md",
+      "target": "coding/oop/05-inheritance.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/05-inheritance.md",
+      "target": "coding/oop/06-polymorphism.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/06-polymorphism.md",
+      "target": "coding/oop/07-templates.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/07-templates.md",
+      "target": "coding/dsa/chap-03.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/oop/07-templates.md",
+      "target": "coding/oop/08-stl.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/08-stl.md",
+      "target": "coding/dsa/chap-02.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/oop/08-stl.md",
+      "target": "coding/dsa/chap-05.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/oop/08-stl.md",
+      "target": "coding/dsa/chap-06.md",
+      "type": "link"
+    },
+    {
+      "source": "coding/oop/08-stl.md",
+      "target": "coding/oop/09-exceptions-and-files.md",
+      "type": "up"
+    },
+    {
+      "source": "coding/oop/09-exceptions-and-files.md",
+      "target": "coding/oop/10-modern-cpp.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/01-sets-and-mappings.md",
+      "target": "math/analysis/02-sequence-limits.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/02-sequence-limits.md",
+      "target": "math/analysis/03-function-limits-and-continuity.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/03-function-limits-and-continuity.md",
+      "target": "math/analysis/04-differentiation.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/04-differentiation.md",
+      "target": "math/analysis/05-mean-value-theorems.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/05-mean-value-theorems.md",
+      "target": "math/analysis/06-indefinite-integrals.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/06-indefinite-integrals.md",
+      "target": "math/analysis/07-definite-integrals.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/07-definite-integrals.md",
+      "target": "math/analysis/08-improper-integrals.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/08-improper-integrals.md",
+      "target": "math/analysis/15-parametric-integrals.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/08-improper-integrals.md",
+      "target": "math/prob/02-random-variables-and-distributions.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/08-improper-integrals.md",
+      "target": "math/analysis/09-numerical-series.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/09-numerical-series.md",
+      "target": "math/analysis/10-function-series.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/10-function-series.md",
+      "target": "math/ode/05-well-posedness.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/10-function-series.md",
+      "target": "notes/convolution.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/10-function-series.md",
+      "target": "math/analysis/11-limits-and-continuity-in-euclidean-space.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/11-limits-and-continuity-in-euclidean-space.md",
+      "target": "math/analysis/12-multivariable-differentiation.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/12-multivariable-differentiation.md",
+      "target": "math/ode/02-first-order-ode.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/12-multivariable-differentiation.md",
+      "target": "math/numalg/04-least-squares.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/12-multivariable-differentiation.md",
+      "target": "math/analysis/13-multiple-integrals.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/13-multiple-integrals.md",
+      "target": "math/prob/02-random-variables-and-distributions.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/13-multiple-integrals.md",
+      "target": "math/analysis/14-line-surface-integrals-and-field-theory.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/14-line-surface-integrals-and-field-theory.md",
+      "target": "math/ode/08-first-order-pde.md",
+      "type": "link"
+    },
+    {
+      "source": "math/analysis/14-line-surface-integrals-and-field-theory.md",
+      "target": "math/analysis/15-parametric-integrals.md",
+      "type": "up"
+    },
+    {
+      "source": "math/analysis/15-parametric-integrals.md",
+      "target": "math/prob/03-numerical-characteristics-and-characteristic-functions.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/01-direct-methods.md",
+      "target": "notes/cholesky_performance_anomaly.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/01-direct-methods.md",
+      "target": "math/numalg/02-matrix-decomposition.md",
+      "type": "up"
+    },
+    {
+      "source": "math/numalg/02-matrix-decomposition.md",
+      "target": "notes/cholesky_performance_anomaly.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/02-matrix-decomposition.md",
+      "target": "math/numalg/03-error-analysis.md",
+      "type": "up"
+    },
+    {
+      "source": "math/numalg/03-error-analysis.md",
+      "target": "math/numalg/04-least-squares.md",
+      "type": "up"
+    },
+    {
+      "source": "math/numalg/04-least-squares.md",
+      "target": "math/numalg/05-iterative-methods.md",
+      "type": "up"
+    },
+    {
+      "source": "math/numalg/05-iterative-methods.md",
+      "target": "math/numalg/06-conjugate-gradient.md",
+      "type": "up"
+    },
+    {
+      "source": "math/numalg/06-conjugate-gradient.md",
+      "target": "math/numalg/07-eigenvalue.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/01-basic-concepts.md",
+      "target": "math/ode/02-first-order-ode.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/02-first-order-ode.md",
+      "target": "math/ode/03-lodes.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/03-lodes.md",
+      "target": "math/numalg/07-eigenvalue.md",
+      "type": "link"
+    },
+    {
+      "source": "math/ode/03-lodes.md",
+      "target": "math/ode/04-lode.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/04-lode.md",
+      "target": "math/ode/05-well-posedness.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/05-well-posedness.md",
+      "target": "math/analysis/10-function-series.md",
+      "type": "link"
+    },
+    {
+      "source": "math/ode/05-well-posedness.md",
+      "target": "math/ode/06-stability.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/06-stability.md",
+      "target": "math/ode/07-geometric-theory.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/07-geometric-theory.md",
+      "target": "math/ode/08-first-order-pde.md",
+      "type": "up"
+    },
+    {
+      "source": "math/ode/08-first-order-pde.md",
+      "target": "math/analysis/14-line-surface-integrals-and-field-theory.md",
+      "type": "link"
+    },
+    {
+      "source": "math/prob/01-events-and-probability.md",
+      "target": "math/prob/02-random-variables-and-distributions.md",
+      "type": "up"
+    },
+    {
+      "source": "math/prob/02-random-variables-and-distributions.md",
+      "target": "math/analysis/13-multiple-integrals.md",
+      "type": "link"
+    },
+    {
+      "source": "math/prob/02-random-variables-and-distributions.md",
+      "target": "math/analysis/15-parametric-integrals.md",
+      "type": "link"
+    },
+    {
+      "source": "math/prob/02-random-variables-and-distributions.md",
+      "target": "math/prob/03-numerical-characteristics-and-characteristic-functions.md",
+      "type": "up"
+    },
+    {
+      "source": "math/prob/03-numerical-characteristics-and-characteristic-functions.md",
+      "target": "math/analysis/15-parametric-integrals.md",
+      "type": "link"
+    },
+    {
+      "source": "math/prob/03-numerical-characteristics-and-characteristic-functions.md",
+      "target": "notes/convolution.md",
+      "type": "link"
+    },
+    {
+      "source": "math/prob/03-numerical-characteristics-and-characteristic-functions.md",
+      "target": "math/prob/04-limit-theorems.md",
+      "type": "up"
+    },
+    {
+      "source": "math/prob/04-limit-theorems.md",
+      "target": "math/analysis/02-sequence-limits.md",
+      "type": "link"
+    },
+    {
+      "source": "math/prob/04-limit-theorems.md",
+      "target": "math/analysis/09-numerical-series.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/3body.md",
+      "target": "notes/verletalgorithm.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/3body.md",
+      "target": "math/ode/01-basic-concepts.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/3body.md",
+      "target": "math/ode/02-first-order-ode.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/3body.md",
+      "target": "coding/oop/02-classes-and-objects.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-1.md",
+      "target": "coding/ads/class08.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-10.md",
+      "target": "coding/ads/class08.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-2.md",
+      "target": "coding/dsa/chap-02.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-3.md",
+      "target": "coding/dsa/chap-02.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-3.md",
+      "target": "coding/dsa/chap-03.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-4.md",
+      "target": "coding/dsa/chap-03.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-4.md",
+      "target": "notes/DS-5.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-5.md",
+      "target": "coding/ads/class01.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-6.md",
+      "target": "coding/dsa/chap-04.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-7.md",
+      "target": "coding/dsa/chap-03.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-7.md",
+      "target": "coding/dsa/chap-04.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-8.md",
+      "target": "coding/dsa/chap-05.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/DS-9.md",
+      "target": "coding/dsa/chap-06.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/azure-xray-ipv6.md",
+      "target": "notes/tokenizer_byte_level_bpe.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/cholesky_performance_anomaly.md",
+      "target": "coding/dsa/chap-01.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/convolution.md",
+      "target": "math/numalg/04-least-squares.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/eml.md",
+      "target": "coding/dsa/chap-03.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/muddy-children-puzzle.md",
+      "target": "notes/werewolf-dfs-pruning.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/tokenizer_byte_level_bpe.md",
+      "target": "coding/ads/class03.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/verletalgorithm.md",
+      "target": "notes/3body.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/verletalgorithm.md",
+      "target": "math/ode/01-basic-concepts.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/verletalgorithm.md",
+      "target": "math/ode/02-first-order-ode.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/verletalgorithm.md",
+      "target": "coding/oop/02-classes-and-objects.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/werewolf-dfs-pruning.md",
+      "target": "notes/muddy-children-puzzle.md",
+      "type": "link"
+    },
+    {
+      "source": "notes/werewolf-dfs-pruning.md",
+      "target": "coding/ads/class06.md",
+      "type": "link"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ site_dir = "site"
 use_directory_urls = true
 extra_javascript = [
   "javascripts/rb234.js",
+  "javascripts/graph.js",
   "javascripts/mathjax.js",
   "https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js"
 ]
@@ -18,6 +19,7 @@ extra_css = [
   "stylesheets/customize.css",
   "stylesheets/math-env.css",
   "stylesheets/rb234.css",
+  "stylesheets/graph.css",
   # "https://unpkg.com/katex@0/dist/katex.min.css",
   "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css",
 ]
@@ -148,6 +150,10 @@ nav = [
       { "DS-9 快速排序" = "notes/DS-9.md" },
       { "DS-10 动态规划-蛋糕塔" = "notes/DS-10.md" }
     ] }
+  ] },
+
+  { "知识图谱" = [
+    { "index" = "graph/index.md" }
   ] },
 
   { "标签" = "tags.md" },
