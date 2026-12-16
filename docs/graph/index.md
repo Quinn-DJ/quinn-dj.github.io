@@ -21,7 +21,6 @@ hide:
       <div class="kg-search-results" data-kg-search-results hidden></div>
     </div>
     <div class="kg-controls">
-      <button class="kg-btn" type="button" aria-pressed="true" data-kg-toggle-up>章节脉络</button>
       <button class="kg-btn" type="button" aria-pressed="false" data-kg-toggle-hulls>分组外壳</button>
       <button class="kg-btn" type="button" data-kg-reset>重置视角</button>
     </div>

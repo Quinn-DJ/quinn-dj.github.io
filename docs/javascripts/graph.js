@@ -144,7 +144,6 @@
 
     var searchInput = root.querySelector("[data-kg-search]");
     var searchResults = root.querySelector("[data-kg-search-results]");
-    var toggleUpBtn = root.querySelector("[data-kg-toggle-up]");
     var toggleHullsBtn = root.querySelector("[data-kg-toggle-hulls]");
     var resetBtn = root.querySelector("[data-kg-reset]");
     var shareBar = root.querySelector("[data-kg-share-bar]");
@@ -154,7 +153,6 @@
     var loadingEl = root.querySelector("[data-kg-loading]");
 
     var state = {
-      showUp: true,
       showHulls: false,
       activeGroup: null,
       hoverNode: null,
@@ -233,7 +231,6 @@
       });
       var allowed = new Set(nodes.map(function (n) { return n.id; }));
       var links = raw.links.filter(function (l) {
-        if (!state.showUp && l.type === "up") return false;
         var s = typeof l.source === "object" ? l.source.id : l.source;
         var t = typeof l.target === "object" ? l.target.id : l.target;
         return allowed.has(s) && allowed.has(t);
@@ -470,14 +467,6 @@
       });
     }
 
-    if (toggleUpBtn) {
-      toggleUpBtn.addEventListener("click", function () {
-        state.showUp = !state.showUp;
-        toggleUpBtn.setAttribute("aria-pressed", String(state.showUp));
-        applyFilterAndRefresh(false);
-      });
-    }
-
     if (toggleHullsBtn) {
       toggleHullsBtn.addEventListener("click", function () {
         state.showHulls = !state.showHulls;
@@ -538,30 +527,30 @@
         })
         .linkLineDash(function (l) {
           var s = state.currentScale || 1;
-          return l.type === "up" ? [4 / s, 3 / s] : null;
+          return l.type === "up" ? [5 / s, 3.5 / s] : null;
         })
         .linkWidth(function (l) {
           var s = state.currentScale || 1;
           var focus = state.hoverNode || state.selectedNode;
-          if (focus && isLinkHighlighted(l)) return (l.type === "link" ? 2.2 : 1.7) / s;
-          return (l.type === "link" ? 1.1 : 0.85) / s;
+          if (focus && isLinkHighlighted(l)) return (l.type === "link" ? 2.6 : 2.2) / s;
+          return (l.type === "link" ? 1.6 : 1.35) / s;
         })
         .linkColor(function (l) {
           var dark = isDark();
           var focus = state.hoverNode || state.selectedNode;
           if (focus) {
             if (!isLinkHighlighted(l)) {
-              return dark ? "rgba(150,165,195,0.05)" : "rgba(40,75,140,0.05)";
+              return dark ? "rgba(150,165,195,0.09)" : "rgba(40,75,140,0.09)";
             }
             if (l.type === "up") {
-              return dark ? "rgba(147,182,250,0.65)" : "rgba(40,75,140,0.6)";
+              return dark ? "rgba(155,192,255,0.88)" : "rgba(40,75,140,0.82)";
             }
-            return dark ? "rgba(205,220,248,0.85)" : "rgba(40,75,140,0.78)";
+            return dark ? "rgba(225,235,255,0.96)" : "rgba(29,58,112,0.92)";
           }
           if (l.type === "up") {
-            return dark ? "rgba(147,182,250,0.18)" : "rgba(40,75,140,0.16)";
+            return dark ? "rgba(155,190,252,0.38)" : "rgba(40,75,140,0.34)";
           }
-          return dark ? "rgba(180,198,230,0.28)" : "rgba(40,75,140,0.24)";
+          return dark ? "rgba(195,212,245,0.52)" : "rgba(40,75,140,0.44)";
         })
         .linkDirectionalArrowLength(function (l) {
           return l.type === "link" ? 4.5 / (state.currentScale || 1) : 0;
