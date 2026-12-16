@@ -1,6 +1,6 @@
 ---
 title: 数字特征与特征函数
-up: index.md
+up: 02-random-variables-and-distributions.md
 tags:
   - 概率论
   - 数学期望
@@ -829,3 +829,10 @@ $$
 !!! remark math-env unnumbered "注（线性回归与二元特例）"
     - 对多元正态分布，回归函数 $\mathbb{E}(\boldsymbol{\xi}_2 \mid \boldsymbol{\xi}_1)$ 是 $\boldsymbol{\xi}_1$ 的线性函数，条件协方差矩阵 $\boldsymbol{\Sigma}_{22\cdot 1}$ 与 $\boldsymbol{\xi}_1$ 无关，且 $\boldsymbol{\xi}_1$ 与残差 $\boldsymbol{\xi}_2 - \boldsymbol{\Sigma}_{21}\boldsymbol{\Sigma}_{11}^{-1}\boldsymbol{\xi}_1$ 相互独立。
     - 二元情形 $(\xi_1, \xi_2) \sim \mathrm{N}(\mu_1, \mu_2, \sigma_1^2, \sigma_2^2, r)$ 代入上式，立即还原为 $\mathbb{E}(\xi_2 \mid \xi_1 = x_1) = \mu_2 + r\frac{\sigma_2}{\sigma_1}(x_1 - \mu_1)$ 与条件方差 $\sigma_2^2(1 - r^2)$。
+
+---
+
+## 相关笔记
+
+- 数学分析的[含参变量积分](../analysis/15-parametric-integrals.md)为特征函数在积分号下求导得到各阶矩提供理论依据。
+- 研究记录[卷积：从数学到深度学习](../../notes/convolution.md)从 Fourier 变换与卷积定理角度解释了独立随机变量之和的分布与特征函数乘积。

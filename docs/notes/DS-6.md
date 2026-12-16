@@ -60,3 +60,9 @@ int insert(unsigned long long x) {
     return -1;
 }
 ```
+
+---
+
+## 相关笔记
+
+- DSA 的[散列](../coding/dsa/chap-04.md)对比了分离链接法与线性、平方、双散列开放定址法的冲突处理。

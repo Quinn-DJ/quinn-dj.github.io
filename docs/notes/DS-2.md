@@ -166,3 +166,9 @@ void ArrayList::makeEmpty() {
     return;
 }
 ```
+
+---
+
+## 相关笔记
+
+- DSA 的[表、栈与队列](../coding/dsa/chap-02.md)整理了顺序表、链表和动态扩容的复杂度分析。

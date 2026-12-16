@@ -1,6 +1,6 @@
 ---
 title: 随机变量与分布函数
-up: index.md
+up: 01-events-and-probability.md
 tags:
   - 概率论
   - 随机变量
@@ -751,3 +751,10 @@ $z \leqslant 0$ 时密度为 $0$，即得证。
     2. 若 $T \sim t(n)$，则 $T^2 \sim F(1, n)$。
 
 *证明*：性质 1 由定义直接对称互换分子分母即得。对性质 2，写 $T^2 = \frac{\xi^2}{\eta / n}$，其中 $\xi^2 \sim \chi^2(1)$、$\eta \sim \chi^2(n)$ 且相互独立，故 $T^2 \sim F(1, n)$。
+
+---
+
+## 相关笔记
+
+- 数学分析的[重积分](../analysis/13-multiple-integrals.md)给出了多维变量代换的 Jacobi 行列式公式，用于推导随机向量函数的联合密度。
+- 数学分析的[含参变量积分](../analysis/15-parametric-integrals.md)介绍了 $\Gamma$ 与 $\mathrm{B}$ 函数，对应 $\chi^2$、$t$、$F$ 分布的归一化常数。

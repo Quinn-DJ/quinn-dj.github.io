@@ -1,6 +1,6 @@
 ---
 title: 不定积分
-up: index.md
+up: 05-mean-value-theorems.md
 tags:
   - 数学分析
   - 不定积分

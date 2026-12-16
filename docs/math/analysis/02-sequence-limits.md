@@ -1,6 +1,6 @@
 ---
 title: 数列极限
-up: index.md
+up: 01-sets-and-mappings.md
 tags:
   - 数学分析
   - 实数完备性

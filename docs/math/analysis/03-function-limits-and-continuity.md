@@ -1,6 +1,6 @@
 ---
 title: 函数极限与连续函数
-up: index.md
+up: 02-sequence-limits.md
 tags:
   - 数学分析
   - 函数极限

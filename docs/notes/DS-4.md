@@ -567,3 +567,10 @@ class BinarySearchTree
 };
 #endif
 ```
+
+---
+
+## 相关笔记
+
+- DSA 的[树](../coding/dsa/chap-03.md)整理了二叉搜索树的插入、删除、查找及常见遍历实现。
+- [DS-5 AVL 树的功能扩展](DS-5.md)在二叉搜索树的基础上进一步实现了旋转平衡。

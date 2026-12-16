@@ -1,6 +1,6 @@
 ---
 title: 极限定理
-up: index.md
+up: 03-numerical-characteristics-and-characteristic-functions.md
 tags:
   - 概率论
   - 大数定律
@@ -912,3 +912,9 @@ $$
     $$
     \frac{S_n}{n} = \frac{S_n - S_n^*}{n} + \frac{S_n^* - \mathbb{E}S_n^*}{n} + \frac{\mathbb{E}S_n^*}{n} \to 0 \quad \text{a.s.} \qquad \square
     $$
+
+---
+
+## 相关笔记
+
+- 数学分析的[数列极限](../analysis/02-sequence-limits.md)与[数项级数](../analysis/09-numerical-series.md)为极限定理中的几乎必然收敛、Borel-Cantelli 引理与级数判别提供分析基础。

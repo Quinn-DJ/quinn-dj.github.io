@@ -1,6 +1,6 @@
 ---
 title: 微分
-up: index.md
+up: 03-function-limits-and-continuity.md
 tags:
   - 数学分析
   - 微分

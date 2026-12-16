@@ -237,6 +237,13 @@ $$|B_n(f, x) - f(x)| \leqslant \frac{\varepsilon}{2} + \frac{2M}{\delta^2}\cdot\
 
 ---
 
+## 相关笔记
+
+- 常微分方程的[一阶常微分方程的适定性](../ode/05-well-posedness.md)利用一致收敛与 Picard 迭代构造解序列。
+- 研究记录[卷积：从数学到深度学习](../../notes/convolution.md)结合 Fourier 展开讨论了卷积定理与频域视角。
+
+---
+
 ## 参考资料
 
 1. 陈纪修、於崇华、金路：《数学分析》（第三版，下册），高等教育出版社，第十章「函数项级数」。

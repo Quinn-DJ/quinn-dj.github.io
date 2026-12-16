@@ -207,6 +207,13 @@ $$\left| \int_A^{A'} f(x)g(x)\,\mathrm{d}x \right| \leqslant |g(A)|\left|\int_A^
 
 ---
 
+## 相关笔记
+
+- 本系列[含参变量积分](15-parametric-integrals.md)把反常积分推广到含参变量情形，并进一步展开 Euler 积分理论。
+- 概率论的[随机变量与分布函数](../prob/02-random-variables-and-distributions.md)中连续型密度积分与抽样分布依赖无穷区间反常积分。
+
+---
+
 ## 参考资料
 
 1. 陈纪修、於崇华、金路：《数学分析》（第三版，上册），高等教育出版社，第八章「反常积分」。

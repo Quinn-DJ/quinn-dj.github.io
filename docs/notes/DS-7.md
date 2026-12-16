@@ -460,3 +460,10 @@ class BinarySearchTree
     }
 };
 ```
+
+---
+
+## 相关笔记
+
+- DSA 的[树](../coding/dsa/chap-03.md)介绍了二叉搜索树的中序遍历性质。
+- DSA 的[散列](../coding/dsa/chap-04.md)讨论了散列函数设计与冲突分析。

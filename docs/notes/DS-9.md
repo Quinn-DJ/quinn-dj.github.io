@@ -80,3 +80,9 @@ void quick_sort(vector<Comparable> &a) {
     Qs(a, 0, len - 1);
 }
 ```
+
+---
+
+## 相关笔记
+
+- DSA 的[排序](../coding/dsa/chap-06.md)对比了快速排序、归并排序、堆排序的时间与空间复杂度。

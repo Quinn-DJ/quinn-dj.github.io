@@ -1,5 +1,10 @@
 ---
 title: "稳定性理论"
+up: 05-well-posedness.md
+tags:
+  - 常微分方程
+  - 稳定性
+  - Lyapunov方法
 ---
 
 # 第六章：稳定性理论

@@ -1,6 +1,6 @@
 ---
 title: 微分中值定理及其应用
-up: index.md
+up: 04-differentiation.md
 tags:
   - 数学分析
   - 中值定理

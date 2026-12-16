@@ -50,3 +50,9 @@ void makeHeap(vector<int> &a) {
     }
 }
 ```
+
+---
+
+## 相关笔记
+
+- DSA 的[优先队列与堆](../coding/dsa/chap-05.md)给出了二叉堆下滤与线性时间建堆的复杂度推导。
