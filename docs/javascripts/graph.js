@@ -516,7 +516,7 @@
         .backgroundColor("rgba(0,0,0,0)")
         .autoPauseRedraw(false)
         .nodeId("id")
-        .nodeLabel(function (n) { return n.title + " · " + n.groupLabel; })
+        .nodeLabel(function () { return ""; })
         .onRenderFramePre(function (ctx, globalScale) {
           state.currentScale = globalScale || 1;
           drawGroupHulls(ctx, state.currentScale);
