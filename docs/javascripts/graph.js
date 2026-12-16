@@ -146,20 +146,16 @@
     var searchResults = root.querySelector("[data-kg-search-results]");
     var toggleUpBtn = root.querySelector("[data-kg-toggle-up]");
     var toggleHullsBtn = root.querySelector("[data-kg-toggle-hulls]");
-    var toggleLabelsBtn = root.querySelector("[data-kg-toggle-labels]");
     var resetBtn = root.querySelector("[data-kg-reset]");
-    var statsEl = root.querySelector("[data-kg-stats]");
     var shareBar = root.querySelector("[data-kg-share-bar]");
     var chipsBox = root.querySelector("[data-kg-chips]");
     var stage = root.querySelector("[data-kg-stage]");
     var canvasHost = root.querySelector("[data-kg-canvas]");
     var loadingEl = root.querySelector("[data-kg-loading]");
-    var inspector = root.querySelector("[data-kg-inspector]");
 
     var state = {
       showUp: true,
       showHulls: false,
-      alwaysLabels: false,
       activeGroup: null,
       hoverNode: null,
       selectedNode: null,
@@ -169,11 +165,8 @@
       groupCenters: {},
       groupLabelById: {},
       neighbors: new Map(),
-      adjLinks: new Map(),
       nodeById: new Map(),
-      currentScale: 1,
-      lastClickId: null,
-      lastClickTime: 0
+      currentScale: 1
     };
 
     function colorForGroup(groupId) {
@@ -218,12 +211,10 @@
 
     function buildAdjacency(raw) {
       state.neighbors.clear();
-      state.adjLinks.clear();
       state.nodeById.clear();
       raw.nodes.forEach(function (n) {
         state.nodeById.set(n.id, n);
         state.neighbors.set(n.id, new Set());
-        state.adjLinks.set(n.id, []);
       });
       raw.links.forEach(function (l) {
         var s = typeof l.source === "object" ? l.source.id : l.source;
@@ -231,8 +222,6 @@
         if (state.neighbors.has(s) && state.neighbors.has(t)) {
           state.neighbors.get(s).add(t);
           state.neighbors.get(t).add(s);
-          state.adjLinks.get(s).push({ other: t, type: l.type, dir: "out" });
-          state.adjLinks.get(t).push({ other: s, type: l.type, dir: "in" });
         }
       });
     }
@@ -250,11 +239,6 @@
         return allowed.has(s) && allowed.has(t);
       });
       return { nodes: nodes, links: links };
-    }
-
-    function updateStats(current) {
-      if (!statsEl || !current) return;
-      statsEl.textContent = current.nodes.length + " 篇笔记 · " + current.links.length + " 条关联";
     }
 
     function renderGroupBar() {
@@ -288,111 +272,10 @@
       });
     }
 
-    function renderInspector() {
-      if (!inspector || !state.raw) return;
-      inspector.innerHTML = "";
-
-      var node = state.selectedNode;
-      if (!node) {
-        inspector.appendChild(el("span", "kg-inspector-badge", "全局知识图谱"));
-        inspector.appendChild(el("h3", "kg-inspector-title", "点击节点查看关联"));
-        inspector.appendChild(
-          el("p", "kg-inspector-meta", "滚轮缩放、拖拽画布，单击节点查看上下文，双击节点直接打开文章。")
-        );
-
-        var hubs = state.raw.nodes
-          .slice()
-          .sort(function (a, b) { return b.degree - a.degree; })
-          .slice(0, 8);
-
-        inspector.appendChild(el("div", "kg-sec-title", "核心枢纽文章（按关联度）"));
-        var list = el("ul", "kg-rel-list");
-        hubs.forEach(function (h) {
-          var li = el("li");
-          var btn = el("button", "kg-rel-btn");
-          btn.type = "button";
-          var dot = el("span", "kg-dot");
-          dot.style.background = colorForGroup(h.group);
-          btn.appendChild(dot);
-          var tx = el("span", "kg-rel-text");
-          tx.appendChild(el("span", "kg-rel-name", h.title));
-          tx.appendChild(el("span", "kg-rel-sub", h.groupLabel + " · " + h.degree + " 连线"));
-          btn.appendChild(tx);
-          btn.addEventListener("click", function () { focusNode(h.id); });
-          li.appendChild(btn);
-          list.appendChild(li);
-        });
-        inspector.appendChild(list);
-        return;
-      }
-
-      var badge = el("span", "kg-inspector-badge");
-      var bdot = el("span", "kg-dot");
-      bdot.style.background = colorForGroup(node.group);
-      badge.appendChild(bdot);
-      badge.appendChild(el("span", "", node.groupLabel));
-      inspector.appendChild(badge);
-
-      inspector.appendChild(el("h3", "kg-inspector-title", node.title));
-      inspector.appendChild(
-        el("p", "kg-inspector-meta", "入度 " + node.inDegree + " · 出度 " + node.outDegree + " · 路径 " + node.id)
-      );
-
-      if (node.tags && node.tags.length) {
-        var tagsWrap = el("div", "kg-tags");
-        node.tags.forEach(function (t) {
-          tagsWrap.appendChild(el("span", "kg-tag", "#" + t));
-        });
-        inspector.appendChild(tagsWrap);
-      }
-
-      var openA = el("a", "kg-open-link", "打开这篇文章 →");
-      openA.href = nodeUrl(node);
-      inspector.appendChild(openA);
-
-      var rels = state.adjLinks.get(node.id) || [];
-      var upRels = rels.filter(function (r) { return r.type === "up"; });
-      var refRels = rels.filter(function (r) { return r.type === "link"; });
-
-      function appendRelGroup(heading, items) {
-        if (!items.length) return;
-        inspector.appendChild(el("div", "kg-sec-title", heading + "（" + items.length + "）"));
-        var ul = el("ul", "kg-rel-list");
-        var seen = new Set();
-        items.forEach(function (item) {
-          if (seen.has(item.other)) return;
-          seen.add(item.other);
-          var target = state.nodeById.get(item.other);
-          if (!target) return;
-          var li = el("li");
-          var btn = el("button", "kg-rel-btn");
-          btn.type = "button";
-          var d = el("span", "kg-dot");
-          d.style.background = colorForGroup(target.group);
-          btn.appendChild(d);
-          var hint = item.type === "up"
-            ? (item.dir === "in" ? "上一章" : "下一章")
-            : target.groupLabel;
-          var tx = el("span", "kg-rel-text");
-          tx.appendChild(el("span", "kg-rel-name", target.title));
-          tx.appendChild(el("span", "kg-rel-sub", hint));
-          btn.appendChild(tx);
-          btn.addEventListener("click", function () { focusNode(target.id); });
-          li.appendChild(btn);
-          ul.appendChild(li);
-        });
-        inspector.appendChild(ul);
-      }
-
-      appendRelGroup("相关引用", refRels);
-      appendRelGroup("章节脉络", upRels);
-    }
-
     function applyFilterAndRefresh(fitAfter) {
       if (!state.graph || !state.raw) return;
       var current = filteredGraphData();
       state.graph.graphData(current);
-      updateStats(current);
       renderGroupBar();
       if (fitAfter) {
         setTimeout(function () {
@@ -407,7 +290,6 @@
       state.activeGroup = state.activeGroup === groupId ? null : groupId;
       if (state.selectedNode && state.activeGroup && state.selectedNode.group !== state.activeGroup) {
         state.selectedNode = null;
-        renderInspector();
       }
       applyFilterAndRefresh(true);
     }
@@ -420,7 +302,6 @@
         applyFilterAndRefresh(false);
       }
       state.selectedNode = target;
-      renderInspector();
       if (state.graph && typeof target.x === "number" && typeof target.y === "number") {
         state.graph.centerAt(target.x, target.y, 420);
         state.graph.zoom(2.2, 420);
@@ -604,13 +485,6 @@
       });
     }
 
-    if (toggleLabelsBtn) {
-      toggleLabelsBtn.addEventListener("click", function () {
-        state.alwaysLabels = !state.alwaysLabels;
-        toggleLabelsBtn.setAttribute("aria-pressed", String(state.alwaysLabels));
-      });
-    }
-
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         state.activeGroup = null;
@@ -618,7 +492,6 @@
         state.hoverNode = null;
         if (searchInput) searchInput.value = "";
         if (searchResults) searchResults.hidden = true;
-        renderInspector();
         applyFilterAndRefresh(true);
       });
     }
@@ -732,25 +605,18 @@
             : (dark ? "#161920" : "#ffffff");
           ctx.stroke();
 
-          /* 智能文字标签（恒定屏幕字号）：焦点最醒目，1层邻居清晰，静息态仅在开启始终显示或放大时出现 */
-          var showLabel = state.alwaysLabels
-            || isFocus
-            || isNeighbor
-            || (tier === "rest" && globalScale >= 1.65);
-
-          if (showLabel) {
-            var fontSize = (isFocus ? 13 : 11.5) / globalScale;
-            ctx.font = (isFocus ? "600 " : "400 ") + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
-            ctx.textAlign = "center";
-            ctx.textBaseline = "top";
-            ctx.globalAlpha = isFocus ? 1 : isNeighbor ? 0.82 : 0.72;
-            var labelY = node.y + r + 3.5 / globalScale;
-            ctx.lineWidth = 3 / globalScale;
-            ctx.strokeStyle = dark ? "rgba(22,25,32,0.9)" : "rgba(250,251,253,0.92)";
-            ctx.strokeText(node.title, node.x, labelY);
-            ctx.fillStyle = dark ? "#e6ebf5" : "#1c2434";
-            ctx.fillText(node.title, node.x, labelY);
-          }
+          /* 文章名称永久显示：焦点最醒目，1层邻居清晰，静息与无关节点保持淡化可见（不消失） */
+          var fontSize = (isFocus ? 13 : 11) / globalScale;
+          ctx.font = (isFocus ? "600 " : "400 ") + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.globalAlpha = isFocus ? 1 : isNeighbor ? 0.84 : tier === "rest" ? 0.56 : 0.24;
+          var labelY = node.y + r + 3.5 / globalScale;
+          ctx.lineWidth = 3 / globalScale;
+          ctx.strokeStyle = dark ? "rgba(22,25,32,0.88)" : "rgba(250,251,253,0.92)";
+          ctx.strokeText(node.title, node.x, labelY);
+          ctx.fillStyle = dark ? "#e6ebf5" : "#1c2434";
+          ctx.fillText(node.title, node.x, labelY);
 
           ctx.restore();
         })
@@ -767,19 +633,10 @@
           canvasHost.style.cursor = node ? "pointer" : "grab";
         })
         .onNodeClick(function (node) {
-          var now = Date.now();
-          if (state.lastClickId === node.id && now - state.lastClickTime < 380) {
-            window.location.href = nodeUrl(node);
-            return;
-          }
-          state.lastClickId = node.id;
-          state.lastClickTime = now;
-          state.selectedNode = node;
-          renderInspector();
+          window.location.href = nodeUrl(node);
         })
         .onBackgroundClick(function () {
           state.selectedNode = null;
-          renderInspector();
         })
         .d3VelocityDecay(0.38)
         .cooldownTicks(150)
@@ -797,7 +654,6 @@
       g.d3Force("cluster", createOrganicClusterForce(0.065, 0.045));
 
       state.graph = g;
-      renderInspector();
       applyFilterAndRefresh(true);
 
       /* 响应容器尺寸变化 */
@@ -840,7 +696,6 @@
           return;
         }
         renderGroupBar();
-        renderInspector();
       });
       if (document.body) {
         mo.observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
