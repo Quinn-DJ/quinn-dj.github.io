@@ -1,5 +1,5 @@
 ---
-title: "构造函数与析构函数 (Constructors & Destructors)"
+title: "构造函数与析构函数"
 up: 02-classes-and-objects.md
 tags:
   - OOP
@@ -7,7 +7,7 @@ tags:
   - 面向对象
 ---
 
-# 03: 构造函数与析构函数 (Constructors & Destructors)
+# 03: 构造函数与析构函数
 
 > 构造函数负责对象的初始化，析构函数负责对象的清理。
 

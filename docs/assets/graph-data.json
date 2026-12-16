@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T03:09:24Z",
+  "generatedAt": "2026-12-16T04:09:53Z",
   "stats": {
     "nodes": 81,
     "links": 115,
@@ -315,7 +315,7 @@
     },
     {
       "id": "coding/oop/01-cpp-basics.md",
-      "title": "C++ 语言基础 (C++ Basics)",
+      "title": "C++ 语言基础",
       "url": "coding/oop/01-cpp-basics/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",
@@ -329,7 +329,7 @@
     },
     {
       "id": "coding/oop/02-classes-and-objects.md",
-      "title": "类与对象 (Classes and Objects)",
+      "title": "类与对象",
       "url": "coding/oop/02-classes-and-objects/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",
@@ -344,7 +344,7 @@
     },
     {
       "id": "coding/oop/03-constructors-destructors.md",
-      "title": "构造函数与析构函数 (Constructors & Destructors)",
+      "title": "构造函数与析构函数",
       "url": "coding/oop/03-constructors-destructors/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",
@@ -359,7 +359,7 @@
     },
     {
       "id": "coding/oop/04-operator-overloading.md",
-      "title": "运算符重载 (Operator Overloading)",
+      "title": "运算符重载",
       "url": "coding/oop/04-operator-overloading/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",
@@ -374,7 +374,7 @@
     },
     {
       "id": "coding/oop/05-inheritance.md",
-      "title": "继承 (Inheritance)",
+      "title": "继承",
       "url": "coding/oop/05-inheritance/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",
@@ -390,7 +390,7 @@
     },
     {
       "id": "coding/oop/06-polymorphism.md",
-      "title": "多态 (Polymorphism)",
+      "title": "多态",
       "url": "coding/oop/06-polymorphism/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",
@@ -406,7 +406,7 @@
     },
     {
       "id": "coding/oop/07-templates.md",
-      "title": "模板与泛型编程 (Templates & Generic Programming)",
+      "title": "模板与泛型编程",
       "url": "coding/oop/07-templates/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",
@@ -451,7 +451,7 @@
     },
     {
       "id": "coding/oop/10-modern-cpp.md",
-      "title": "现代 C++ 特性 (Modern C++)",
+      "title": "现代 C++ 特性",
       "url": "coding/oop/10-modern-cpp/",
       "group": "coding/oop",
       "groupLabel": "面向对象编程",

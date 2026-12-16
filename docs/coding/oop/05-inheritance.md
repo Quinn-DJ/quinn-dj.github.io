@@ -1,5 +1,5 @@
 ---
-title: "继承 (Inheritance)"
+title: "继承"
 up: 04-operator-overloading.md
 tags:
   - OOP
@@ -8,7 +8,7 @@ tags:
   - 继承
 ---
 
-# 05: 继承 (Inheritance)
+# 05: 继承
 
 > 继承是 OOP 的基石之一——让代码**复用**不再是复制粘贴。但多重继承也是 C++ 中最具争议的特性——用得好是利器，用得不好是灾难。
 

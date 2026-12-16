@@ -1,12 +1,12 @@
 ---
-title: "C++ 语言基础 (C++ Basics)"
+title: "C++ 语言基础"
 up: index.md
 tags:
   - OOP
   - C++
 ---
 
-# 01: C++ 语言基础 (C++ Basics)
+# 01: C++ 语言基础
 
 ## C++ 简介
 

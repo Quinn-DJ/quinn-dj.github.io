@@ -1,5 +1,5 @@
 ---
-title: "多态 (Polymorphism)"
+title: "多态"
 up: 05-inheritance.md
 tags:
   - OOP
@@ -8,7 +8,7 @@ tags:
   - 多态
 ---
 
-# 06: 多态 (Polymorphism)
+# 06: 多态
 
 > 多态让同一句代码，在不同对象上表现出不同的行为。
 

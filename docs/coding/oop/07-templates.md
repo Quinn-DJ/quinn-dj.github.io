@@ -1,5 +1,5 @@
 ---
-title: "模板与泛型编程 (Templates & Generic Programming)"
+title: "模板与泛型编程"
 up: 06-polymorphism.md
 tags:
   - OOP
@@ -7,7 +7,7 @@ tags:
   - 模板
 ---
 
-# 07: 模板与泛型编程 (Templates & Generic Programming)
+# 07: 模板与泛型编程
 
 > 泛型让代码适用于多种类型而无需为每种类型重写。C++ 模板是编译期的"多态"——运行期零开销。
 
