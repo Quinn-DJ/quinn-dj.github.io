@@ -2,6 +2,7 @@
    全站知识图谱交互脚本（基于 force-graph 2D Canvas）
    - 仅在包含 [data-kg-root] 的页面激活，对其他页面零开销
    - 兼容 Zensical / Material 的 navigation.instant 无刷新导航
+   - 目录聚类引力 + 分组半透明外壳 + 固定屏幕像素节点尺寸
    ================================================================== */
 (function () {
   "use strict";
@@ -73,6 +74,50 @@
     return node;
   }
 
+  /* 固定屏幕像素半径（不随画布缩放变小或变大） */
+  function nodeScreenRadius(node) {
+    return Math.min(13, 5.5 + Math.sqrt(node.degree || 1) * 1.45);
+  }
+
+  /* 目录聚类自定义力：把同一课程/目录的节点柔和拉向各自聚心 */
+  function createClusterForce(getCenters, strength) {
+    var simNodes = [];
+    function force(alpha) {
+      var centers = getCenters();
+      var k = strength * alpha;
+      for (var i = 0; i < simNodes.length; i++) {
+        var n = simNodes[i];
+        var c = centers[n.group];
+        if (!c) continue;
+        n.vx += (c.x - n.x) * k;
+        n.vy += (c.y - n.y) * k;
+      }
+    }
+    force.initialize = function (nodes) {
+      simNodes = nodes || [];
+    };
+    return force;
+  }
+
+  /* 简单确定性伪随机，保证同目录初始落点稳定不乱跳 */
+  function hashAngle(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return ((h >>> 0) % 3600) * (Math.PI / 1800);
+  }
+
+  function hexToRgba(hex, alpha) {
+    var clean = hex.replace("#", "");
+    var num = parseInt(clean, 16);
+    var r = (num >> 16) & 255;
+    var g = (num >> 8) & 255;
+    var b = num & 255;
+    return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+  }
+
   function initGraphPage(root) {
     if (root.dataset.kgBound === "1") return;
     root.dataset.kgBound = "1";
@@ -102,9 +147,12 @@
       raw: null,
       graph: null,
       groupColorIdx: {},
+      groupCenters: {},
+      groupLabelById: {},
       neighbors: new Map(),
       adjLinks: new Map(),
       nodeById: new Map(),
+      currentScale: 1,
       lastClickId: null,
       lastClickTime: 0
     };
@@ -117,6 +165,36 @@
 
     function nodeUrl(node) {
       return basePrefix + node.url;
+    }
+
+    function computeGroupCenters(groups) {
+      var centers = {};
+      var count = groups.length;
+      if (count <= 1) {
+        if (count === 1) centers[groups[0].id] = { x: 0, y: 0 };
+        return centers;
+      }
+      /* 紧凑环形分布：8 个分组半径约 135，保证各簇分明且整体不散 */
+      var radius = Math.max(105, Math.min(165, 55 + count * 10));
+      for (var i = 0; i < count; i++) {
+        var angle = -Math.PI / 2 + (2 * Math.PI * i) / count;
+        centers[groups[i].id] = {
+          x: Math.cos(angle) * radius,
+          y: Math.sin(angle) * radius * 0.78
+        };
+      }
+      return centers;
+    }
+
+    function seedNodePositions(raw) {
+      var centers = state.groupCenters;
+      raw.nodes.forEach(function (n) {
+        var c = centers[n.group] || { x: 0, y: 0 };
+        var ang = hashAngle(n.id);
+        var rad = 14 + (hashAngle(n.title) / (2 * Math.PI)) * 28;
+        n.x = c.x + Math.cos(ang) * rad;
+        n.y = c.y + Math.sin(ang) * rad;
+      });
     }
 
     function buildAdjacency(raw) {
@@ -300,7 +378,7 @@
       if (fitAfter) {
         setTimeout(function () {
           if (state.graph && root.isConnected) {
-            state.graph.zoomToFit(450, 48);
+            state.graph.zoomToFit(420, 42);
           }
         }, 320);
       }
@@ -325,8 +403,8 @@
       state.selectedNode = target;
       renderInspector();
       if (state.graph && typeof target.x === "number" && typeof target.y === "number") {
-        state.graph.centerAt(target.x, target.y, 450);
-        state.graph.zoom(2.4, 450);
+        state.graph.centerAt(target.x, target.y, 420);
+        state.graph.zoom(2.2, 420);
       }
     }
 
@@ -344,6 +422,64 @@
       var s = typeof link.source === "object" ? link.source.id : link.source;
       var t = typeof link.target === "object" ? link.target.id : link.target;
       return s === focus.id || t === focus.id;
+    }
+
+    /* 绘制仿 Typora 的半透明目录分组外壳与分组标签 */
+    function drawGroupHulls(ctx, globalScale) {
+      if (!state.graph || !state.raw) return;
+      var current = state.graph.graphData();
+      if (!current || !current.nodes) return;
+
+      var members = {};
+      for (var i = 0; i < current.nodes.length; i++) {
+        var n = current.nodes[i];
+        if (typeof n.x !== "number" || typeof n.y !== "number") continue;
+        if (!members[n.group]) members[n.group] = [];
+        members[n.group].push(n);
+      }
+
+      var dark = isDark();
+      var focus = state.hoverNode || state.selectedNode;
+      var pad = 18 / globalScale;
+
+      Object.keys(members).forEach(function (groupId) {
+        var arr = members[groupId];
+        if (arr.length < 2) return;
+
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (var j = 0; j < arr.length; j++) {
+          if (arr[j].x < minX) minX = arr[j].x;
+          if (arr[j].x > maxX) maxX = arr[j].x;
+          if (arr[j].y < minY) minY = arr[j].y;
+          if (arr[j].y > maxY) maxY = arr[j].y;
+        }
+        var cx = (minX + maxX) / 2;
+        var cy = (minY + maxY) / 2;
+        var rx = ((maxX - minX) / 2) * 1.18 + pad;
+        var ry = ((maxY - minY) / 2) * 1.18 + pad;
+        var col = colorForGroup(groupId);
+        var dimmed = focus && focus.group !== groupId;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
+        ctx.fillStyle = hexToRgba(col, dimmed ? 0.025 : (dark ? 0.08 : 0.065));
+        ctx.fill();
+        ctx.lineWidth = 1.1 / globalScale;
+        ctx.strokeStyle = hexToRgba(col, dimmed ? 0.1 : (dark ? 0.3 : 0.28));
+        ctx.stroke();
+
+        /* 分组标题（恒定屏幕字号 11.5px） */
+        var label = state.groupLabelById[groupId] || groupId;
+        var fontSize = 11.5 / globalScale;
+        ctx.font = '600 ' + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        var labelY = cy - ry - 4 / globalScale;
+        ctx.fillStyle = hexToRgba(col, dimmed ? 0.3 : (dark ? 0.88 : 0.92));
+        ctx.fillText(label, cx, labelY);
+        ctx.restore();
+      });
     }
 
     function setupSearch() {
@@ -434,7 +570,12 @@
       var ForceGraph = results[1];
 
       state.raw = raw;
-      raw.groups.forEach(function (g) { state.groupColorIdx[g.id] = g.colorIndex; });
+      raw.groups.forEach(function (g) {
+        state.groupColorIdx[g.id] = g.colorIndex;
+        state.groupLabelById[g.id] = g.label;
+      });
+      state.groupCenters = computeGroupCenters(raw.groups);
+      seedNodePositions(raw);
       buildAdjacency(raw);
 
       if (loadingEl) loadingEl.remove();
@@ -446,12 +587,19 @@
         .backgroundColor("rgba(0,0,0,0)")
         .nodeId("id")
         .nodeLabel(function (n) { return n.title + " · " + n.groupLabel; })
-        .nodeRelSize(4)
-        .linkLineDash(function (l) { return l.type === "up" ? [4, 3] : null; })
+        .onRenderFramePre(function (ctx, globalScale) {
+          state.currentScale = globalScale || 1;
+          drawGroupHulls(ctx, state.currentScale);
+        })
+        .linkLineDash(function (l) {
+          var s = state.currentScale || 1;
+          return l.type === "up" ? [4 / s, 3 / s] : null;
+        })
         .linkWidth(function (l) {
+          var s = state.currentScale || 1;
           var focus = state.hoverNode || state.selectedNode;
-          if (focus && isLinkHighlighted(l)) return l.type === "link" ? 2.2 : 1.7;
-          return l.type === "link" ? 1.2 : 0.9;
+          if (focus && isLinkHighlighted(l)) return (l.type === "link" ? 2.2 : 1.7) / s;
+          return (l.type === "link" ? 1.25 : 0.95) / s;
         })
         .linkColor(function (l) {
           var dark = isDark();
@@ -462,12 +610,16 @@
           if (l.type === "up") {
             return dark ? "rgba(147,182,250,0.34)" : "rgba(40,75,140,0.28)";
           }
-          return dark ? "rgba(180,198,230,0.48)" : "rgba(40,75,140,0.42)";
+          return dark ? "rgba(180,198,230,0.52)" : "rgba(40,75,140,0.44)";
         })
-        .linkDirectionalArrowLength(function (l) { return l.type === "link" ? 3.5 : 0; })
+        .linkDirectionalArrowLength(function (l) {
+          return l.type === "link" ? 4.5 / (state.currentScale || 1) : 0;
+        })
         .linkDirectionalArrowRelPos(1)
         .nodeCanvasObject(function (node, ctx, globalScale) {
-          var r = Math.min(12.5, 4.5 + Math.sqrt(node.degree || 1) * 1.65);
+          state.currentScale = globalScale || 1;
+          /* 节点半径按屏幕像素固定，不随缩放变小或变大 */
+          var r = nodeScreenRadius(node) / globalScale;
           var highlighted = isNodeHighlighted(node);
           var isSelected = state.selectedNode && state.selectedNode.id === node.id;
           var isHovered = state.hoverNode && state.hoverNode.id === node.id;
@@ -479,8 +631,8 @@
           /* 外光环（选中或悬停） */
           if (isSelected || isHovered) {
             ctx.beginPath();
-            ctx.arc(node.x, node.y, r + 4 / globalScale, 0, 2 * Math.PI, false);
-            ctx.fillStyle = isDark() ? "rgba(116,160,245,0.26)" : "rgba(40,75,140,0.2)";
+            ctx.arc(node.x, node.y, r + 4.5 / globalScale, 0, 2 * Math.PI, false);
+            ctx.fillStyle = isDark() ? "rgba(116,160,245,0.28)" : "rgba(40,75,140,0.22)";
             ctx.fill();
           }
 
@@ -489,27 +641,27 @@
           ctx.arc(node.x, node.y, r, 0, 2 * Math.PI, false);
           ctx.fillStyle = col;
           ctx.fill();
-          ctx.lineWidth = (isSelected ? 2.2 : 1.1) / globalScale;
+          ctx.lineWidth = (isSelected ? 2.2 : 1.2) / globalScale;
           ctx.strokeStyle = isSelected
             ? (isDark() ? "#ffffff" : "#14161a")
             : (isDark() ? "#161920" : "#ffffff");
           ctx.stroke();
 
-          /* 智能文字标签：始终显示 / 放大后显示 / 枢纽节点 / 悬停选中 */
+          /* 智能文字标签（恒定屏幕字号 12px） */
           var showLabel = state.alwaysLabels
             || isSelected
             || isHovered
-            || (globalScale >= 1.65 && highlighted)
-            || (globalScale >= 1.0 && node.degree >= 4 && highlighted);
+            || (globalScale >= 1.55 && highlighted)
+            || (globalScale >= 1.05 && node.degree >= 5 && highlighted);
 
           if (showLabel) {
-            var fontSize = Math.max(9, Math.min(13.5, 12 / Math.pow(globalScale, 0.55)));
+            var fontSize = (isSelected || isHovered ? 13 : 11.5) / globalScale;
             ctx.font = (isSelected || isHovered ? "600 " : "400 ") + fontSize + 'px "LXGW WenKai", "PingFang SC", sans-serif';
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
-            var labelY = node.y + r + 3 / globalScale;
+            var labelY = node.y + r + 3.5 / globalScale;
             ctx.lineWidth = 3 / globalScale;
-            ctx.strokeStyle = isDark() ? "rgba(22,25,32,0.88)" : "rgba(250,251,253,0.92)";
+            ctx.strokeStyle = isDark() ? "rgba(22,25,32,0.9)" : "rgba(250,251,253,0.92)";
             ctx.strokeText(node.title, node.x, labelY);
             ctx.fillStyle = isDark() ? "#e6ebf5" : "#1c2434";
             ctx.fillText(node.title, node.x, labelY);
@@ -518,7 +670,8 @@
           ctx.restore();
         })
         .nodePointerAreaPaint(function (node, color, ctx) {
-          var r = Math.min(12.5, 4.5 + Math.sqrt(node.degree || 1) * 1.65) + 4;
+          var s = state.currentScale || 1;
+          var r = (nodeScreenRadius(node) + 5) / s;
           ctx.fillStyle = color;
           ctx.beginPath();
           ctx.arc(node.x, node.y, r, 0, 2 * Math.PI, false);
@@ -543,16 +696,20 @@
           state.selectedNode = null;
           renderInspector();
         })
-        .d3VelocityDecay(0.32)
-        .cooldownTicks(140)
+        .d3VelocityDecay(0.38)
+        .cooldownTicks(150)
         .onEngineStop(function () {
           if (!state.selectedNode && root.isConnected) {
-            g.zoomToFit(420, 28);
+            g.zoomToFit(420, 42);
           }
         });
 
-      g.d3Force("charge").strength(-135);
-      g.d3Force("link").distance(function (l) { return l.type === "up" ? 36 : 62; });
+      /* 紧凑力学参数 + 目录聚类引力 */
+      g.d3Force("charge").strength(-38).distanceMax(160);
+      g.d3Force("link")
+        .distance(function (l) { return l.type === "up" ? 24 : 54; })
+        .strength(function (l) { return l.type === "up" ? 0.55 : 0.16; });
+      g.d3Force("cluster", createClusterForce(function () { return state.groupCenters; }, 0.26));
 
       state.graph = g;
       renderInspector();
