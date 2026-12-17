@@ -103,7 +103,10 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
   | OOP | `# NN: 中文 (English)` | `## 中文` + `### 中文` | `04-operator-overloading.md` |
   | DSA | `# 第 N 章：中文` | `## 中文` (unnumbered) | `chap-06.md` |
   | Numerical linear algebra | `# NN: 中文` | `## 中文: $formula$` | `02-matrix-decomposition.md` |
+  | Numerical analysis (`math/na`) | `# 第 N 讲：中文标题` | `## 中文` + `### 中文` (unnumbered) + `math-env` theorem blocks | `01-computer-arithmetic.md` |
   | ODE | `# 第N章：中文` | `## N. 中文` + `math-env` theorem blocks | `01-basic-concepts.md` |
+
+- **No section heading numbers**: For new notes (including Numerical Analysis and future series), do not add numeric prefixes (`1.`, `1.1`, etc.) to `##` / `###` headings. Keep section headings unnumbered (`## 中文`, `### 中文`).
 
 - Notes must be directly usable for review and problem solving (the user works exercises such as 2-3 tree insertions and B+ tree true/false questions from these notes). Definitions, properties, procedures, edge cases, and complexity must all be findable, not just conclusions.
 
@@ -127,9 +130,9 @@ tags:
 
 ---
 
-## 1. Topic（English Term）
+## Topic（English Term）
 
-### 1.1 Definition and properties
+### Definition and properties
 
 > [!NOTE]
 > **定义：xxx（English）**
