@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T04:09:53Z",
+  "generatedAt": "2026-12-17T13:38:02Z",
   "stats": {
-    "nodes": 81,
-    "links": 115,
-    "upLinks": 55,
-    "refLinks": 60,
-    "groups": 8
+    "nodes": 98,
+    "links": 167,
+    "upLinks": 71,
+    "refLinks": 96,
+    "groups": 9
   },
   "groups": [
     {
@@ -27,34 +27,40 @@
       "colorIndex": 2
     },
     {
+      "id": "math/algebra",
+      "label": "高等代数与解析几何",
+      "count": 17,
+      "colorIndex": 3
+    },
+    {
       "id": "math/analysis",
       "label": "数学分析",
       "count": 15,
-      "colorIndex": 3
+      "colorIndex": 4
     },
     {
       "id": "math/numalg",
       "label": "数值代数",
       "count": 7,
-      "colorIndex": 4
+      "colorIndex": 5
     },
     {
       "id": "math/ode",
       "label": "常微分方程",
       "count": 8,
-      "colorIndex": 5
+      "colorIndex": 6
     },
     {
       "id": "math/prob",
       "label": "概率论",
       "count": 4,
-      "colorIndex": 6
+      "colorIndex": 7
     },
     {
       "id": "notes",
       "label": "研究记录",
       "count": 19,
-      "colorIndex": 7
+      "colorIndex": 8
     }
   ],
   "nodes": [
@@ -463,6 +469,272 @@
       "inDegree": 1,
       "outDegree": 0,
       "degree": 1
+    },
+    {
+      "id": "math/algebra/01-linear-systems-and-matrices.md",
+      "title": "线性方程组与矩阵",
+      "url": "math/algebra/01-linear-systems-and-matrices/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "线性方程组",
+        "矩阵"
+      ],
+      "inDegree": 3,
+      "outDegree": 2,
+      "degree": 5
+    },
+    {
+      "id": "math/algebra/02-determinants.md",
+      "title": "行列式的定义与展开",
+      "url": "math/algebra/02-determinants/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "行列式",
+        "矩阵"
+      ],
+      "inDegree": 3,
+      "outDegree": 2,
+      "degree": 5
+    },
+    {
+      "id": "math/algebra/03-invertible-matrices-and-rank.md",
+      "title": "可逆矩阵与矩阵的秩",
+      "url": "math/algebra/03-invertible-matrices-and-rank/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "矩阵",
+        "矩阵的秩",
+        "线性方程组"
+      ],
+      "inDegree": 4,
+      "outDegree": 4,
+      "degree": 8
+    },
+    {
+      "id": "math/algebra/04-vector-algebra.md",
+      "title": "向量代数",
+      "url": "math/algebra/04-vector-algebra/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "解析几何",
+        "向量代数"
+      ],
+      "inDegree": 3,
+      "outDegree": 4,
+      "degree": 7
+    },
+    {
+      "id": "math/algebra/05-lines-and-planes-in-space.md",
+      "title": "空间的直线和平面",
+      "url": "math/algebra/05-lines-and-planes-in-space/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "解析几何",
+        "空间直线与平面"
+      ],
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
+    },
+    {
+      "id": "math/algebra/06-linear-spaces.md",
+      "title": "线性空间",
+      "url": "math/algebra/06-linear-spaces/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "线性空间",
+        "向量组",
+        "线性方程组"
+      ],
+      "inDegree": 9,
+      "outDegree": 4,
+      "degree": 13
+    },
+    {
+      "id": "math/algebra/07-inner-product-spaces.md",
+      "title": "内积空间",
+      "url": "math/algebra/07-inner-product-spaces/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "内积空间",
+        "欧氏空间",
+        "酉空间"
+      ],
+      "inDegree": 5,
+      "outDegree": 2,
+      "degree": 7
+    },
+    {
+      "id": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "title": "方阵的特征值与特征向量",
+      "url": "math/algebra/08-eigenvalues-and-eigenvectors/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "特征值",
+        "矩阵相似",
+        "实对称矩阵"
+      ],
+      "inDegree": 4,
+      "outDegree": 4,
+      "degree": 8
+    },
+    {
+      "id": "math/algebra/09-quadric-surfaces.md",
+      "title": "二次曲面",
+      "url": "math/algebra/09-quadric-surfaces/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "解析几何",
+        "二次曲面"
+      ],
+      "inDegree": 3,
+      "outDegree": 2,
+      "degree": 5
+    },
+    {
+      "id": "math/algebra/10-quadratic-forms.md",
+      "title": "二次型",
+      "url": "math/algebra/10-quadratic-forms/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "二次型",
+        "正定矩阵",
+        "二次曲面"
+      ],
+      "inDegree": 3,
+      "outDegree": 2,
+      "degree": 5
+    },
+    {
+      "id": "math/algebra/11-univariate-polynomials.md",
+      "title": "一元多项式理论",
+      "url": "math/algebra/11-univariate-polynomials/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "多项式",
+        "因式分解"
+      ],
+      "inDegree": 4,
+      "outDegree": 2,
+      "degree": 6
+    },
+    {
+      "id": "math/algebra/12-multivariate-polynomials.md",
+      "title": "多元多项式理论",
+      "url": "math/algebra/12-multivariate-polynomials/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "多项式",
+        "对称多项式",
+        "结式"
+      ],
+      "inDegree": 1,
+      "outDegree": 3,
+      "degree": 4
+    },
+    {
+      "id": "math/algebra/13-direct-sums-and-least-squares.md",
+      "title": "直和理论与方程组的通解公式",
+      "url": "math/algebra/13-direct-sums-and-least-squares/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "线性空间",
+        "直和",
+        "最小二乘"
+      ],
+      "inDegree": 2,
+      "outDegree": 3,
+      "degree": 5
+    },
+    {
+      "id": "math/algebra/14-linear-mappings-intro.md",
+      "title": "线性映射与线性变换初步",
+      "url": "math/algebra/14-linear-mappings-intro/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "线性映射",
+        "线性变换",
+        "特征值"
+      ],
+      "inDegree": 2,
+      "outDegree": 4,
+      "degree": 6
+    },
+    {
+      "id": "math/algebra/15-linear-mappings-continued.md",
+      "title": "线性映射（续）",
+      "url": "math/algebra/15-linear-mappings-continued/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "线性映射",
+        "商空间",
+        "正交变换"
+      ],
+      "inDegree": 2,
+      "outDegree": 5,
+      "degree": 7
+    },
+    {
+      "id": "math/algebra/16-isometries-and-geometric-transformations.md",
+      "title": "等距变换与几何变换",
+      "url": "math/algebra/16-isometries-and-geometric-transformations/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "解析几何",
+        "等距变换",
+        "仿射变换"
+      ],
+      "inDegree": 1,
+      "outDegree": 4,
+      "degree": 5
+    },
+    {
+      "id": "math/algebra/17-jordan-canonical-form.md",
+      "title": "Jordan 标准形理论",
+      "url": "math/algebra/17-jordan-canonical-form/",
+      "group": "math/algebra",
+      "groupLabel": "高等代数与解析几何",
+      "tags": [
+        "高等代数",
+        "Jordan标准形",
+        "最小多项式",
+        "λ-矩阵"
+      ],
+      "inDegree": 1,
+      "outDegree": 3,
+      "degree": 4
     },
     {
       "id": "math/analysis/01-sets-and-mappings.md",
@@ -1455,6 +1727,266 @@
       "source": "coding/oop/09-exceptions-and-files.md",
       "target": "coding/oop/10-modern-cpp.md",
       "type": "up"
+    },
+    {
+      "source": "math/algebra/01-linear-systems-and-matrices.md",
+      "target": "math/algebra/03-invertible-matrices-and-rank.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/01-linear-systems-and-matrices.md",
+      "target": "math/algebra/02-determinants.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/02-determinants.md",
+      "target": "math/algebra/01-linear-systems-and-matrices.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/02-determinants.md",
+      "target": "math/algebra/03-invertible-matrices-and-rank.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/03-invertible-matrices-and-rank.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/03-invertible-matrices-and-rank.md",
+      "target": "math/algebra/02-determinants.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/03-invertible-matrices-and-rank.md",
+      "target": "math/algebra/01-linear-systems-and-matrices.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/03-invertible-matrices-and-rank.md",
+      "target": "math/algebra/04-vector-algebra.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/04-vector-algebra.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/04-vector-algebra.md",
+      "target": "math/algebra/07-inner-product-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/04-vector-algebra.md",
+      "target": "math/algebra/02-determinants.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/04-vector-algebra.md",
+      "target": "math/algebra/05-lines-and-planes-in-space.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/05-lines-and-planes-in-space.md",
+      "target": "math/algebra/04-vector-algebra.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/05-lines-and-planes-in-space.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/06-linear-spaces.md",
+      "target": "math/algebra/04-vector-algebra.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/06-linear-spaces.md",
+      "target": "math/algebra/01-linear-systems-and-matrices.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/06-linear-spaces.md",
+      "target": "math/algebra/03-invertible-matrices-and-rank.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/06-linear-spaces.md",
+      "target": "math/algebra/07-inner-product-spaces.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/07-inner-product-spaces.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/07-inner-product-spaces.md",
+      "target": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "target": "math/algebra/07-inner-product-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "target": "math/algebra/03-invertible-matrices-and-rank.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "target": "math/algebra/09-quadric-surfaces.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/09-quadric-surfaces.md",
+      "target": "math/algebra/05-lines-and-planes-in-space.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/09-quadric-surfaces.md",
+      "target": "math/algebra/10-quadratic-forms.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/10-quadratic-forms.md",
+      "target": "math/algebra/09-quadric-surfaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/10-quadratic-forms.md",
+      "target": "math/algebra/11-univariate-polynomials.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/11-univariate-polynomials.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/11-univariate-polynomials.md",
+      "target": "math/algebra/12-multivariate-polynomials.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/12-multivariate-polynomials.md",
+      "target": "math/algebra/11-univariate-polynomials.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/12-multivariate-polynomials.md",
+      "target": "math/algebra/10-quadratic-forms.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/12-multivariate-polynomials.md",
+      "target": "math/algebra/13-direct-sums-and-least-squares.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/13-direct-sums-and-least-squares.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/13-direct-sums-and-least-squares.md",
+      "target": "math/algebra/07-inner-product-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/13-direct-sums-and-least-squares.md",
+      "target": "math/algebra/14-linear-mappings-intro.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/14-linear-mappings-intro.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/14-linear-mappings-intro.md",
+      "target": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/14-linear-mappings-intro.md",
+      "target": "math/algebra/13-direct-sums-and-least-squares.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/14-linear-mappings-intro.md",
+      "target": "math/algebra/15-linear-mappings-continued.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/15-linear-mappings-continued.md",
+      "target": "math/algebra/14-linear-mappings-intro.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/15-linear-mappings-continued.md",
+      "target": "math/algebra/07-inner-product-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/15-linear-mappings-continued.md",
+      "target": "math/algebra/11-univariate-polynomials.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/15-linear-mappings-continued.md",
+      "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/15-linear-mappings-continued.md",
+      "target": "math/algebra/16-isometries-and-geometric-transformations.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/16-isometries-and-geometric-transformations.md",
+      "target": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/16-isometries-and-geometric-transformations.md",
+      "target": "math/algebra/10-quadratic-forms.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/16-isometries-and-geometric-transformations.md",
+      "target": "math/algebra/09-quadric-surfaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/16-isometries-and-geometric-transformations.md",
+      "target": "math/algebra/17-jordan-canonical-form.md",
+      "type": "up"
+    },
+    {
+      "source": "math/algebra/17-jordan-canonical-form.md",
+      "target": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/17-jordan-canonical-form.md",
+      "target": "math/algebra/11-univariate-polynomials.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/17-jordan-canonical-form.md",
+      "target": "math/algebra/15-linear-mappings-continued.md",
+      "type": "link"
     },
     {
       "source": "math/analysis/01-sets-and-mappings.md",
