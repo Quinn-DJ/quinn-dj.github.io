@@ -48,6 +48,26 @@ nav = [
       { "14. 曲线积分、曲面积分与场论" = "math/analysis/14-line-surface-integrals-and-field-theory.md" },
       { "15. 含参变量积分" = "math/analysis/15-parametric-integrals.md" }
     ] },
+    { "高等代数与解析几何" = [
+      { "index" = "math/algebra/index.md" },
+      { "01. 线性方程组与矩阵" = "math/algebra/01-linear-systems-and-matrices.md" },
+      { "02. 行列式的定义与展开" = "math/algebra/02-determinants.md" },
+      { "03. 可逆矩阵与矩阵的秩" = "math/algebra/03-invertible-matrices-and-rank.md" },
+      { "04. 向量代数" = "math/algebra/04-vector-algebra.md" },
+      { "05. 空间的直线和平面" = "math/algebra/05-lines-and-planes-in-space.md" },
+      { "06. 线性空间" = "math/algebra/06-linear-spaces.md" },
+      { "07. 内积空间" = "math/algebra/07-inner-product-spaces.md" },
+      { "08. 方阵的特征值与特征向量" = "math/algebra/08-eigenvalues-and-eigenvectors.md" },
+      { "09. 二次曲面" = "math/algebra/09-quadric-surfaces.md" },
+      { "10. 二次型" = "math/algebra/10-quadratic-forms.md" },
+      { "11. 一元多项式理论" = "math/algebra/11-univariate-polynomials.md" },
+      { "12. 多元多项式理论" = "math/algebra/12-multivariate-polynomials.md" },
+      { "13. 直和理论与方程组的通解公式" = "math/algebra/13-direct-sums-and-least-squares.md" },
+      { "14. 线性映射与线性变换初步" = "math/algebra/14-linear-mappings-intro.md" },
+      { "15. 线性映射（续）" = "math/algebra/15-linear-mappings-continued.md" },
+      { "16. 等距变换与几何变换" = "math/algebra/16-isometries-and-geometric-transformations.md" },
+      { "17. Jordan 标准形理论" = "math/algebra/17-jordan-canonical-form.md" }
+    ] },
     { "常微分方程" = [
       { "index" = "math/ode/index.md" },
       { "01. 基本概念" = "math/ode/01-basic-concepts.md" },
