@@ -72,9 +72,11 @@ tags:
 回到 Example 1.1（$\beta = 2,\ p = 3,\ L = -1,\ U = 1$），正次正规数形如 $(0.d_1 d_2)_2 \times 2^{-1}$，共有 3 个：
 
 $$
-0.01_2 \times 2^{-1} = 2^{-3} = 0.125, \qquad
-0.10_2 \times 2^{-1} = 2^{-2} = 0.25, \qquad
-0.11_2 \times 2^{-1} = 3 \times 2^{-3} = 0.375.
+\begin{aligned}
+0.01_2 \times 2^{-1} &= 2^{-3} = 0.125, \\
+0.10_2 \times 2^{-1} &= 2^{-2} = 0.25, \\
+0.11_2 \times 2^{-1} &= 3 \times 2^{-3} = 0.375.
+\end{aligned}
 $$
 
 它们以步长 $1/8$（与 $e = -1$ 区间相同）均匀填满 $(0, 0.5)$，实现**渐进下溢（gradual underflow）**。下图把玩具系统的零点、次正规数和三段正规数画在同一条正半轴上，可以对照着观察步长翻倍和空隙填补的效果。
@@ -254,13 +256,19 @@ $$
 其中
 
 $$
-|\delta| = |(1 + \tilde{\delta}_1)(1 + \delta_2) - 1| \le (1 + \epsilon_u)^2 - 1 = 2\epsilon_u + \epsilon_u^2 = 2\epsilon_u + O(\epsilon_u^2).
+\begin{aligned}
+|\delta| &= |(1 + \tilde{\delta}_1)(1 + \delta_2) - 1| \\
+&\le (1 + \epsilon_u)^2 - 1 = 2\epsilon_u + \epsilon_u^2 = 2\epsilon_u + O(\epsilon_u^2).
+\end{aligned}
 $$
 
 用同样的方法对 $n + 1$ 个正浮点数 $a_0, a_1, \dots, a_n \in \mathcal{F}$（$a_i > 0$）做归纳，从左到右累加满足
 
 $$
-\mathrm{fl}(a_0 + a_1 + \cdots + a_n) = (a_0 + a_1 + \cdots + a_n)(1 + \delta), \qquad |\delta| \le (1 + \epsilon_u)^n - 1 \approx n\epsilon_u \quad (n\epsilon_u \ll 1).
+\begin{gathered}
+\mathrm{fl}(a_0 + a_1 + \cdots + a_n) = (a_0 + a_1 + \cdots + a_n)(1 + \delta), \\
+|\delta| \le (1 + \epsilon_u)^n - 1 \approx n\epsilon_u \quad (n\epsilon_u \ll 1).
+\end{gathered}
 $$
 
 然而，一旦去掉“各项同号”的条件，这个相对误差界就会彻底失效。
@@ -284,7 +292,10 @@ $$
     当 $a_0, \dots, a_n \in \mathcal{F}$ 允许异号时，把递推展开式逐项取绝对值，成立的是**绝对误差界**：
 
     $$
-    \bigl|\mathrm{fl}(a_0 + \cdots + a_n) - (a_0 + \cdots + a_n)\bigr| \le \bigl(|a_0| + \cdots + |a_n|\bigr)\bigl((1 + \epsilon_u)^n - 1\bigr).
+    \begin{aligned}
+    \bigl|\mathrm{fl}(a_0 + \cdots + a_n) - (a_0 + \cdots + a_n)\bigr| \\
+    \le \bigl(|a_0| + \cdots + |a_n|\bigr)\bigl((1 + \epsilon_u)^n - 1\bigr).
+    \end{aligned}
     $$
 
     两边除以 $|a_0 + \cdots + a_n|$（假设和不为零），相对误差上界中多出一个放大因子 $\frac{\sum_{i=0}^n |a_i|}{|\sum_{i=0}^n a_i|}$。在 Example 1.5 中，这个因子等于 $\frac{2002}{2} = 1001$，正负抵消把大数阶段丢掉的精度暴露了出来。
