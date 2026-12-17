@@ -89,6 +89,10 @@ nav = [
       { "06. 共轭梯度法" = "math/numalg/06-conjugate-gradient.md" },
       { "07. 特征值问题" = "math/numalg/07-eigenvalue.md" }
     ] },
+    { "数值分析" = [
+      { "index" = "math/na/index.md" },
+      { "01. 计算机算术与舍入误差" = "math/na/01-computer-arithmetic.md" }
+    ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },
       { "01. 事件与概率" = "math/prob/01-events-and-probability.md" },

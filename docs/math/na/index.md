@@ -1,0 +1,14 @@
+---
+title: 数值分析
+tags:
+  - 数值分析
+  - 数学
+---
+
+# 数值分析
+
+> 课程笔记整理自课堂手写板书，并参照课程讲义 *Notes on Numerical Analysis and Numerical Methods for Differential Equations*（Qinghai Zhang）核对定义、定理与数值细节。
+
+## 讲义目录
+
+- [第 1 讲：计算机算术与舍入误差](01-computer-arithmetic.md)

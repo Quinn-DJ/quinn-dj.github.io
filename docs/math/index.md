@@ -19,6 +19,7 @@ tags:
 - [数学分析](analysis/index.md)
 - [高等代数与解析几何](algebra/index.md)
 - [数值代数](numalg/index.md)
+- [数值分析](na/index.md)
 - [常微分方程](ode/index.md)
 - [概率论](prob/index.md)
 

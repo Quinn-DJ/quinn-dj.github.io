@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="250"
+  viewBox="0 0 840 250" role="img" aria-label="浮点系统 beta=2, p=3, L=-1, U=1 正半轴正规数与次正规数分布图">
+  <style>
+    .axis{stroke:#5f6368;stroke-width:1.6;fill:none}
+    .tick{stroke:#5f6368;stroke-width:1.2;fill:none}
+    .bracket{stroke:#6b7280;stroke-width:1.25;fill:none}
+    .bracket-sub{stroke:#d17a22;stroke-width:1.25;fill:none}
+    .guide{stroke:#9aa0a6;stroke-width:1;fill:none;stroke-dasharray:3 3}
+    .dot-norm{fill:#3f51b5;stroke:#283593;stroke-width:1.2}
+    .dot-sub{fill:#d17a22;stroke:#9a5211;stroke-width:1.2}
+    .dot-zero{fill:#ffffff;stroke:#5f6368;stroke-width:1.8}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:600}
+    .text{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13px;font-weight:500;text-anchor:middle}
+    .small{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500;text-anchor:middle}
+    .small-sub{fill:#9a5211;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500;text-anchor:middle}
+    .mono{fill:#1f2330;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;text-anchor:middle}
+    .legend{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500;dominant-baseline:central}
+    .badge{fill:#3f51b5;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;text-anchor:middle}
+    .badge-left{fill:#3f51b5;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;text-anchor:start}
+    .small-left{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500;text-anchor:start}
+    .small-sub-left{fill:#9a5211;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500;text-anchor:start}
+    .arrow-head{fill:#5f6368}
+    @media (prefers-color-scheme: dark){
+      .axis,.tick{stroke:#b0b5bf}
+      .bracket{stroke:#9ca3af}
+      .bracket-sub{stroke:#ffb74d}
+      .guide{stroke:#6b7280}
+      .dot-norm{fill:#9fa8da;stroke:#c5cae9}
+      .dot-sub{fill:#ffb74d;stroke:#ffe0b2}
+      .dot-zero{fill:#1e2128;stroke:#b0b5bf}
+      .title,.text,.mono{fill:#e8eaf6}
+      .small,.small-left,.legend{fill:#c7cad6}
+      .small-sub,.small-sub-left{fill:#ffcc80}
+      .badge,.badge-left{fill:#9fa8da}
+      .arrow-head{fill:#b0b5bf}
+    }
+  </style>
+  <defs>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+      markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path class="arrow-head" d="M0,1 L10,5 L0,9 z"/>
+    </marker>
+  </defs>
+  <text class="title" x="52" y="30">浮点系统 (β = 2, p = 3, L = -1, U = 1) 正半轴分布</text>
+  <circle class="dot-norm" cx="520" cy="26" r="4.5"/>
+  <text class="legend" x="531" y="26">正规浮点数</text>
+  <circle class="dot-sub" cx="628" cy="26" r="4.5"/>
+  <text class="legend" x="639" y="26">次正规数</text>
+  <circle class="dot-zero" cx="720" cy="26" r="4.5"/>
+  <text class="legend" x="731" y="26">零点</text>
+  <line class="guide" x1="151.46" y1="106" x2="151.46" y2="142"/>
+  <line class="guide" x1="250.92" y1="106" x2="250.92" y2="142"/>
+  <line class="guide" x1="449.84" y1="106" x2="449.84" y2="142"/>
+  <line class="guide" x1="748.22" y1="106" x2="748.22" y2="142"/>
+  <path class="bracket-sub" d="M76.86,104 L76.86,96 L126.59,96 L126.59,104"/>
+  <text class="small-sub" x="101.73" y="87">次正规</text>
+  <text class="small-sub" x="101.73" y="71">Δ = 1/8</text>
+  <path class="bracket" d="M151.46,104 L151.46,96 L226.05,96 L226.05,104"/>
+  <text class="small" x="188.76" y="87">e = -1</text>
+  <text class="small" x="188.76" y="71">Δ = 1/8</text>
+  <path class="bracket" d="M250.92,104 L250.92,96 L400.11,96 L400.11,104"/>
+  <text class="small" x="325.51" y="87">e = 0</text>
+  <text class="small" x="325.51" y="71">Δ = 1/4</text>
+  <path class="bracket" d="M449.84,104 L449.84,96 L748.22,96 L748.22,104"/>
+  <text class="small" x="599.03" y="87">e = 1</text>
+  <text class="small" x="599.03" y="71">Δ = 1/2</text>
+  <line class="axis" x1="44" y1="148" x2="804" y2="148" marker-end="url(#axis-arrow)"/>
+  <line class="tick" x1="52" y1="154" x2="52" y2="161"/>
+  <text class="mono" x="52" y="177">0</text>
+  <line class="tick" x1="151.46" y1="154" x2="151.46" y2="161"/>
+  <text class="mono" x="151.46" y="177">0.5</text>
+  <line class="tick" x1="250.92" y1="154" x2="250.92" y2="161"/>
+  <text class="mono" x="250.92" y="177">1</text>
+  <line class="tick" x1="350.38" y1="154" x2="350.38" y2="161"/>
+  <text class="mono" x="350.38" y="177">1.5</text>
+  <line class="tick" x1="449.84" y1="154" x2="449.84" y2="161"/>
+  <text class="mono" x="449.84" y="177">2</text>
+  <line class="tick" x1="549.3" y1="154" x2="549.3" y2="161"/>
+  <text class="mono" x="549.3" y="177">2.5</text>
+  <line class="tick" x1="648.76" y1="154" x2="648.76" y2="161"/>
+  <text class="mono" x="648.76" y="177">3</text>
+  <line class="tick" x1="748.22" y1="154" x2="748.22" y2="161"/>
+  <text class="mono" x="748.22" y="177">3.5</text>
+  <circle class="dot-zero" cx="52" cy="148" r="5"/>
+  <circle class="dot-sub" cx="76.86" cy="148" r="4.3"/>
+  <circle class="dot-sub" cx="101.73" cy="148" r="4.3"/>
+  <circle class="dot-sub" cx="126.59" cy="148" r="4.3"/>
+  <circle class="dot-norm" cx="151.46" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="176.32" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="201.19" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="226.05" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="250.92" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="300.65" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="350.38" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="400.11" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="449.84" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="549.3" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="648.76" cy="148" r="4.8"/>
+  <circle class="dot-norm" cx="748.22" cy="148" r="4.8"/>
+  <path class="guide" d="M151.46,183 L151.46,200 L221.05,200"/>
+  <text class="badge-left" x="227.05" y="204">UFL = 0.5  (1.00₂ × 2⁻¹)</text>
+  <line class="guide" x1="101.73" y1="156" x2="101.73" y2="222"/>
+  <text class="small-sub-left" x="48" y="236">次正规数填补 (0, UFL) 空隙：0.125, 0.25, 0.375</text>
+  <line class="guide" x1="748.22" y1="183" x2="748.22" y2="200"/>
+  <text class="badge" x="748.22" y="216">OFL = 3.5</text>
+  <text class="small" x="748.22" y="234">(1.11₂ × 2¹)</text>
+</svg>
