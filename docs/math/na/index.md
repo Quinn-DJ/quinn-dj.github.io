@@ -12,3 +12,4 @@ tags:
 ## 讲义目录
 
 - [第 1 讲：计算机算术与舍入误差](01-computer-arithmetic.md)
+- [第 2 讲：稳定性与条件数](02-stability-and-condition-number.md)

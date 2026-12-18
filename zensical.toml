@@ -91,7 +91,8 @@ nav = [
     ] },
     { "数值分析" = [
       { "index" = "math/na/index.md" },
-      { "01. 计算机算术与舍入误差" = "math/na/01-computer-arithmetic.md" }
+      { "01. 计算机算术与舍入误差" = "math/na/01-computer-arithmetic.md" },
+      { "02. 稳定性与条件数" = "math/na/02-stability-and-condition-number.md" }
     ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },
