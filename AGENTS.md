@@ -107,6 +107,7 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
   | ODE | `# 第N章：中文` | `## N. 中文` + `math-env` theorem blocks | `01-basic-concepts.md` |
 
 - **No section heading numbers**: For new notes (including Numerical Analysis and future series), do not add numeric prefixes (`1.`, `1.1`, etc.) to `##` / `###` headings. Keep section headings unnumbered (`## 中文`, `### 中文`).
+- **Pure Chinese headings**: Keep section headings in pure Chinese without parenthetical English annotations; only ADS and OOP add English annotations to headings.
 
 - Notes must be directly usable for review and problem solving (the user works exercises such as 2-3 tree insertions and B+ tree true/false questions from these notes). Definitions, properties, procedures, edge cases, and complexity must all be findable, not just conclusions.
 
@@ -130,9 +131,9 @@ tags:
 
 ---
 
-## Topic（English Term）
+## 中文主题
 
-### Definition and properties
+### 定义与性质
 
 > [!NOTE]
 > **定义：xxx（English）**
