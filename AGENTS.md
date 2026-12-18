@@ -97,17 +97,18 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
 - Chinese-first, with English in parentheses on first mention of a key term: `AVL 树（AVL Trees）`, `黑高（black-height）`, `倒排索引（inverted index）`.
 - Keep each course series internally consistent; do not force cross-series uniformity. Current styles:
 
-  | Series | Top-level heading | Sections | Example |
-  |--------|-------------------|----------|---------|
-  | ADS | `# 第 N 讲：中文标题` | `## N. 中文（English）` + `### N.M 中文` | `class01.md` |
-  | OOP | `# NN: 中文 (English)` | `## 中文` + `### 中文` | `04-operator-overloading.md` |
-  | DSA | `# 第 N 章：中文` | `## 中文` (unnumbered) | `chap-06.md` |
-  | Numerical linear algebra | `# NN: 中文` | `## 中文: $formula$` | `02-matrix-decomposition.md` |
-  | Numerical analysis (`math/na`) | `# 第 N 讲：中文标题` | `## 中文` + `### 中文` (unnumbered) + `math-env` theorem blocks | `01-computer-arithmetic.md` |
-  | ODE | `# 第N章：中文` | `## N. 中文` + `math-env` theorem blocks | `01-basic-concepts.md` |
+  | Series | Top-level heading | Sections | Heading English | Example |
+  |--------|-------------------|----------|-----------------|---------|
+  | ADS | `# 第 N 讲：中文标题` | `## N. 中文（English）` + `### N.M 中文` | Yes (`##`) | `class01.md` |
+  | OOP | `# NN: 中文 (English)` | `## 中文` + `### 中文` | Yes (`#`) | `04-operator-overloading.md` |
+  | DSA | `# 第 N 章：中文` | `## 中文` (unnumbered) | No | `chap-06.md` |
+  | Numerical linear algebra | `# NN: 中文` | `## 中文: $formula$` | No | `02-matrix-decomposition.md` |
+  | Numerical analysis (`math/na`) | `# 第 N 讲：中文标题` | `## 中文` + `### 中文` (unnumbered) + `math-env` theorem blocks | No | `01-computer-arithmetic.md` |
+  | ODE | `# 第N章：中文` | `## N. 中文` + `math-env` theorem blocks | No | `01-basic-concepts.md` |
+  | Analysis / Algebra / Prob | `# 第N章：中文` | `## 中文` + `### 中文` (unnumbered) + `math-env` theorem blocks | No | `01-sets-and-mappings.md` |
+  | Future / new series | `# 第 N 讲/章：中文标题` | `## 中文` + `### 中文` (unnumbered) | No | |
 
 - **No section heading numbers**: For new notes (including Numerical Analysis and future series), do not add numeric prefixes (`1.`, `1.1`, etc.) to `##` / `###` headings. Keep section headings unnumbered (`## 中文`, `### 中文`).
-- **Pure Chinese headings**: Keep section headings in pure Chinese without parenthetical English annotations; only ADS and OOP add English annotations to headings.
 
 - Notes must be directly usable for review and problem solving (the user works exercises such as 2-3 tree insertions and B+ tree true/false questions from these notes). Definitions, properties, procedures, edge cases, and complexity must all be findable, not just conclusions.
 
