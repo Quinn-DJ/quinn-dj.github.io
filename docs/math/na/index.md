@@ -21,3 +21,4 @@ tags:
 - [第 8 讲：最佳一致逼近唯一性、Bernstein 逼近速率与 Jackson 定理](08-bernstein-convergence-and-jackson.md)
 - [第 9 讲：样条函数与三次样条插值](09-cubic-splines.md)
 - [第 10 讲：三次样条误差证明、最佳平方逼近与正交多项式](10-spline-error-and-orthogonal-polynomials.md)
+- [第 11 讲：离散最小二乘、QR 分解与复合梯形公式](11-discrete-least-squares-qr-and-trapezoidal.md)
