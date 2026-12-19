@@ -1,5 +1,5 @@
 ---
-title: 样条函数与三次样条插值
+title: 一元多项式样条
 up: index.md
 tags:
   - 数值分析
@@ -7,9 +7,9 @@ tags:
   - 样条函数
 ---
 
-# 第 9 讲：样条函数与三次样条插值
+# 第 6 章：一元多项式样条
 
-> 分段三次 Hermite 插值虽然避免了全局高次插值的振荡，但需要事先知道各节点的一阶导数值，且拼接后仅达 $C^1$ 光滑。本讲定义一般的样条空间 $S_n^k(\Delta)$，以二阶导数（弯矩）为未知量推导 $C^2$ 三次样条的三对角线性方程组，讨论自然边界与固支边界条件下的唯一可解性，并搭好四阶误差估计的第一步框架。
+> 对应讲义 Ch. 7（Univariate Polynomial Splines）。分段三次 Hermite 插值虽然避免了全局高次插值的振荡，但需要事先知道各节点的一阶导数值，且拼接后仅达 $C^1$ 光滑。本章定义一般的样条空间 $S_n^k(\Delta)$，以二阶导数（弯矩）为未知量推导 $C^2$ 三次样条的三对角线性方程组，讨论自然边界与固支边界条件下的唯一可解性，最后通过严格对角占优矩阵的逆范数界完成自然三次样条四阶一致误差界 $\|f - s\|_\infty \le \frac{h^4}{16}\|f^{(4)}\|_\infty$ 的证明。
 
 ---
 
@@ -18,7 +18,7 @@ tags:
 在区间 $[a, b]$ 上给定网格剖分（mesh / grid）$\Delta: a = x_0 < x_1 < \cdots < x_{N-1} < x_N = b$，记节点为 $x_i$，步长（mesh size）为 $h_i = x_{i+1} - x_i$。
 
 > [!IMPORTANT]
-> **Definition 9.1（$C^k$ 阶 $n$ 次样条空间）**
+> **Definition 6.1（$C^k$ 阶 $n$ 次样条空间）**
 >
 > 在剖分 $\Delta$ 上，定义 $C^k$ 光滑的 $n$ 次**样条函数（spline）**空间为
 >
@@ -161,11 +161,19 @@ $$
 
 ---
 
-## 三次样条误差分析的框架
+## 自然三次样条的四阶误差分析
 
-接下来的目标是证明三次样条具有四阶逼近精度 $\|f - s\|_\infty \le C h^4 \|f^{(4)}\|_\infty$（均匀网格上即 $O(N^{-4})$）。本讲先完成第一步：把函数误差 $\|f - s\|_\infty$ 归约到二阶导数误差 $\|f'' - s''\|_\infty$。
+下面以自然三次样条为例，证明其具有四阶逼近精度 $\|f - s\|_\infty \le C h^4 \|f^{(4)}\|_\infty$（均匀网格上即 $O(N^{-4})$）。记自然三次样条空间为
 
-在每个子区间 $[x_i, x_{i+1}]$ 上，记线性插值算子为 $I_i$。由第 5 讲线性插值误差公式，对任意 $g \in C^2[x_i, x_{i+1}]$ 有
+$$
+S_3^2(\Delta) = \Bigl\{g \in C^2[a, b] : g\big|_{[x_i, x_{i+1}]} \in \mathcal{P}_3,\; g''(a) = g''(b) = 0\Bigr\},
+$$
+
+并记自然三次样条插值算子为 $S_\Delta: f \mapsto s = S_\Delta f$（若 $f \in S_3^2(\Delta)$，由唯一性有 $S_\Delta f = f$）。
+
+### 函数误差归约到二阶导数误差
+
+在每个子区间 $[x_i, x_{i+1}]$ 上，记线性插值算子为 $I_i$。由第 5 章线性插值误差公式，对任意 $g \in C^2[x_i, x_{i+1}]$ 有
 
 $$
 \|g - I_i g\|_{\infty, [x_i, x_{i+1}]} \le \frac{1}{8}\|g''\|_{\infty, [x_i, x_{i+1}]}\,h_i^2.
@@ -177,17 +185,89 @@ $$
 \|f - s\|_\infty \le \frac{1}{8}\|f'' - s''\|_\infty\,h^2.
 $$
 
-为了再从 $\|f'' - s''\|_\infty$ 中析出 $O(h^2)$，引入 $f''$ 在剖分 $\Delta$ 上的分段线性插值 $w \in S_1^0(\Delta)$（满足 $w(x_i) = f''(x_i)$，$0 \le i \le N$），用三角不等式拆成两项：
+为了再从 $\|f'' - s''\|_\infty$ 中析出 $O(h^2)$，引入 $f''$ 在剖分 $\Delta$ 上的分段线性插值 $w = I_\Delta(f'') \in S_1^0(\Delta)$（满足 $w(x_i) = f''(x_i)$，$0 \le i \le N$），用三角不等式拆成两项：
 
 $$
 \|f'' - s''\|_\infty \le \underbrace{\|f'' - w\|_\infty}_{\text{线性插值误差}} + \|w - s''\|_\infty.
 $$
 
-第一项已由线性插值误差界控制（$\le \frac{1}{8}\|f^{(4)}\|_\infty h^2$），下一讲将通过三对角矩阵的逆范数估计第二项 $\|w - s''\|_\infty$，从而完成四阶误差界的证明。
+第一项已由线性插值误差界控制（$\le \frac{1}{8}\|f^{(4)}\|_\infty h^2$），下面借助样条算子的稳定性引理估计第二项。
+
+### 样条算子的稳定性引理
+
+> [!IMPORTANT]
+> **Lemma 6.1（自然三次样条算子的二阶导数稳定性）**
+>
+> 对任意 $f \in C^2[a, b]$，自然三次样条 $s = S_\Delta f$ 满足
+>
+> $$
+> \|(S_\Delta f)''\|_\infty \le 3\|f''\|_\infty.
+> $$
+
+*证明*：因为 $s''$ 在每个子区间上是线性函数且在两端取 $M_0 = M_N = 0$，其最大模必在某个内部节点 $x_i$（$1 \le i \le N - 1$）处取到：
+
+$$
+\|(S_\Delta f)''\|_\infty = \|s''\|_\infty = \max_{0 \le j \le N} |M_j| = \|\vec{M}\|_\infty = |M_i|.
+$$
+
+考察三对角方程组 $A\vec{M} = \vec{\gamma}$ 的第 $i$ 行 $\mu_i M_{i-1} + 2 M_i + \nu_i M_{i+1} = \gamma_i$，利用三角不等式与 $\mu_i + \nu_i = 1$：
+
+$$
+|\gamma_i| \ge 2|M_i| - \mu_i|M_{i-1}| - \nu_i|M_{i+1}|
+\ge (2 - \mu_i - \nu_i)|M_i| = |M_i|.
+$$
+
+这同时说明 $\|\vec{M}\|_\infty \le \|\vec{\gamma}\|_\infty$，即三对角系数矩阵的逆满足 $\|A^{-1}\|_\infty \le 1$。再由第 5 章 Proposition 5.1 的二阶差商中值定理，
+
+$$
+\|(S_\Delta f)''\|_\infty = |M_i| \le |\gamma_i| = 6\bigl|f[x_{i-1}, x_i, x_{i+1}]\bigr|
+= 6\left|\frac{1}{2}f''(\xi)\right| \le 3\|f''\|_\infty.
+$$
+
+$\square$
+
+### 四阶一致误差界
+
+> [!IMPORTANT]
+> **Theorem 6.1（自然三次样条的四阶误差界）**
+>
+> 设 $f \in C^4[a, b]$ 且满足自然边界条件 $f''(a) = f''(b) = 0$，网格尺寸 $h = \max_{0 \le i \le N-1} h_i$，则自然三次样条插值 $s = S_\Delta f$ 满足
+>
+> $$
+> \|f - s\|_\infty \le \frac{h^4}{16}\|f^{(4)}\|_\infty.
+> $$
+
+*证明*：记 $w = I_\Delta(f'') \in S_1^0(\Delta)$ 为 $f''$ 的分段线性插值。因为 $w(a) = f''(a) = 0$ 且 $w(b) = f''(b) = 0$，对 $w$ 积分两次得到函数 $W \in S_3^2(\Delta)$，满足 $W'' = w$ 且 $W''(a) = W''(b) = 0$，从而 $S_\Delta W = W$。
+
+借助线性算子 $S_\Delta$ 与 Lemma 6.1：
+
+$$
+\begin{aligned}
+\|w - s''\|_\infty
+&= \|W'' - s''\|_\infty = \|(S_\Delta W)'' - (S_\Delta f)''\|_\infty \\
+&= \bigl\|[S_\Delta(W - f)]''\bigr\|_\infty
+\le 3\|(W - f)''\|_\infty = 3\|w - f''\|_\infty.
+\end{aligned}
+$$
+
+结合分段线性插值误差界 $\|f'' - w\|_\infty \le \frac{1}{8}\|f^{(4)}\|_\infty h^2$ 与 $\|f - s\|_\infty \le \frac{h^2}{8}\|f'' - s''\|_\infty$：
+
+$$
+\begin{aligned}
+\|f - s\|_\infty
+&\le \frac{h^2}{8}\bigl(\|f'' - w\|_\infty + \|w - s''\|_\infty\bigr) \\
+&\le \frac{h^2}{8}\left(\frac{1}{8}\|f^{(4)}\|_\infty h^2 + \frac{3}{8}\|f^{(4)}\|_\infty h^2\right)
+= \frac{h^4}{16}\|f^{(4)}\|_\infty.
+\end{aligned}
+$$
+
+$\square$
+
+顺带一提，实际构造样条空间 $S_3^2(\Delta)$ 的一组局部支集基底时，常用 **B-样条（B-splines）** $S_3^2(\Delta) = \mathrm{span}\{B_1, \dots, B_M\}$。
 
 ---
 
 ## 参考资料
 
-1. 课堂手写笔记：`Nov-19-2026.pdf`（本讲全部内容取自课堂板书，包括样条空间 $S_n^k(\Delta)$、弯矩法推导三次样条、自然与固支边界条件、严格对角占优性及误差分析第一步归约；修正了第 6 页底部 $\mu_i$ 分子的笔误 $h_i \to h_{i-1}$）。
-2. 课程讲义：Qinghai Zhang, *Notes on Numerical Analysis and Numerical Methods for Differential Equations* (Spring 2026)（用于核对术语译名与样条记号）。
+1. 课堂手写笔记：`Nov-19-2026.pdf` 与 `Nov-26-2026.pdf` 前半部分（样条空间 $S_n^k(\Delta)$、弯矩法推导三次样条、自然与固支边界条件、严格对角占优性，以及自然三次样条算子稳定性引理与四阶一致误差界证明；修正了 `Nov-19` 第 6 页底部 $\mu_i$ 分子的笔误 $h_i \to h_{i-1}$）。
+2. 课程讲义：Qinghai Zhang, *Notes on Numerical Analysis and Numerical Methods for Differential Equations* (Spring 2026), Chapter 7（用于核对章节结构、术语译名与样条记号）。

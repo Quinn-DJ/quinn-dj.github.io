@@ -1,5 +1,5 @@
 ---
-title: 插值型求积、Simpson 公式与 Gauss 求积
+title: 数值积分
 up: index.md
 tags:
   - 数值分析
@@ -7,9 +7,75 @@ tags:
   - 正交多项式
 ---
 
-# 第 12 讲：插值型求积、Simpson 公式与 Gauss 求积
+# 第 8 章：数值积分
 
-> 梯形公式把被积函数用线性插值代替，代数精度只有 1。本讲介绍一般的插值型求积框架与代数精度概念，利用三次 Hermite 插值严格推导 Simpson 公式的五阶局部误差与复合 Simpson 的四阶全局误差，梳理闭型与开型 Newton-Cotes 公式，并引入以 Legendre 多项式零点为节点的 Gauss 求积公式。
+> 对应讲义 Ch. 9（Numerical Integration）。本章从复合梯形公式的误差分析出发，建立一般的插值型求积框架与代数精度概念，利用三次 Hermite 插值严格推导 Simpson 公式的五阶局部误差与复合 Simpson 的四阶全局误差，梳理闭型与开型 Newton-Cotes 公式，最后引入以 Legendre 多项式零点为节点的 Gauss 求积公式，证明其 $2n - 1$ 阶代数精度、给出 Golub-Welsch 节点算法与两点 Gauss 精确误差界。
+
+---
+
+## 复合梯形公式
+
+**数值积分（numerical quadrature）**研究如何用有限个节点上的函数值加权近似定积分 $\int_a^b f(x)\,dx$。在网格剖分 $a = x_0 < x_1 < \cdots < x_N = b$（步长 $h_i = x_{i+1} - x_i$，$h = \max_i h_i$）上：
+
+- **Riemann 和**：$\int_a^b f\,dx \approx \sum_{i=0}^{N-1} f(x_i) h_i$；
+- **复合梯形公式（composite trapezoidal rule）**：在每个子区间 $[x_i, x_{i+1}]$ 上用连接两端点的线性插值 $p_1(x)$ 代替 $f(x)$ 并精确积分：
+
+    $$
+    \int_a^b f(x)\,dx \approx \sum_{i=0}^{N-1} h_i\,\frac{f(x_i) + f(x_{i+1})}{2}.
+    $$
+
+### 局部与全局误差推导
+
+> [!IMPORTANT]
+> **Theorem 8.1（梯形公式的局部与全局误差）**
+>
+> 设 $f \in C^2[a, b]$。
+>
+> 1. 在单个子区间 $[x_i, x_{i+1}]$ 上，存在 $\eta \in (x_i, x_{i+1})$ 使得
+>
+>     $$
+>     \int_{x_i}^{x_{i+1}} f(x)\,dx - h_i\,\frac{f(x_i) + f(x_{i+1})}{2} = -\frac{h_i^3}{12} f''(\eta).
+>     $$
+>
+> 2. 在整个区间 $[a, b]$ 上（记 $h = \max_i h_i$），复合梯形公式满足二阶全局误差界：
+>
+>     $$
+>     \left|\int_a^b f(x)\,dx - \sum_{i=0}^{N-1} h_i\,\frac{f(x_i) + f(x_{i+1})}{2}\right|
+>     \le \frac{b - a}{12}\,h^2\,\|f''\|_\infty.
+>     $$
+
+*证明*：在 $[x_i, x_{i+1}]$ 上，记 $p_1(x)$ 为 $f$ 的两点线性插值，则梯形面积恰好等于 $\int_{x_i}^{x_{i+1}} p_1(x)\,dx$，故局部误差为 $\int_{x_i}^{x_{i+1}} \bigl(f(x) - p_1(x)\bigr)\,dx$。
+
+这里有一个值得注意的细节：如果直接代入 $f(x) - p_1(x) = \frac{1}{2}f''(\xi(x))(x - x_i)(x - x_{i+1})$，由于中值点 $\xi(x)$ 随 $x$ 变化，不好直接对它用积分中值定理。改用第 5 章 Proposition 5.1 的**差商余项形式**：
+
+$$
+f(x) - p_1(x) = f[x, x_i, x_{i+1}](x - x_i)(x - x_{i+1}).
+$$
+
+因为 $g(x) = f[x, x_i, x_{i+1}]$ 连续，而权函数 $w(x) = (x - x_i)(x - x_{i+1}) \le 0$ 在 $[x_i, x_{i+1}]$ 上不变号，可直接应用**加权积分中值定理**（存在 $\xi \in (x_i, x_{i+1})$ 使得 $\int g w\,dx = g(\xi)\int w\,dx$），再由二阶差商中值定理记 $f[\xi, x_i, x_{i+1}] = \frac{1}{2}f''(\eta)$：
+
+$$
+\int_{x_i}^{x_{i+1}} (f - p_1)\,dx
+= \frac{1}{2}f''(\eta)\int_{x_i}^{x_{i+1}} (x - x_i)(x - x_{i+1})\,dx.
+$$
+
+作换元 $x = (1 - t)x_i + t x_{i+1}$（$t \in [0, 1]$，$dx = h_i\,dt$，$x - x_i = t h_i$，$x - x_{i+1} = -(1 - t)h_i$）：
+
+$$
+\int_{x_i}^{x_{i+1}} (x - x_i)(x - x_{i+1})\,dx
+= -h_i^3 \int_0^1 t(1 - t)\,dt = -h_i^3 \left(\frac{1}{2} - \frac{1}{3}\right) = -\frac{h_i^3}{6}.
+$$
+
+代回即得局部误差 $-\dfrac{h_i^3}{12} f''(\eta)$。对所有子区间求和并取绝对值：
+
+$$
+\left|\int_a^b f\,dx - \sum_{i=0}^{N-1} h_i\,\frac{f(x_i) + f(x_{i+1})}{2}\right|
+\le \sum_{i=0}^{N-1} \frac{h_i^3}{12}\|f''\|_{\infty, [x_i, x_{i+1}]}
+\le \frac{h^2}{12}\|f''\|_\infty \sum_{i=0}^{N-1} h_i
+= \frac{b - a}{12}\,h^2\,\|f''\|_\infty.
+$$
+
+（在均匀网格 $h_i = h = \frac{b - a}{N}$ 上，也可直接由 $N \cdot \frac{h^3}{12} = \frac{b - a}{12} h^2$ 得到相同结论。）$\square$
 
 ---
 
@@ -31,18 +97,18 @@ w_i = \int_a^b \ell_i(x)\,dx.
 $$
 
 > [!IMPORTANT]
-> **Definition 12.1（代数精度）**
+> **Definition 8.1（代数精度）**
 >
 > 如果求积公式对所有次数不超过 $m$ 的多项式（$f \in \mathcal{P}_m$）都精确成立，但对某个 $m + 1$ 次多项式不精确，就称该求积公式具有**代数精度（degree of exactness）** $m$。
 
 由构造可知，$n + 1$ 个节点的插值型求积至少具有代数精度 $n$。如果节点分布对称，代数精度还可能额外提高：
 
 1. **梯形公式（trapezoid rule）**：取 $x_0 = a,\ x_1 = b$，得
-   
+
     $$
     T(f) = \frac{b - a}{2}f(a) + \frac{b - a}{2}f(b),
     $$
-    
+
     代数精度为 $1$，单区间误差为 $\int_a^b f(x)\,dx - T(f) = -\dfrac{f''(\xi)}{12}(b - a)^3$。
 
 2. **Simpson 公式（Simpson rule）**：取 $x_0 = a,\ x_1 = m = \frac{a + b}{2},\ x_2 = b$，得
@@ -55,7 +121,9 @@ $$
 
 ---
 
-## Simpson 公式的误差分析
+## Simpson 公式与 Newton-Cotes 公式
+
+### Simpson 公式的误差分析
 
 如果试图直接套用 3 点二次插值 $p_2(x)$ 的余项
 
@@ -67,7 +135,7 @@ $$
 会立刻遇到障碍：节点多项式 $(x - a)(x - m)(x - b)$ 在中点 $m$ 处变号，不能作为不变号权函数套用加权积分中值定理。解决这一问题的巧法是借用更高一次的 Hermite 插值多项式。
 
 > [!IMPORTANT]
-> **Theorem 12.1（Simpson 公式与复合 Simpson 公式的误差）**
+> **Theorem 8.2（Simpson 公式与复合 Simpson 公式的误差）**
 >
 > 设 $f \in C^4[a, b]$。
 >
@@ -125,15 +193,11 @@ $$
 
 乘以 $\frac{1}{24}$ 即得单区间误差 $-\dfrac{f^{(4)}(\eta)}{2880}(b - a)^5$。对 $N = \frac{b - a}{h}$ 个长度为 $h$ 的子区间求和取绝对值，立得全局误差界 $\dfrac{b - a}{2880}\|f^{(4)}\|_\infty h^4$。$\square$
 
----
-
-## Newton-Cotes 公式
+### Newton-Cotes 公式
 
 把插值型求积专门取在等距节点上，就得到 **Newton-Cotes 公式（Newton-Cotes formula）** $N_n(f) = \sum_{i=0}^{n} w_i f(x_i)$，按是否包含区间端点分为闭型与开型两类。
 
-### 闭型 Newton-Cotes 公式
-
-**闭型（closed）**取 $a = x_0 < x_1 < \cdots < x_n = b$（步长 $h = \frac{b - a}{n}$）：
+- **闭型（closed）**：取 $a = x_0 < x_1 < \cdots < x_n = b$（步长 $h = \frac{b - a}{n}$）：
 
 | $n$ | 名称 | 代数精度 |
 | --- | --- | --- |
@@ -144,12 +208,9 @@ $$
 
 可以看到一个规律：$n$ 为偶数时，对称性使代数精度自动加 1（达到 $n + 1$）；$n$ 为奇数时，代数精度仍为 $n$。
 
-### 开型 Newton-Cotes 公式
-
-**开型（open）**不含端点 $a, b$，在内部取等距节点 $a < x_0 < x_1 < \cdots < x_n < b$：
-
-- $n = 0$：**中点公式（midpoint rule）** $(b - a)f\!\left(\frac{a + b}{2}\right)$，代数精度为 $1$；
-- $n = 1$：两点开型公式，代数精度同样为 $1$。
+- **开型（open）**：不含端点 $a, b$，在内部取等距节点 $a < x_0 < x_1 < \cdots < x_n < b$：
+  - $n = 0$：**中点公式（midpoint rule）** $(b - a)f\!\left(\frac{a + b}{2}\right)$，代数精度为 $1$；
+  - $n = 1$：两点开型公式，代数精度同样为 $1$。
 
 ---
 
@@ -163,7 +224,7 @@ $$
 L_n(x) = \frac{1}{2^n n!}\,\frac{d^n}{dx^n}\bigl[(x^2 - 1)^n\bigr].
 $$
 
-由第 10 讲已知，$L_n(x)$ 与所有次数低于 $n$ 的多项式正交，且在 $(-1, 1)$ 内恰有 $n$ 个互异实单根 $-1 < x_1 < x_2 < \cdots < x_n < 1$。以这 $n$ 个零点为节点构造插值型求积，即得 **$n$ 点 Gauss-Legendre 求积公式**：
+由第 7 章 Proposition 7.1 已知，$L_n(x)$ 与所有次数低于 $n$ 的多项式正交，且在 $(-1, 1)$ 内恰有 $n$ 个互异实单根 $-1 < x_1 < x_2 < \cdots < x_n < 1$。以这 $n$ 个零点为节点构造插值型求积，即得 **$n$ 点 Gauss-Legendre 求积公式**：
 
 $$
 \int_{-1}^{1} f(x)\,dx \approx G_n(f) \triangleq \sum_{i=1}^{n} w_i f(x_i), \qquad
@@ -171,7 +232,7 @@ w_i = \int_{-1}^{1} \ell_i(x)\,dx.
 $$
 
 > [!NOTE]
-> **Example 12.1（两点 Gauss 求积）**
+> **Example 8.1（两点 Gauss 求积）**
 >
 > 取 $n = 2$，$L_2(x) \propto x^2 - \frac{1}{3}$，两个零点为 $x_1 = -\dfrac{1}{\sqrt{3}}$，$x_2 = \dfrac{1}{\sqrt{3}}$，对应权重 $w_1 = w_2 = 1$，于是
 >
@@ -186,12 +247,10 @@ $$
 > + \frac{b - a}{2}\,f\!\left(\frac{a + b}{2} + \frac{b - a}{2\sqrt{3}}\right).
 > $$
 
-下一节证明一般 $n$ 点 Gauss 求积的代数精度达到最优值 $2n - 1$，并给出节点计算与误差公式。
-
 ### 代数精度定理与 Golub-Welsch 算法
 
 > [!IMPORTANT]
-> **Theorem 12.2（$n$ 点 Gauss 求积的代数精度）**
+> **Theorem 8.3（$n$ 点 Gauss 求积的代数精度）**
 >
 > 以 $n$ 次 Legendre 多项式 $L_n$ 的 $n$ 个零点为节点的插值型求积公式 $G_n(f)$ 对所有 $f \in \mathcal{P}_{2n-1}$ 精确成立（代数精度为 $2n - 1$）。
 
@@ -226,7 +285,7 @@ $$
 ### 两点 Gauss 求积的精确误差
 
 > [!IMPORTANT]
-> **Theorem 12.3（两点 Gauss 求积误差公式）**
+> **Theorem 8.4（两点 Gauss 求积误差公式）**
 >
 > 设 $f \in C^4[a, b]$，则两点 Gauss 求积满足
 >
@@ -267,5 +326,5 @@ $$
 
 ## 参考资料
 
-1. 课堂手写笔记：`Dec-16-2026.pdf` 与 `Dec-17-2026.pdf`（两份文件为同一讲的连续板书，前 9 页完全一致，`Dec-17-2026.pdf` 第 9–14 页补完了 Gauss 求积代数精度定理、Golub-Welsch 矩阵与两点 Gauss 误差推导；修正了第 3 页梯形误差回顾中指数笔误 $(b - a)^2 \to (b - a)^3$、第 7 页复合 Simpson 全局误差界漏写的系数 $(b - a)$，并补全了第 8 页 $n = 1$ 开型 Newton-Cotes 的代数精度 $= 1$）。
-2. 课程讲义：Qinghai Zhang, *Notes on Numerical Analysis and Numerical Methods for Differential Equations* (Spring 2026)（用于核对术语译名与数值求积公式）。
+1. 课堂手写笔记：`Dec-3-2026.pdf` 后半部分、`Dec-16-2026.pdf` 与 `Dec-17-2026.pdf`（复合梯形公式误差证明、插值型求积与代数精度、Simpson 公式与复合 Simpson 误差推导、闭型与开型 Newton-Cotes 公式、Gauss-Legendre 求积代数精度定理、Golub-Welsch 矩阵与两点 Gauss 误差推导；修正了 `Dec-16`/`Dec-17` 第 3 页梯形误差指数 $(b - a)^2 \to (b - a)^3$、第 7 页复合 Simpson 误差界漏写的系数 $(b - a)$，并补全了第 8 页 $n = 1$ 开型 Newton-Cotes 的代数精度 $= 1$）。
+2. 课程讲义：Qinghai Zhang, *Notes on Numerical Analysis and Numerical Methods for Differential Equations* (Spring 2026), Chapter 9（用于核对章节结构、术语译名与数值求积公式）。

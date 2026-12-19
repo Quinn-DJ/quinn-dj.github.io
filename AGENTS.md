@@ -103,7 +103,7 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
   | OOP | `# NN: 中文 (English)` | `## 中文` + `### 中文` | Yes (`#`) | `04-operator-overloading.md` |
   | DSA | `# 第 N 章：中文` | `## 中文` (unnumbered) | No | `chap-06.md` |
   | Numerical linear algebra | `# NN: 中文` | `## 中文: $formula$` | No | `02-matrix-decomposition.md` |
-  | Numerical analysis (`math/na`) | `# 第 N 讲：中文标题` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-computer-arithmetic.md` |
+  | Numerical analysis (`math/na`) | `# 第 N 章：中文标题` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-computer-arithmetic.md` |
   | ODE | `# 第N章：中文` | `## N. 中文` + GitHub callouts | No | `01-basic-concepts.md` |
   | Analysis / Algebra / Prob | `# 第N章：中文` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-sets-and-mappings.md` |
   | Future / new series | `# 第 N 讲/章：中文标题` | `## 中文` + `### 中文` (unnumbered) | No | |
