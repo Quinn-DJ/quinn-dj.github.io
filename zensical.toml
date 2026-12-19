@@ -92,7 +92,8 @@ nav = [
     { "数值分析" = [
       { "index" = "math/na/index.md" },
       { "01. 计算机算术与舍入误差" = "math/na/01-computer-arithmetic.md" },
-      { "02. 稳定性与条件数" = "math/na/02-stability-and-condition-number.md" }
+      { "02. 稳定性与条件数" = "math/na/02-stability-and-condition-number.md" },
+      { "03. 非线性方程求根：二分法、Newton 法与割线法" = "math/na/03-root-finding.md" }
     ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },

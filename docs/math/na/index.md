@@ -13,3 +13,4 @@ tags:
 
 - [第 1 讲：计算机算术与舍入误差](01-computer-arithmetic.md)
 - [第 2 讲：稳定性与条件数](02-stability-and-condition-number.md)
+- [第 3 讲：非线性方程求根：二分法、Newton 法与割线法](03-root-finding.md)
