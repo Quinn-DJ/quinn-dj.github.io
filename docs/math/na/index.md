@@ -23,3 +23,4 @@ tags:
 - [第 10 讲：三次样条误差证明、最佳平方逼近与正交多项式](10-spline-error-and-orthogonal-polynomials.md)
 - [第 11 讲：离散最小二乘、QR 分解与复合梯形公式](11-discrete-least-squares-qr-and-trapezoidal.md)
 - [第 12 讲：插值型求积、Simpson 公式与 Gauss 求积](12-interpolatory-quadrature-simpson-and-gauss.md)
+- [第 13 讲：常微分方程初值问题与 Euler 方法](13-ode-ivp-and-euler-method.md)

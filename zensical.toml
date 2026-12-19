@@ -101,7 +101,8 @@ nav = [
       { "09. 样条函数与三次样条插值" = "math/na/09-cubic-splines.md" },
       { "10. 三次样条误差证明、最佳平方逼近与正交多项式" = "math/na/10-spline-error-and-orthogonal-polynomials.md" },
       { "11. 离散最小二乘、QR 分解与复合梯形公式" = "math/na/11-discrete-least-squares-qr-and-trapezoidal.md" },
-      { "12. 插值型求积、Simpson 公式与 Gauss 求积" = "math/na/12-interpolatory-quadrature-simpson-and-gauss.md" }
+      { "12. 插值型求积、Simpson 公式与 Gauss 求积" = "math/na/12-interpolatory-quadrature-simpson-and-gauss.md" },
+      { "13. 常微分方程初值问题与 Euler 方法" = "math/na/13-ode-ivp-and-euler-method.md" }
     ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },
