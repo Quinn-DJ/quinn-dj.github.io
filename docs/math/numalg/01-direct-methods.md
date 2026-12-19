@@ -182,4 +182,5 @@ $$
 
 ## 相关笔记
 
+- 高等代数的[线性方程组与矩阵](../algebra/01-linear-systems-and-matrices.md)介绍了 Gauss 消元法与初等行变换的代数框架。
 - [Cholesky 分解在不同平台上的性能异常](../../notes/cholesky_performance_anomaly.md)比较了高斯消元和 Cholesky 的运算量、缓存访问模式与实际耗时。

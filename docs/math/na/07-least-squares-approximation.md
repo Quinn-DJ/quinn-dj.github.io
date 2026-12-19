@@ -277,6 +277,13 @@ $$
 
 ---
 
+## 相关笔记
+
+- 高等代数的[内积空间](../algebra/07-inner-product-spaces.md)与[直和理论与方程组的通解公式](../algebra/13-direct-sums-and-least-squares.md)从有限维欧氏空间给出了正交投影、Gram-Schmidt 正交化与矛盾方程组最小二乘解的代数理论。
+- 数值代数的[最小二乘问题](../numalg/04-least-squares.md)深入比较了法方程与基于 Householder/Givens 变换的 QR 正交化在数值稳定性上的差异。
+
+---
+
 ## 参考资料
 
 1. 课堂手写笔记：`Nov-26-2026.pdf` 后半部分与 `Dec-3-2026.pdf` 前半部分（$L^2$ 最佳平方逼近与 Gram 矩阵、Legendre 与 Chebyshev 正交多项式、Fourier 截断逼近、正交多项式单实根证明、Gram-Schmidt 正交化、Bessel 不等式与 Parseval 恒等式、离散最小二乘与法方程、薄 QR 分解及 Hadamard 不等式；修正了 `Nov-26` 第 8–9 页求和上限笔误 $n \to n + 1$、第 11 页积分换元对称倍数 $2 \to \frac{1}{2}$，以及 `Dec-3` 第 4 页内层求和上限 $m \to n + 1$ 与第 7 页对角缩放矩阵指标笔误）。

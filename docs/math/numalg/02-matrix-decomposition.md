@@ -220,4 +220,5 @@ def thomas_algorithm(a, b, c, f):
 
 ## 相关笔记
 
+- 高等代数的[二次型](../algebra/10-quadratic-forms.md)给出了实对称正定矩阵与顺序主子式判别法的理论基础。
 - [Cholesky 分解在不同平台上的性能异常](../../notes/cholesky_performance_anomaly.md)记录了朴素 Cholesky 实现为什么会受到内存访问顺序和编译器优化影响。

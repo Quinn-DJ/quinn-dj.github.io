@@ -191,3 +191,10 @@ $$
 > **实践建议**
 >
 > 默认使用 Householder QR。秩亏或条件数极大时用 SVD（求伪逆）。正则化参数 $\lambda$ 可通过交叉验证或 L-curve 选取。
+
+---
+
+## 相关笔记
+
+- 高等代数的[直和理论与方程组的通解公式](../algebra/13-direct-sums-and-least-squares.md)从正交投影角度推导了矛盾线性方程组的法方程与最小二乘解。
+- 数值分析的[最小二乘逼近](../na/07-least-squares-approximation.md)将最小二乘框架延伸到了连续函数空间 $L^2[a,b]$ 的最佳平方逼近与正交多项式。

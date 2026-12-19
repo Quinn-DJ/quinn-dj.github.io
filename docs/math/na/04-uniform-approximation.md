@@ -436,6 +436,12 @@ $$
 
 ---
 
+## 相关笔记
+
+- 数学分析的[函数项级数](../analysis/10-function-series.md)讨论了一致收敛与连续函数空间 $C[a,b]$ 的基本性质，是一致逼近理论的前置基础。
+
+---
+
 ## 参考资料
 
 1. 课堂手写笔记：`Nov-5-2026.pdf`、`Nov-12-2026.pdf` 与 `Oct-29-2026.pdf`（Chebyshev 多项式部分）（涵盖赋范线性空间最佳逼近的存在性与严格凸唯一性、$L^1[0, 1]$ 反例、Chebyshev 交错定理与唯一性证明、Bernstein 矩恒等式与 Weierstrass 定理构造性证明、保形性质与 DNN 万能逼近性质、连续模七条性质、Bernstein 定量速率证明、Jackson 定理及 Chebyshev 极小化性质；修正了 `Nov-5` 第 13 页 `Wierstrass` 拼写与 `Nov-12` 第 5 页漏写的 $\delta^2$ 平方指数）。

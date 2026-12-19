@@ -582,6 +582,13 @@ $$
 
 ---
 
+## 相关笔记
+
+- 数学分析的[微分中值定理及其应用](../analysis/05-mean-value-theorems.md)给出了 Taylor 展开与中值定理，是一维 Newton 法局部二阶收敛证明的分析基础。
+- 数学分析的[多元函数的微分学](../analysis/12-multivariable-differentiation.md)介绍了 Jacobi 矩阵与多元微分的线性逼近，直接支撑高维 Newton 法。
+
+---
+
 ## 参考资料
 
 1. 课堂手写笔记：`Oct-8-2026.pdf`、`Oct-15-2026.pdf` 与 `Oct-22-2026.pdf` 前半部分（二分法、一维 Newton 法及其局部二次收敛定理与发散反例、Q-收敛与 R-收敛、割线法差商误差递推与 Fibonacci 黄金分割比阶收敛证明、压缩映射定理、Halley 法三次收敛，以及高维 Newton 法局部二次收敛的积分余项证明与优化 Newton 格式；对 `Oct-8` 第 1 页 `sgn(c_n)` 笔误与第 6 页绝对值符号、`Oct-15` 第 4 页 Binet 公式指数偏移 $n \to n+1$ 做了修正）。

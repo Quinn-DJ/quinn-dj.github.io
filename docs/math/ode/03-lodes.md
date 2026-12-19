@@ -1156,4 +1156,5 @@ $$
 
 ## 相关笔记
 
+- 高等代数的[方阵的特征值与特征向量](../algebra/08-eigenvalues-and-eigenvectors.md)与[Jordan 标准形理论](../algebra/17-jordan-canonical-form.md)为常系数线性系统的特征值分解和矩阵指数 $e^{At}$ 计算提供代数基础。
 - 数值代数的[特征值问题](../numalg/07-eigenvalue.md)讨论了矩阵特征值与特征向量的数值计算方法。

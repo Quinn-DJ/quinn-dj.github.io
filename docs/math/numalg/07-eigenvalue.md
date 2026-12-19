@@ -254,3 +254,10 @@ def count_eigenvalues_below(T, mu):
 > - 对称矩阵全部特征值 → 对称 QR / 分治法（LAPACK `dsyev`）
 > - 对称矩阵部分特征值 → 二分法 + 反幂法（LAPACK `dstebz` + `dstein`）
 > - 大规模稀疏的少数特征值 → Lanczos / Arnoldi（ARPACK、SLEPc）
+
+---
+
+## 相关笔记
+
+- 高等代数的[方阵的特征值与特征向量](../algebra/08-eigenvalues-and-eigenvectors.md)系统建立了特征值、相似对角化与实对称矩阵正交对角化的理论基础。
+- 常微分方程的[线性常微分方程组](../ode/03-lodes.md)用特征值与广义特征向量求解常系数线性微分方程组。

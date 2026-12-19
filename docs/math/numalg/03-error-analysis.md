@@ -246,3 +246,9 @@ $$ r = b - A\hat{x} $$
 $$ \frac{\|x - \hat{x}\|}{\|x\|} \leq \kappa(A) \frac{\|r\|}{\|b\|} $$
 取无穷范数时，有
 $$ \frac{\|x - \hat{x}\|_\infty}{\|x\|_\infty} \leq \kappa_\infty(A) \frac{\|r\|_\infty}{\|b\|_\infty} $$
+
+---
+
+## 相关笔记
+
+- 数值分析的[稳定性与条件数](../na/02-stability-and-condition-number.md)从前向误差、后向误差与一般问题条件数出发，结合 Wilkinson 与 Hilbert 矩阵讨论了病态问题。

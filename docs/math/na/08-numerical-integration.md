@@ -324,6 +324,13 @@ $$
 
 ---
 
+## 相关笔记
+
+- 数学分析的[定积分](../analysis/07-definite-integrals.md)给出了 Riemann 积分、积分中值定理与分部积分等数值求积误差分析的基础工具。
+- 数值代数的[特征值问题](../numalg/07-eigenvalue.md)讨论了对称三对角矩阵的特征值算法，对应本章用 Golub-Welsch 矩阵计算 Gauss 求积节点与权重。
+
+---
+
 ## 参考资料
 
 1. 课堂手写笔记：`Dec-3-2026.pdf` 后半部分、`Dec-16-2026.pdf` 与 `Dec-17-2026.pdf`（复合梯形公式误差证明、插值型求积与代数精度、Simpson 公式与复合 Simpson 误差推导、闭型与开型 Newton-Cotes 公式、Gauss-Legendre 求积代数精度定理、Golub-Welsch 矩阵与两点 Gauss 误差推导；修正了 `Dec-16`/`Dec-17` 第 3 页梯形误差指数 $(b - a)^2 \to (b - a)^3$、第 7 页复合 Simpson 误差界漏写的系数 $(b - a)$，并补全了第 8 页 $n = 1$ 开型 Newton-Cotes 的代数精度 $= 1$）。

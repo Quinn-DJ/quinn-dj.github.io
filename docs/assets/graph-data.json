@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T05:30:13Z",
+  "generatedAt": "2026-12-19T05:35:38Z",
   "stats": {
     "nodes": 97,
-    "links": 171,
+    "links": 208,
     "upLinks": 79,
-    "refLinks": 92,
+    "refLinks": 129,
     "groups": 10
   },
   "groups": [
@@ -487,9 +487,9 @@
         "线性方程组",
         "矩阵"
       ],
-      "inDegree": 3,
-      "outDegree": 2,
-      "degree": 5
+      "inDegree": 4,
+      "outDegree": 3,
+      "degree": 7
     },
     {
       "id": "math/algebra/02-determinants.md",
@@ -580,9 +580,9 @@
         "欧氏空间",
         "酉空间"
       ],
-      "inDegree": 5,
-      "outDegree": 2,
-      "degree": 7
+      "inDegree": 6,
+      "outDegree": 4,
+      "degree": 10
     },
     {
       "id": "math/algebra/08-eigenvalues-and-eigenvectors.md",
@@ -596,9 +596,9 @@
         "矩阵相似",
         "实对称矩阵"
       ],
-      "inDegree": 4,
-      "outDegree": 4,
-      "degree": 8
+      "inDegree": 6,
+      "outDegree": 6,
+      "degree": 12
     },
     {
       "id": "math/algebra/09-quadric-surfaces.md",
@@ -627,9 +627,9 @@
         "正定矩阵",
         "二次曲面"
       ],
-      "inDegree": 3,
-      "outDegree": 2,
-      "degree": 5
+      "inDegree": 4,
+      "outDegree": 4,
+      "degree": 8
     },
     {
       "id": "math/algebra/11-univariate-polynomials.md",
@@ -642,9 +642,9 @@
         "多项式",
         "因式分解"
       ],
-      "inDegree": 4,
-      "outDegree": 2,
-      "degree": 6
+      "inDegree": 5,
+      "outDegree": 3,
+      "degree": 8
     },
     {
       "id": "math/algebra/12-multivariate-polynomials.md",
@@ -674,9 +674,9 @@
         "直和",
         "最小二乘"
       ],
-      "inDegree": 2,
-      "outDegree": 3,
-      "degree": 5
+      "inDegree": 4,
+      "outDegree": 5,
+      "degree": 9
     },
     {
       "id": "math/algebra/14-linear-mappings-intro.md",
@@ -707,8 +707,8 @@
         "正交变换"
       ],
       "inDegree": 2,
-      "outDegree": 5,
-      "degree": 7
+      "outDegree": 6,
+      "degree": 8
     },
     {
       "id": "math/algebra/16-isometries-and-geometric-transformations.md",
@@ -738,9 +738,9 @@
         "最小多项式",
         "λ-矩阵"
       ],
-      "inDegree": 1,
-      "outDegree": 3,
-      "degree": 4
+      "inDegree": 2,
+      "outDegree": 4,
+      "degree": 6
     },
     {
       "id": "math/analysis/01-sets-and-mappings.md",
@@ -818,9 +818,9 @@
         "Taylor 公式",
         "凸函数"
       ],
-      "inDegree": 1,
+      "inDegree": 3,
       "outDegree": 1,
-      "degree": 2
+      "degree": 4
     },
     {
       "id": "math/analysis/06-indefinite-integrals.md",
@@ -849,9 +849,9 @@
         "定积分",
         "数值积分"
       ],
-      "inDegree": 1,
+      "inDegree": 2,
       "outDegree": 1,
-      "degree": 2
+      "degree": 3
     },
     {
       "id": "math/analysis/08-improper-integrals.md",
@@ -894,9 +894,9 @@
         "函数项级数",
         "幂级数"
       ],
-      "inDegree": 2,
+      "inDegree": 3,
       "outDegree": 3,
-      "degree": 5
+      "degree": 6
     },
     {
       "id": "math/analysis/11-limits-and-continuity-in-euclidean-space.md",
@@ -909,9 +909,9 @@
         "Euclid 空间",
         "多元函数连续性"
       ],
-      "inDegree": 1,
+      "inDegree": 2,
       "outDegree": 1,
-      "degree": 2
+      "degree": 3
     },
     {
       "id": "math/analysis/12-multivariable-differentiation.md",
@@ -924,9 +924,9 @@
         "多元微分学",
         "隐函数定理"
       ],
-      "inDegree": 1,
+      "inDegree": 3,
       "outDegree": 3,
-      "degree": 4
+      "degree": 6
     },
     {
       "id": "math/analysis/13-multiple-integrals.md",
@@ -1001,9 +1001,9 @@
         "误差分析",
         "条件数"
       ],
-      "inDegree": 2,
-      "outDegree": 2,
-      "degree": 4
+      "inDegree": 3,
+      "outDegree": 3,
+      "degree": 6
     },
     {
       "id": "math/na/03-nonlinear-equations.md",
@@ -1017,8 +1017,8 @@
         "收敛阶"
       ],
       "inDegree": 1,
-      "outDegree": 3,
-      "degree": 4
+      "outDegree": 5,
+      "degree": 6
     },
     {
       "id": "math/na/04-uniform-approximation.md",
@@ -1032,8 +1032,8 @@
         "Chebyshev 多项式"
       ],
       "inDegree": 2,
-      "outDegree": 2,
-      "degree": 4
+      "outDegree": 3,
+      "degree": 5
     },
     {
       "id": "math/na/05-polynomial-interpolation.md",
@@ -1046,9 +1046,9 @@
         "多项式插值",
         "误差分析"
       ],
-      "inDegree": 5,
-      "outDegree": 3,
-      "degree": 8
+      "inDegree": 6,
+      "outDegree": 5,
+      "degree": 11
     },
     {
       "id": "math/na/06-polynomial-splines.md",
@@ -1062,8 +1062,8 @@
         "样条函数"
       ],
       "inDegree": 2,
-      "outDegree": 2,
-      "degree": 4
+      "outDegree": 3,
+      "degree": 5
     },
     {
       "id": "math/na/07-least-squares-approximation.md",
@@ -1076,9 +1076,9 @@
         "最小二乘",
         "正交多项式"
       ],
-      "inDegree": 2,
-      "outDegree": 1,
-      "degree": 3
+      "inDegree": 5,
+      "outDegree": 4,
+      "degree": 9
     },
     {
       "id": "math/na/08-numerical-integration.md",
@@ -1092,8 +1092,8 @@
         "正交多项式"
       ],
       "inDegree": 1,
-      "outDegree": 3,
-      "degree": 4
+      "outDegree": 5,
+      "degree": 6
     },
     {
       "id": "math/na/09-ode-ivp.md",
@@ -1106,9 +1106,9 @@
         "微分方程数值解",
         "误差分析"
       ],
-      "inDegree": 1,
-      "outDegree": 0,
-      "degree": 1
+      "inDegree": 2,
+      "outDegree": 3,
+      "degree": 5
     },
     {
       "id": "math/numalg/01-direct-methods.md",
@@ -1121,9 +1121,9 @@
         "线性方程组",
         "矩阵分解"
       ],
-      "inDegree": 0,
-      "outDegree": 2,
-      "degree": 2
+      "inDegree": 1,
+      "outDegree": 3,
+      "degree": 4
     },
     {
       "id": "math/numalg/02-matrix-decomposition.md",
@@ -1135,9 +1135,9 @@
         "数值代数",
         "矩阵分解"
       ],
-      "inDegree": 1,
-      "outDegree": 2,
-      "degree": 3
+      "inDegree": 3,
+      "outDegree": 3,
+      "degree": 6
     },
     {
       "id": "math/numalg/03-error-analysis.md",
@@ -1149,9 +1149,9 @@
         "数值代数",
         "数值分析"
       ],
-      "inDegree": 1,
-      "outDegree": 1,
-      "degree": 2
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
     },
     {
       "id": "math/numalg/04-least-squares.md",
@@ -1163,9 +1163,9 @@
         "数值代数",
         "数值分析"
       ],
-      "inDegree": 3,
-      "outDegree": 1,
-      "degree": 4
+      "inDegree": 6,
+      "outDegree": 3,
+      "degree": 9
     },
     {
       "id": "math/numalg/05-iterative-methods.md",
@@ -1207,9 +1207,9 @@
         "数值代数",
         "数值分析"
       ],
-      "inDegree": 2,
-      "outDegree": 0,
-      "degree": 2
+      "inDegree": 4,
+      "outDegree": 2,
+      "degree": 6
     },
     {
       "id": "math/ode/01-basic-concepts.md",
@@ -1251,9 +1251,9 @@
         "线性系统",
         "矩阵指数"
       ],
-      "inDegree": 1,
-      "outDegree": 2,
-      "degree": 3
+      "inDegree": 4,
+      "outDegree": 4,
+      "degree": 8
     },
     {
       "id": "math/ode/04-lode.md",
@@ -1281,9 +1281,9 @@
         "存在唯一性",
         "适定性"
       ],
-      "inDegree": 2,
-      "outDegree": 2,
-      "degree": 4
+      "inDegree": 3,
+      "outDegree": 3,
+      "degree": 6
     },
     {
       "id": "math/ode/06-stability.md",
@@ -1407,9 +1407,9 @@
         "常微分方程",
         "物理"
       ],
-      "inDegree": 1,
+      "inDegree": 2,
       "outDegree": 4,
-      "degree": 5
+      "degree": 6
     },
     {
       "id": "notes/azure-xray-ipv6.md",
@@ -1515,9 +1515,9 @@
         "常微分方程",
         "物理"
       ],
-      "inDegree": 1,
+      "inDegree": 2,
       "outDegree": 4,
-      "degree": 5
+      "degree": 6
     },
     {
       "id": "notes/werewolf-dfs-pruning.md",
@@ -1725,6 +1725,11 @@
     },
     {
       "source": "math/algebra/01-linear-systems-and-matrices.md",
+      "target": "math/numalg/01-direct-methods.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/01-linear-systems-and-matrices.md",
       "target": "math/algebra/02-determinants.md",
       "type": "up"
     },
@@ -1811,6 +1816,16 @@
     {
       "source": "math/algebra/07-inner-product-spaces.md",
       "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/07-inner-product-spaces.md",
+      "target": "math/na/07-least-squares-approximation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/07-inner-product-spaces.md",
+      "target": "math/analysis/11-limits-and-continuity-in-euclidean-space.md",
       "type": "link"
     },
     {
@@ -1835,6 +1850,16 @@
     },
     {
       "source": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "target": "math/numalg/07-eigenvalue.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "target": "math/ode/03-lodes.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/08-eigenvalues-and-eigenvectors.md",
       "target": "math/algebra/09-quadric-surfaces.md",
       "type": "up"
     },
@@ -1855,12 +1880,27 @@
     },
     {
       "source": "math/algebra/10-quadratic-forms.md",
+      "target": "math/numalg/02-matrix-decomposition.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/10-quadratic-forms.md",
+      "target": "math/analysis/12-multivariable-differentiation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/10-quadratic-forms.md",
       "target": "math/algebra/11-univariate-polynomials.md",
       "type": "up"
     },
     {
       "source": "math/algebra/11-univariate-polynomials.md",
       "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/11-univariate-polynomials.md",
+      "target": "math/na/05-polynomial-interpolation.md",
       "type": "link"
     },
     {
@@ -1891,6 +1931,16 @@
     {
       "source": "math/algebra/13-direct-sums-and-least-squares.md",
       "target": "math/algebra/07-inner-product-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/13-direct-sums-and-least-squares.md",
+      "target": "math/numalg/04-least-squares.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/13-direct-sums-and-least-squares.md",
+      "target": "math/na/07-least-squares-approximation.md",
       "type": "link"
     },
     {
@@ -1936,6 +1986,11 @@
     {
       "source": "math/algebra/15-linear-mappings-continued.md",
       "target": "math/algebra/06-linear-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/15-linear-mappings-continued.md",
+      "target": "math/numalg/04-least-squares.md",
       "type": "link"
     },
     {
@@ -1976,6 +2031,11 @@
     {
       "source": "math/algebra/17-jordan-canonical-form.md",
       "target": "math/algebra/15-linear-mappings-continued.md",
+      "type": "link"
+    },
+    {
+      "source": "math/algebra/17-jordan-canonical-form.md",
+      "target": "math/ode/03-lodes.md",
       "type": "link"
     },
     {
@@ -2105,6 +2165,11 @@
     },
     {
       "source": "math/na/02-stability-and-condition-number.md",
+      "target": "math/numalg/03-error-analysis.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/02-stability-and-condition-number.md",
       "target": "math/na/03-nonlinear-equations.md",
       "type": "up"
     },
@@ -2120,12 +2185,27 @@
     },
     {
       "source": "math/na/03-nonlinear-equations.md",
+      "target": "math/analysis/05-mean-value-theorems.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/03-nonlinear-equations.md",
+      "target": "math/analysis/12-multivariable-differentiation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/03-nonlinear-equations.md",
       "target": "math/na/04-uniform-approximation.md",
       "type": "up"
     },
     {
       "source": "math/na/04-uniform-approximation.md",
       "target": "math/na/05-polynomial-interpolation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/04-uniform-approximation.md",
+      "target": "math/analysis/10-function-series.md",
       "type": "link"
     },
     {
@@ -2141,6 +2221,16 @@
     {
       "source": "math/na/05-polynomial-interpolation.md",
       "target": "math/na/06-polynomial-splines.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/05-polynomial-interpolation.md",
+      "target": "math/analysis/05-mean-value-theorems.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/05-polynomial-interpolation.md",
+      "target": "math/algebra/11-univariate-polynomials.md",
       "type": "link"
     },
     {
@@ -2151,12 +2241,32 @@
     {
       "source": "math/na/06-polynomial-splines.md",
       "target": "math/na/05-polynomial-interpolation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/06-polynomial-splines.md",
+      "target": "math/numalg/02-matrix-decomposition.md",
       "type": "link"
     },
     {
       "source": "math/na/06-polynomial-splines.md",
       "target": "math/na/07-least-squares-approximation.md",
       "type": "up"
+    },
+    {
+      "source": "math/na/07-least-squares-approximation.md",
+      "target": "math/algebra/07-inner-product-spaces.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/07-least-squares-approximation.md",
+      "target": "math/algebra/13-direct-sums-and-least-squares.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/07-least-squares-approximation.md",
+      "target": "math/numalg/04-least-squares.md",
+      "type": "link"
     },
     {
       "source": "math/na/07-least-squares-approximation.md",
@@ -2175,8 +2285,38 @@
     },
     {
       "source": "math/na/08-numerical-integration.md",
+      "target": "math/analysis/07-definite-integrals.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/08-numerical-integration.md",
+      "target": "math/numalg/07-eigenvalue.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/08-numerical-integration.md",
       "target": "math/na/09-ode-ivp.md",
       "type": "up"
+    },
+    {
+      "source": "math/na/09-ode-ivp.md",
+      "target": "math/ode/05-well-posedness.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/09-ode-ivp.md",
+      "target": "notes/verletalgorithm.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/09-ode-ivp.md",
+      "target": "notes/3body.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/01-direct-methods.md",
+      "target": "math/algebra/01-linear-systems-and-matrices.md",
+      "type": "link"
     },
     {
       "source": "math/numalg/01-direct-methods.md",
@@ -2190,6 +2330,11 @@
     },
     {
       "source": "math/numalg/02-matrix-decomposition.md",
+      "target": "math/algebra/10-quadratic-forms.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/02-matrix-decomposition.md",
       "target": "notes/cholesky_performance_anomaly.md",
       "type": "link"
     },
@@ -2200,8 +2345,23 @@
     },
     {
       "source": "math/numalg/03-error-analysis.md",
+      "target": "math/na/02-stability-and-condition-number.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/03-error-analysis.md",
       "target": "math/numalg/04-least-squares.md",
       "type": "up"
+    },
+    {
+      "source": "math/numalg/04-least-squares.md",
+      "target": "math/algebra/13-direct-sums-and-least-squares.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/04-least-squares.md",
+      "target": "math/na/07-least-squares-approximation.md",
+      "type": "link"
     },
     {
       "source": "math/numalg/04-least-squares.md",
@@ -2219,6 +2379,16 @@
       "type": "up"
     },
     {
+      "source": "math/numalg/07-eigenvalue.md",
+      "target": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "type": "link"
+    },
+    {
+      "source": "math/numalg/07-eigenvalue.md",
+      "target": "math/ode/03-lodes.md",
+      "type": "link"
+    },
+    {
       "source": "math/ode/01-basic-concepts.md",
       "target": "math/ode/02-first-order-ode.md",
       "type": "up"
@@ -2227,6 +2397,16 @@
       "source": "math/ode/02-first-order-ode.md",
       "target": "math/ode/03-lodes.md",
       "type": "up"
+    },
+    {
+      "source": "math/ode/03-lodes.md",
+      "target": "math/algebra/08-eigenvalues-and-eigenvectors.md",
+      "type": "link"
+    },
+    {
+      "source": "math/ode/03-lodes.md",
+      "target": "math/algebra/17-jordan-canonical-form.md",
+      "type": "link"
     },
     {
       "source": "math/ode/03-lodes.md",
@@ -2246,6 +2426,11 @@
     {
       "source": "math/ode/05-well-posedness.md",
       "target": "math/analysis/10-function-series.md",
+      "type": "link"
+    },
+    {
+      "source": "math/ode/05-well-posedness.md",
+      "target": "math/na/09-ode-ivp.md",
       "type": "link"
     },
     {
