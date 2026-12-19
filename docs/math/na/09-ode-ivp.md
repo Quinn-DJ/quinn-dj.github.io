@@ -1,6 +1,6 @@
 ---
 title: 常微分方程初值问题
-up: index.md
+up: 08-numerical-integration.md
 tags:
   - 数值分析
   - 微分方程数值解

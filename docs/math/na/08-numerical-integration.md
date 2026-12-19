@@ -1,6 +1,6 @@
 ---
 title: 数值积分
-up: index.md
+up: 07-least-squares-approximation.md
 tags:
   - 数值分析
   - 数值积分
@@ -46,7 +46,7 @@ tags:
 
 *证明*：在 $[x_i, x_{i+1}]$ 上，记 $p_1(x)$ 为 $f$ 的两点线性插值，则梯形面积恰好等于 $\int_{x_i}^{x_{i+1}} p_1(x)\,dx$，故局部误差为 $\int_{x_i}^{x_{i+1}} \bigl(f(x) - p_1(x)\bigr)\,dx$。
 
-这里有一个值得注意的细节：如果直接代入 $f(x) - p_1(x) = \frac{1}{2}f''(\xi(x))(x - x_i)(x - x_{i+1})$，由于中值点 $\xi(x)$ 随 $x$ 变化，不好直接对它用积分中值定理。改用第 5 章 Proposition 5.1 的**差商余项形式**：
+这里有一个值得注意的细节：如果直接代入 $f(x) - p_1(x) = \frac{1}{2}f''(\xi(x))(x - x_i)(x - x_{i+1})$，由于中值点 $\xi(x)$ 随 $x$ 变化，不好直接对它用积分中值定理。改用[第 5 章](05-polynomial-interpolation.md) Proposition 5.1 的**差商余项形式**：
 
 $$
 f(x) - p_1(x) = f[x, x_i, x_{i+1}](x - x_i)(x - x_{i+1}).
@@ -224,7 +224,7 @@ $$
 L_n(x) = \frac{1}{2^n n!}\,\frac{d^n}{dx^n}\bigl[(x^2 - 1)^n\bigr].
 $$
 
-由第 7 章 Proposition 7.1 已知，$L_n(x)$ 与所有次数低于 $n$ 的多项式正交，且在 $(-1, 1)$ 内恰有 $n$ 个互异实单根 $-1 < x_1 < x_2 < \cdots < x_n < 1$。以这 $n$ 个零点为节点构造插值型求积，即得 **$n$ 点 Gauss-Legendre 求积公式**：
+由[第 7 章](07-least-squares-approximation.md) Proposition 7.1 已知，$L_n(x)$ 与所有次数低于 $n$ 的多项式正交，且在 $(-1, 1)$ 内恰有 $n$ 个互异实单根 $-1 < x_1 < x_2 < \cdots < x_n < 1$。以这 $n$ 个零点为节点构造插值型求积，即得 **$n$ 点 Gauss-Legendre 求积公式**：
 
 $$
 \int_{-1}^{1} f(x)\,dx \approx G_n(f) \triangleq \sum_{i=1}^{n} w_i f(x_i), \qquad

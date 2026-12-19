@@ -1,6 +1,6 @@
 ---
 title: 非线性方程求根
-up: index.md
+up: 02-stability-and-condition-number.md
 tags:
   - 数值分析
   - 方程求根
@@ -234,7 +234,7 @@ $$
 
 ### 差商的定义与中值引理
 
-为了简洁地分析割线法误差，引入**差商（divided difference）**记号（一般 $n$ 阶差商及其系统性质将在第 5 章展开）。
+为了简洁地分析割线法误差，引入**差商（divided difference）**记号（一般 $n$ 阶差商及其系统性质将在[第 5 章](05-polynomial-interpolation.md)展开）。
 
 > [!IMPORTANT]
 > **Definition 3.2（一阶与二阶差商）**
@@ -550,7 +550,7 @@ $$
     \end{aligned}
     $$
 
-2. **控制 $\|DF(x_n)^{-1}\|$**：利用 Neumann 级数性质（第 2 章 Lemma 2.1）：若 $A$ 可逆且 $\|B\| < \frac{1}{\|A^{-1}\|}$，则 $\|A^{-1}B\| \le \|A^{-1}\|\,\|B\| < 1$，从而 $A + B = A(I + A^{-1}B)$ 可逆且逆矩阵范数有界。令 $A = DF(\alpha)$、$B = DF(x) - DF(\alpha)$，由 $DF$ 的连续性可知存在 $\delta_2 > 0$ 与常数 $\tilde{L} > 0$，使得对任意 $x \in B(\alpha, \delta_2)$，$DF(x)$ 可逆且 $\|DF(x)^{-1}\| \le \tilde{L}$。
+2. **控制 $\|DF(x_n)^{-1}\|$**：利用 Neumann 级数性质（[第 2 章](02-stability-and-condition-number.md) Lemma 2.1）：若 $A$ 可逆且 $\|B\| < \frac{1}{\|A^{-1}\|}$，则 $\|A^{-1}B\| \le \|A^{-1}\|\,\|B\| < 1$，从而 $A + B = A(I + A^{-1}B)$ 可逆且逆矩阵范数有界。令 $A = DF(\alpha)$、$B = DF(x) - DF(\alpha)$，由 $DF$ 的连续性可知存在 $\delta_2 > 0$ 与常数 $\tilde{L} > 0$，使得对任意 $x \in B(\alpha, \delta_2)$，$DF(x)$ 可逆且 $\|DF(x)^{-1}\| \le \tilde{L}$。
 
 合并两步，令 $M = \dfrac{L\tilde{L}}{2}$，取
 

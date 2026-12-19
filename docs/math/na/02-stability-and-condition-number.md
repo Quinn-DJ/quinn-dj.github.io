@@ -1,6 +1,6 @@
 ---
 title: 稳定性与条件数
-up: index.md
+up: 01-computer-arithmetic.md
 tags:
   - 数值分析
   - 误差分析
@@ -66,7 +66,7 @@ $$
 
 ### 浮点减法的后向稳定性
 
-以二元减法 $f(\vec{x}) = x_1 - x_2$ 为例，考察浮点算法 $f_A(\vec{x}) = \mathrm{fl}\bigl(\mathrm{fl}(x_1) - \mathrm{fl}(x_2)\bigr)$。第 1 章已经看到，当 $x_1 \approx x_2$ 时，前向相对误差 $\frac{|f(\vec{x}) - f_A(\vec{x})|}{|f(\vec{x})|}$ 可能大到完全失真。但从后向误差来看，结果出人意料。
+以二元减法 $f(\vec{x}) = x_1 - x_2$ 为例，考察浮点算法 $f_A(\vec{x}) = \mathrm{fl}\bigl(\mathrm{fl}(x_1) - \mathrm{fl}(x_2)\bigr)$。[第 1 章](01-computer-arithmetic.md)已经看到，当 $x_1 \approx x_2$ 时，前向相对误差 $\frac{|f(\vec{x}) - f_A(\vec{x})|}{|f(\vec{x})|}$ 可能大到完全失真。但从后向误差来看，结果出人意料。
 
 > [!NOTE]
 > **Example 2.1（浮点减法是后向稳定的）**

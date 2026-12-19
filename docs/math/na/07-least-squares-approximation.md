@@ -1,6 +1,6 @@
 ---
 title: 最小二乘逼近
-up: index.md
+up: 06-polynomial-splines.md
 tags:
   - 数值分析
   - 最小二乘

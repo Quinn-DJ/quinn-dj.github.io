@@ -1,6 +1,6 @@
 ---
 title: 一元多项式样条
-up: index.md
+up: 05-polynomial-interpolation.md
 tags:
   - 数值分析
   - 多项式插值
@@ -173,7 +173,7 @@ $$
 
 ### 函数误差归约到二阶导数误差
 
-在每个子区间 $[x_i, x_{i+1}]$ 上，记线性插值算子为 $I_i$。由第 5 章线性插值误差公式，对任意 $g \in C^2[x_i, x_{i+1}]$ 有
+在每个子区间 $[x_i, x_{i+1}]$ 上，记线性插值算子为 $I_i$。由[第 5 章](05-polynomial-interpolation.md)线性插值误差公式，对任意 $g \in C^2[x_i, x_{i+1}]$ 有
 
 $$
 \|g - I_i g\|_{\infty, [x_i, x_{i+1}]} \le \frac{1}{8}\|g''\|_{\infty, [x_i, x_{i+1}]}\,h_i^2.
@@ -217,7 +217,7 @@ $$
 \ge (2 - \mu_i - \nu_i)|M_i| = |M_i|.
 $$
 
-这同时说明 $\|\vec{M}\|_\infty \le \|\vec{\gamma}\|_\infty$，即三对角系数矩阵的逆满足 $\|A^{-1}\|_\infty \le 1$。再由第 5 章 Proposition 5.1 的二阶差商中值定理，
+这同时说明 $\|\vec{M}\|_\infty \le \|\vec{\gamma}\|_\infty$，即三对角系数矩阵的逆满足 $\|A^{-1}\|_\infty \le 1$。再由[第 5 章](05-polynomial-interpolation.md) Proposition 5.1 的二阶差商中值定理，
 
 $$
 \|(S_\Delta f)''\|_\infty = |M_i| \le |\gamma_i| = 6\bigl|f[x_{i-1}, x_i, x_{i+1}]\bigr|

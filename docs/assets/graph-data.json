@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17T13:38:02Z",
+  "generatedAt": "2026-12-19T05:27:19Z",
   "stats": {
-    "nodes": 98,
-    "links": 167,
-    "upLinks": 71,
-    "refLinks": 96,
-    "groups": 9
+    "nodes": 107,
+    "links": 184,
+    "upLinks": 79,
+    "refLinks": 105,
+    "groups": 10
   },
   "groups": [
     {
@@ -39,28 +39,34 @@
       "colorIndex": 4
     },
     {
+      "id": "math/na",
+      "label": "数值分析",
+      "count": 9,
+      "colorIndex": 5
+    },
+    {
       "id": "math/numalg",
       "label": "数值代数",
       "count": 7,
-      "colorIndex": 5
+      "colorIndex": 6
     },
     {
       "id": "math/ode",
       "label": "常微分方程",
       "count": 8,
-      "colorIndex": 6
+      "colorIndex": 7
     },
     {
       "id": "math/prob",
       "label": "概率论",
       "count": 4,
-      "colorIndex": 7
+      "colorIndex": 8
     },
     {
       "id": "notes",
       "label": "研究记录",
       "count": 19,
-      "colorIndex": 8
+      "colorIndex": 9
     }
   ],
   "nodes": [
@@ -968,6 +974,141 @@
       "inDegree": 4,
       "outDegree": 1,
       "degree": 5
+    },
+    {
+      "id": "math/na/01-computer-arithmetic.md",
+      "title": "计算机算术与舍入误差",
+      "url": "math/na/01-computer-arithmetic/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "浮点数",
+        "误差分析"
+      ],
+      "inDegree": 1,
+      "outDegree": 1,
+      "degree": 2
+    },
+    {
+      "id": "math/na/02-stability-and-condition-number.md",
+      "title": "稳定性与条件数",
+      "url": "math/na/02-stability-and-condition-number/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "误差分析",
+        "条件数"
+      ],
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
+    },
+    {
+      "id": "math/na/03-nonlinear-equations.md",
+      "title": "非线性方程求根",
+      "url": "math/na/03-nonlinear-equations/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "方程求根",
+        "收敛阶"
+      ],
+      "inDegree": 1,
+      "outDegree": 3,
+      "degree": 4
+    },
+    {
+      "id": "math/na/04-uniform-approximation.md",
+      "title": "一致逼近",
+      "url": "math/na/04-uniform-approximation/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "函数逼近",
+        "Chebyshev 多项式"
+      ],
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
+    },
+    {
+      "id": "math/na/05-polynomial-interpolation.md",
+      "title": "多项式插值",
+      "url": "math/na/05-polynomial-interpolation/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "多项式插值",
+        "误差分析"
+      ],
+      "inDegree": 5,
+      "outDegree": 3,
+      "degree": 8
+    },
+    {
+      "id": "math/na/06-polynomial-splines.md",
+      "title": "一元多项式样条",
+      "url": "math/na/06-polynomial-splines/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "多项式插值",
+        "样条函数"
+      ],
+      "inDegree": 2,
+      "outDegree": 2,
+      "degree": 4
+    },
+    {
+      "id": "math/na/07-least-squares-approximation.md",
+      "title": "最小二乘逼近",
+      "url": "math/na/07-least-squares-approximation/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "最小二乘",
+        "正交多项式"
+      ],
+      "inDegree": 2,
+      "outDegree": 1,
+      "degree": 3
+    },
+    {
+      "id": "math/na/08-numerical-integration.md",
+      "title": "数值积分",
+      "url": "math/na/08-numerical-integration/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "数值积分",
+        "正交多项式"
+      ],
+      "inDegree": 1,
+      "outDegree": 3,
+      "degree": 4
+    },
+    {
+      "id": "math/na/09-ode-ivp.md",
+      "title": "常微分方程初值问题",
+      "url": "math/na/09-ode-ivp/",
+      "group": "math/na",
+      "groupLabel": "数值分析",
+      "tags": [
+        "数值分析",
+        "微分方程数值解",
+        "误差分析"
+      ],
+      "inDegree": 1,
+      "outDegree": 0,
+      "degree": 1
     },
     {
       "id": "math/numalg/01-direct-methods.md",
@@ -2102,6 +2243,91 @@
       "source": "math/analysis/15-parametric-integrals.md",
       "target": "math/prob/03-numerical-characteristics-and-characteristic-functions.md",
       "type": "link"
+    },
+    {
+      "source": "math/na/01-computer-arithmetic.md",
+      "target": "math/na/02-stability-and-condition-number.md",
+      "type": "up"
+    },
+    {
+      "source": "math/na/02-stability-and-condition-number.md",
+      "target": "math/na/01-computer-arithmetic.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/02-stability-and-condition-number.md",
+      "target": "math/na/03-nonlinear-equations.md",
+      "type": "up"
+    },
+    {
+      "source": "math/na/03-nonlinear-equations.md",
+      "target": "math/na/05-polynomial-interpolation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/03-nonlinear-equations.md",
+      "target": "math/na/02-stability-and-condition-number.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/03-nonlinear-equations.md",
+      "target": "math/na/04-uniform-approximation.md",
+      "type": "up"
+    },
+    {
+      "source": "math/na/04-uniform-approximation.md",
+      "target": "math/na/05-polynomial-interpolation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/04-uniform-approximation.md",
+      "target": "math/na/05-polynomial-interpolation.md",
+      "type": "up"
+    },
+    {
+      "source": "math/na/05-polynomial-interpolation.md",
+      "target": "math/na/04-uniform-approximation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/05-polynomial-interpolation.md",
+      "target": "math/na/06-polynomial-splines.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/05-polynomial-interpolation.md",
+      "target": "math/na/06-polynomial-splines.md",
+      "type": "up"
+    },
+    {
+      "source": "math/na/06-polynomial-splines.md",
+      "target": "math/na/05-polynomial-interpolation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/06-polynomial-splines.md",
+      "target": "math/na/07-least-squares-approximation.md",
+      "type": "up"
+    },
+    {
+      "source": "math/na/07-least-squares-approximation.md",
+      "target": "math/na/08-numerical-integration.md",
+      "type": "up"
+    },
+    {
+      "source": "math/na/08-numerical-integration.md",
+      "target": "math/na/05-polynomial-interpolation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/08-numerical-integration.md",
+      "target": "math/na/07-least-squares-approximation.md",
+      "type": "link"
+    },
+    {
+      "source": "math/na/08-numerical-integration.md",
+      "target": "math/na/09-ode-ivp.md",
+      "type": "up"
     },
     {
       "source": "math/numalg/01-direct-methods.md",
