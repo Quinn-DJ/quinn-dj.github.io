@@ -59,24 +59,26 @@ B(t)=
 \end{pmatrix}.
 $$
 
-!!! theorem math-env numbered "定理 4.1"
-    若
-
-    $$
-    p_1(t),\ldots,p_n(t),f(t)\in C(I),
-    $$
-
-    且 $t_0\in I$，给定额外 $n$ 个初值
-
-    $$
-    y(t_0)=y_0,
-    \quad
-    y'(t_0)=y_1,
-    \quad\cdots,\quad
-    y^{(n-1)}(t_0)=y_{n-1},
-    $$
-
-    则 $(4.1)$ 在区间 $I$ 上存在唯一解。
+> [!IMPORTANT]
+> **定理 4.1**
+>
+> 若
+>
+> $$
+> p_1(t),\ldots,p_n(t),f(t)\in C(I),
+> $$
+>
+> 且 $t_0\in I$，给定额外 $n$ 个初值
+>
+> $$
+> y(t_0)=y_0,
+> \quad
+> y'(t_0)=y_1,
+> \quad\cdots,\quad
+> y^{(n-1)}(t_0)=y_{n-1},
+> $$
+>
+> 则 $(4.1)$ 在区间 $I$ 上存在唯一解。
 
 这一结论由第三章的线性系统存在唯一性定理直接得到。
 
@@ -90,20 +92,22 @@ y^{(n)}+p_1(t)y^{(n-1)}
 \tag{4.2}
 $$
 
-!!! theorem math-env numbered "定理 4.2"
-    齐次方程 $(4.2)$ 的解空间是 $n$ 维线性空间。若
-
-    $$
-    \varphi_1(t),\ldots,\varphi_n(t)
-    $$
-
-    是一组线性无关解，则通解为
-
-    $$
-    y(t)=c_1\varphi_1(t)+\cdots+c_n\varphi_n(t).
-    $$
-
-    这一组解称为齐次方程的一组基本解组（fundamental set of solutions）。
+> [!IMPORTANT]
+> **定理 4.2**
+>
+> 齐次方程 $(4.2)$ 的解空间是 $n$ 维线性空间。若
+>
+> $$
+> \varphi_1(t),\ldots,\varphi_n(t)
+> $$
+>
+> 是一组线性无关解，则通解为
+>
+> $$
+> y(t)=c_1\varphi_1(t)+\cdots+c_n\varphi_n(t).
+> $$
+>
+> 这一组解称为齐次方程的一组基本解组（fundamental set of solutions）。
 
 把每一个 $\varphi_j$ 和它的前 $n-1$ 阶导数组成向量：
 
@@ -131,12 +135,14 @@ $$
 
 于是 $\varphi_1,\ldots,\varphi_n$ 线性无关，当且仅当 $W(t)$ 在任意一点不为零。由 Liouville 公式，这也等价于 $W(t)$ 在区间 $I$ 上恒不为零。
 
-!!! lemma math-env numbered "引理 4.3（Liouville 公式）"
-    设 $W(t)$ 是齐次方程 $(4.2)$ 的朗斯基行列式，则
-
-    $$
-    W(t)=W(t_0)\exp\left(-\int_{t_0}^t p_1(s)\,ds\right).
-    $$
+> [!IMPORTANT]
+> **引理 4.3（Liouville 公式）**
+>
+> 设 $W(t)$ 是齐次方程 $(4.2)$ 的朗斯基行列式，则
+>
+> $$
+> W(t)=W(t_0)\exp\left(-\int_{t_0}^t p_1(s)\,ds\right).
+> $$
 
 **证明。** 将齐次方程写成一阶系统 $Y'=AY$，其中 $A$ 是第一段中的伴随矩阵。矩阵的迹为
 
@@ -154,13 +160,15 @@ $$
 
 ### 1.2 非齐次方程
 
-!!! theorem math-env numbered "定理 4.4"
-    设 $\varphi_1,\ldots,\varphi_n$ 是齐次方程 $(4.2)$ 的基本解组，$y^*$ 是非齐次方程 $(4.1)$ 的一个特解。则 $(4.1)$ 的通解为
-
-    $$
-    y(t)
-    =c_1\varphi_1(t)+\cdots+c_n\varphi_n(t)+y^*(t).
-    $$
+> [!IMPORTANT]
+> **定理 4.4**
+>
+> 设 $\varphi_1,\ldots,\varphi_n$ 是齐次方程 $(4.2)$ 的基本解组，$y^*$ 是非齐次方程 $(4.1)$ 的一个特解。则 $(4.1)$ 的通解为
+>
+> $$
+> y(t)
+> =c_1\varphi_1(t)+\cdots+c_n\varphi_n(t)+y^*(t).
+> $$
 
 所以解非齐次方程只比解齐次方程多两件事：找到一组基本解，再找一个特解。
 
@@ -285,58 +293,66 @@ $$
 y=e^{\lambda t}(c_1+c_2t).
 $$
 
-!!! example math-env numbered "例 4.1"
-    求解
+> [!NOTE]
+> **例 4.1**
+>
+> 求解
+>
+> $$
+> y''-5y'+4y=0.
+> $$
 
-    $$
-    y''-5y'+4y=0.
-    $$
+> [!NOTE]
+> **解**
+>
+> 特征方程为
+>
+> $$
+> \lambda^2-5\lambda+4=0.
+> $$
+>
+> 特征值为 $\lambda_1=4$，$\lambda_2=1$。因此
+>
+> $$
+> y=c_1e^{4t}+c_2e^t.
+> $$
 
-!!! solution math-env unnumbered "解"
-    特征方程为
+> [!NOTE]
+> **例 4.2**
+>
+> 求解
+>
+> $$
+> y''+ay=0,
+> \qquad a\in\mathbb{R}.
+> $$
 
-    $$
-    \lambda^2-5\lambda+4=0.
-    $$
-
-    特征值为 $\lambda_1=4$，$\lambda_2=1$。因此
-
-    $$
-    y=c_1e^{4t}+c_2e^t.
-    $$
-
-!!! example math-env numbered "例 4.2"
-    求解
-
-    $$
-    y''+ay=0,
-    \qquad a\in\mathbb{R}.
-    $$
-
-!!! solution math-env unnumbered "解"
-    特征方程为
-
-    $$
-    \lambda^2+a=0.
-    $$
-
-    当 $a>0$ 时，$\lambda=\pm\sqrt ai$，所以
-
-    $$
-    y=c_1\cos(\sqrt at)+c_2\sin(\sqrt at).
-    $$
-
-    当 $a=0$ 时，$\lambda=0$ 是二重根，所以
-
-    $$
-    y=c_1+c_2t.
-    $$
-
-    当 $a<0$ 时，$\lambda=\pm\sqrt{-a}$，所以
-
-    $$
-    y=c_1e^{\sqrt{-a}t}+c_2e^{-\sqrt{-a}t}.
-    $$
+> [!NOTE]
+> **解**
+>
+> 特征方程为
+>
+> $$
+> \lambda^2+a=0.
+> $$
+>
+> 当 $a>0$ 时，$\lambda=\pm\sqrt ai$，所以
+>
+> $$
+> y=c_1\cos(\sqrt at)+c_2\sin(\sqrt at).
+> $$
+>
+> 当 $a=0$ 时，$\lambda=0$ 是二重根，所以
+>
+> $$
+> y=c_1+c_2t.
+> $$
+>
+> 当 $a<0$ 时，$\lambda=\pm\sqrt{-a}$，所以
+>
+> $$
+> y=c_1e^{\sqrt{-a}t}+c_2e^{-\sqrt{-a}t}.
+> $$
 
 ### 2.2 高阶方程与重根
 
@@ -349,17 +365,19 @@ P(\lambda)
 (\lambda-\lambda_s)^{n_s}.
 $$
 
-!!! theorem math-env numbered "定理 4.5"
-    方程 $(4.3)$ 的一组基本解为
-
-    $$
-    \begin{aligned}
-    &e^{\lambda_1t},te^{\lambda_1t},\ldots,t^{n_1-1}e^{\lambda_1t},\\
-    &e^{\lambda_2t},te^{\lambda_2t},\ldots,t^{n_2-1}e^{\lambda_2t},\\
-    &\qquad\vdots\\
-    &e^{\lambda_st},te^{\lambda_st},\ldots,t^{n_s-1}e^{\lambda_st}.
-    \end{aligned}
-    $$
+> [!IMPORTANT]
+> **定理 4.5**
+>
+> 方程 $(4.3)$ 的一组基本解为
+>
+> $$
+> \begin{aligned}
+> &e^{\lambda_1t},te^{\lambda_1t},\ldots,t^{n_1-1}e^{\lambda_1t},\\
+> &e^{\lambda_2t},te^{\lambda_2t},\ldots,t^{n_2-1}e^{\lambda_2t},\\
+> &\qquad\vdots\\
+> &e^{\lambda_st},te^{\lambda_st},\ldots,t^{n_s-1}e^{\lambda_st}.
+> \end{aligned}
+> $$
 
 **为什么会出现 $t^j$。** 记 $D=\dfrac{d}{dt}$，则
 
@@ -438,80 +456,90 @@ t^{m-1}e^{\alpha t}\sin\beta t.
 \end{aligned}
 $$
 
-!!! theorem math-env numbered "定理 4.6"
-    若特征值为
+> [!IMPORTANT]
+> **定理 4.6**
+>
+> 若特征值为
+>
+> $$
+> \lambda_1,\ldots,\lambda_s,
+> \quad
+> \alpha_1\pm i\beta_1,\ldots,
+> \alpha_l\pm i\beta_l,
+> $$
+>
+> 它们对应的重数分别为
+>
+> $$
+> n_1,\ldots,n_s,m_1,\ldots,m_l,
+> $$
+>
+> 则把上面对应的实根解组和复根实值解组拼在一起，就得到一组基本解。
 
-    $$
-    \lambda_1,\ldots,\lambda_s,
-    \quad
-    \alpha_1\pm i\beta_1,\ldots,
-    \alpha_l\pm i\beta_l,
-    $$
+> [!NOTE]
+> **例 4.3**
+>
+> 求解
+>
+> $$
+> y'''-3y''+4y=0.
+> $$
 
-    它们对应的重数分别为
+> [!NOTE]
+> **解**
+>
+> 特征方程为
+>
+> $$
+> \lambda^3-3\lambda^2+4=0.
+> $$
+>
+> 因式分解得
+>
+> $$
+> (\lambda+1)(\lambda-2)^2=0.
+> $$
+>
+> 因此
+>
+> $$
+> y=c_1e^{-t}+c_2e^{2t}+c_3te^{2t}.
+> $$
 
-    $$
-    n_1,\ldots,n_s,m_1,\ldots,m_l,
-    $$
+> [!NOTE]
+> **例 4.4**
+>
+> 求解
+>
+> $$
+> y^{(6)}-2y^{(5)}+4y^{(4)}-4y'''
+> +5y''-2y'+2y=0.
+> $$
 
-    则把上面对应的实根解组和复根实值解组拼在一起，就得到一组基本解。
-
-!!! example math-env numbered "例 4.3"
-    求解
-
-    $$
-    y'''-3y''+4y=0.
-    $$
-
-!!! solution math-env unnumbered "解"
-    特征方程为
-
-    $$
-    \lambda^3-3\lambda^2+4=0.
-    $$
-
-    因式分解得
-
-    $$
-    (\lambda+1)(\lambda-2)^2=0.
-    $$
-
-    因此
-
-    $$
-    y=c_1e^{-t}+c_2e^{2t}+c_3te^{2t}.
-    $$
-
-!!! example math-env numbered "例 4.4"
-    求解
-
-    $$
-    y^{(6)}-2y^{(5)}+4y^{(4)}-4y'''
-    +5y''-2y'+2y=0.
-    $$
-
-!!! solution math-env unnumbered "解"
-    特征方程的特征值为
-
-    $$
-    i,\ -i
-    \quad\text{（各为二重根）},
-    \qquad
-    1+i,\ 1-i.
-    $$
-
-    因此基本解组可取
-
-    $$
-    \cos t,\ t\cos t,\ \sin t,\ t\sin t,\ e^t\cos t,\ e^t\sin t.
-    $$
-
-    通解为
-
-    $$
-    y=c_1\cos t+c_2t\cos t+c_3\sin t+c_4t\sin t
-    +c_5e^t\cos t+c_6e^t\sin t.
-    $$
+> [!NOTE]
+> **解**
+>
+> 特征方程的特征值为
+>
+> $$
+> i,\ -i
+> \quad\text{（各为二重根）},
+> \qquad
+> 1+i,\ 1-i.
+> $$
+>
+> 因此基本解组可取
+>
+> $$
+> \cos t,\ t\cos t,\ \sin t,\ t\sin t,\ e^t\cos t,\ e^t\sin t.
+> $$
+>
+> 通解为
+>
+> $$
+> y=c_1\cos t+c_2t\cos t+c_3\sin t+c_4t\sin t
+> +c_5e^t\cos t+c_6e^t\sin t.
+> $$
 
 ---
 
@@ -533,14 +561,16 @@ $$
 
 其中 $P_m$ 是 $m$ 次多项式，则关键是看 $\alpha$ 是否为特征根，以及它是几重根。
 
-!!! theorem math-env numbered "定理 4.7"
-    设 $f(t)=P_m(t)e^{\alpha t}$，且 $\alpha$ 是特征方程的 $k$ 重根，其中 $\alpha$ 不是特征根时取 $k=0$。则存在一个 $m$ 次多项式 $Q_m$，使得原方程有特解
-
-    $$
-    y^*(t)=t^kQ_m(t)e^{\alpha t}.
-    $$
-
-    把 $y^*$ 代回原方程，比较 $t^j e^{\alpha t}$ 的系数即可求出 $Q_m$。
+> [!IMPORTANT]
+> **定理 4.7**
+>
+> 设 $f(t)=P_m(t)e^{\alpha t}$，且 $\alpha$ 是特征方程的 $k$ 重根，其中 $\alpha$ 不是特征根时取 $k=0$。则存在一个 $m$ 次多项式 $Q_m$，使得原方程有特解
+>
+> $$
+> y^*(t)=t^kQ_m(t)e^{\alpha t}.
+> $$
+>
+> 把 $y^*$ 代回原方程，比较 $t^j e^{\alpha t}$ 的系数即可求出 $Q_m$。
 
 如果右端含有三角函数
 
@@ -564,124 +594,134 @@ $$
 
 取实部或虚部，就得到原实方程的特解。
 
-!!! theorem math-env numbered "定理 4.8"
-    若
+> [!IMPORTANT]
+> **定理 4.8**
+>
+> 若
+>
+> $$
+> f(t)=P_m(t)e^{\alpha t}\cos\beta t,
+> $$
+>
+> 且 $\alpha+i\beta$ 是 $k$ 重特征根，则可以设
+>
+> $$
+> y^*
+> =t^ke^{\alpha t}
+> \left[
+> \widetilde Q_m(t)\cos\beta t
+> -\widetilde R_m(t)\sin\beta t
+> \right].
+> $$
+>
+> 多项式 $\widetilde Q_m,\widetilde R_m$ 的系数由待定系数法确定。
 
-    $$
-    f(t)=P_m(t)e^{\alpha t}\cos\beta t,
-    $$
+> [!NOTE]
+> **例 4.5**
+>
+> 求解
+>
+> $$
+> y''+3y'+2y=3t+2.
+> $$
 
-    且 $\alpha+i\beta$ 是 $k$ 重特征根，则可以设
+> [!NOTE]
+> **解**
+>
+> 对应齐次方程的特征方程为
+>
+> $$
+> \lambda^2+3\lambda+2=0,
+> $$
+>
+> 所以
+>
+> $$
+> y_h=c_1e^{-t}+c_2e^{-2t}.
+> $$
+>
+> 右端是零次多项式乘以 $e^{0t}$，而 $0$ 不是特征根。设
+>
+> $$
+> y^*=At+B.
+> $$
+>
+> 代入原方程：
+>
+> $$
+> 3A+2(At+B)=3t+2.
+> $$
+>
+> 比较系数得到
+>
+> $$
+> A=\frac32,
+> \qquad
+> B=-\frac54.
+> $$
+>
+> 因此
+>
+> $$
+> y=c_1e^{-t}+c_2e^{-2t}
+> +\frac32t-\frac54.
+> $$
 
-    $$
-    y^*
-    =t^ke^{\alpha t}
-    \left[
-    \widetilde Q_m(t)\cos\beta t
-    -\widetilde R_m(t)\sin\beta t
-    \right].
-    $$
+> [!NOTE]
+> **例 4.6**
+>
+> 求解
+>
+> $$
+> y'''+9y'=t^2e^{2t}.
+> $$
 
-    多项式 $\widetilde Q_m,\widetilde R_m$ 的系数由待定系数法确定。
-
-!!! example math-env numbered "例 4.5"
-    求解
-
-    $$
-    y''+3y'+2y=3t+2.
-    $$
-
-!!! solution math-env unnumbered "解"
-    对应齐次方程的特征方程为
-
-    $$
-    \lambda^2+3\lambda+2=0,
-    $$
-
-    所以
-
-    $$
-    y_h=c_1e^{-t}+c_2e^{-2t}.
-    $$
-
-    右端是零次多项式乘以 $e^{0t}$，而 $0$ 不是特征根。设
-
-    $$
-    y^*=At+B.
-    $$
-
-    代入原方程：
-
-    $$
-    3A+2(At+B)=3t+2.
-    $$
-
-    比较系数得到
-
-    $$
-    A=\frac32,
-    \qquad
-    B=-\frac54.
-    $$
-
-    因此
-
-    $$
-    y=c_1e^{-t}+c_2e^{-2t}
-    +\frac32t-\frac54.
-    $$
-
-!!! example math-env numbered "例 4.6"
-    求解
-
-    $$
-    y'''+9y'=t^2e^{2t}.
-    $$
-
-!!! solution math-env unnumbered "解"
-    特征方程为
-
-    $$
-    \lambda^3+9\lambda=0.
-    $$
-
-    特征值为
-
-    $$
-    0,\ 3i,\ -3i.
-    $$
-
-    齐次通解为
-
-    $$
-    y_h=c_1+c_2\cos3t+c_3\sin3t.
-    $$
-
-    因为 $2$ 不是特征根，设
-
-    $$
-    y^*=(At^2+Bt+C)e^{2t}.
-    $$
-
-    代回方程并比较系数，得到
-
-    $$
-    A=\frac1{26},
-    \qquad
-    B=-\frac{21}{338},
-    \qquad
-    C=-\frac{285}{8788}.
-    $$
-
-    因此
-
-    $$
-    y
-    =c_1+c_2\cos3t+c_3\sin3t
-    +\left(
-    \frac1{26}t^2-\frac{21}{338}t-\frac{285}{8788}
-    \right)e^{2t}.
-    $$
+> [!NOTE]
+> **解**
+>
+> 特征方程为
+>
+> $$
+> \lambda^3+9\lambda=0.
+> $$
+>
+> 特征值为
+>
+> $$
+> 0,\ 3i,\ -3i.
+> $$
+>
+> 齐次通解为
+>
+> $$
+> y_h=c_1+c_2\cos3t+c_3\sin3t.
+> $$
+>
+> 因为 $2$ 不是特征根，设
+>
+> $$
+> y^*=(At^2+Bt+C)e^{2t}.
+> $$
+>
+> 代回方程并比较系数，得到
+>
+> $$
+> A=\frac1{26},
+> \qquad
+> B=-\frac{21}{338},
+> \qquad
+> C=-\frac{285}{8788}.
+> $$
+>
+> 因此
+>
+> $$
+> y
+> =c_1+c_2\cos3t+c_3\sin3t
+> +\left(
+> \frac1{26}t^2-\frac{21}{338}t-\frac{285}{8788}
+> \right)e^{2t}.
+> $$
 
 ### 3.2 常数变易法
 
@@ -742,94 +782,100 @@ $$
 
 系数矩阵的行列式就是 Wronskian $W(t)$。当 $y_1,y_2$ 构成基本解组时，$W\ne0$，由 Cramer 法则可解出 $u_1',u_2'$。
 
-!!! theorem math-env numbered "定理 4.9"
-    设 $\varphi_1,\ldots,\varphi_n$ 是 $n$ 阶齐次方程的基本解组，则非齐次方程有特解
+> [!IMPORTANT]
+> **定理 4.9**
+>
+> 设 $\varphi_1,\ldots,\varphi_n$ 是 $n$ 阶齐次方程的基本解组，则非齐次方程有特解
+>
+> $$
+> y^*=u_1\varphi_1+\cdots+u_n\varphi_n,
+> $$
+>
+> 其中
+>
+> $$
+> \begin{pmatrix}
+> \varphi_1&\varphi_2&\cdots&\varphi_n\\
+> \varphi_1'&\varphi_2'&\cdots&\varphi_n'\\
+> \vdots&\vdots&&\vdots\\
+> \varphi_1^{(n-1)}&\varphi_2^{(n-1)}&\cdots&\varphi_n^{(n-1)}
+> \end{pmatrix}
+> \begin{pmatrix}
+> u_1'\\u_2'\\\vdots\\u_n'
+> \end{pmatrix}
+> =
+> \begin{pmatrix}
+> 0\\0\\\vdots\\f(t)
+> \end{pmatrix}.
+> $$
 
-    $$
-    y^*=u_1\varphi_1+\cdots+u_n\varphi_n,
-    $$
+> [!NOTE]
+> **例 4.7**
+>
+> 求解
+>
+> $$
+> y''+y=f(t).
+> $$
 
-    其中
-
-    $$
-    \begin{pmatrix}
-    \varphi_1&\varphi_2&\cdots&\varphi_n\\
-    \varphi_1'&\varphi_2'&\cdots&\varphi_n'\\
-    \vdots&\vdots&&\vdots\\
-    \varphi_1^{(n-1)}&\varphi_2^{(n-1)}&\cdots&\varphi_n^{(n-1)}
-    \end{pmatrix}
-    \begin{pmatrix}
-    u_1'\\u_2'\\\vdots\\u_n'
-    \end{pmatrix}
-    =
-    \begin{pmatrix}
-    0\\0\\\vdots\\f(t)
-    \end{pmatrix}.
-    $$
-
-!!! example math-env numbered "例 4.7"
-    求解
-
-    $$
-    y''+y=f(t).
-    $$
-
-!!! solution math-env unnumbered "解"
-    齐次方程的基本解组为
-
-    $$
-    y_1=\cos t,
-    \qquad
-    y_2=\sin t.
-    $$
-
-    设
-
-    $$
-    y=u_1(t)\cos t+u_2(t)\sin t.
-    $$
-
-    常数变易方程组为
-
-    $$
-    \begin{pmatrix}
-    \cos t&\sin t\\
-    -\sin t&\cos t
-    \end{pmatrix}
-    \begin{pmatrix}
-    u_1'\\u_2'
-    \end{pmatrix}
-    =
-    \begin{pmatrix}
-    0\\f(t)
-    \end{pmatrix}.
-    $$
-
-    解得
-
-    $$
-    u_1'=-f(t)\sin t,
-    \qquad
-    u_2'=f(t)\cos t.
-    $$
-
-    积分后得到
-
-    $$
-    \begin{aligned}
-    y
-    &=C_1\cos t+C_2\sin t
-    -\cos t\int f(t)\sin t\,dt
-    +\sin t\int f(t)\cos t\,dt.
-    \end{aligned}
-    $$
-
-    若从 $t_0$ 开始积分，则
-
-    $$
-    y=C_1\cos t+C_2\sin t
-    +\int_{t_0}^t f(s)\sin(t-s)\,ds.
-    $$
+> [!NOTE]
+> **解**
+>
+> 齐次方程的基本解组为
+>
+> $$
+> y_1=\cos t,
+> \qquad
+> y_2=\sin t.
+> $$
+>
+> 设
+>
+> $$
+> y=u_1(t)\cos t+u_2(t)\sin t.
+> $$
+>
+> 常数变易方程组为
+>
+> $$
+> \begin{pmatrix}
+> \cos t&\sin t\\
+> -\sin t&\cos t
+> \end{pmatrix}
+> \begin{pmatrix}
+> u_1'\\u_2'
+> \end{pmatrix}
+> =
+> \begin{pmatrix}
+> 0\\f(t)
+> \end{pmatrix}.
+> $$
+>
+> 解得
+>
+> $$
+> u_1'=-f(t)\sin t,
+> \qquad
+> u_2'=f(t)\cos t.
+> $$
+>
+> 积分后得到
+>
+> $$
+> \begin{aligned}
+> y
+> &=C_1\cos t+C_2\sin t
+> -\cos t\int f(t)\sin t\,dt
+> +\sin t\int f(t)\cos t\,dt.
+> \end{aligned}
+> $$
+>
+> 若从 $t_0$ 开始积分，则
+>
+> $$
+> y=C_1\cos t+C_2\sin t
+> +\int_{t_0}^t f(s)\sin(t-s)\,ds.
+> $$
 
 ---
 
@@ -837,16 +883,18 @@ $$
 
 ### 4.1 Euler 方程
 
-!!! definition math-env numbered "定义 4.1"
-    形如
-
-    $$
-    a_nx^n\frac{d^ny}{dx^n}
-    +a_{n-1}x^{n-1}\frac{d^{n-1}y}{dx^{n-1}}
-    +\cdots+a_1x\frac{dy}{dx}+a_0y=f(x)
-    $$
-
-    的方程称为 Euler 方程，其中 $a_n\ne0$，$x>0$。
+> [!IMPORTANT]
+> **定义 4.1**
+>
+> 形如
+>
+> $$
+> a_nx^n\frac{d^ny}{dx^n}
+> +a_{n-1}x^{n-1}\frac{d^{n-1}y}{dx^{n-1}}
+> +\cdots+a_1x\frac{dy}{dx}+a_0y=f(x)
+> $$
+>
+> 的方程称为 Euler 方程，其中 $a_n\ne0$，$x>0$。
 
 令
 
@@ -903,81 +951,89 @@ x^\alpha\cos(\beta\ln x),
 x^\alpha\sin(\beta\ln x).
 $$
 
-!!! example math-env numbered "例 4.8"
-    求解
+> [!NOTE]
+> **例 4.8**
+>
+> 求解
+>
+> $$
+> x^2\frac{d^2y}{dx^2}
+> +x\frac{dy}{dx}
+> =6\ln x-\frac1x.
+> $$
 
-    $$
-    x^2\frac{d^2y}{dx^2}
-    +x\frac{dy}{dx}
-    =6\ln x-\frac1x.
-    $$
+> [!NOTE]
+> **解**
+>
+> 令 $x=e^t$，方程化为
+>
+> $$
+> D^2y=6t-e^{-t}.
+> $$
+>
+> 直接积分两次：
+>
+> $$
+> y=t^3-e^{-t}+C_1t+C_2.
+> $$
+>
+> 代回 $t=\ln x$：
+>
+> $$
+> y=(\ln x)^3-\frac1x+C_1\ln x+C_2.
+> $$
 
-!!! solution math-env unnumbered "解"
-    令 $x=e^t$，方程化为
+> [!NOTE]
+> **例 4.9**
+>
+> 求解
+>
+> $$
+> x^3\frac{d^3y}{dx^3}
+> -3x^2\frac{d^2y}{dx^2}
+> +6x\frac{dy}{dx}-6y=x^2.
+> $$
 
-    $$
-    D^2y=6t-e^{-t}.
-    $$
-
-    直接积分两次：
-
-    $$
-    y=t^3-e^{-t}+C_1t+C_2.
-    $$
-
-    代回 $t=\ln x$：
-
-    $$
-    y=(\ln x)^3-\frac1x+C_1\ln x+C_2.
-    $$
-
-!!! example math-env numbered "例 4.9"
-    求解
-
-    $$
-    x^3\frac{d^3y}{dx^3}
-    -3x^2\frac{d^2y}{dx^2}
-    +6x\frac{dy}{dx}-6y=x^2.
-    $$
-
-!!! solution math-env unnumbered "解"
-    先求左端在 $y=x^\lambda$ 上的作用：
-
-    $$
-    \begin{aligned}
-    x^\lambda\big[
-    &\lambda(\lambda-1)(\lambda-2)
-    -3\lambda(\lambda-1)+6\lambda-6
-    \big]\\
-    &=x^\lambda(\lambda-1)(\lambda-2)(\lambda-3).
-    \end{aligned}
-    $$
-
-    令 $x=e^t$，方程变为
-
-    $$
-    \frac{d^3y}{dt^3}
-    -6\frac{d^2y}{dt^2}
-    +11\frac{dy}{dt}-6y=e^{2t}.
-    $$
-
-    特征值为 $1,2,3$，所以齐次通解为
-
-    $$
-    y_h=C_1e^t+C_2e^{2t}+C_3e^{3t}.
-    $$
-
-    右端的指数 $2$ 是单重特征根，设特解为
-
-    $$
-    y^*=Ate^{2t}.
-    $$
-
-    代回可得 $A=-1$。因此
-
-    $$
-    y=C_1x+C_2x^2+C_3x^3-x^2\ln x.
-    $$
+> [!NOTE]
+> **解**
+>
+> 先求左端在 $y=x^\lambda$ 上的作用：
+>
+> $$
+> \begin{aligned}
+> x^\lambda\big[
+> &\lambda(\lambda-1)(\lambda-2)
+> -3\lambda(\lambda-1)+6\lambda-6
+> \big]\\
+> &=x^\lambda(\lambda-1)(\lambda-2)(\lambda-3).
+> \end{aligned}
+> $$
+>
+> 令 $x=e^t$，方程变为
+>
+> $$
+> \frac{d^3y}{dt^3}
+> -6\frac{d^2y}{dt^2}
+> +11\frac{dy}{dt}-6y=e^{2t}.
+> $$
+>
+> 特征值为 $1,2,3$，所以齐次通解为
+>
+> $$
+> y_h=C_1e^t+C_2e^{2t}+C_3e^{3t}.
+> $$
+>
+> 右端的指数 $2$ 是单重特征根，设特解为
+>
+> $$
+> y^*=Ate^{2t}.
+> $$
+>
+> 代回可得 $A=-1$。因此
+>
+> $$
+> y=C_1x+C_2x^2+C_3x^3-x^2\ln x.
+> $$
 
 ### 4.2 降阶法
 
@@ -1018,98 +1074,106 @@ $$
 y=y_1\left(C_2+C_1\int\frac{e^{-\int p(x)\,dx}}{y_1^2}\,dx\right).
 $$
 
-!!! example math-env numbered "例 4.10"
-    已知方程
+> [!NOTE]
+> **例 4.10**
+>
+> 已知方程
+>
+> $$
+> xy'''+3y''-xy'-y=0
+> $$
+>
+> 有解
+>
+> $$
+> y_1=\frac1x.
+> $$
+>
+> 求其通解。
 
-    $$
-    xy'''+3y''-xy'-y=0
-    $$
+> [!NOTE]
+> **解**
+>
+> 令
+>
+> $$
+> y=\frac{u(x)}{x}.
+> $$
+>
+> 代入原方程，化简得到
+>
+> $$
+> u'''-u'=0.
+> $$
+>
+> 特征方程为
+>
+> $$
+> \lambda^3-\lambda=0.
+> $$
+>
+> 特征值为 $0,1,-1$，所以
+>
+> $$
+> u=C_1+C_2e^x+C_3e^{-x}.
+> $$
+>
+> 因此
+>
+> $$
+> y=\frac{C_1}{x}
+> +\frac{C_2e^x}{x}
+> +\frac{C_3e^{-x}}{x}.
+> $$
 
-    有解
+> [!NOTE]
+> **例 4.11**
+>
+> 求解
+>
+> $$
+> x^2y''-x(2-x)y'+(2-x)y=x^4.
+> $$
 
-    $$
-    y_1=\frac1x.
-    $$
-
-    求其通解。
-
-!!! solution math-env unnumbered "解"
-    令
-
-    $$
-    y=\frac{u(x)}{x}.
-    $$
-
-    代入原方程，化简得到
-
-    $$
-    u'''-u'=0.
-    $$
-
-    特征方程为
-
-    $$
-    \lambda^3-\lambda=0.
-    $$
-
-    特征值为 $0,1,-1$，所以
-
-    $$
-    u=C_1+C_2e^x+C_3e^{-x}.
-    $$
-
-    因此
-
-    $$
-    y=\frac{C_1}{x}
-    +\frac{C_2e^x}{x}
-    +\frac{C_3e^{-x}}{x}.
-    $$
-
-!!! example math-env numbered "例 4.11"
-    求解
-
-    $$
-    x^2y''-x(2-x)y'+(2-x)y=x^4.
-    $$
-
-!!! solution math-env unnumbered "解"
-    先观察齐次方程。容易发现 $y_1=x$ 是一个解。令
-
-    $$
-    y=ux.
-    $$
-
-    代入后得到
-
-    $$
-    u''+u'=x.
-    $$
-
-    解这个一阶线性方程，先求 $v=u'$：
-
-    $$
-    v'+v=x.
-    $$
-
-    于是
-
-    $$
-    v=C_1e^{-x}+x-1.
-    $$
-
-    再积分：
-
-    $$
-    u=C_2+C_1e^{-x}+\frac{x^2}{2}-x.
-    $$
-
-    因此
-
-    $$
-    y=C_2x+C_1xe^{-x}
-    +\frac{x^3}{2}-x^2.
-    $$
+> [!NOTE]
+> **解**
+>
+> 先观察齐次方程。容易发现 $y_1=x$ 是一个解。令
+>
+> $$
+> y=ux.
+> $$
+>
+> 代入后得到
+>
+> $$
+> u''+u'=x.
+> $$
+>
+> 解这个一阶线性方程，先求 $v=u'$：
+>
+> $$
+> v'+v=x.
+> $$
+>
+> 于是
+>
+> $$
+> v=C_1e^{-x}+x-1.
+> $$
+>
+> 再积分：
+>
+> $$
+> u=C_2+C_1e^{-x}+\frac{x^2}{2}-x.
+> $$
+>
+> 因此
+>
+> $$
+> y=C_2x+C_1xe^{-x}
+> +\frac{x^3}{2}-x^2.
+> $$
 
 ### 4.3 特殊系数
 
@@ -1151,120 +1215,128 @@ $$
 
 可以立即求解。
 
-!!! example math-env numbered "例 4.12"
-    求解
+> [!NOTE]
+> **例 4.12**
+>
+> 求解
+>
+> $$
+> y''+\frac2xy'+y=0.
+> $$
 
-    $$
-    y''+\frac2xy'+y=0.
-    $$
-
-!!! solution math-env unnumbered "解"
-    这里
-
-    $$
-    p=\frac2x,
-    \qquad
-    q=1.
-    $$
-
-    并且
-
-    $$
-    q-\frac{p'}2-\frac{p^2}{4}
-    =1-\frac12\left(-\frac2{x^2}\right)
-    -\frac{1}{4}\frac4{x^2}
-    =1.
-    $$
-
-    取
-
-    $$
-    u=e^{-\int \frac1x\,dx}=\frac1x.
-    $$
-
-    则
-
-    $$
-    v''+v=0,
-    $$
-
-    所以
-
-    $$
-    v=C_1\cos x+C_2\sin x.
-    $$
-
-    因此
-
-    $$
-    y=\frac{C_1\cos x+C_2\sin x}{x}.
-    $$
+> [!NOTE]
+> **解**
+>
+> 这里
+>
+> $$
+> p=\frac2x,
+> \qquad
+> q=1.
+> $$
+>
+> 并且
+>
+> $$
+> q-\frac{p'}2-\frac{p^2}{4}
+> =1-\frac12\left(-\frac2{x^2}\right)
+> -\frac{1}{4}\frac4{x^2}
+> =1.
+> $$
+>
+> 取
+>
+> $$
+> u=e^{-\int \frac1x\,dx}=\frac1x.
+> $$
+>
+> 则
+>
+> $$
+> v''+v=0,
+> $$
+>
+> 所以
+>
+> $$
+> v=C_1\cos x+C_2\sin x.
+> $$
+>
+> 因此
+>
+> $$
+> y=\frac{C_1\cos x+C_2\sin x}{x}.
+> $$
 
 ### 4.4 变系数方程的常数变易法
 
-!!! example math-env numbered "例 4.13"
-    求解
+> [!NOTE]
+> **例 4.13**
+>
+> 求解
+>
+> $$
+> y''+\frac2xy'+y=f(x).
+> $$
 
-    $$
-    y''+\frac2xy'+y=f(x).
-    $$
-
-!!! solution math-env unnumbered "解"
-    对应齐次方程已有基本解组
-
-    $$
-    y_1=\frac{\sin x}{x},
-    \qquad
-    y_2=\frac{\cos x}{x}.
-    $$
-
-    令
-
-    $$
-    y=u_1y_1+u_2y_2.
-    $$
-
-    常数变易方程组为
-
-    $$
-    \begin{pmatrix}
-    \dfrac{\sin x}{x}&\dfrac{\cos x}{x}\\[6pt]
-    \dfrac{x\cos x-\sin x}{x^2}&
-    \dfrac{-x\sin x-\cos x}{x^2}
-    \end{pmatrix}
-    \begin{pmatrix}
-    u_1'\\u_2'
-    \end{pmatrix}
-    =
-    \begin{pmatrix}
-    0\\f(x)
-    \end{pmatrix}.
-    $$
-
-    因为
-
-    $$
-    W(y_1,y_2)=-\frac1{x^2},
-    $$
-
-    可解得
-
-    $$
-    u_1'=x\cos x\,f(x),
-    \qquad
-    u_2'=-x\sin x\,f(x).
-    $$
-
-    所以原方程的通解为
-
-    $$
-    \begin{aligned}
-    y
-    &=C_1\frac{\sin x}{x}+C_2\frac{\cos x}{x}\\
-    &\quad+\frac{\sin x}{x}\int x\cos x\,f(x)\,dx
-    -\frac{\cos x}{x}\int x\sin x\,f(x)\,dx.
-    \end{aligned}
-    $$
+> [!NOTE]
+> **解**
+>
+> 对应齐次方程已有基本解组
+>
+> $$
+> y_1=\frac{\sin x}{x},
+> \qquad
+> y_2=\frac{\cos x}{x}.
+> $$
+>
+> 令
+>
+> $$
+> y=u_1y_1+u_2y_2.
+> $$
+>
+> 常数变易方程组为
+>
+> $$
+> \begin{pmatrix}
+> \dfrac{\sin x}{x}&\dfrac{\cos x}{x}\\[6pt]
+> \dfrac{x\cos x-\sin x}{x^2}&
+> \dfrac{-x\sin x-\cos x}{x^2}
+> \end{pmatrix}
+> \begin{pmatrix}
+> u_1'\\u_2'
+> \end{pmatrix}
+> =
+> \begin{pmatrix}
+> 0\\f(x)
+> \end{pmatrix}.
+> $$
+>
+> 因为
+>
+> $$
+> W(y_1,y_2)=-\frac1{x^2},
+> $$
+>
+> 可解得
+>
+> $$
+> u_1'=x\cos x\,f(x),
+> \qquad
+> u_2'=-x\sin x\,f(x).
+> $$
+>
+> 所以原方程的通解为
+>
+> $$
+> \begin{aligned}
+> y
+> &=C_1\frac{\sin x}{x}+C_2\frac{\cos x}{x}\\
+> &\quad+\frac{\sin x}{x}\int x\cos x\,f(x)\,dx
+> -\frac{\cos x}{x}\int x\sin x\,f(x)\,dx.
+> \end{aligned}
+> $$
 
 ---
 
@@ -1272,160 +1344,174 @@ $$
 
 ### 5.1 常点附近的幂级数解
 
-!!! definition math-env numbered "定义 4.2"
-    若函数 $p(x)$ 在 $x_0$ 的某个邻域内可以写成
+> [!IMPORTANT]
+> **定义 4.2**
+>
+> 若函数 $p(x)$ 在 $x_0$ 的某个邻域内可以写成
+>
+> $$
+> p(x)=\sum_{k=0}^{\infty}a_k(x-x_0)^k
+> \qquad(|x-x_0|<\alpha),
+> $$
+>
+> 则称 $p(x)$ 在 $x_0$ 处实解析。
 
-    $$
-    p(x)=\sum_{k=0}^{\infty}a_k(x-x_0)^k
-    \qquad(|x-x_0|<\alpha),
-    $$
+> [!IMPORTANT]
+> **定理 4.10（Cauchy 定理）**
+>
+> 若 $p(x),q(x)$ 在 $x_0$ 处实解析，则方程
+>
+> $$
+> y''+p(x)y'+q(x)y=0
+> $$
+>
+> 在 $x_0$ 附近有两个形如
+>
+> $$
+> \sum_{k=0}^{\infty}c_k(x-x_0)^k
+> $$
+>
+> 的线性无关解。
 
-    则称 $p(x)$ 在 $x_0$ 处实解析。
+> [!NOTE]
+> **例 4.14**
+>
+> 求解
+>
+> $$
+> y''=xy.
+> $$
 
-!!! theorem math-env numbered "定理 4.10（Cauchy 定理）"
-    若 $p(x),q(x)$ 在 $x_0$ 处实解析，则方程
-
-    $$
-    y''+p(x)y'+q(x)y=0
-    $$
-
-    在 $x_0$ 附近有两个形如
-
-    $$
-    \sum_{k=0}^{\infty}c_k(x-x_0)^k
-    $$
-
-    的线性无关解。
-
-!!! example math-env numbered "例 4.14"
-    求解
-
-    $$
-    y''=xy.
-    $$
-
-!!! solution math-env unnumbered "解"
-    设
-
-    $$
-    y=\sum_{n=0}^{\infty}c_nx^n.
-    $$
-
-    代入方程：
-
-    $$
-    \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}
-    =
-    x\sum_{n=0}^{\infty}c_nx^n.
-    $$
-
-    左端改写成
-
-    $$
-    \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n
-    =
-    2c_2+
-    \sum_{n=1}^{\infty}(n+2)(n+1)c_{n+2}x^n.
-    $$
-
-    右端为
-
-    $$
-    \sum_{n=1}^{\infty}c_{n-1}x^n.
-    $$
-
-    比较系数，得到
-
-    $$
-    c_2=0,
-    \qquad
-    c_{n+2}=\frac{c_{n-1}}{(n+2)(n+1)}
-    \qquad(n\ge1).
-    $$
-
-    因此
-
-    $$
-    c_{3k}=\frac{(3k-2)!!!}{(3k)!}c_0,
-    \qquad
-    c_{3k+1}=\frac{(3k-1)!!!}{(3k+1)!}c_1,
-    \qquad
-    c_{3k+2}=0,
-    $$
-
-    其中三重阶乘按所出现的全部同余类依次相乘理解。最终
-
-    $$
-    y
-    =c_0\sum_{k=0}^{\infty}
-    \frac{(3k-2)!!!}{(3k)!}x^{3k}
-    +c_1\sum_{k=0}^{\infty}
-    \frac{(3k-1)!!!}{(3k+1)!}x^{3k+1}.
-    $$
+> [!NOTE]
+> **解**
+>
+> 设
+>
+> $$
+> y=\sum_{n=0}^{\infty}c_nx^n.
+> $$
+>
+> 代入方程：
+>
+> $$
+> \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}
+> =
+> x\sum_{n=0}^{\infty}c_nx^n.
+> $$
+>
+> 左端改写成
+>
+> $$
+> \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n
+> =
+> 2c_2+
+> \sum_{n=1}^{\infty}(n+2)(n+1)c_{n+2}x^n.
+> $$
+>
+> 右端为
+>
+> $$
+> \sum_{n=1}^{\infty}c_{n-1}x^n.
+> $$
+>
+> 比较系数，得到
+>
+> $$
+> c_2=0,
+> \qquad
+> c_{n+2}=\frac{c_{n-1}}{(n+2)(n+1)}
+> \qquad(n\ge1).
+> $$
+>
+> 因此
+>
+> $$
+> c_{3k}=\frac{(3k-2)!!!}{(3k)!}c_0,
+> \qquad
+> c_{3k+1}=\frac{(3k-1)!!!}{(3k+1)!}c_1,
+> \qquad
+> c_{3k+2}=0,
+> $$
+>
+> 其中三重阶乘按所出现的全部同余类依次相乘理解。最终
+>
+> $$
+> y
+> =c_0\sum_{k=0}^{\infty}
+> \frac{(3k-2)!!!}{(3k)!}x^{3k}
+> +c_1\sum_{k=0}^{\infty}
+> \frac{(3k-1)!!!}{(3k+1)!}x^{3k+1}.
+> $$
 
 ### 5.2 正则奇点与广义幂级数
 
-!!! theorem math-env numbered "定理 4.11（广义幂级数法）"
-    若 $xp(x)$ 和 $x^2q(x)$ 在 $x_0$ 附近实解析，则方程
+> [!IMPORTANT]
+> **定理 4.11（广义幂级数法）**
+>
+> 若 $xp(x)$ 和 $x^2q(x)$ 在 $x_0$ 附近实解析，则方程
+>
+> $$
+> y''+p(x)y'+q(x)y=0
+> $$
+>
+> 在 $x_0$ 附近有两个形如
+>
+> $$
+> y=x^r\sum_{n=0}^{\infty}c_nx^n
+> \qquad(c_0\ne0)
+> $$
+>
+> 的解，其中指标 $r$ 由最低次项方程确定。若两个指标相等或相差整数，第二解可能需要在对数项中寻找。
 
-    $$
-    y''+p(x)y'+q(x)y=0
-    $$
+> [!NOTE]
+> **例 4.15**
+>
+> 求解零阶 Bessel 方程
+>
+> $$
+> x^2y''+xy'+x^2y=0.
+> $$
 
-    在 $x_0$ 附近有两个形如
-
-    $$
-    y=x^r\sum_{n=0}^{\infty}c_nx^n
-    \qquad(c_0\ne0)
-    $$
-
-    的解，其中指标 $r$ 由最低次项方程确定。若两个指标相等或相差整数，第二解可能需要在对数项中寻找。
-
-!!! example math-env numbered "例 4.15"
-    求解零阶 Bessel 方程
-
-    $$
-    x^2y''+xy'+x^2y=0.
-    $$
-
-!!! solution math-env unnumbered "解"
-    设
-
-    $$
-    y=x^r\sum_{n=0}^{\infty}a_nx^n,
-    \qquad a_0\ne0.
-    $$
-
-    代入并整理，最低次项给出
-
-    $$
-    a_0r^2x^r=0,
-    $$
-
-    所以 $r=0$ 是二重指标。继续比较系数，可得
-
-    $$
-    a_1=0,
-    \qquad
-    a_{m+2}=-\frac{a_m}{(m+2)^2}.
-    $$
-
-    因此
-
-    $$
-    a_{2k}=(-1)^k\frac{a_0}{2^{2k}(k!)^2},
-    \qquad
-    a_{2k+1}=0.
-    $$
-
-    其中一个解为
-
-    $$
-    y_1(x)=a_0\sum_{k=0}^{\infty}
-    \frac{(-1)^kx^{2k}}{2^{2k}(k!)^2}.
-    $$
-
-    取 $a_0=1$，这就是零阶 Bessel 函数 $J_0(x)$。第二个线性无关解可由降阶法或含对数项的广义幂级数求出。
+> [!NOTE]
+> **解**
+>
+> 设
+>
+> $$
+> y=x^r\sum_{n=0}^{\infty}a_nx^n,
+> \qquad a_0\ne0.
+> $$
+>
+> 代入并整理，最低次项给出
+>
+> $$
+> a_0r^2x^r=0,
+> $$
+>
+> 所以 $r=0$ 是二重指标。继续比较系数，可得
+>
+> $$
+> a_1=0,
+> \qquad
+> a_{m+2}=-\frac{a_m}{(m+2)^2}.
+> $$
+>
+> 因此
+>
+> $$
+> a_{2k}=(-1)^k\frac{a_0}{2^{2k}(k!)^2},
+> \qquad
+> a_{2k+1}=0.
+> $$
+>
+> 其中一个解为
+>
+> $$
+> y_1(x)=a_0\sum_{k=0}^{\infty}
+> \frac{(-1)^kx^{2k}}{2^{2k}(k!)^2}.
+> $$
+>
+> 取 $a_0=1$，这就是零阶 Bessel 函数 $J_0(x)$。第二个线性无关解可由降阶法或含对数项的广义幂级数求出。
 
 ---
 
@@ -1491,8 +1577,10 @@ $$
 
 ### 6.2 零点的孤立性
 
-!!! theorem math-env numbered "定理 4.12（孤立性）"
-    方程 $y''+q(t)y=0$ 的非零解在区间 $[a,b]$ 上至多有有限个零点。每个零点也都是孤立的。
+> [!IMPORTANT]
+> **定理 4.12（孤立性）**
+>
+> 方程 $y''+q(t)y=0$ 的非零解在区间 $[a,b]$ 上至多有有限个零点。每个零点也都是孤立的。
 
 **证明。** 假设非零解 $y$ 在 $[a,b]$ 上有无穷多个零点
 
@@ -1528,20 +1616,22 @@ $$
 
 ### 6.3 Sturm 比较定理
 
-!!! theorem math-env numbered "定理 4.13（Sturm 比较定理）"
-    设 $P(t)\ge Q(t)$，$P,Q\in C(I)$。若 $x(t)$ 是
-
-    $$
-    x''+Q(t)x=0
-    $$
-
-    的非零解，$a<b$ 是 $x$ 的相邻零点，则方程
-
-    $$
-    y''+P(t)y=0
-    $$
-
-    的任意非零解 $y(t)$ 在 $[a,b]$ 上至少有一个零点。若 $y$ 不与 $x$ 线性相关，则零点落在 $(a,b)$ 内。
+> [!IMPORTANT]
+> **定理 4.13（Sturm 比较定理）**
+>
+> 设 $P(t)\ge Q(t)$，$P,Q\in C(I)$。若 $x(t)$ 是
+>
+> $$
+> x''+Q(t)x=0
+> $$
+>
+> 的非零解，$a<b$ 是 $x$ 的相邻零点，则方程
+>
+> $$
+> y''+P(t)y=0
+> $$
+>
+> 的任意非零解 $y(t)$ 在 $[a,b]$ 上至少有一个零点。若 $y$ 不与 $x$ 线性相关，则零点落在 $(a,b)$ 内。
 
 **证明。** 反设 $y$ 在 $[a,b]$ 上没有零点。由 $x(a)=x(b)=0$，在 $(a,b)$ 内 $x$ 保持同号。把 $x,y$ 同时变号，使它们在 $(a,b)$ 内为正。
 
@@ -1580,8 +1670,10 @@ $$
 
 这与 $W(b)\le W(a)$ 矛盾。因此 $y$ 在 $[a,b]$ 内必有零点。若端点也是零点，则 $x,y$ 有共同零点，此时 Wronskian 在该点为零，二者线性相关。所以非比例解只能在内部穿过零点。$\square$
 
-!!! corollary math-env numbered "推论 4.14"
-    若 $x_1,x_2$ 是 $x''+q(t)x=0$ 的两个线性无关解，$a,b$ 是 $x_1$ 的相邻零点，则 $x_2$ 在 $(a,b)$ 内有一个零点。
+> [!IMPORTANT]
+> **推论 4.14**
+>
+> 若 $x_1,x_2$ 是 $x''+q(t)x=0$ 的两个线性无关解，$a,b$ 是 $x_1$ 的相邻零点，则 $x_2$ 在 $(a,b)$ 内有一个零点。
 
 这说明同一方程两个线性无关解的零点严格交错。
 
@@ -1611,20 +1703,22 @@ $$
 
 用 Sturm 比较定理，可以得到原方程零点间距的上下界。
 
-!!! theorem math-env unnumbered "零点间距估计"
-    若
-
-    $$
-    0<m\le q(t)\le M,
-    $$
-
-    且原方程在相邻零点 $a,b$ 之间没有振荡以外的奇点，则
-
-    $$
-    \frac{\pi}{\sqrt M}
-    \le b-a
-    \le\frac{\pi}{\sqrt m}.
-    $$
+> [!IMPORTANT]
+> **零点间距估计**
+>
+> 若
+>
+> $$
+> 0<m\le q(t)\le M,
+> $$
+>
+> 且原方程在相邻零点 $a,b$ 之间没有振荡以外的奇点，则
+>
+> $$
+> \frac{\pi}{\sqrt M}
+> \le b-a
+> \le\frac{\pi}{\sqrt m}.
+> $$
 
 **上界。** 设 $b-a>\pi/\sqrt m$。取
 
@@ -1645,8 +1739,10 @@ $$
 b-a\ge\frac{\pi}{\sqrt M}.
 $$
 
-!!! corollary math-env numbered "推论 4.15"
-    若 $q(t)\le0$，则非零解最多有一个零点。
+> [!IMPORTANT]
+> **推论 4.15**
+>
+> 若 $q(t)\le0$，则非零解最多有一个零点。
 
 **证明。** 反设非零解在 $a<b$ 处有两个相邻零点。在 $(a,b)$ 内把整体符号调整为
 
@@ -1668,40 +1764,44 @@ $$
 
 所以 $y(t)\le0$，与区间内部 $y(t)>0$ 矛盾。$\square$
 
-!!! problem math-env numbered "问题 4.4（Bessel 方程的零点间距）"
-    讨论
+> [!NOTE]
+> **问题 4.4（Bessel 方程的零点间距）**
+>
+> 讨论
+>
+> $$
+> x^2y''+xy'+(x^2-n^2)y=0
+> $$
+>
+> 在远离 $0$ 的区间内，相邻零点的渐近间距。
 
-    $$
-    x^2y''+xy'+(x^2-n^2)y=0
-    $$
-
-    在远离 $0$ 的区间内，相邻零点的渐近间距。
-
-!!! solution math-env unnumbered "解"
-    令
-
-    $$
-    y=x^{-1/2}u.
-    $$
-
-    方程化为
-
-    $$
-    u''+\left(1-\frac{n^2-\frac14}{x^2}\right)u=0.
-    $$
-
-    当 $x$ 很大时，
-
-    $$
-    q(x)=1-\frac{n^2-\frac14}{x^2}
-    \to1.
-    $$
-
-    因此相邻零点的渐近间距趋于 $\pi$。进一步比较 $q(x)$ 与 $1$：
-
-    - 当 $0\le n<\dfrac12$ 时，$q(x)>1$，间距略小于 $\pi$。
-    - 当 $n=\dfrac12$ 时，$q(x)=1$，间距恰好为 $\pi$。
-    - 当 $n>\dfrac12$ 时，$q(x)<1$，间距略大于 $\pi$。
+> [!NOTE]
+> **解**
+>
+> 令
+>
+> $$
+> y=x^{-1/2}u.
+> $$
+>
+> 方程化为
+>
+> $$
+> u''+\left(1-\frac{n^2-\frac14}{x^2}\right)u=0.
+> $$
+>
+> 当 $x$ 很大时，
+>
+> $$
+> q(x)=1-\frac{n^2-\frac14}{x^2}
+> \to1.
+> $$
+>
+> 因此相邻零点的渐近间距趋于 $\pi$。进一步比较 $q(x)$ 与 $1$：
+>
+> - 当 $0\le n<\dfrac12$ 时，$q(x)>1$，间距略小于 $\pi$。
+> - 当 $n=\dfrac12$ 时，$q(x)=1$，间距恰好为 $\pi$。
+> - 当 $n>\dfrac12$ 时，$q(x)<1$，间距略大于 $\pi$。
 
 ---
 
@@ -1720,28 +1820,32 @@ y(b)=\beta.
 \tag{4.4}
 $$
 
-!!! definition math-env numbered "定义 4.3"
-    若齐次边值问题
+> [!IMPORTANT]
+> **定义 4.3**
+>
+> 若齐次边值问题
+>
+> $$
+> \begin{cases}
+> y''+p(x)y'+q(x)y=0,\\
+> y(a)=0,\\
+> y(b)=0
+> \end{cases}
+> $$
+>
+> 存在非零解，则称 $a,b$ 是共轭点。
 
-    $$
-    \begin{cases}
-    y''+p(x)y'+q(x)y=0,\\
-    y(a)=0,\\
-    y(b)=0
-    \end{cases}
-    $$
-
-    存在非零解，则称 $a,b$ 是共轭点。
-
-!!! theorem math-env numbered "定理 4.16"
-    $a,b$ 是共轭点，当且仅当该方程的任意两个线性无关解 $y_1,y_2$ 满足
-
-    $$
-    \begin{vmatrix}
-    y_1(a)&y_2(a)\\
-    y_1(b)&y_2(b)
-    \end{vmatrix}=0.
-    $$
+> [!IMPORTANT]
+> **定理 4.16**
+>
+> $a,b$ 是共轭点，当且仅当该方程的任意两个线性无关解 $y_1,y_2$ 满足
+>
+> $$
+> \begin{vmatrix}
+> y_1(a)&y_2(a)\\
+> y_1(b)&y_2(b)
+> \end{vmatrix}=0.
+> $$
 
 **证明。** 齐次边值条件等价于
 
@@ -1767,8 +1871,10 @@ $$
 
 正好是满足 $y(a)=y(b)=0$ 的非零解。因此，两种情况等价。$\square$
 
-!!! theorem math-env numbered "定理 4.17"
-    非齐次边值问题 $(4.4)$ 存在唯一解，当且仅当 $a,b$ 不是共轭点。
+> [!IMPORTANT]
+> **定理 4.17**
+>
+> 非齐次边值问题 $(4.4)$ 存在唯一解，当且仅当 $a,b$ 不是共轭点。
 
 **证明。** 设齐次方程的通解为
 

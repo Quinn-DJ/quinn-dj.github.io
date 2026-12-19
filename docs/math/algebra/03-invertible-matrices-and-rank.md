@@ -12,13 +12,15 @@ tags:
 
 > 可逆矩阵将数的除法推广到矩阵，初等矩阵将初等变换转化为矩阵乘法，分块运算则把高阶矩阵拆解为低阶子块处理。本章引入矩阵的秩并建立标准形与非零子式两种等价刻画，据此给出线性方程组有解性的完整判别与矩阵运算下的秩不等式，为后续[线性空间](06-linear-spaces.md)与线性变换理论奠定核心工具。
 
-!!! note math-env unnumbered "记号约定"
-    若没有特别说明，本章采用以下记号：
-
-    - $\mathbb{F}$ 表示数域，$\mathbb{F}^{m \times n}$ 表示数域 $\mathbb{F}$ 上全体 $m \times n$ 矩阵构成的集合。
-    - $E$ 或 $E_n$ 表示 $n$ 阶单位矩阵，$O$ 表示零矩阵，$|A|$ 表示方阵 $A$ 的行列式。
-    - $A^{-1}$ 表示可逆方阵 $A$ 的逆矩阵，$A^*$ 表示 $n$ 阶方阵（$n \geqslant 2$）的伴随矩阵，$r(A)$ 表示矩阵 $A$ 的秩。
-    - $A \cong B$ 表示同型矩阵 $A$ 与 $B$ 等价。
+> [!TIP]
+> **记号约定**
+>
+> 若没有特别说明，本章采用以下记号：
+>
+> - $\mathbb{F}$ 表示数域，$\mathbb{F}^{m \times n}$ 表示数域 $\mathbb{F}$ 上全体 $m \times n$ 矩阵构成的集合。
+> - $E$ 或 $E_n$ 表示 $n$ 阶单位矩阵，$O$ 表示零矩阵，$|A|$ 表示方阵 $A$ 的行列式。
+> - $A^{-1}$ 表示可逆方阵 $A$ 的逆矩阵，$A^*$ 表示 $n$ 阶方阵（$n \geqslant 2$）的伴随矩阵，$r(A)$ 表示矩阵 $A$ 的秩。
+> - $A \cong B$ 表示同型矩阵 $A$ 与 $B$ 等价。
 
 ---
 
@@ -28,19 +30,23 @@ tags:
 
 ### 1.1 定义与唯一性
 
-!!! definition math-env numbered "定义 3.1.1（可逆矩阵与逆矩阵）"
-    设 $A \in \mathbb{F}^{n \times n}$，$E$ 为 $n$ 阶单位矩阵。若存在方阵 $B \in \mathbb{F}^{n \times n}$ 使得
-
-    $$
-    AB = BA = E,
-    $$
-
-    则称 $A$ **可逆（invertible）**或**非奇异（nonsingular）**，称 $B$ 为 $A$ 的**逆矩阵（inverse matrix）**。若对所有 $B \in \mathbb{F}^{n \times n}$ 上式均不成立，则称 $A$ **不可逆**或**奇异（singular）**。
+> [!IMPORTANT]
+> **定义 3.1.1（可逆矩阵与逆矩阵）**
+>
+> 设 $A \in \mathbb{F}^{n \times n}$，$E$ 为 $n$ 阶单位矩阵。若存在方阵 $B \in \mathbb{F}^{n \times n}$ 使得
+>
+> $$
+> AB = BA = E,
+> $$
+>
+> 则称 $A$ **可逆（invertible）**或**非奇异（nonsingular）**，称 $B$ 为 $A$ 的**逆矩阵（inverse matrix）**。若对所有 $B \in \mathbb{F}^{n \times n}$ 上式均不成立，则称 $A$ **不可逆**或**奇异（singular）**。
 
 由定义对称性可见，若 $AB = BA = E$，则 $A$ 与 $B$ 互为逆矩阵。
 
-!!! theorem math-env numbered "定理 3.1.1（逆矩阵的唯一性）"
-    若数域 $\mathbb{F}$ 上的 $n$ 阶方阵 $A$ 可逆，则 $A$ 的逆矩阵唯一。
+> [!IMPORTANT]
+> **定理 3.1.1（逆矩阵的唯一性）**
+>
+> 若数域 $\mathbb{F}$ 上的 $n$ 阶方阵 $A$ 可逆，则 $A$ 的逆矩阵唯一。
 
 *证明*：设 $B, C \in \mathbb{F}^{n \times n}$ 均满足 $AB = BA = E$ 且 $AC = CA = E$，利用矩阵乘法结合律得
 
@@ -71,12 +77,14 @@ $$
 AA^* = A^*A = |A|E.
 $$
 
-!!! theorem math-env numbered "定理 3.1.2（方阵可逆的行列式判别法）"
-    设 $A \in \mathbb{F}^{n \times n}$，则 $A$ 可逆当且仅当 $|A| \neq 0$。当 $|A| \neq 0$ 且 $n \geqslant 2$ 时，
-
-    $$
-    A^{-1} = \frac{1}{|A|} A^*.
-    $$
+> [!IMPORTANT]
+> **定理 3.1.2（方阵可逆的行列式判别法）**
+>
+> 设 $A \in \mathbb{F}^{n \times n}$，则 $A$ 可逆当且仅当 $|A| \neq 0$。当 $|A| \neq 0$ 且 $n \geqslant 2$ 时，
+>
+> $$
+> A^{-1} = \frac{1}{|A|} A^*.
+> $$
 
 *证明*：若 $A$ 可逆，存在 $B \in \mathbb{F}^{n \times n}$ 使 $AB = E$，两边取行列式得 $|A||B| = |E| = 1$，故 $|A| \neq 0$。反之，若 $|A| \neq 0$，由 $AA^* = A^*A = |A|E$ 两边同除 $|A|$，得
 
@@ -86,8 +94,10 @@ $$
 
 故 $A$ 可逆且 $A^{-1} = \frac{1}{|A|}A^*$（当 $n = 1$ 时，$A = (a_{11})$ 可逆当且仅当 $a_{11} \neq 0$，其逆为 $(a_{11}^{-1})$）。
 
-!!! theorem math-env numbered "定理 3.1.3（单侧逆即双侧逆）"
-    设 $A, B \in \mathbb{F}^{n \times n}$。若 $AB = E$ 或 $BA = E$，则 $A$ 可逆且 $A^{-1} = B$。
+> [!IMPORTANT]
+> **定理 3.1.3（单侧逆即双侧逆）**
+>
+> 设 $A, B \in \mathbb{F}^{n \times n}$。若 $AB = E$ 或 $BA = E$，则 $A$ 可逆且 $A^{-1} = B$。
 
 *证明*：无论 $AB = E$ 还是 $BA = E$，取行列式均有 $|A||B| = 1$，故 $|A| \neq 0$，$A^{-1}$ 存在。若 $AB = E$，左乘 $A^{-1}$ 得 $B = A^{-1}E = A^{-1}$；若 $BA = E$，右乘 $A^{-1}$ 同样得 $B = A^{-1}$。
 
@@ -103,31 +113,35 @@ $$
 4. $(A^T)^{-1} = (A^{-1})^T$；
 5. $|A^{-1}| = |A|^{-1}$。
 
-!!! example math-env numbered "例 3.1.1（二阶矩阵求逆与矩阵方程）"
-    设 $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$，$B = \begin{pmatrix} 1 & 2 \\ 1 & 4 \end{pmatrix}$，$C = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$，求 $A^{-1}$ 及满足 $BXA = C$ 的矩阵 $X$。
+> [!NOTE]
+> **例 3.1.1（二阶矩阵求逆与矩阵方程）**
+>
+> 设 $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$，$B = \begin{pmatrix} 1 & 2 \\ 1 & 4 \end{pmatrix}$，$C = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$，求 $A^{-1}$ 及满足 $BXA = C$ 的矩阵 $X$。
+>
+> *解*：$|A| = 2 \times 3 - 1 \times 5 = 1 \neq 0$，由伴随矩阵公式得
+>
+> $$
+> A^{-1} = \frac{1}{1}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}.
+> $$
+>
+> 又 $|B| = 4 - 2 = 2 \neq 0$，故 $B^{-1} = \frac{1}{2}\begin{pmatrix} 4 & -2 \\ -1 & 1 \end{pmatrix}$。在 $BXA = C$ 两端分别左乘 $B^{-1}$、右乘 $A^{-1}$，得
+>
+> $$
+> X = B^{-1}CA^{-1} = \frac{1}{2}\begin{pmatrix} 4 & -2 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 8 & -2 \\ -2 & 2 \end{pmatrix}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 17 & -6 \\ -8 & 3 \end{pmatrix}.
+> $$
 
-    *解*：$|A| = 2 \times 3 - 1 \times 5 = 1 \neq 0$，由伴随矩阵公式得
-
-    $$
-    A^{-1} = \frac{1}{1}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}.
-    $$
-
-    又 $|B| = 4 - 2 = 2 \neq 0$，故 $B^{-1} = \frac{1}{2}\begin{pmatrix} 4 & -2 \\ -1 & 1 \end{pmatrix}$。在 $BXA = C$ 两端分别左乘 $B^{-1}$、右乘 $A^{-1}$，得
-
-    $$
-    X = B^{-1}CA^{-1} = \frac{1}{2}\begin{pmatrix} 4 & -2 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 8 & -2 \\ -2 & 2 \end{pmatrix}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 17 & -6 \\ -8 & 3 \end{pmatrix}.
-    $$
-
-!!! example math-env numbered "例 3.1.2（Cramer 法则的矩阵形式）"
-    设 $A \in \mathbb{F}^{n \times n}$ 且 $|A| \neq 0$，$b = (b_1, b_2, \dots, b_n)^T \in \mathbb{F}^{n \times 1}$，求 $X \in \mathbb{F}^{n \times 1}$ 使得 $AX = b$。
-
-    *解*：因 $|A| \neq 0$，$A$ 可逆。令 $X_0 = A^{-1}b$，则 $AX_0 = (AA^{-1})b = b$。若另有 $AY = b$，两端左乘 $A^{-1}$ 即得 $Y = A^{-1}b = X_0$，故解唯一。将 $A^{-1} = \frac{1}{|A|}A^*$ 代入 $X_0 = A^{-1}b$，第 $i$ 个分量为
-
-    $$
-    x_i = \frac{1}{|A|}\left(b_1 A_{1i} + b_2 A_{2i} + \cdots + b_n A_{ni}\right) = \frac{|A_i|}{|A|} \qquad (i = 1, 2, \dots, n),
-    $$
-
-    其中 $A_i$ 是将 $A$ 的第 $i$ 列替换为 $b$ 所得矩阵。这正是 Cramer 法则的矩阵推导。
+> [!NOTE]
+> **例 3.1.2（Cramer 法则的矩阵形式）**
+>
+> 设 $A \in \mathbb{F}^{n \times n}$ 且 $|A| \neq 0$，$b = (b_1, b_2, \dots, b_n)^T \in \mathbb{F}^{n \times 1}$，求 $X \in \mathbb{F}^{n \times 1}$ 使得 $AX = b$。
+>
+> *解*：因 $|A| \neq 0$，$A$ 可逆。令 $X_0 = A^{-1}b$，则 $AX_0 = (AA^{-1})b = b$。若另有 $AY = b$，两端左乘 $A^{-1}$ 即得 $Y = A^{-1}b = X_0$，故解唯一。将 $A^{-1} = \frac{1}{|A|}A^*$ 代入 $X_0 = A^{-1}b$，第 $i$ 个分量为
+>
+> $$
+> x_i = \frac{1}{|A|}\left(b_1 A_{1i} + b_2 A_{2i} + \cdots + b_n A_{ni}\right) = \frac{|A_i|}{|A|} \qquad (i = 1, 2, \dots, n),
+> $$
+>
+> 其中 $A_i$ 是将 $A$ 的第 $i$ 列替换为 $b$ 所得矩阵。这正是 Cramer 法则的矩阵推导。
 
 ---
 
@@ -137,12 +151,14 @@ $$
 
 ### 2.1 初等矩阵及其性质
 
-!!! definition math-env numbered "定义 3.2.1（初等矩阵）"
-    对 $n$ 阶单位矩阵 $E$ 实施一次初等行（或列）变换所得到的矩阵称为**初等矩阵（elementary matrix）**。按变换类型分为三类：
-
-    1. **第一型初等矩阵 $E_{ij}$**：互换 $E$ 的第 $i$ 行与第 $j$ 行（或第 $i$ 列与第 $j$ 列）所得矩阵；
-    2. **第二型初等矩阵 $E_i(k)$**（$k \neq 0$）：以非零常数 $k$ 乘以 $E$ 的第 $i$ 行（或第 $i$ 列）所得矩阵；
-    3. **第三型初等矩阵 $E_{ij}(k)$**（$i \neq j$）：将 $E$ 的第 $j$ 行的 $k$ 倍加到第 $i$ 行（或第 $i$ 列的 $k$ 倍加到第 $j$ 列）所得矩阵。
+> [!IMPORTANT]
+> **定义 3.2.1（初等矩阵）**
+>
+> 对 $n$ 阶单位矩阵 $E$ 实施一次初等行（或列）变换所得到的矩阵称为**初等矩阵（elementary matrix）**。按变换类型分为三类：
+>
+> 1. **第一型初等矩阵 $E_{ij}$**：互换 $E$ 的第 $i$ 行与第 $j$ 行（或第 $i$ 列与第 $j$ 列）所得矩阵；
+> 2. **第二型初等矩阵 $E_i(k)$**（$k \neq 0$）：以非零常数 $k$ 乘以 $E$ 的第 $i$ 行（或第 $i$ 列）所得矩阵；
+> 3. **第三型初等矩阵 $E_{ij}(k)$**（$i \neq j$）：将 $E$ 的第 $j$ 行的 $k$ 倍加到第 $i$ 行（或第 $i$ 列的 $k$ 倍加到第 $j$ 列）所得矩阵。
 
 三类初等矩阵的矩阵形态、行列式与逆矩阵汇总如下：
 
@@ -154,17 +170,21 @@ $$
 
 由于 $E_{ij}(0) = E$，单位矩阵本身也是初等矩阵。
 
-!!! proposition math-env numbered "性质 3.2.1（初等矩阵的可逆性）"
-    所有初等矩阵均可逆，且其逆矩阵仍是同类型的初等矩阵：
+> [!IMPORTANT]
+> **性质 3.2.1（初等矩阵的可逆性）**
+>
+> 所有初等矩阵均可逆，且其逆矩阵仍是同类型的初等矩阵：
+>
+> $$
+> E_{ij}^{-1} = E_{ij}, \qquad E_i(k)^{-1} = E_i\left(\frac{1}{k}\right)\ (k \neq 0), \qquad E_{ij}(k)^{-1} = E_{ij}(-k).
+> $$
+>
+> 也就是说，初等变换与其逆变换对应的初等矩阵互为逆矩阵。
 
-    $$
-    E_{ij}^{-1} = E_{ij}, \qquad E_i(k)^{-1} = E_i\left(\frac{1}{k}\right)\ (k \neq 0), \qquad E_{ij}(k)^{-1} = E_{ij}(-k).
-    $$
-
-    也就是说，初等变换与其逆变换对应的初等矩阵互为逆矩阵。
-
-!!! theorem math-env numbered "定理 3.2.2（初等变换与初等矩阵乘法）"
-    对矩阵 $A \in \mathbb{F}^{m \times n}$ 实施一次初等行（或列）变换所得的新矩阵，等于用该初等变换对应的 $m$ 阶（或 $n$ 阶）初等矩阵左乘（或右乘）$A$ 所得的乘积。
+> [!IMPORTANT]
+> **定理 3.2.2（初等变换与初等矩阵乘法）**
+>
+> 对矩阵 $A \in \mathbb{F}^{m \times n}$ 实施一次初等行（或列）变换所得的新矩阵，等于用该初等变换对应的 $m$ 阶（或 $n$ 阶）初等矩阵左乘（或右乘）$A$ 所得的乘积。
 
 *证明要点*：将 $A$ 按行分块写成 $A = (\alpha_1^T, \alpha_2^T, \dots, \alpha_m^T)^T$（其中 $\alpha_t^T$ 为 $A$ 的第 $t$ 行）。直接按分块乘法计算：
 - $E_{ij}A$ 交换 $\alpha_i^T$ 与 $\alpha_j^T$；
@@ -177,26 +197,30 @@ $$
 
 结合 Gauss 消元法与列消元，任意矩阵 $A \in \mathbb{F}^{m \times n}$ 经初等行变换与列互换可化为阶梯形，再用初等列变换消去非主元列的元素，最终可化为只含 $r$ 个主对角线元素 $1$、其余全为 $0$ 的分块矩阵。用定理 3.2.2 写成矩阵乘积形式，即得下述定理。
 
-!!! theorem math-env numbered "定理 3.2.3（矩阵化为标准形）"
-    对任意 $A \in \mathbb{F}^{m \times n}$，存在正整数 $s, t$ 及 $m$ 阶初等矩阵 $P_1, \dots, P_s$ 与 $n$ 阶初等矩阵 $Q_1, \dots, Q_t$，使得
-
-    $$
-    P_1 \cdots P_s A Q_1 \cdots Q_t = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}.
-    $$
-
-    右端矩阵称为 $A$ 的**标准形（canonical form）**。
+> [!IMPORTANT]
+> **定理 3.2.3（矩阵化为标准形）**
+>
+> 对任意 $A \in \mathbb{F}^{m \times n}$，存在正整数 $s, t$ 及 $m$ 阶初等矩阵 $P_1, \dots, P_s$ 与 $n$ 阶初等矩阵 $Q_1, \dots, Q_t$，使得
+>
+> $$
+> P_1 \cdots P_s A Q_1 \cdots Q_t = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}.
+> $$
+>
+> 右端矩阵称为 $A$ 的**标准形（canonical form）**。
 
 第 4 节将证明标准形中的非负整数 $r$ 由 $A$ 唯一决定，并记作 $r(A)$。当 $A$ 为 $n$ 阶方阵时，标准形给出了可逆矩阵的完整等价刻画。
 
-!!! theorem math-env numbered "定理 3.2.4（方阵可逆的等价条件）"
-    设 $A \in \mathbb{F}^{n \times n}$，则下列六个命题等价：
-
-    1. $r(A) = n$（称 $A$ 为**满秩矩阵**）；
-    2. $A$ 可逆；
-    3. 存在正整数 $l$ 及 $n$ 阶初等矩阵 $R_1, \dots, R_l$ 使得 $R_1 \cdots R_l A = E$；
-    4. $A$ 可表示为有限个初等矩阵的乘积；
-    5. 存在正整数 $l$ 及 $n$ 阶初等矩阵 $R_1, \dots, R_l$ 使得 $A R_1 \cdots R_l = E$；
-    6. 存在可逆矩阵 $P, Q \in \mathbb{F}^{n \times n}$ 使得 $PAQ = E$。
+> [!IMPORTANT]
+> **定理 3.2.4（方阵可逆的等价条件）**
+>
+> 设 $A \in \mathbb{F}^{n \times n}$，则下列六个命题等价：
+>
+> 1. $r(A) = n$（称 $A$ 为**满秩矩阵**）；
+> 2. $A$ 可逆；
+> 3. 存在正整数 $l$ 及 $n$ 阶初等矩阵 $R_1, \dots, R_l$ 使得 $R_1 \cdots R_l A = E$；
+> 4. $A$ 可表示为有限个初等矩阵的乘积；
+> 5. 存在正整数 $l$ 及 $n$ 阶初等矩阵 $R_1, \dots, R_l$ 使得 $A R_1 \cdots R_l = E$；
+> 6. 存在可逆矩阵 $P, Q \in \mathbb{F}^{n \times n}$ 使得 $PAQ = E$。
 
 *证明*：按 $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (4) \Rightarrow (5) \Rightarrow (6) \Rightarrow (1)$ 循环证明：
 - $(1) \Rightarrow (2)$：由 $P_1 \cdots P_s A Q_1 \cdots Q_t = E$ 及初等矩阵均可逆，得 $A = P_s^{-1} \cdots P_1^{-1} Q_t^{-1} \cdots Q_1^{-1}$，故 $A$ 可逆。
@@ -228,51 +252,55 @@ $$
 
 直接按元素展开可验证，分块运算结果与不分块直接运算完全相同，且矩阵加减、数乘与乘法的运算律对分块矩阵照样成立。
 
-!!! example math-env numbered "例 3.3.1（对角矩阵的左乘与右乘）"
-    设 $B = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_m)$，$C = \operatorname{diag}(\mu_1, \mu_2, \dots, \mu_n)$，$A \in \mathbb{F}^{m \times n}$。将 $A$ 分别按行分块为 $A = (\alpha_1^T, \dots, \alpha_m^T)^T$ 和按列分块为 $A = (\beta_1, \dots, \beta_n)$，则
+> [!NOTE]
+> **例 3.3.1（对角矩阵的左乘与右乘）**
+>
+> 设 $B = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_m)$，$C = \operatorname{diag}(\mu_1, \mu_2, \dots, \mu_n)$，$A \in \mathbb{F}^{m \times n}$。将 $A$ 分别按行分块为 $A = (\alpha_1^T, \dots, \alpha_m^T)^T$ 和按列分块为 $A = (\beta_1, \dots, \beta_n)$，则
+>
+> $$
+> BA = \begin{pmatrix} \lambda_1 \alpha_1^T \\ \lambda_2 \alpha_2^T \\ \vdots \\ \lambda_m \alpha_m^T \end{pmatrix}, \qquad AC = (\mu_1 \beta_1,\ \mu_2 \beta_2,\ \dots,\ \mu_n \beta_n).
+> $$
+>
+> 可见左乘对角阵相当于用对角元分别数乘各行，右乘对角阵相当于用对角元分别数乘各列。
 
-    $$
-    BA = \begin{pmatrix} \lambda_1 \alpha_1^T \\ \lambda_2 \alpha_2^T \\ \vdots \\ \lambda_m \alpha_m^T \end{pmatrix}, \qquad AC = (\mu_1 \beta_1,\ \mu_2 \beta_2,\ \dots,\ \mu_n \beta_n).
-    $$
-
-    可见左乘对角阵相当于用对角元分别数乘各行，右乘对角阵相当于用对角元分别数乘各列。
-
-!!! example math-env numbered "例 3.3.2（利用分块计算乘积）"
-    设
-
-    $$
-    A = \begin{pmatrix}
-    1 & 0 & 1 & 3 \\
-    0 & 1 & 2 & 4 \\
-    0 & 0 & -1 & 0 \\
-    0 & 0 & 0 & -1
-    \end{pmatrix}, \qquad
-    B = \begin{pmatrix}
-    1 & 2 & 0 & 0 \\
-    2 & 0 & 0 & 0 \\
-    6 & 3 & 1 & 0 \\
-    0 & -2 & 0 & 1
-    \end{pmatrix},
-    $$
-
-    按 $2 \times 2$ 子块分块计算 $AB$。
-
-    *解*：记 $A_1 = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix}$，$B_1 = \begin{pmatrix} 1 & 2 \\ 2 & 0 \end{pmatrix}$，$B_2 = \begin{pmatrix} 6 & 3 \\ 0 & -2 \end{pmatrix}$，则 $A = \begin{pmatrix} E_2 & A_1 \\ O & -E_2 \end{pmatrix}$，$B = \begin{pmatrix} B_1 & O \\ B_2 & E_2 \end{pmatrix}$。由分块乘法得
-
-    $$
-    AB = \begin{pmatrix} B_1 + A_1 B_2 & A_1 \\ -B_2 & -E_2 \end{pmatrix}.
-    $$
-
-    只需计算一个二阶乘积 $A_1 B_2 = \begin{pmatrix} 6 & -3 \\ 12 & -2 \end{pmatrix}$，于是 $B_1 + A_1 B_2 = \begin{pmatrix} 7 & -1 \\ 14 & -2 \end{pmatrix}$，从而
-
-    $$
-    AB = \begin{pmatrix}
-    7 & -1 & 1 & 3 \\
-    14 & -2 & 2 & 4 \\
-    -6 & -3 & -1 & 0 \\
-    0 & 2 & 0 & -1
-    \end{pmatrix}.
-    $$
+> [!NOTE]
+> **例 3.3.2（利用分块计算乘积）**
+>
+> 设
+>
+> $$
+> A = \begin{pmatrix}
+> 1 & 0 & 1 & 3 \\
+> 0 & 1 & 2 & 4 \\
+> 0 & 0 & -1 & 0 \\
+> 0 & 0 & 0 & -1
+> \end{pmatrix}, \qquad
+> B = \begin{pmatrix}
+> 1 & 2 & 0 & 0 \\
+> 2 & 0 & 0 & 0 \\
+> 6 & 3 & 1 & 0 \\
+> 0 & -2 & 0 & 1
+> \end{pmatrix},
+> $$
+>
+> 按 $2 \times 2$ 子块分块计算 $AB$。
+>
+> *解*：记 $A_1 = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix}$，$B_1 = \begin{pmatrix} 1 & 2 \\ 2 & 0 \end{pmatrix}$，$B_2 = \begin{pmatrix} 6 & 3 \\ 0 & -2 \end{pmatrix}$，则 $A = \begin{pmatrix} E_2 & A_1 \\ O & -E_2 \end{pmatrix}$，$B = \begin{pmatrix} B_1 & O \\ B_2 & E_2 \end{pmatrix}$。由分块乘法得
+>
+> $$
+> AB = \begin{pmatrix} B_1 + A_1 B_2 & A_1 \\ -B_2 & -E_2 \end{pmatrix}.
+> $$
+>
+> 只需计算一个二阶乘积 $A_1 B_2 = \begin{pmatrix} 6 & -3 \\ 12 & -2 \end{pmatrix}$，于是 $B_1 + A_1 B_2 = \begin{pmatrix} 7 & -1 \\ 14 & -2 \end{pmatrix}$，从而
+>
+> $$
+> AB = \begin{pmatrix}
+> 7 & -1 & 1 & 3 \\
+> 14 & -2 & 2 & 4 \\
+> -6 & -3 & -1 & 0 \\
+> 0 & 2 & 0 & -1
+> \end{pmatrix}.
+> $$
 
 ### 3.2 分块矩阵的转置
 
@@ -287,49 +315,55 @@ A_{1t}^T & A_{2t}^T & \cdots & A_{st}^T
 \end{pmatrix}.
 $$
 
-!!! example math-env numbered "例 3.3.3（按列分块计算 $AA^T$ 与 $A^TA$）"
-    将 $A \in \mathbb{F}^{m \times n}$ 按列分块为 $A = (\alpha_1, \alpha_2, \dots, \alpha_n)$，则 $A^T = (\alpha_1^T, \alpha_2^T, \dots, \alpha_n^T)^T$。由分块乘法得
-
-    $$
-    AA^T = \alpha_1 \alpha_1^T + \alpha_2 \alpha_2^T + \cdots + \alpha_n \alpha_n^T, \qquad
-    A^T A = \begin{pmatrix}
-    \alpha_1^T \alpha_1 & \alpha_1^T \alpha_2 & \cdots & \alpha_1^T \alpha_n \\
-    \alpha_2^T \alpha_1 & \alpha_2^T \alpha_2 & \cdots & \alpha_2^T \alpha_n \\
-    \vdots & \vdots & & \vdots \\
-    \alpha_n^T \alpha_1 & \alpha_n^T \alpha_2 & \cdots & \alpha_n^T \alpha_n
-    \end{pmatrix}.
-    $$
-
-    其中 $AA^T$ 是 $n$ 个秩不超过 $1$ 的 $m$ 阶矩阵之和，而 $A^TA$ 的 $(i, j)$ 元素是列向量 $\alpha_i$ 与 $\alpha_j$ 的点积。
+> [!NOTE]
+> **例 3.3.3（按列分块计算 $AA^T$ 与 $A^TA$）**
+>
+> 将 $A \in \mathbb{F}^{m \times n}$ 按列分块为 $A = (\alpha_1, \alpha_2, \dots, \alpha_n)$，则 $A^T = (\alpha_1^T, \alpha_2^T, \dots, \alpha_n^T)^T$。由分块乘法得
+>
+> $$
+> AA^T = \alpha_1 \alpha_1^T + \alpha_2 \alpha_2^T + \cdots + \alpha_n \alpha_n^T, \qquad
+> A^T A = \begin{pmatrix}
+> \alpha_1^T \alpha_1 & \alpha_1^T \alpha_2 & \cdots & \alpha_1^T \alpha_n \\
+> \alpha_2^T \alpha_1 & \alpha_2^T \alpha_2 & \cdots & \alpha_2^T \alpha_n \\
+> \vdots & \vdots & & \vdots \\
+> \alpha_n^T \alpha_1 & \alpha_n^T \alpha_2 & \cdots & \alpha_n^T \alpha_n
+> \end{pmatrix}.
+> $$
+>
+> 其中 $AA^T$ 是 $n$ 个秩不超过 $1$ 的 $m$ 阶矩阵之和，而 $A^TA$ 的 $(i, j)$ 元素是列向量 $\alpha_i$ 与 $\alpha_j$ 的点积。
 
 ### 3.3 分块矩阵的求逆
 
 对于具有零子块的特殊方阵，设出分块逆矩阵并用待定子块求解方程组，常能直接写出逆矩阵公式。
 
-!!! example math-env numbered "例 3.3.4（分块下三角矩阵的求逆）"
-    设 $A \in \mathbb{F}^{r \times r}$ 与 $B \in \mathbb{F}^{s \times s}$ 均可逆，$C \in \mathbb{F}^{s \times r}$，证明 $\begin{pmatrix} A & O \\ C & B \end{pmatrix}$ 可逆并求其逆。
+> [!NOTE]
+> **例 3.3.4（分块下三角矩阵的求逆）**
+>
+> 设 $A \in \mathbb{F}^{r \times r}$ 与 $B \in \mathbb{F}^{s \times s}$ 均可逆，$C \in \mathbb{F}^{s \times r}$，证明 $\begin{pmatrix} A & O \\ C & B \end{pmatrix}$ 可逆并求其逆。
+>
+> *解*：由 Laplace 展开，行列式 $\begin{vmatrix} A & O \\ C & B \end{vmatrix} = |A||B| \neq 0$，故矩阵可逆。设其逆为 $\begin{pmatrix} X_{11} & X_{12} \\ X_{21} & X_{22} \end{pmatrix}$，按定义有
+>
+> $$
+> \begin{pmatrix} A & O \\ C & B \end{pmatrix}
+> \begin{pmatrix} X_{11} & X_{12} \\ X_{21} & X_{22} \end{pmatrix}
+> = \begin{pmatrix} E_r & O \\ O & E_s \end{pmatrix},
+> $$
+>
+> 展开得四个子块方程：$AX_{11} = E_r$，$AX_{12} = O$，$CX_{11} + BX_{21} = O$，$CX_{12} + BX_{22} = E_s$。依次解得 $X_{11} = A^{-1}$，$X_{12} = O$，$X_{22} = B^{-1}$，$X_{21} = -B^{-1}CA^{-1}$，因此
+>
+> $$
+> \begin{pmatrix} A & O \\ C & B \end{pmatrix}^{-1} = \begin{pmatrix} A^{-1} & O \\ -B^{-1}CA^{-1} & B^{-1} \end{pmatrix}.
+> $$
 
-    *解*：由 Laplace 展开，行列式 $\begin{vmatrix} A & O \\ C & B \end{vmatrix} = |A||B| \neq 0$，故矩阵可逆。设其逆为 $\begin{pmatrix} X_{11} & X_{12} \\ X_{21} & X_{22} \end{pmatrix}$，按定义有
-
-    $$
-    \begin{pmatrix} A & O \\ C & B \end{pmatrix}
-    \begin{pmatrix} X_{11} & X_{12} \\ X_{21} & X_{22} \end{pmatrix}
-    = \begin{pmatrix} E_r & O \\ O & E_s \end{pmatrix},
-    $$
-
-    展开得四个子块方程：$AX_{11} = E_r$，$AX_{12} = O$，$CX_{11} + BX_{21} = O$，$CX_{12} + BX_{22} = E_s$。依次解得 $X_{11} = A^{-1}$，$X_{12} = O$，$X_{22} = B^{-1}$，$X_{21} = -B^{-1}CA^{-1}$，因此
-
-    $$
-    \begin{pmatrix} A & O \\ C & B \end{pmatrix}^{-1} = \begin{pmatrix} A^{-1} & O \\ -B^{-1}CA^{-1} & B^{-1} \end{pmatrix}.
-    $$
-
-!!! remark math-env unnumbered "注（常用分块矩阵求逆公式）"
-    同理可证以下两个常用公式（其中 $A, B$ 为可逆方阵）：
-
-    $$
-    \begin{pmatrix} A & C \\ O & B \end{pmatrix}^{-1} = \begin{pmatrix} A^{-1} & -A^{-1}CB^{-1} \\ O & B^{-1} \end{pmatrix}, \qquad
-    \begin{pmatrix} O & A \\ B & O \end{pmatrix}^{-1} = \begin{pmatrix} O & B^{-1} \\ A^{-1} & O \end{pmatrix}.
-    $$
+> [!TIP]
+> **注（常用分块矩阵求逆公式）**
+>
+> 同理可证以下两个常用公式（其中 $A, B$ 为可逆方阵）：
+>
+> $$
+> \begin{pmatrix} A & C \\ O & B \end{pmatrix}^{-1} = \begin{pmatrix} A^{-1} & -A^{-1}CB^{-1} \\ O & B^{-1} \end{pmatrix}, \qquad
+> \begin{pmatrix} O & A \\ B & O \end{pmatrix}^{-1} = \begin{pmatrix} O & B^{-1} \\ A^{-1} & O \end{pmatrix}.
+> $$
 
 ### 3.4 准对角阵及其运算
 
@@ -359,8 +393,10 @@ $$
 
 ### 4.1 标准形的唯一性与秩的定义
 
-!!! theorem math-env numbered "定理 3.4.1（标准形的唯一性）"
-    任意矩阵 $A \in \mathbb{F}^{m \times n}$ 的标准形是唯一的。
+> [!IMPORTANT]
+> **定理 3.4.1（标准形的唯一性）**
+>
+> 任意矩阵 $A \in \mathbb{F}^{m \times n}$ 的标准形是唯一的。
 
 *证明*：只需证标准形中单位子块的阶数 $r$ 唯一。设 $A$ 既等价于 $\begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$，又等价于 $\begin{pmatrix} E_s & O \\ O & O \end{pmatrix}$，即存在可逆阵 $P_1, P_2 \in \mathbb{F}^{m \times m}$ 与 $Q_1, Q_2 \in \mathbb{F}^{n \times n}$ 使
 
@@ -390,25 +426,33 @@ $$
 
 由此推出 $N_{12} = O$，且 $N_{11} = (M_{11},\ O_{s \times (s-r)})$（因 $s > r$，右侧至少有一列全为零）。从而 $N = \begin{pmatrix} (M_{11}, O) & O \\ N_{21} & N_{22} \end{pmatrix}$。记 $N^{-1} = \begin{pmatrix} L_{11} & L_{12} \\ L_{21} & L_{22} \end{pmatrix}$，由 $LN = E_n$ 得 $L_{11}(M_{11}, O) = E_s$，但左端最后一列全为零，不可能等于 $E_s$，矛盾。故 $s \leqslant r$，对称地 $r \leqslant s$，即 $r = s$。
 
-!!! definition math-env numbered "定义 3.4.1（矩阵的秩）"
-    若 $B = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$ 是矩阵 $A \in \mathbb{F}^{m \times n}$ 的标准形，称 $r$ 为 $A$ 的**秩（rank）**，记作 $r(A) = r$。
+> [!IMPORTANT]
+> **定义 3.4.1（矩阵的秩）**
+>
+> 若 $B = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$ 是矩阵 $A \in \mathbb{F}^{m \times n}$ 的标准形，称 $r$ 为 $A$ 的**秩（rank）**，记作 $r(A) = r$。
 
 显然 $0 \leqslant r(A) \leqslant \min\{m, n\}$，且 $r(A) = 0 \iff A = O$。
 
-!!! theorem math-env numbered "定理 3.4.2（标准形的可逆阵分解）"
-    对任意 $A \in \mathbb{F}^{m \times n}$，存在可逆矩阵 $P \in \mathbb{F}^{m \times m}$ 与 $Q \in \mathbb{F}^{n \times n}$，使得
+> [!IMPORTANT]
+> **定理 3.4.2（标准形的可逆阵分解）**
+>
+> 对任意 $A \in \mathbb{F}^{m \times n}$，存在可逆矩阵 $P \in \mathbb{F}^{m \times m}$ 与 $Q \in \mathbb{F}^{n \times n}$，使得
+>
+> $$
+> PAQ = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}, \qquad r = r(A).
+> $$
 
-    $$
-    PAQ = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}, \qquad r = r(A).
-    $$
-
-!!! corollary math-env numbered "推论 3.4.3"
-    定理 3.2.3 与定理 3.4.2 等价。
+> [!IMPORTANT]
+> **推论 3.4.3**
+>
+> 定理 3.2.3 与定理 3.4.2 等价。
 
 *证明要点*：由定理 3.2.3 令 $P = P_1 \cdots P_s$、$Q = Q_1 \cdots Q_t$ 即得定理 3.4.2；反之，由定理 3.2.4 将可逆阵 $P, Q$ 分解为有限个初等矩阵之积即回到定理 3.2.3。
 
-!!! theorem math-env numbered "定理 3.4.4（初等变换的秩不变性）"
-    矩阵的秩是初等变换下的不变量，即若 $A$ 可经初等变换化为 $B$，则 $r(A) = r(B)$。
+> [!IMPORTANT]
+> **定理 3.4.4（初等变换的秩不变性）**
+>
+> 矩阵的秩是初等变换下的不变量，即若 $A$ 可经初等变换化为 $B$，则 $r(A) = r(B)$。
 
 *证明*：若 $C$ 是 $A$ 的标准形，由于初等变换可逆，$B$ 也可经初等变换先变为 $A$ 再变为 $C$，故 $C$ 也是 $B$ 的标准形，从而 $r(B) = r(A)$。
 
@@ -431,27 +475,29 @@ $$
 
 阶梯形矩阵的秩等于阶梯头的个数（即非零行的行数），因此仅用初等行变换化为阶梯形即可直接读出 $r(A)$，乘除法总次数为 $O(N^3)$（$N = \max\{m, n\}$）。
 
-!!! example math-env numbered "例 3.4.1（初等行变换求矩阵的秩）"
-    求矩阵 $A = \begin{pmatrix} 1 & 2 & 1 & -2 & -5 \\ 2 & 4 & 1 & -2 & -4 \\ 1 & 2 & 2 & -4 & -11 \end{pmatrix}$ 的秩。
-
-    *解*：仅实施初等行变换：
-
-    $$
-    A \xrightarrow{\substack{R_2 - 2R_1 \\ R_3 - R_1}}
-    \begin{pmatrix}
-    1 & 2 & 1 & -2 & -5 \\
-    0 & 0 & -1 & 2 & 6 \\
-    0 & 0 & 1 & -2 & -6
-    \end{pmatrix}
-    \xrightarrow{\substack{R_3 + R_2 \\ (-1)R_2}}
-    \begin{pmatrix}
-    1 & 2 & 1 & -2 & -5 \\
-    0 & 0 & 1 & -2 & -6 \\
-    0 & 0 & 0 & 0 & 0
-    \end{pmatrix}.
-    $$
-
-    右端已是阶梯形矩阵，阶梯头位于 $(1, 1)$ 与 $(2, 3)$，共 $2$ 个，故 $r(A) = 2$。若再交换第 $2$ 列与第 $3$ 列，两个阶梯头便位于主对角线上。
+> [!NOTE]
+> **例 3.4.1（初等行变换求矩阵的秩）**
+>
+> 求矩阵 $A = \begin{pmatrix} 1 & 2 & 1 & -2 & -5 \\ 2 & 4 & 1 & -2 & -4 \\ 1 & 2 & 2 & -4 & -11 \end{pmatrix}$ 的秩。
+>
+> *解*：仅实施初等行变换：
+>
+> $$
+> A \xrightarrow{\substack{R_2 - 2R_1 \\ R_3 - R_1}}
+> \begin{pmatrix}
+> 1 & 2 & 1 & -2 & -5 \\
+> 0 & 0 & -1 & 2 & 6 \\
+> 0 & 0 & 1 & -2 & -6
+> \end{pmatrix}
+> \xrightarrow{\substack{R_3 + R_2 \\ (-1)R_2}}
+> \begin{pmatrix}
+> 1 & 2 & 1 & -2 & -5 \\
+> 0 & 0 & 1 & -2 & -6 \\
+> 0 & 0 & 0 & 0 & 0
+> \end{pmatrix}.
+> $$
+>
+> 右端已是阶梯形矩阵，阶梯头位于 $(1, 1)$ 与 $(2, 3)$，共 $2$ 个，故 $r(A) = 2$。若再交换第 $2$ 列与第 $3$ 列，两个阶梯头便位于主对角线上。
 
 ---
 
@@ -487,116 +533,120 @@ $$
 
 类似地，对 $XA = C$ 可用初等列变换将 $\begin{pmatrix} A \\ C \end{pmatrix}$ 化为 $\begin{pmatrix} E \\ CA^{-1} \end{pmatrix}$；对 $BXA = C$（$A, B$ 可逆），可先令 $D = B^{-1}C$ 用初等行变换由 $(B \mid C)$ 求出 $D$，再用初等列变换由 $\begin{pmatrix} A \\ D \end{pmatrix}$ 求出 $X = DA^{-1}$。
 
-!!! example math-env numbered "例 3.5.1（初等行变换求三阶矩阵的逆）"
-    求矩阵 $B = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{pmatrix}$ 的逆矩阵。
+> [!NOTE]
+> **例 3.5.1（初等行变换求三阶矩阵的逆）**
+>
+> 求矩阵 $B = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{pmatrix}$ 的逆矩阵。
+>
+> *解*：构造增广分块矩阵 $(B \mid E)$ 并实施初等行变换：
+>
+> $$
+> \begin{aligned}
+> (B \mid E) &=
+> \left(\begin{array}{ccc|ccc}
+> 1 & 2 & 3 & 1 & 0 & 0 \\
+> 2 & 2 & 1 & 0 & 1 & 0 \\
+> 3 & 4 & 3 & 0 & 0 & 1
+> \end{array}\right)
+> \xrightarrow{\substack{R_2 - 2R_1 \\ R_3 - 3R_1}}
+> \left(\begin{array}{ccc|ccc}
+> 1 & 2 & 3 & 1 & 0 & 0 \\
+> 0 & -2 & -5 & -2 & 1 & 0 \\
+> 0 & -2 & -6 & -3 & 0 & 1
+> \end{array}\right) \\
+> &\xrightarrow{\substack{R_3 - R_2 \\ (-1)R_3}}
+> \left(\begin{array}{ccc|ccc}
+> 1 & 2 & 3 & 1 & 0 & 0 \\
+> 0 & -2 & -5 & -2 & 1 & 0 \\
+> 0 & 0 & 1 & 1 & 1 & -1
+> \end{array}\right)
+> \xrightarrow{\substack{R_1 - 3R_3 \\ R_2 + 5R_3}}
+> \left(\begin{array}{ccc|ccc}
+> 1 & 2 & 0 & -2 & -3 & 3 \\
+> 0 & -2 & 0 & 3 & 6 & -5 \\
+> 0 & 0 & 1 & 1 & 1 & -1
+> \end{array}\right) \\
+> &\xrightarrow{\substack{R_1 + R_2 \\ \left(-\frac{1}{2}\right)R_2}}
+> \left(\begin{array}{ccc|ccc}
+> 1 & 0 & 0 & 1 & 3 & -2 \\
+> 0 & 1 & 0 & -\frac{3}{2} & -3 & \frac{5}{2} \\
+> 0 & 0 & 1 & 1 & 1 & -1
+> \end{array}\right).
+> \end{aligned}
+> $$
+>
+> 因此
+>
+> $$
+> B^{-1} = \begin{pmatrix}
+> 1 & 3 & -2 \\
+> -\frac{3}{2} & -3 & \frac{5}{2} \\
+> 1 & 1 & -1
+> \end{pmatrix}.
+> $$
 
-    *解*：构造增广分块矩阵 $(B \mid E)$ 并实施初等行变换：
-
-    $$
-    \begin{aligned}
-    (B \mid E) &=
-    \left(\begin{array}{ccc|ccc}
-    1 & 2 & 3 & 1 & 0 & 0 \\
-    2 & 2 & 1 & 0 & 1 & 0 \\
-    3 & 4 & 3 & 0 & 0 & 1
-    \end{array}\right)
-    \xrightarrow{\substack{R_2 - 2R_1 \\ R_3 - 3R_1}}
-    \left(\begin{array}{ccc|ccc}
-    1 & 2 & 3 & 1 & 0 & 0 \\
-    0 & -2 & -5 & -2 & 1 & 0 \\
-    0 & -2 & -6 & -3 & 0 & 1
-    \end{array}\right) \\
-    &\xrightarrow{\substack{R_3 - R_2 \\ (-1)R_3}}
-    \left(\begin{array}{ccc|ccc}
-    1 & 2 & 3 & 1 & 0 & 0 \\
-    0 & -2 & -5 & -2 & 1 & 0 \\
-    0 & 0 & 1 & 1 & 1 & -1
-    \end{array}\right)
-    \xrightarrow{\substack{R_1 - 3R_3 \\ R_2 + 5R_3}}
-    \left(\begin{array}{ccc|ccc}
-    1 & 2 & 0 & -2 & -3 & 3 \\
-    0 & -2 & 0 & 3 & 6 & -5 \\
-    0 & 0 & 1 & 1 & 1 & -1
-    \end{array}\right) \\
-    &\xrightarrow{\substack{R_1 + R_2 \\ \left(-\frac{1}{2}\right)R_2}}
-    \left(\begin{array}{ccc|ccc}
-    1 & 0 & 0 & 1 & 3 & -2 \\
-    0 & 1 & 0 & -\frac{3}{2} & -3 & \frac{5}{2} \\
-    0 & 0 & 1 & 1 & 1 & -1
-    \end{array}\right).
-    \end{aligned}
-    $$
-
-    因此
-
-    $$
-    B^{-1} = \begin{pmatrix}
-    1 & 3 & -2 \\
-    -\frac{3}{2} & -3 & \frac{5}{2} \\
-    1 & 1 & -1
-    \end{pmatrix}.
-    $$
-
-!!! example math-env numbered "例 3.5.2（初等变换求解矩阵方程 $BXA = C$）"
-    设 $B$ 如例 3.5.1，$A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$，$C = \begin{pmatrix} 1 & 2 \\ 0 & 2 \\ 1 & 2 \end{pmatrix}$，求满足 $BXA = C$ 的矩阵 $X$。
-
-    *解*：记 $D = B^{-1}C$，则 $X = DA^{-1}$。第一步对 $(B \mid C)$ 实施初等行变换（与例 3.5.1 相同的行变换步骤）：
-
-    $$
-    \left(\begin{array}{ccc|cc}
-    1 & 2 & 3 & 1 & 2 \\
-    2 & 2 & 1 & 0 & 2 \\
-    3 & 4 & 3 & 1 & 2
-    \end{array}\right)
-    \xrightarrow{\text{初等行变换}}
-    \left(\begin{array}{ccc|cc}
-    1 & 0 & 0 & -1 & 4 \\
-    0 & 1 & 0 & 1 & -4 \\
-    0 & 0 & 1 & 0 & 2
-    \end{array}\right),
-    $$
-
-    得 $D = \begin{pmatrix} -1 & 4 \\ 1 & -4 \\ 0 & 2 \end{pmatrix}$。第二步对 $\begin{pmatrix} A \\ D \end{pmatrix}$ 实施初等列变换：
-
-    $$
-    \begin{pmatrix}
-    2 & 1 \\
-    5 & 3 \\
-    \hline
-    -1 & 4 \\
-    1 & -4 \\
-    0 & 2
-    \end{pmatrix}
-    \xrightarrow{C_1 - 2C_2}
-    \begin{pmatrix}
-    0 & 1 \\
-    -1 & 3 \\
-    \hline
-    -9 & 4 \\
-    9 & -4 \\
-    -4 & 2
-    \end{pmatrix}
-    \xrightarrow{\substack{C_2 + 3C_1 \\ (-1)C_1}}
-    \begin{pmatrix}
-    0 & 1 \\
-    1 & 0 \\
-    \hline
-    9 & -23 \\
-    -9 & 23 \\
-    4 & -10
-    \end{pmatrix}
-    \xrightarrow{C_{12}}
-    \begin{pmatrix}
-    1 & 0 \\
-    0 & 1 \\
-    \hline
-    -23 & 9 \\
-    23 & -9 \\
-    -10 & 4
-    \end{pmatrix},
-    $$
-
-    故 $X = \begin{pmatrix} -23 & 9 \\ 23 & -9 \\ -10 & 4 \end{pmatrix}$。
+> [!NOTE]
+> **例 3.5.2（初等变换求解矩阵方程 $BXA = C$）**
+>
+> 设 $B$ 如例 3.5.1，$A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$，$C = \begin{pmatrix} 1 & 2 \\ 0 & 2 \\ 1 & 2 \end{pmatrix}$，求满足 $BXA = C$ 的矩阵 $X$。
+>
+> *解*：记 $D = B^{-1}C$，则 $X = DA^{-1}$。第一步对 $(B \mid C)$ 实施初等行变换（与例 3.5.1 相同的行变换步骤）：
+>
+> $$
+> \left(\begin{array}{ccc|cc}
+> 1 & 2 & 3 & 1 & 2 \\
+> 2 & 2 & 1 & 0 & 2 \\
+> 3 & 4 & 3 & 1 & 2
+> \end{array}\right)
+> \xrightarrow{\text{初等行变换}}
+> \left(\begin{array}{ccc|cc}
+> 1 & 0 & 0 & -1 & 4 \\
+> 0 & 1 & 0 & 1 & -4 \\
+> 0 & 0 & 1 & 0 & 2
+> \end{array}\right),
+> $$
+>
+> 得 $D = \begin{pmatrix} -1 & 4 \\ 1 & -4 \\ 0 & 2 \end{pmatrix}$。第二步对 $\begin{pmatrix} A \\ D \end{pmatrix}$ 实施初等列变换：
+>
+> $$
+> \begin{pmatrix}
+> 2 & 1 \\
+> 5 & 3 \\
+> \hline
+> -1 & 4 \\
+> 1 & -4 \\
+> 0 & 2
+> \end{pmatrix}
+> \xrightarrow{C_1 - 2C_2}
+> \begin{pmatrix}
+> 0 & 1 \\
+> -1 & 3 \\
+> \hline
+> -9 & 4 \\
+> 9 & -4 \\
+> -4 & 2
+> \end{pmatrix}
+> \xrightarrow{\substack{C_2 + 3C_1 \\ (-1)C_1}}
+> \begin{pmatrix}
+> 0 & 1 \\
+> 1 & 0 \\
+> \hline
+> 9 & -23 \\
+> -9 & 23 \\
+> 4 & -10
+> \end{pmatrix}
+> \xrightarrow{C_{12}}
+> \begin{pmatrix}
+> 1 & 0 \\
+> 0 & 1 \\
+> \hline
+> -23 & 9 \\
+> 23 & -9 \\
+> -10 & 4
+> \end{pmatrix},
+> $$
+>
+> 故 $X = \begin{pmatrix} -23 & 9 \\ 23 & -9 \\ -10 & 4 \end{pmatrix}$。
 
 ---
 
@@ -606,8 +656,10 @@ $$
 
 ### 6.1 最高阶非零子式刻画
 
-!!! lemma math-env numbered "引理 3.6.1（最高阶非零子式阶数的不变性）"
-    任一矩阵的最高阶非零子式的阶数是初等变换下的不变量，即若 $A$ 可经初等变换化为 $B$，则 $A$ 与 $B$ 的最高阶非零子式的阶数相等。
+> [!IMPORTANT]
+> **引理 3.6.1（最高阶非零子式阶数的不变性）**
+>
+> 任一矩阵的最高阶非零子式的阶数是初等变换下的不变量，即若 $A$ 可经初等变换化为 $B$，则 $A$ 与 $B$ 的最高阶非零子式的阶数相等。
 
 *证明要点*：设 $r, t$ 分别是 $A, B$ 的最高阶非零子式的阶数。对三种初等行变换 $A \to B$ 逐一考察 $B$ 的任意 $k$ 阶子式（$k > r$）：
 1. **互换 $R_{ij}$**：$B$ 的任意 $k$ 阶子式要么不含第 $i, j$ 行（即 $A$ 的 $k$ 阶子式），要么同时含第 $i, j$ 行（即 $A$ 的 $k$ 阶子式换两行），要么只含其中一行（经若干次行互换变为 $A$ 的 $k$ 阶子式）。因 $A$ 的所有 $k$ 阶子式均为 $0$，故 $B$ 的所有 $k$ 阶子式也为 $0$，从而 $t \leqslant r$。
@@ -616,46 +668,64 @@ $$
 
 由于初等行变换可逆，对 $B \to A$ 重复同样论证得 $r \leqslant t$，故 $r = t$。对初等列变换同理可证。
 
-!!! theorem math-env numbered "定理 3.6.2（矩阵秩的子式刻画）"
-    矩阵 $A$ 的秩 $r(A)$ 等于 $A$ 的最高阶非零子式的阶数。特别地，$A$ 的所有子式均为零当且仅当 $r(A) = 0$。
+> [!IMPORTANT]
+> **定理 3.6.2（矩阵秩的子式刻画）**
+>
+> 矩阵 $A$ 的秩 $r(A)$ 等于 $A$ 的最高阶非零子式的阶数。特别地，$A$ 的所有子式均为零当且仅当 $r(A) = 0$。
 
 *证明*：标准形 $\begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$ 的最高阶非零子式恰为左上角 $r$ 阶子式 $|E_r| = 1$，阶数为 $r$。由引理 3.6.1，初等变换不改变最高阶非零子式的阶数，故 $A$ 的最高阶非零子式阶数等于 $r = r(A)$。
 
 由此直接得到若干常用推论：
 
-!!! proposition math-env numbered "命题 3.6.3（子矩阵的秩）"
-    若 $A_1$ 是矩阵 $A$ 的子矩阵，则 $r(A_1) \leqslant r(A)$。
+> [!IMPORTANT]
+> **命题 3.6.3（子矩阵的秩）**
+>
+> 若 $A_1$ 是矩阵 $A$ 的子矩阵，则 $r(A_1) \leqslant r(A)$。
 
-!!! theorem math-env numbered "定理 3.6.4（秩的不等式子式判别）"
-    设 $A \in \mathbb{F}^{m \times n}$，$1 \leqslant s \leqslant \min\{m, n\}$，则：
+> [!IMPORTANT]
+> **定理 3.6.4（秩的不等式子式判别）**
+>
+> 设 $A \in \mathbb{F}^{m \times n}$，$1 \leqslant s \leqslant \min\{m, n\}$，则：
+>
+> 1. $r(A) \geqslant s \iff A$ 至少存在一个非零的 $s$ 阶子式；
+> 2. $r(A) \leqslant s \iff A$ 的所有 $s+1$ 阶子式（若有）全为零 $\iff A$ 的所有 $k$ 阶子式（$k \geqslant s+1$，若有）全为零。
 
-    1. $r(A) \geqslant s \iff A$ 至少存在一个非零的 $s$ 阶子式；
-    2. $r(A) \leqslant s \iff A$ 的所有 $s+1$ 阶子式（若有）全为零 $\iff A$ 的所有 $k$ 阶子式（$k \geqslant s+1$，若有）全为零。
+> [!IMPORTANT]
+> **推论 3.6.5**
+>
+> $r(A) = r$ 当且仅当 $A$ 存在一个非零的 $r$ 阶子式，且 $A$ 的所有 $r+1$ 阶子式（若有）全为零。
 
-!!! corollary math-env numbered "推论 3.6.5"
-    $r(A) = r$ 当且仅当 $A$ 存在一个非零的 $r$ 阶子式，且 $A$ 的所有 $r+1$ 阶子式（若有）全为零。
-
-!!! theorem math-env numbered "定理 3.6.6（增行增列与满秩方阵）"
-    1. 矩阵添加一行或一列后，其秩不变或增加 $1$；
-    2. 设 $A \in \mathbb{F}^{n \times n}$，则 $r(A) = n \iff |A| \neq 0$。
+> [!IMPORTANT]
+> **定理 3.6.6（增行增列与满秩方阵）**
+>
+> 1. 矩阵添加一行或一列后，其秩不变或增加 $1$；
+> 2. 设 $A \in \mathbb{F}^{n \times n}$，则 $r(A) = n \iff |A| \neq 0$。
 
 *证明要点*：对 (1)，设原矩阵 $A$ 的秩为 $r$，增广后得 $B$。因 $A$ 是 $B$ 的子矩阵，有 $r(B) \geqslant r$。另一方面，$B$ 的任意 $r+2$ 阶子式按新增行（或列）展开，是 $A$ 的若干 $r+1$ 阶子式的线性组合，必全为零，故 $r(B) \leqslant r + 1$。(2) 由定理 3.6.2 直接得出。
 
-!!! example math-env numbered "例 3.6.1（由子式直接求秩）"
-    设 $A = \begin{pmatrix} 1 & 2 & 0 & 0 \\ 0 & 1 & 3 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}$。矩阵存在二阶非零子式 $\begin{vmatrix} 1 & 2 \\ 0 & 1 \end{vmatrix} = 1$，而第三行全为零导致所有三阶子式均为 $0$，由推论 3.6.5 知 $r(A) = 2$。
+> [!NOTE]
+> **例 3.6.1（由子式直接求秩）**
+>
+> 设 $A = \begin{pmatrix} 1 & 2 & 0 & 0 \\ 0 & 1 & 3 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}$。矩阵存在二阶非零子式 $\begin{vmatrix} 1 & 2 \\ 0 & 1 \end{vmatrix} = 1$，而第三行全为零导致所有三阶子式均为 $0$，由推论 3.6.5 知 $r(A) = 2$。
 
 ### 6.2 矩阵的等价关系与等价类
 
-!!! definition math-env numbered "定义 3.6.1（矩阵等价）"
-    设 $A, B \in \mathbb{F}^{m \times n}$。若 $r(A) = r(B)$，则称 $A$ 与 $B$ **等价（equivalent）**，记作 $A \cong B$。
+> [!IMPORTANT]
+> **定义 3.6.1（矩阵等价）**
+>
+> 设 $A, B \in \mathbb{F}^{m \times n}$。若 $r(A) = r(B)$，则称 $A$ 与 $B$ **等价（equivalent）**，记作 $A \cong B$。
 
-!!! theorem math-env numbered "定理 3.6.8（矩阵等价的初等变换刻画）"
-    对 $A, B \in \mathbb{F}^{m \times n}$，$A \cong B$ 当且仅当 $A$ 可经初等变换化为 $B$。
+> [!IMPORTANT]
+> **定理 3.6.8（矩阵等价的初等变换刻画）**
+>
+> 对 $A, B \in \mathbb{F}^{m \times n}$，$A \cong B$ 当且仅当 $A$ 可经初等变换化为 $B$。
 
 *证明*：若 $A$ 可经初等变换化为 $B$，由定理 3.4.4 知 $r(A) = r(B)$，即 $A \cong B$。反之，若 $r(A) = r(B) = r$，则 $A$ 与 $B$ 均可经初等变换化为同一标准形 $\begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$，利用初等变换的可逆性即得 $A$ 可经初等变换化为 $B$。
 
-!!! corollary math-env numbered "推论 3.6.9"
-    $A, B \in \mathbb{F}^{m \times n}$ 等价当且仅当存在可逆矩阵 $P \in \mathbb{F}^{m \times m}$ 与 $Q \in \mathbb{F}^{n \times n}$ 使得 $PAQ = B$。
+> [!IMPORTANT]
+> **推论 3.6.9**
+>
+> $A, B \in \mathbb{F}^{m \times n}$ 等价当且仅当存在可逆矩阵 $P \in \mathbb{F}^{m \times m}$ 与 $Q \in \mathbb{F}^{n \times n}$ 使得 $PAQ = B$。
 
 矩阵等价满足**自反性**（$A \cong A$）、**对称性**（$A \cong B \Rightarrow B \cong A$）和**传递性**（$A \cong B, B \cong C \Rightarrow A \cong C$），因此在 $\mathbb{F}^{m \times n}$ 上构成一个**等价关系（equivalence relation）**。按秩分类，$\mathbb{F}^{m \times n}$ 恰好划分为 $\min\{m, n\} + 1$ 个不相交的**等价类（equivalence classes）**，第 $r$ 类以标准形 $\begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$ 为唯一代表（$r = 0, 1, \dots, \min\{m, n\}$）。
 
@@ -678,13 +748,15 @@ $$
 
 由定理 3.4.4，消元法化出的阶梯形方程组中非零方程的个数等于 $r(\tilde{A})$，与具体消元步骤无关。
 
-!!! theorem math-env numbered "定理 3.7.1（线性方程组解的判定定理 / Rouché–Capelli 定理）"
-    对线性方程组 $AX = b$（$A \in \mathbb{F}^{m \times n}$）：
-
-    1. 方程组有解 $\iff r(A) = r(\tilde{A})$；方程组无解 $\iff r(A) + 1 = r(\tilde{A})$；
-    2. 当方程组有解时，未知量总数 $n = r(A) + t$（$t$ 为自由未知量个数），从而：
-        - 有唯一解 $\iff t = 0 \iff r(A) = n$；
-        - 有无穷多解 $\iff t \geqslant 1 \iff r(A) < n$。
+> [!IMPORTANT]
+> **定理 3.7.1（线性方程组解的判定定理 / Rouché–Capelli 定理）**
+>
+> 对线性方程组 $AX = b$（$A \in \mathbb{F}^{m \times n}$）：
+>
+> 1. 方程组有解 $\iff r(A) = r(\tilde{A})$；方程组无解 $\iff r(A) + 1 = r(\tilde{A})$；
+> 2. 当方程组有解时，未知量总数 $n = r(A) + t$（$t$ 为自由未知量个数），从而：
+>     - 有唯一解 $\iff t = 0 \iff r(A) = n$；
+>     - 有无穷多解 $\iff t \geqslant 1 \iff r(A) < n$。
 
 *证明*：对增广矩阵 $(A \mid b)$ 仅实施初等行变换及前 $n$ 列间的列互换（第 $n+1$ 列不参与列互换），将其化为阶梯形 $(C \mid d)$，其中 $C$ 的前 $r$ 行非零（阶梯头均非零），后 $m - r$ 行全为零。由于这些变换不改变 $A$ 与 $\tilde{A}$ 各自的秩，故 $r(A) = r(C) = r$。
 - 若 $d_{r+1} = \cdots = d_m = 0$，则 $r(\tilde{A}) = r(C \mid d) = r = r(A)$，方程组有解，且自由未知量个数 $t = n - r = n - r(A)$。
@@ -703,57 +775,61 @@ $$
 | 非齐次 $AX = b$ | $r(A) < r(\tilde{A})$（即 $r(\tilde{A}) = r(A) + 1$） | $r(A) = r(\tilde{A}) = n$ | $r(A) = r(\tilde{A}) < n$ |
 | 齐次 $AX = O$ | 不可能 | $r(A) = n$（仅有零解） | $r(A) < n$（有非零解） |
 
-!!! example math-env numbered "例 3.7.1（含参数线性方程组解的讨论）"
-    问 $a, b$ 为何值时，线性方程组
+> [!NOTE]
+> **例 3.7.1（含参数线性方程组解的讨论）**
+>
+> 问 $a, b$ 为何值时，线性方程组
+>
+> $$
+> \begin{cases}
+> x_1 + x_2 + x_3 + x_4 = 0, \\
+> x_2 + 2x_3 + 2x_4 = 1, \\
+> -x_2 + (a - 3)x_3 - 2x_4 = b, \\
+> 3x_1 + 2x_2 + x_3 + a x_4 = -1
+> \end{cases}
+> $$
+>
+> 有唯一解、无解、有无穷多解？
+>
+> *解*：对增广矩阵 $\tilde{A}$ 仅实施初等行变换：
+>
+> $$
+> \tilde{A} =
+> \left(\begin{array}{cccc|c}
+> 1 & 1 & 1 & 1 & 0 \\
+> 0 & 1 & 2 & 2 & 1 \\
+> 0 & -1 & a-3 & -2 & b \\
+> 3 & 2 & 1 & a & -1
+> \end{array}\right)
+> \xrightarrow{R_4 - 3R_1}
+> \left(\begin{array}{cccc|c}
+> 1 & 1 & 1 & 1 & 0 \\
+> 0 & 1 & 2 & 2 & 1 \\
+> 0 & -1 & a-3 & -2 & b \\
+> 0 & -1 & -2 & a-3 & -1
+> \end{array}\right)
+> \xrightarrow{\substack{R_3 + R_2 \\ R_4 + R_2}}
+> \left(\begin{array}{cccc|c}
+> 1 & 1 & 1 & 1 & 0 \\
+> 0 & 1 & 2 & 2 & 1 \\
+> 0 & 0 & a-1 & 0 & b+1 \\
+> 0 & 0 & 0 & a-1 & 0
+> \end{array}\right).
+> $$
+>
+> 按参数分情况讨论：
+> - 当 $a \neq 1$ 时，$r(A) = r(\tilde{A}) = 4 = n$，方程组有唯一解；
+> - 当 $a = 1$ 且 $b \neq -1$ 时，$r(A) = 2 < 3 = r(\tilde{A})$，方程组无解；
+> - 当 $a = 1$ 且 $b = -1$ 时，$r(A) = r(\tilde{A}) = 2 < 4$，方程组有无穷多解。
 
-    $$
-    \begin{cases}
-    x_1 + x_2 + x_3 + x_4 = 0, \\
-    x_2 + 2x_3 + 2x_4 = 1, \\
-    -x_2 + (a - 3)x_3 - 2x_4 = b, \\
-    3x_1 + 2x_2 + x_3 + a x_4 = -1
-    \end{cases}
-    $$
-
-    有唯一解、无解、有无穷多解？
-
-    *解*：对增广矩阵 $\tilde{A}$ 仅实施初等行变换：
-
-    $$
-    \tilde{A} =
-    \left(\begin{array}{cccc|c}
-    1 & 1 & 1 & 1 & 0 \\
-    0 & 1 & 2 & 2 & 1 \\
-    0 & -1 & a-3 & -2 & b \\
-    3 & 2 & 1 & a & -1
-    \end{array}\right)
-    \xrightarrow{R_4 - 3R_1}
-    \left(\begin{array}{cccc|c}
-    1 & 1 & 1 & 1 & 0 \\
-    0 & 1 & 2 & 2 & 1 \\
-    0 & -1 & a-3 & -2 & b \\
-    0 & -1 & -2 & a-3 & -1
-    \end{array}\right)
-    \xrightarrow{\substack{R_3 + R_2 \\ R_4 + R_2}}
-    \left(\begin{array}{cccc|c}
-    1 & 1 & 1 & 1 & 0 \\
-    0 & 1 & 2 & 2 & 1 \\
-    0 & 0 & a-1 & 0 & b+1 \\
-    0 & 0 & 0 & a-1 & 0
-    \end{array}\right).
-    $$
-
-    按参数分情况讨论：
-    - 当 $a \neq 1$ 时，$r(A) = r(\tilde{A}) = 4 = n$，方程组有唯一解；
-    - 当 $a = 1$ 且 $b \neq -1$ 时，$r(A) = 2 < 3 = r(\tilde{A})$，方程组无解；
-    - 当 $a = 1$ 且 $b = -1$ 时，$r(A) = r(\tilde{A}) = 2 < 4$，方程组有无穷多解。
-
-!!! example math-env numbered "例 3.7.2（Cramer 法则的充要性）"
-    当方程个数等于未知量个数（$m = n$）时，方程组 $AX = b$ 有唯一解当且仅当 $r(A) = n$（等价于 $|A| \neq 0$）。
-
-    *证明*：若 $AX = b$ 有唯一解，由定理 3.7.1 得 $r(A) = n$；反之，若 $r(A) = n$，由定理 3.6.6 知 $|A| \neq 0$，由 Cramer 法则即知有唯一解。
-
-    Cramer 法则本身只说明 $|A| \neq 0$ 是有唯一解的充分条件，结合矩阵的秩便补齐了必要性。
+> [!NOTE]
+> **例 3.7.2（Cramer 法则的充要性）**
+>
+> 当方程个数等于未知量个数（$m = n$）时，方程组 $AX = b$ 有唯一解当且仅当 $r(A) = n$（等价于 $|A| \neq 0$）。
+>
+> *证明*：若 $AX = b$ 有唯一解，由定理 3.7.1 得 $r(A) = n$；反之，若 $r(A) = n$，由定理 3.6.6 知 $|A| \neq 0$，由 Cramer 法则即知有唯一解。
+>
+> Cramer 法则本身只说明 $|A| \neq 0$ 是有唯一解的充分条件，结合矩阵的秩便补齐了必要性。
 
 ---
 
@@ -763,21 +839,25 @@ $$
 
 ### 8.1 乘以可逆阵与一般乘积的秩
 
-!!! proposition math-env numbered "性质 3.8.1（乘可逆阵不改变秩）"
-    设 $A \in \mathbb{F}^{m \times n}$，$P \in \mathbb{F}^{m \times m}$ 与 $Q \in \mathbb{F}^{n \times n}$ 均可逆，则
-
-    $$
-    r(PA) = r(AQ) = r(PAQ) = r(A).
-    $$
+> [!IMPORTANT]
+> **性质 3.8.1（乘可逆阵不改变秩）**
+>
+> 设 $A \in \mathbb{F}^{m \times n}$，$P \in \mathbb{F}^{m \times m}$ 与 $Q \in \mathbb{F}^{n \times n}$ 均可逆，则
+>
+> $$
+> r(PA) = r(AQ) = r(PAQ) = r(A).
+> $$
 
 *证明*：由定理 3.2.4，$P$ 与 $Q$ 均可表为有限个初等矩阵的乘积，故 $PA$、$AQ$、$PAQ$ 均由 $A$ 经有限次初等变换得到，由定理 3.4.4 知它们的秩都等于 $r(A)$。
 
-!!! proposition math-env numbered "性质 3.8.2（矩阵乘积的秩上界）"
-    设 $A \in \mathbb{F}^{m \times n}$，$B \in \mathbb{F}^{n \times s}$，则
-
-    $$
-    r(AB) \leqslant \min\{r(A),\ r(B)\}.
-    $$
+> [!IMPORTANT]
+> **性质 3.8.2（矩阵乘积的秩上界）**
+>
+> 设 $A \in \mathbb{F}^{m \times n}$，$B \in \mathbb{F}^{n \times s}$，则
+>
+> $$
+> r(AB) \leqslant \min\{r(A),\ r(B)\}.
+> $$
 
 *证明*：设 $r(A) = r$，由定理 3.4.2 存在可逆阵 $P \in \mathbb{F}^{m \times m}$ 与 $Q \in \mathbb{F}^{n \times n}$ 使得 $PAQ = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$。将 $Q^{-1}B$ 按行分块为 $Q^{-1}B = \begin{pmatrix} B_1 \\ B_2 \end{pmatrix}$，其中 $B_1$ 为 $r \times s$ 矩阵。计算
 
@@ -789,12 +869,14 @@ $$
 
 ### 8.2 分块对角阵与矩阵和的秩
 
-!!! lemma math-env numbered "引理 3.8.3（准对角阵的秩）"
-    设 $A \in \mathbb{F}^{m \times p}$，$B \in \mathbb{F}^{n \times q}$，$C = \begin{pmatrix} A & O \\ O & B \end{pmatrix}$，则
-
-    $$
-    r(C) = r(A) + r(B).
-    $$
+> [!IMPORTANT]
+> **引理 3.8.3（准对角阵的秩）**
+>
+> 设 $A \in \mathbb{F}^{m \times p}$，$B \in \mathbb{F}^{n \times q}$，$C = \begin{pmatrix} A & O \\ O & B \end{pmatrix}$，则
+>
+> $$
+> r(C) = r(A) + r(B).
+> $$
 
 *证明*：设 $r(A) = r$，$r(B) = s$，存在可逆阵 $P_1, Q_1, P_2, Q_2$ 使 $P_1 A Q_1 = \begin{pmatrix} E_r & O \\ O & O \end{pmatrix}$，$P_2 B Q_2 = \begin{pmatrix} E_s & O \\ O & O \end{pmatrix}$。于是
 
@@ -807,12 +889,14 @@ $$
 
 经若干次行互换与列互换，可将右端化为标准形 $\begin{pmatrix} E_{r+s} & O \\ O & O \end{pmatrix}$。由性质 3.8.1 知 $r(C) = r + s = r(A) + r(B)$。
 
-!!! proposition math-env numbered "性质 3.8.4（矩阵和的秩上界）"
-    设 $A, B \in \mathbb{F}^{m \times n}$，则
-
-    $$
-    r(A + B) \leqslant r(A) + r(B).
-    $$
+> [!IMPORTANT]
+> **性质 3.8.4（矩阵和的秩上界）**
+>
+> 设 $A, B \in \mathbb{F}^{m \times n}$，则
+>
+> $$
+> r(A + B) \leqslant r(A) + r(B).
+> $$
 
 *证明*：构造分块恒等式
 
@@ -833,20 +917,22 @@ $$
 
 下述两个乘积秩的下界不等式既可通过分块初等变换直接证明，也能结合[第6章](06-linear-spaces.md)线性映射的维数公式给出几何解释。
 
-!!! proposition math-env numbered "性质 3.8.5（Sylvester 不等式与 Frobenius 不等式）"
-    设 $A, B, C \in \mathbb{F}^{n \times n}$，则：
-
-    1. **Sylvester 不等式**：
-
-        $$
-        r(AB) \geqslant r(A) + r(B) - n;
-        $$
-
-    2. **Frobenius 不等式**：
-
-        $$
-        r(ABC) \geqslant r(AB) + r(BC) - r(B).
-        $$
+> [!IMPORTANT]
+> **性质 3.8.5（Sylvester 不等式与 Frobenius 不等式）**
+>
+> 设 $A, B, C \in \mathbb{F}^{n \times n}$，则：
+>
+> 1. **Sylvester 不等式**：
+>
+>     $$
+>     r(AB) \geqslant r(A) + r(B) - n;
+>     $$
+>
+> 2. **Frobenius 不等式**：
+>
+>     $$
+>     r(ABC) \geqslant r(AB) + r(BC) - r(B).
+>     $$
 
 *证明*：先证 Sylvester 不等式（对一般相容矩阵 $A \in \mathbb{F}^{m \times n},\ B \in \mathbb{F}^{n \times k}$ 同样成立）。设 $r(B) = s$，由定理 3.4.2 存在可逆阵 $P, Q$ 使得 $PBQ = \begin{pmatrix} E_s & O \\ O & O \end{pmatrix}$。将 $AP^{-1}$ 按列分块为 $(A_1, A_2)$，其中 $A_1$ 有 $s$ 列、$A_2$ 有 $n - s$ 列。则
 
@@ -870,19 +956,21 @@ $$
 
 特别地，在 Frobenius 不等式中取 $B = E_n$ 即退化为 Sylvester 不等式。
 
-!!! remark math-env unnumbered "常用秩等式与不等式速查"
-    结合本章性质与基本推论，解题中高频使用的秩结论整理如下（设各矩阵尺寸相容，$n \geqslant 2$）：
-
-    | 名称或条件 | 结论 |
-    |------------|------|
-    | 转置不变性 | $r(A^T) = r(A)$ |
-    | 乘可逆阵不变性 | $r(PA) = r(AQ) = r(PAQ) = r(A)$ |
-    | 乘积上界 | $r(AB) \leqslant \min\{r(A), r(B)\}$ |
-    | 和的上界 | $r(A + B) \leqslant r(A) + r(B)$ |
-    | Sylvester 不等式 | $r(AB) \geqslant r(A) + r(B) - n$（$A \in \mathbb{F}^{m \times n},\ B \in \mathbb{F}^{n \times s}$） |
-    | 零乘积推论 | 若 $AB = O$，则 $r(A) + r(B) \leqslant n$ |
-    | Frobenius 不等式 | $r(ABC) \geqslant r(AB) + r(BC) - r(B)$ |
-    | 伴随矩阵的秩 | $r(A^*) = n$（$r(A) = n$）；$r(A^*) = 1$（$r(A) = n - 1$）；$r(A^*) = 0$（$r(A) \leqslant n - 2$） |
+> [!TIP]
+> **常用秩等式与不等式速查**
+>
+> 结合本章性质与基本推论，解题中高频使用的秩结论整理如下（设各矩阵尺寸相容，$n \geqslant 2$）：
+>
+> | 名称或条件 | 结论 |
+> |------------|------|
+> | 转置不变性 | $r(A^T) = r(A)$ |
+> | 乘可逆阵不变性 | $r(PA) = r(AQ) = r(PAQ) = r(A)$ |
+> | 乘积上界 | $r(AB) \leqslant \min\{r(A), r(B)\}$ |
+> | 和的上界 | $r(A + B) \leqslant r(A) + r(B)$ |
+> | Sylvester 不等式 | $r(AB) \geqslant r(A) + r(B) - n$（$A \in \mathbb{F}^{m \times n},\ B \in \mathbb{F}^{n \times s}$） |
+> | 零乘积推论 | 若 $AB = O$，则 $r(A) + r(B) \leqslant n$ |
+> | Frobenius 不等式 | $r(ABC) \geqslant r(AB) + r(BC) - r(B)$ |
+> | 伴随矩阵的秩 | $r(A^*) = n$（$r(A) = n$）；$r(A^*) = 1$（$r(A) = n - 1$）；$r(A^*) = 0$（$r(A) \leqslant n - 2$） |
 
 ---
 

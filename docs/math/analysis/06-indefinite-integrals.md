@@ -10,19 +10,23 @@ tags:
 
 # 第六章：不定积分
 
-!!! note math-env unnumbered "记号约定"
-    若没有特别说明，本章采用以下记号：
-
-    - $C$ 表示任意积分常数，不定积分等式理解为两端所代表的函数族相同。
-    - $R(u, v)$ 表示关于 $u, v$ 的有理函数（分子、分母均为 $u, v$ 的多项式）。
+> [!TIP]
+> **记号约定**
+>
+> 若没有特别说明，本章采用以下记号：
+>
+> - $C$ 表示任意积分常数，不定积分等式理解为两端所代表的函数族相同。
+> - $R(u, v)$ 表示关于 $u, v$ 的有理函数（分子、分母均为 $u, v$ 的多项式）。
 
 ---
 
 ## 不定积分的概念和运算法则
 
-!!! definition math-env numbered "定义 6.1.1–6.1.2（原函数与不定积分）"
-    - 若在某区间上 $F'(x) = f(x)$（等价于 $\mathrm{d}F(x) = f(x)\,\mathrm{d}x$），称 $F(x)$ 是 $f(x)$ 在该区间上的一个**原函数（primitive / antiderivative）**。
-    - 若 $F(x)$ 是 $f(x)$ 的一个原函数，由定理 5.1.4 知 $f(x)$ 的全部原函数必形如 $F(x) + C$。全体原函数称为 $f(x)$ 的**不定积分（indefinite integral）**，记作 $\int f(x)\,\mathrm{d}x = F(x) + C$。
+> [!IMPORTANT]
+> **定义 6.1.1–6.1.2（原函数与不定积分）**
+>
+> - 若在某区间上 $F'(x) = f(x)$（等价于 $\mathrm{d}F(x) = f(x)\,\mathrm{d}x$），称 $F(x)$ 是 $f(x)$ 在该区间上的一个**原函数（primitive / antiderivative）**。
+> - 若 $F(x)$ 是 $f(x)$ 的一个原函数，由定理 5.1.4 知 $f(x)$ 的全部原函数必形如 $F(x) + C$。全体原函数称为 $f(x)$ 的**不定积分（indefinite integral）**，记作 $\int f(x)\,\mathrm{d}x = F(x) + C$。
 
 微分运算与不定积分运算互为逆运算：
 
@@ -30,14 +34,16 @@ $$
 \mathrm{d}\left(\int f(x)\,\mathrm{d}x\right) = f(x)\,\mathrm{d}x, \qquad \int \mathrm{d}F(x) = F(x) + C.
 $$
 
-!!! theorem math-env numbered "定理 6.1.1（线性性）"
-    若 $f(x), g(x)$ 的原函数存在，则对任意常数 $k_1, k_2$，
-
-    $$
-    \int [k_1 f(x) + k_2 g(x)]\,\mathrm{d}x = k_1 \int f(x)\,\mathrm{d}x + k_2 \int g(x)\,\mathrm{d}x
-    $$
-
-    （当 $k_1 = k_2 = 0$ 时右端理解为常数 $C$）。
+> [!IMPORTANT]
+> **定理 6.1.1（线性性）**
+>
+> 若 $f(x), g(x)$ 的原函数存在，则对任意常数 $k_1, k_2$，
+>
+> $$
+> \int [k_1 f(x) + k_2 g(x)]\,\mathrm{d}x = k_1 \int f(x)\,\mathrm{d}x + k_2 \int g(x)\,\mathrm{d}x
+> $$
+>
+> （当 $k_1 = k_2 = 0$ 时右端理解为常数 $C$）。
 
 ---
 
@@ -76,12 +82,14 @@ $$
 | $\mathrm{e}^{\lambda x}\sin\alpha x$、$\mathrm{e}^{\lambda x}\cos\beta x$、$\sqrt{x^2 \pm a^2}$ | 分部两次（或一次）后重现原积分 | 移项解线性方程（系数不为 $1$） |
 | $\dfrac{1}{(x^2 + a^2)^n}$、$\sin^n x$ 等幂次族 | 拆项后分部降幂 | 建立 $I_n$ 关于 $I_{n-1}$ 的递推公式 |
 
-!!! example math-env numbered "例 6.2.18（$I_n = \int \frac{\mathrm{d}x}{(x^2 + a^2)^n}$ 的递推公式）"
-    $I_1 = \frac{1}{a}\arctan\frac{x}{a} + C$；对 $n \geqslant 2$，将分子写为 $\frac{1}{a^2}[(x^2 + a^2) - x^2]$ 并对后一项分部积分得
-
-    $$
-    I_n = \frac{2n - 3}{2a^2(n - 1)} I_{n-1} + \frac{1}{2a^2(n - 1)} \cdot \frac{x}{(x^2 + a^2)^{n - 1}}.
-    $$
+> [!NOTE]
+> **例 6.2.18（$I_n = \int \frac{\mathrm{d}x}{(x^2 + a^2)^n}$ 的递推公式）**
+>
+> $I_1 = \frac{1}{a}\arctan\frac{x}{a} + C$；对 $n \geqslant 2$，将分子写为 $\frac{1}{a^2}[(x^2 + a^2) - x^2]$ 并对后一项分部积分得
+>
+> $$
+> I_n = \frac{2n - 3}{2a^2(n - 1)} I_{n-1} + \frac{1}{2a^2(n - 1)} \cdot \frac{x}{(x^2 + a^2)^{n - 1}}.
+> $$
 
 ### 基本积分表
 
@@ -113,9 +121,11 @@ $$
 q_n(x) = \prod_{k=1}^i (x - \alpha_k)^{m_k} \cdot \prod_{k=1}^j (x^2 + 2\xi_k x + \eta_k^2)^{n_k} \qquad (\xi_k^2 < \eta_k^2).
 $$
 
-!!! theorem math-env numbered "定理 6.3.1–6.3.2（有理真分式的部分分式分解）"
-    1. 若 $q(x) = (x - \alpha)^k q_1(x)$（$q_1(\alpha) \neq 0$），则存在实数 $\lambda = \frac{p(\alpha)}{q_1(\alpha)}$ 及次数低于 $(x - \alpha)^{k-1}q_1(x)$ 的多项式 $p_1(x)$，使 $\frac{p(x)}{q(x)} = \frac{\lambda}{(x - \alpha)^k} + \frac{p_1(x)}{(x - \alpha)^{k-1}q_1(x)}$。
-    2. 若 $q(x) = (x^2 + 2\xi x + \eta^2)^l q^*(x)$（$\xi^2 < \eta^2$，$q^*(\beta \pm \mathrm{i}\gamma) \neq 0$），则存在实数 $\mu, \nu$ 及低次多项式 $p^*(x)$，使 $\frac{p(x)}{q(x)} = \frac{\mu x + \nu}{(x^2 + 2\xi x + \eta^2)^l} + \frac{p^*(x)}{(x^2 + 2\xi x + \eta^2)^{l-1}q^*(x)}$。
+> [!IMPORTANT]
+> **定理 6.3.1–6.3.2（有理真分式的部分分式分解）**
+>
+> 1. 若 $q(x) = (x - \alpha)^k q_1(x)$（$q_1(\alpha) \neq 0$），则存在实数 $\lambda = \frac{p(\alpha)}{q_1(\alpha)}$ 及次数低于 $(x - \alpha)^{k-1}q_1(x)$ 的多项式 $p_1(x)$，使 $\frac{p(x)}{q(x)} = \frac{\lambda}{(x - \alpha)^k} + \frac{p_1(x)}{(x - \alpha)^{k-1}q_1(x)}$。
+> 2. 若 $q(x) = (x^2 + 2\xi x + \eta^2)^l q^*(x)$（$\xi^2 < \eta^2$，$q^*(\beta \pm \mathrm{i}\gamma) \neq 0$），则存在实数 $\mu, \nu$ 及低次多项式 $p^*(x)$，使 $\frac{p(x)}{q(x)} = \frac{\mu x + \nu}{(x^2 + 2\xi x + \eta^2)^l} + \frac{p^*(x)}{(x^2 + 2\xi x + \eta^2)^{l-1}q^*(x)}$。
 
 反复应用以上两定理，任意有理真分式可唯一分解为简单分式之和：
 

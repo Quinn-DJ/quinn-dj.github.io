@@ -12,13 +12,15 @@ tags:
 
 > 本章围绕数域上二次齐次多项式的化简与分类展开，先用配方法与矩阵合同建立标准形、复规范形与实规范形（惯性定理），再借实对称矩阵的正交对角化导出正交替换与正定性判别法，最后将理论落到三维空间直角坐标变换与一般二次曲面的 17 类标准方程分类上。
 
-!!! note math-env unnumbered "记号约定"
-    若无特别说明，本章采用以下记号：
-
-    - $\mathbb{F}$ 表示给定的数域，重点讨论实数域 $\mathbb{R}$ 与复数域 $\mathbb{C}$。
-    - $X = (x_1, x_2, \dots, x_n)^T \in \mathbb{F}^n$ 表示列向量，$\theta$ 或 $0$ 表示零向量，$E_n$（简记为 $E$）表示 $n$ 阶单位阵。
-    - $A \simeq B$ 表示矩阵 $A$ 与 $B$ 合同；$\operatorname{rank}(A)$ 或 $r(A)$ 表示矩阵 $A$ 的秩；$|A|$ 或 $\det A$ 表示矩阵 $A$ 的行列式；$\operatorname{tr}(A)$ 表示矩阵 $A$ 的迹。
-    - 空间直角坐标系记为 $I = \{O;\, e_1, e_2, e_3\}$（或 $Oxyz$），新坐标系记为 $I^* = \{O^*;\, e_1^*, e_2^*, e_3^*\}$（或 $O^*x^*y^*z^*$）。
+> [!TIP]
+> **记号约定**
+>
+> 若无特别说明，本章采用以下记号：
+>
+> - $\mathbb{F}$ 表示给定的数域，重点讨论实数域 $\mathbb{R}$ 与复数域 $\mathbb{C}$。
+> - $X = (x_1, x_2, \dots, x_n)^T \in \mathbb{F}^n$ 表示列向量，$\theta$ 或 $0$ 表示零向量，$E_n$（简记为 $E$）表示 $n$ 阶单位阵。
+> - $A \simeq B$ 表示矩阵 $A$ 与 $B$ 合同；$\operatorname{rank}(A)$ 或 $r(A)$ 表示矩阵 $A$ 的秩；$|A|$ 或 $\det A$ 表示矩阵 $A$ 的行列式；$\operatorname{tr}(A)$ 表示矩阵 $A$ 的迹。
+> - 空间直角坐标系记为 $I = \{O;\, e_1, e_2, e_3\}$（或 $Oxyz$），新坐标系记为 $I^* = \{O^*;\, e_1^*, e_2^*, e_3^*\}$（或 $O^*x^*y^*z^*$）。
 
 ---
 
@@ -26,29 +28,31 @@ tags:
 
 ### 1.1 二次型与非退化线性替换
 
-!!! definition math-env numbered "定义 10.1（二次型与线性替换）"
-    数域 $\mathbb{F}$ 上 $n$ 个变元 $x_1, x_2, \dots, x_n$ 的一个**二次型（quadratic form）**定义为如下二次齐次多项式：
-
-    $$
-    f(x_1, x_2, \dots, x_n) = \sum_{i=1}^n a_{ii} x_i^2 + 2 \sum_{1 \leqslant i < j \leqslant n} a_{ij} x_i x_j,
-    \tag{10.1}
-    $$
-
-    其中 $a_{ij} \in \mathbb{F}$（$1 \leqslant i \leqslant j \leqslant n$）。当 $\mathbb{F} = \mathbb{R}$ 时称为**实二次型（real quadratic form）**，在 $\mathbb{C}$ 上考虑时称为**复二次型（complex quadratic form）**。
-
-    形如
-
-    $$
-    \begin{cases}
-    x_1 = c_{11}y_1 + c_{12}y_2 + \dots + c_{1n}y_n, \\
-    x_2 = c_{21}y_1 + c_{22}y_2 + \dots + c_{2n}y_n, \\
-    \qquad\qquad\qquad \vdots \\
-    x_n = c_{n1}y_1 + c_{n2}y_2 + \dots + c_{nn}y_n
-    \end{cases}
-    \tag{10.2}
-    $$
-
-    的变元代换称为数域 $\mathbb{F}$ 上的**线性替换（linear substitution）**，其中 $c_{ij} \in \mathbb{F}$。若系数行列式 $|c_{ij}|_n \neq 0$，则称 (10.2) 是**非退化的（non-degenerate）**，否则称为退化的。
+> [!IMPORTANT]
+> **定义 10.1（二次型与线性替换）**
+>
+> 数域 $\mathbb{F}$ 上 $n$ 个变元 $x_1, x_2, \dots, x_n$ 的一个**二次型（quadratic form）**定义为如下二次齐次多项式：
+>
+> $$
+> f(x_1, x_2, \dots, x_n) = \sum_{i=1}^n a_{ii} x_i^2 + 2 \sum_{1 \leqslant i < j \leqslant n} a_{ij} x_i x_j,
+> \tag{10.1}
+> $$
+>
+> 其中 $a_{ij} \in \mathbb{F}$（$1 \leqslant i \leqslant j \leqslant n$）。当 $\mathbb{F} = \mathbb{R}$ 时称为**实二次型（real quadratic form）**，在 $\mathbb{C}$ 上考虑时称为**复二次型（complex quadratic form）**。
+>
+> 形如
+>
+> $$
+> \begin{cases}
+> x_1 = c_{11}y_1 + c_{12}y_2 + \dots + c_{1n}y_n, \\
+> x_2 = c_{21}y_1 + c_{22}y_2 + \dots + c_{2n}y_n, \\
+> \qquad\qquad\qquad \vdots \\
+> x_n = c_{n1}y_1 + c_{n2}y_2 + \dots + c_{nn}y_n
+> \end{cases}
+> \tag{10.2}
+> $$
+>
+> 的变元代换称为数域 $\mathbb{F}$ 上的**线性替换（linear substitution）**，其中 $c_{ij} \in \mathbb{F}$。若系数行列式 $|c_{ij}|_n \neq 0$，则称 (10.2) 是**非退化的（non-degenerate）**，否则称为退化的。
 
 非退化线性替换的合成依然是非退化线性替换，因此化简二次型时可以分步实施若干次非退化线性替换，最后把各步合成。
 
@@ -63,8 +67,10 @@ $$
 
 ### 1.2 配方法（Lagrange 方法）
 
-!!! theorem math-env numbered "定理 10.1（标准形存在定理）"
-    数域 $\mathbb{F}$ 上任意 $n$ 元二次型 (10.1) 都存在 $\mathbb{F}$ 上的非退化线性替换 (10.2)，将其化为标准形 (10.3)。
+> [!IMPORTANT]
+> **定理 10.1（标准形存在定理）**
+>
+> 数域 $\mathbb{F}$ 上任意 $n$ 元二次型 (10.1) 都存在 $\mathbb{F}$ 上的非退化线性替换 (10.2)，将其化为标准形 (10.3)。
 
 *证明要点*：对变元个数 $n$ 施数学归纳法。当 $n = 1$ 时，$f(x_1) = a_{11}x_1^2$ 本身就是标准形。假设结论对 $n - 1$ 元二次型成立，考察 $n$ 元二次型 (10.1)，分两种情形处理：
 
@@ -95,79 +101,83 @@ $$
 
 上述证明过程给出了化二次型为标准形的实用算法，称为**配方法（Lagrange's method）**。配方时不必拘泥于 $x_1$，优先挑选平方项系数最简单的变元，计算量更小。
 
-!!! example math-env numbered "例 10.1（有平方项的配方法）"
-    用配方法化二次型
+> [!NOTE]
+> **例 10.1（有平方项的配方法）**
+>
+> 用配方法化二次型
+>
+> $$
+> f(x_1, x_2, x_3, x_4) = x_1^2 + 2x_2^2 + x_4^2 + 4x_1 x_2 + 4x_1 x_3 + 2x_1 x_4 + 2x_2 x_3 + 2x_2 x_4 + 2x_3 x_4
+> $$
+>
+> 为标准形，并写出所用的非退化线性替换。
+>
+> *解*：先将含 $x_1$ 的项配成完全平方，再依次对 $x_2, x_3$ 配方：
+>
+> $$
+> \begin{aligned}
+> f &= (x_1 + 2x_2 + 2x_3 + x_4)^2 - 2x_2^2 - 4x_3^2 - 6x_2 x_3 - 2x_2 x_4 - 2x_3 x_4 \\
+> &= (x_1 + 2x_2 + 2x_3 + x_4)^2 - 2\left(x_2 + \frac{3}{2}x_3 + \frac{1}{2}x_4\right)^2 + \frac{1}{2}x_3^2 + x_3 x_4 + \frac{1}{2}x_4^2 \\
+> &= (x_1 + 2x_2 + 2x_3 + x_4)^2 - 2\left(x_2 + \frac{3}{2}x_3 + \frac{1}{2}x_4\right)^2 + \frac{1}{2}(x_3 + x_4)^2.
+> \end{aligned}
+> $$
+>
+> 令
+>
+> $$
+> \begin{cases}
+> y_1 = x_1 + 2x_2 + 2x_3 + x_4, \\
+> y_2 = x_2 + \dfrac{3}{2}x_3 + \dfrac{1}{2}x_4, \\
+> y_3 = x_3 + x_4, \\
+> y_4 = x_4,
+> \end{cases}
+> \quad \Longleftrightarrow \quad
+> \begin{cases}
+> x_1 = y_1 - 2y_2 + y_3 - y_4, \\
+> x_2 = y_2 - \dfrac{3}{2}y_3 + y_4, \\
+> x_3 = y_3 - y_4, \\
+> x_4 = y_4.
+> \end{cases}
+> $$
+>
+> 替换矩阵为上三角矩阵且主对角元全为 $1$，行列式为 $1 \neq 0$，故是非退化线性替换，所得标准形为
+>
+> $$
+> f = y_1^2 - 2y_2^2 + \frac{1}{2}y_3^2.
+> $$
 
-    $$
-    f(x_1, x_2, x_3, x_4) = x_1^2 + 2x_2^2 + x_4^2 + 4x_1 x_2 + 4x_1 x_3 + 2x_1 x_4 + 2x_2 x_3 + 2x_2 x_4 + 2x_3 x_4
-    $$
-
-    为标准形，并写出所用的非退化线性替换。
-
-    *解*：先将含 $x_1$ 的项配成完全平方，再依次对 $x_2, x_3$ 配方：
-
-    $$
-    \begin{aligned}
-    f &= (x_1 + 2x_2 + 2x_3 + x_4)^2 - 2x_2^2 - 4x_3^2 - 6x_2 x_3 - 2x_2 x_4 - 2x_3 x_4 \\
-    &= (x_1 + 2x_2 + 2x_3 + x_4)^2 - 2\left(x_2 + \frac{3}{2}x_3 + \frac{1}{2}x_4\right)^2 + \frac{1}{2}x_3^2 + x_3 x_4 + \frac{1}{2}x_4^2 \\
-    &= (x_1 + 2x_2 + 2x_3 + x_4)^2 - 2\left(x_2 + \frac{3}{2}x_3 + \frac{1}{2}x_4\right)^2 + \frac{1}{2}(x_3 + x_4)^2.
-    \end{aligned}
-    $$
-
-    令
-
-    $$
-    \begin{cases}
-    y_1 = x_1 + 2x_2 + 2x_3 + x_4, \\
-    y_2 = x_2 + \dfrac{3}{2}x_3 + \dfrac{1}{2}x_4, \\
-    y_3 = x_3 + x_4, \\
-    y_4 = x_4,
-    \end{cases}
-    \quad \Longleftrightarrow \quad
-    \begin{cases}
-    x_1 = y_1 - 2y_2 + y_3 - y_4, \\
-    x_2 = y_2 - \dfrac{3}{2}y_3 + y_4, \\
-    x_3 = y_3 - y_4, \\
-    x_4 = y_4.
-    \end{cases}
-    $$
-
-    替换矩阵为上三角矩阵且主对角元全为 $1$，行列式为 $1 \neq 0$，故是非退化线性替换，所得标准形为
-
-    $$
-    f = y_1^2 - 2y_2^2 + \frac{1}{2}y_3^2.
-    $$
-
-!!! example math-env numbered "例 10.2（无平方项的配方法）"
-    用配方法化二次型
-
-    $$
-    f(x_1, x_2, x_3, x_4) = 2x_1 x_2 - x_1 x_3 + x_1 x_4 - x_2 x_3 + x_2 x_4 - 2x_3 x_4
-    $$
-
-    为标准形，并写出所用的非退化线性替换。
-
-    *解*：先令 $x_1 = y_1 + y_2,\ x_2 = y_1 - y_2,\ x_3 = y_3,\ x_4 = y_4$，代入得
-
-    $$
-    \begin{aligned}
-    f &= 2(y_1^2 - y_2^2) - 2y_1 y_3 + 2y_1 y_4 - 2y_3 y_4 \\
-    &= 2\left(y_1 - \frac{1}{2}y_3 + \frac{1}{2}y_4\right)^2 - 2y_2^2 - \frac{1}{2}(y_3 + y_4)^2.
-    \end{aligned}
-    $$
-
-    再令 $z_1 = y_1 - \frac{1}{2}y_3 + \frac{1}{2}y_4,\ z_2 = y_2,\ z_3 = y_3 + y_4,\ z_4 = y_4$，反解得 $y_1 = z_1 + \frac{1}{2}z_3 - z_4,\ y_2 = z_2,\ y_3 = z_3 - z_4,\ y_4 = z_4$。合成两步变换，得到非退化线性替换
-
-    $$
-    \begin{cases}
-    x_1 = z_1 + z_2 + \dfrac{1}{2}z_3 - z_4, \\
-    x_2 = z_1 - z_2 + \dfrac{1}{2}z_3 - z_4, \\
-    x_3 = z_3 - z_4, \\
-    x_4 = z_4,
-    \end{cases}
-    $$
-
-    在此替换下，二次型化为标准形 $f = 2z_1^2 - 2z_2^2 - \dfrac{1}{2}z_3^2$。
+> [!NOTE]
+> **例 10.2（无平方项的配方法）**
+>
+> 用配方法化二次型
+>
+> $$
+> f(x_1, x_2, x_3, x_4) = 2x_1 x_2 - x_1 x_3 + x_1 x_4 - x_2 x_3 + x_2 x_4 - 2x_3 x_4
+> $$
+>
+> 为标准形，并写出所用的非退化线性替换。
+>
+> *解*：先令 $x_1 = y_1 + y_2,\ x_2 = y_1 - y_2,\ x_3 = y_3,\ x_4 = y_4$，代入得
+>
+> $$
+> \begin{aligned}
+> f &= 2(y_1^2 - y_2^2) - 2y_1 y_3 + 2y_1 y_4 - 2y_3 y_4 \\
+> &= 2\left(y_1 - \frac{1}{2}y_3 + \frac{1}{2}y_4\right)^2 - 2y_2^2 - \frac{1}{2}(y_3 + y_4)^2.
+> \end{aligned}
+> $$
+>
+> 再令 $z_1 = y_1 - \frac{1}{2}y_3 + \frac{1}{2}y_4,\ z_2 = y_2,\ z_3 = y_3 + y_4,\ z_4 = y_4$，反解得 $y_1 = z_1 + \frac{1}{2}z_3 - z_4,\ y_2 = z_2,\ y_3 = z_3 - z_4,\ y_4 = z_4$。合成两步变换，得到非退化线性替换
+>
+> $$
+> \begin{cases}
+> x_1 = z_1 + z_2 + \dfrac{1}{2}z_3 - z_4, \\
+> x_2 = z_1 - z_2 + \dfrac{1}{2}z_3 - z_4, \\
+> x_3 = z_3 - z_4, \\
+> x_4 = z_4,
+> \end{cases}
+> $$
+>
+> 在此替换下，二次型化为标准形 $f = 2z_1^2 - 2z_2^2 - \dfrac{1}{2}z_3^2$。
 
 ---
 
@@ -184,8 +194,10 @@ $$
 
 称 $A$ 为二次型 $f$ 的**矩阵（matrix of the quadratic form）**。对角元 $a_{ii}$ 就是 $x_i^2$ 的系数，非对角元 $a_{ij} = a_{ji}$ 是 $x_i x_j$ 系数的一半。
 
-!!! proposition math-env numbered "命题 10.1（二次型与对称矩阵的一一对应）"
-    数域 $\mathbb{F}$ 上 $n$ 个变元的二次型与 $\mathbb{F}$ 上 $n$ 阶对称矩阵之间存在一一对应关系。
+> [!IMPORTANT]
+> **命题 10.1（二次型与对称矩阵的一一对应）**
+>
+> 数域 $\mathbb{F}$ 上 $n$ 个变元的二次型与 $\mathbb{F}$ 上 $n$ 阶对称矩阵之间存在一一对应关系。
 
 线性替换 (10.2) 写成矩阵形式即 $X = CY$，其中 $C = (c_{ij})_{n \times n} \in \mathbb{F}^{n \times n}$。替换非退化当且仅当 $C$ 可逆（$|C| \neq 0$）。将 $X = CY$ 代入 (10.4)，得
 
@@ -197,32 +209,38 @@ $$
 
 ### 2.2 矩阵的合同与二次型的秩
 
-!!! definition math-env numbered "定义 10.2（矩阵的合同）"
-    设 $A, B \in \mathbb{F}^{n \times n}$。若存在 $\mathbb{F}$ 上的 $n$ 阶可逆矩阵 $C$ 使得
-
-    $$
-    B = C^T A C,
-    $$
-
-    则称 $A$ 与 $B$ **合同（congruent）**，记作 $A \simeq B$。
+> [!IMPORTANT]
+> **定义 10.2（矩阵的合同）**
+>
+> 设 $A, B \in \mathbb{F}^{n \times n}$。若存在 $\mathbb{F}$ 上的 $n$ 阶可逆矩阵 $C$ 使得
+>
+> $$
+> B = C^T A C,
+> $$
+>
+> 则称 $A$ 与 $B$ **合同（congruent）**，记作 $A \simeq B$。
 
 与矩阵的等价、相似一样，合同关系满足反身性（$A \simeq A$）、对称性（$A \simeq B \Rightarrow B \simeq A$）与传递性（$A \simeq B,\ B \simeq D \Rightarrow A \simeq D$），因此是 $\mathbb{F}^{n \times n}$ 上的一个等价关系。
 
 将定理 10.1 翻译为矩阵语言，即得如下结果。
 
-!!! theorem math-env numbered "定理 10.2（对称矩阵的合同对角化）"
-    数域 $\mathbb{F}$ 上任意 $n$ 阶对称矩阵 $A$ 都与 $\mathbb{F}$ 上的某个对角矩阵合同，即存在可逆阵 $C \in \mathbb{F}^{n \times n}$ 使得
-
-    $$
-    C^T A C = \operatorname{diag}(d_1, d_2, \dots, d_r, 0, \dots, 0),
-    $$
-
-    其中 $d_1, \dots, d_r \in \mathbb{F}$ 均非零，$r = \operatorname{rank}(A)$。
+> [!IMPORTANT]
+> **定理 10.2（对称矩阵的合同对角化）**
+>
+> 数域 $\mathbb{F}$ 上任意 $n$ 阶对称矩阵 $A$ 都与 $\mathbb{F}$ 上的某个对角矩阵合同，即存在可逆阵 $C \in \mathbb{F}^{n \times n}$ 使得
+>
+> $$
+> C^T A C = \operatorname{diag}(d_1, d_2, \dots, d_r, 0, \dots, 0),
+> $$
+>
+> 其中 $d_1, \dots, d_r \in \mathbb{F}$ 均非零，$r = \operatorname{rank}(A)$。
 
 因为可逆矩阵乘积不改变矩阵的秩，故 $B = C^T A C$ 必满足 $\operatorname{rank}(B) = \operatorname{rank}(A)$。这说明无论选取何种非退化线性替换，标准形 (10.3) 中非零平方项的个数 $r$ 恒等于 $\operatorname{rank}(A)$，称为二次型的**秩（rank）**。
 
-!!! remark math-env unnumbered "注（初等合同变换法）"
-    把可逆矩阵 $C$ 分解为初等矩阵的乘积 $C = P_1 P_2 \cdots P_s$，则 $C^T A C = P_s^T \cdots P_1^T A P_1 \cdots P_s$。对矩阵 $A$ 每次先施一种初等列变换，再紧接着施**同一种**初等行变换，称为一次**初等合同变换**。在实际计算中，可构造分块矩阵 $\begin{pmatrix} A \\ E_n \end{pmatrix}$，对上半块 $A$ 成对施行初等行、列变换，同时仅对下半块 $E_n$ 施行对应的初等列变换；当上半块化为对角阵 $D$ 时，下半块即得可逆替换阵 $C$，满足 $C^T A C = D$。
+> [!TIP]
+> **注（初等合同变换法）**
+>
+> 把可逆矩阵 $C$ 分解为初等矩阵的乘积 $C = P_1 P_2 \cdots P_s$，则 $C^T A C = P_s^T \cdots P_1^T A P_1 \cdots P_s$。对矩阵 $A$ 每次先施一种初等列变换，再紧接着施**同一种**初等行变换，称为一次**初等合同变换**。在实际计算中，可构造分块矩阵 $\begin{pmatrix} A \\ E_n \end{pmatrix}$，对上半块 $A$ 成对施行初等行、列变换，同时仅对下半块 $E_n$ 施行对应的初等列变换；当上半块化为对角阵 $D$ 时，下半块即得可逆替换阵 $C$，满足 $C^T A C = D$。
 
 回顾例 10.1，该二次型的矩阵与替换阵分别为
 
@@ -282,8 +300,10 @@ $$
 
 其中 $d_i > 0$（$i = 1, \dots, r$），$0 \leqslant p \leqslant r$。
 
-!!! theorem math-env numbered "定理 10.3（惯性定理 / Sylvester's Law of Inertia）"
-    实二次型经实非退化线性替换化为标准形 (10.6) 时，其中正项的个数 $p$（以及负项的个数 $r - p$）与所选实非退化线性替换无关。
+> [!IMPORTANT]
+> **定理 10.3（惯性定理 / Sylvester's Law of Inertia）**
+>
+> 实二次型经实非退化线性替换化为标准形 (10.6) 时，其中正项的个数 $p$（以及负项的个数 $r - p$）与所选实非退化线性替换无关。
 
 *证明*：设 $f$ 经另一实非退化线性替换 $X = DZ$ 化为
 
@@ -330,13 +350,15 @@ $$
 - 任意秩为 $r$、正惯性指数为 $p$ 的 $n$ 阶实对称矩阵都与 $\operatorname{diag}(E_p, -E_{r-p}, O_{n-r})$ 在 $\mathbb{R}$ 上合同。
 - 两个 $n$ 阶实对称矩阵在 $\mathbb{R}$ 上合同，当且仅当它们有相同的秩与正惯性指数（等价地，相同的正、负惯性指数）。
 
-!!! example math-env numbered "例 10.3（求复规范形与实规范形）"
-    求例 10.1 中二次型的复规范形与实规范形。
-
-    *解*：例 10.1 已求得标准形 $f = y_1^2 - 2y_2^2 + \frac{1}{2}y_3^2$，其秩 $r = 3$，正惯性指数 $p = 2$，负惯性指数 $r - p = 1$。
-
-    - **复规范形**：令 $z_1 = y_1,\ z_2 = \sqrt{2}\,\mathrm{i}\,y_2,\ z_3 = \frac{\sqrt{2}}{2}y_3,\ z_4 = y_4$，得 $f = z_1^2 + z_2^2 + z_3^2$。
-    - **实规范形**：令 $w_1 = y_1,\ w_2 = \frac{\sqrt{2}}{2}y_3,\ w_3 = \sqrt{2}\,y_2,\ w_4 = y_4$，得 $f = w_1^2 + w_2^2 - w_3^2$。
+> [!NOTE]
+> **例 10.3（求复规范形与实规范形）**
+>
+> 求例 10.1 中二次型的复规范形与实规范形。
+>
+> *解*：例 10.1 已求得标准形 $f = y_1^2 - 2y_2^2 + \frac{1}{2}y_3^2$，其秩 $r = 3$，正惯性指数 $p = 2$，负惯性指数 $r - p = 1$。
+>
+> - **复规范形**：令 $z_1 = y_1,\ z_2 = \sqrt{2}\,\mathrm{i}\,y_2,\ z_3 = \frac{\sqrt{2}}{2}y_3,\ z_4 = y_4$，得 $f = z_1^2 + z_2^2 + z_3^2$。
+> - **实规范形**：令 $w_1 = y_1,\ w_2 = \frac{\sqrt{2}}{2}y_3,\ w_3 = \sqrt{2}\,y_2,\ w_4 = y_4$，得 $f = w_1^2 + w_2^2 - w_3^2$。
 
 ---
 
@@ -350,14 +372,16 @@ $$
 
 由实对称矩阵的正交对角化定理（实对称矩阵的特征值全为实数，且必存在正交矩阵 $U$ 使 $U^T A U$ 为对角阵），直接得到实二次型的正交标准化定理，在几何上称为**主轴定理（principal axis theorem）**。
 
-!!! theorem math-env numbered "定理 10.4（实二次型的正交标准化）"
-    任意 $n$ 元实二次型 $f(x_1, \dots, x_n) = X^T A X$ 都存在正交替换 $X = UY$，使其化为标准形
-
-    $$
-    f(x_1, \dots, x_n) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots + \lambda_n y_n^2,
-    $$
-
-    其中 $\lambda_1, \lambda_2, \dots, \lambda_n$ 是实对称矩阵 $A$ 的全部 $n$ 个特征值（按代数重数计）。
+> [!IMPORTANT]
+> **定理 10.4（实二次型的正交标准化）**
+>
+> 任意 $n$ 元实二次型 $f(x_1, \dots, x_n) = X^T A X$ 都存在正交替换 $X = UY$，使其化为标准形
+>
+> $$
+> f(x_1, \dots, x_n) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots + \lambda_n y_n^2,
+> $$
+>
+> 其中 $\lambda_1, \lambda_2, \dots, \lambda_n$ 是实对称矩阵 $A$ 的全部 $n$ 个特征值（按代数重数计）。
 
 **正交替换化实二次型为标准形的步骤**：
 
@@ -371,65 +395,71 @@ $$
 
 设 $\mathbb{R}^n$ 中标准正交基 $(e_1, \dots, e_n)$ 构成坐标系 $O_1$，经正交矩阵 $U$ 变为另一组标准正交基 $(\beta_1, \dots, \beta_n) = (e_1, \dots, e_n)U$，构成坐标系 $O_2$。任一向量 $\alpha \in \mathbb{R}^n$ 在 $O_1, O_2$ 下的坐标分别为 $X_\alpha, Y_\alpha$，满足 $X_\alpha = U Y_\alpha$。
 
-!!! proposition math-env numbered "命题 10.2（正交替换保持内积）"
-    对任意 $\alpha, \gamma \in \mathbb{R}^n$，在坐标系 $O_1$ 与 $O_2$ 下按坐标计算的内积相等：
-
-    $$
-    (\alpha, \gamma)_{O_1} = X_\alpha^T X_\gamma = (U Y_\alpha)^T (U Y_\gamma) = Y_\alpha^T (U^T U) Y_\gamma = Y_\alpha^T Y_\gamma = (\alpha, \gamma)_{O_2}.
-    $$
+> [!IMPORTANT]
+> **命题 10.2（正交替换保持内积）**
+>
+> 对任意 $\alpha, \gamma \in \mathbb{R}^n$，在坐标系 $O_1$ 与 $O_2$ 下按坐标计算的内积相等：
+>
+> $$
+> (\alpha, \gamma)_{O_1} = X_\alpha^T X_\gamma = (U Y_\alpha)^T (U Y_\gamma) = Y_\alpha^T (U^T U) Y_\gamma = Y_\alpha^T Y_\gamma = (\alpha, \gamma)_{O_2}.
+> $$
 
 由于内积不变，向量的长度与两向量间的夹角均保持不变，从而空间的几何体在正交替换下保持原有形状。
 
-!!! example math-env numbered "例 10.4（用正交替换化三元实二次型为标准形）"
-    用正交替换化实二次型 $f(x_1, x_2, x_3) = -2x_1 x_2 + 2x_1 x_3 + 2x_2 x_3$ 为标准形，并写出所用的正交替换。
+> [!NOTE]
+> **例 10.4（用正交替换化三元实二次型为标准形）**
+>
+> 用正交替换化实二次型 $f(x_1, x_2, x_3) = -2x_1 x_2 + 2x_1 x_3 + 2x_2 x_3$ 为标准形，并写出所用的正交替换。
+>
+> *解*：二次型的矩阵为
+>
+> $$
+> A = \begin{pmatrix}
+> 0 & -1 & 1 \\
+> -1 & 0 & 1 \\
+> 1 & 1 & 0
+> \end{pmatrix}.
+> $$
+>
+> 计算特征多项式：
+>
+> $$
+> |\lambda E - A| = \begin{vmatrix}
+> \lambda & 1 & -1 \\
+> 1 & \lambda & -1 \\
+> -1 & -1 & \lambda
+> \end{vmatrix} = \lambda^3 - 3\lambda + 2 = (\lambda + 2)(\lambda - 1)^2,
+> $$
+>
+> 得特征值 $\lambda_1 = -2,\ \lambda_2 = \lambda_3 = 1$。
+>
+> - 对 $\lambda_1 = -2$，解 $(-2E - A)X = 0$ 得基础解系 $(1, 1, -1)^T$，单位化得 $u_1 = \frac{1}{\sqrt{3}}(1, 1, -1)^T$。
+> - 对 $\lambda_2 = \lambda_3 = 1$，解 $(E - A)X = 0$ 即 $x_1 + x_2 - x_3 = 0$，取两个正交的解 $(1, -1, 0)^T$ 与 $(1, 1, 2)^T$，单位化得 $u_2 = \frac{1}{\sqrt{2}}(1, -1, 0)^T$，$u_3 = \frac{1}{\sqrt{6}}(1, 1, 2)^T$。
+>
+> 构成正交矩阵
+>
+> $$
+> U = \begin{pmatrix}
+> \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\
+> \frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\
+> -\frac{1}{\sqrt{3}} & 0 & \frac{2}{\sqrt{6}}
+> \end{pmatrix}.
+> $$
+>
+> 作正交替换 $X = UY$，原二次型化为标准形 $f = -2y_1^2 + y_2^2 + y_3^2$。
 
-    *解*：二次型的矩阵为
-
-    $$
-    A = \begin{pmatrix}
-    0 & -1 & 1 \\
-    -1 & 0 & 1 \\
-    1 & 1 & 0
-    \end{pmatrix}.
-    $$
-
-    计算特征多项式：
-
-    $$
-    |\lambda E - A| = \begin{vmatrix}
-    \lambda & 1 & -1 \\
-    1 & \lambda & -1 \\
-    -1 & -1 & \lambda
-    \end{vmatrix} = \lambda^3 - 3\lambda + 2 = (\lambda + 2)(\lambda - 1)^2,
-    $$
-
-    得特征值 $\lambda_1 = -2,\ \lambda_2 = \lambda_3 = 1$。
-
-    - 对 $\lambda_1 = -2$，解 $(-2E - A)X = 0$ 得基础解系 $(1, 1, -1)^T$，单位化得 $u_1 = \frac{1}{\sqrt{3}}(1, 1, -1)^T$。
-    - 对 $\lambda_2 = \lambda_3 = 1$，解 $(E - A)X = 0$ 即 $x_1 + x_2 - x_3 = 0$，取两个正交的解 $(1, -1, 0)^T$ 与 $(1, 1, 2)^T$，单位化得 $u_2 = \frac{1}{\sqrt{2}}(1, -1, 0)^T$，$u_3 = \frac{1}{\sqrt{6}}(1, 1, 2)^T$。
-
-    构成正交矩阵
-
-    $$
-    U = \begin{pmatrix}
-    \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\
-    \frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\
-    -\frac{1}{\sqrt{3}} & 0 & \frac{2}{\sqrt{6}}
-    \end{pmatrix}.
-    $$
-
-    作正交替换 $X = UY$，原二次型化为标准形 $f = -2y_1^2 + y_2^2 + y_3^2$。
-
-!!! example math-env numbered "例 10.5（正交替换识别二次曲线）"
-    判别平面二次曲线 $2x^2 + 2xy + 2y^2 = 3$ 的形状并求其标准方程。
-
-    *解*：左端二次型的矩阵为 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$，特征多项式为 $(\lambda - 2)^2 - 1 = (\lambda - 1)(\lambda - 3)$，特征值为 $\lambda_1 = 1,\ \lambda_2 = 3$。对应的单位特征向量分别为 $u_1 = \frac{1}{\sqrt{2}}(1, -1)^T$ 与 $u_2 = \frac{1}{\sqrt{2}}(1, 1)^T$。令正交矩阵 $U = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$（注意 $|U| = 1$，对应坐标轴顺时针旋转 $\frac{\pi}{4}$），作正交替换 $\begin{pmatrix} x \\ y \end{pmatrix} = U \begin{pmatrix} x' \\ y' \end{pmatrix}$，原方程化为
-
-    $$
-    x'^2 + 3y'^2 = 3 \quad \Longleftrightarrow \quad \frac{x'^2}{3} + y'^2 = 1,
-    $$
-
-    这是一个长半轴为 $\sqrt{3}$、短半轴为 $1$ 的椭圆。
+> [!NOTE]
+> **例 10.5（正交替换识别二次曲线）**
+>
+> 判别平面二次曲线 $2x^2 + 2xy + 2y^2 = 3$ 的形状并求其标准方程。
+>
+> *解*：左端二次型的矩阵为 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$，特征多项式为 $(\lambda - 2)^2 - 1 = (\lambda - 1)(\lambda - 3)$，特征值为 $\lambda_1 = 1,\ \lambda_2 = 3$。对应的单位特征向量分别为 $u_1 = \frac{1}{\sqrt{2}}(1, -1)^T$ 与 $u_2 = \frac{1}{\sqrt{2}}(1, 1)^T$。令正交矩阵 $U = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$（注意 $|U| = 1$，对应坐标轴顺时针旋转 $\frac{\pi}{4}$），作正交替换 $\begin{pmatrix} x \\ y \end{pmatrix} = U \begin{pmatrix} x' \\ y' \end{pmatrix}$，原方程化为
+>
+> $$
+> x'^2 + 3y'^2 = 3 \quad \Longleftrightarrow \quad \frac{x'^2}{3} + y'^2 = 1,
+> $$
+>
+> 这是一个长半轴为 $\sqrt{3}$、短半轴为 $1$ 的椭圆。
 
 ---
 
@@ -437,30 +467,34 @@ $$
 
 ### 5.1 定性分类与顺序主子式
 
-!!! definition math-env numbered "定义 10.3（实二次型的定性分类）"
-    设 $A$ 为 $n$ 阶实对称矩阵，实二次型 $f(X) = X^T A X$。按 $f(X)$ 在所有非零实向量 $X \in \mathbb{R}^n \setminus \{0\}$ 上的取值符号，将 $f$（及矩阵 $A$）分为五类：
-
-    | 名称 | 英文术语 | 定义条件（$\forall X \in \mathbb{R}^n \setminus \{0\}$） | 惯性指数刻画 | 特征值刻画 |
-    |------|----------|------------------------------------------------------------|--------------|------------|
-    | 正定 | positive definite | $X^T A X > 0$ | $p = n$ | 全为正数 |
-    | 半正定 | positive semidefinite | $X^T A X \geqslant 0$ | $p = r$（负惯性指数为 $0$） | 全非负 |
-    | 负定 | negative definite | $X^T A X < 0$ | $r - p = n$（$p = 0, r = n$） | 全为负数 |
-    | 半负定 | negative semidefinite | $X^T A X \leqslant 0$ | $p = 0$ | 全非正 |
-    | 不定 | indefinite | 既非半正定也非半负定 | $p > 0$ 且 $r - p > 0$ | 既有正也有负 |
+> [!IMPORTANT]
+> **定义 10.3（实二次型的定性分类）**
+>
+> 设 $A$ 为 $n$ 阶实对称矩阵，实二次型 $f(X) = X^T A X$。按 $f(X)$ 在所有非零实向量 $X \in \mathbb{R}^n \setminus \{0\}$ 上的取值符号，将 $f$（及矩阵 $A$）分为五类：
+>
+> | 名称 | 英文术语 | 定义条件（$\forall X \in \mathbb{R}^n \setminus \{0\}$） | 惯性指数刻画 | 特征值刻画 |
+> |------|----------|------------------------------------------------------------|--------------|------------|
+> | 正定 | positive definite | $X^T A X > 0$ | $p = n$ | 全为正数 |
+> | 半正定 | positive semidefinite | $X^T A X \geqslant 0$ | $p = r$（负惯性指数为 $0$） | 全非负 |
+> | 负定 | negative definite | $X^T A X < 0$ | $r - p = n$（$p = 0, r = n$） | 全为负数 |
+> | 半负定 | negative semidefinite | $X^T A X \leqslant 0$ | $p = 0$ | 全非正 |
+> | 不定 | indefinite | 既非半正定也非半负定 | $p > 0$ 且 $r - p > 0$ | 既有正也有负 |
 
 对于 $n$ 阶方阵 $A$，任取 $1 \leqslant k \leqslant n$，取 $A$ 的前 $k$ 行与前 $k$ 列构成的 $k$ 阶子矩阵 $A_k$，称为 $A$ 的 **$k$ 阶顺序主子块（leading principal submatrix）**，其行列式 $|A_k|$ 称为 $A$ 的 **$k$ 阶顺序主子式（leading principal minor）**。
 
 ### 5.2 正定性与半正定性的等价刻画
 
-!!! theorem math-env numbered "定理 10.5（正定矩阵的等价条件与 Sylvester 判别法）"
-    设 $A$ 为 $n$ 阶实对称矩阵，则以下六个命题等价：
-
-    1. 实二次型 $f(X) = X^T A X$（或矩阵 $A$）正定；
-    2. $f(X)$ 的正惯性指数 $p = n$；
-    3. $A$ 的所有特征值均严格大于 $0$；
-    4. $A$ 与单位矩阵 $E_n$ 在 $\mathbb{R}$ 上合同；
-    5. 存在 $n$ 阶实可逆矩阵 $B$，使得 $A = B^T B$；
-    6. **Sylvester 判别法（Sylvester's criterion）**：$A$ 的所有顺序主子式均大于 $0$，即 $|A_k| > 0$（$k = 1, 2, \dots, n$）。
+> [!IMPORTANT]
+> **定理 10.5（正定矩阵的等价条件与 Sylvester 判别法）**
+>
+> 设 $A$ 为 $n$ 阶实对称矩阵，则以下六个命题等价：
+>
+> 1. 实二次型 $f(X) = X^T A X$（或矩阵 $A$）正定；
+> 2. $f(X)$ 的正惯性指数 $p = n$；
+> 3. $A$ 的所有特征值均严格大于 $0$；
+> 4. $A$ 与单位矩阵 $E_n$ 在 $\mathbb{R}$ 上合同；
+> 5. 存在 $n$ 阶实可逆矩阵 $B$，使得 $A = B^T B$；
+> 6. **Sylvester 判别法（Sylvester's criterion）**：$A$ 的所有顺序主子式均大于 $0$，即 $|A_k| > 0$（$k = 1, 2, \dots, n$）。
 
 *证明要点*：
 
@@ -499,37 +533,45 @@ $$
 
 将定理 10.5 应用于 $-A$，立刻得到负定性的判别准则。
 
-!!! corollary math-env numbered "推论 10.1（负定矩阵的顺序主子式判别法）"
-    $n$ 阶实对称矩阵 $A$ 负定，当且仅当其奇数阶顺序主子式为负、偶数阶顺序主子式为正，即
+> [!IMPORTANT]
+> **推论 10.1（负定矩阵的顺序主子式判别法）**
+>
+> $n$ 阶实对称矩阵 $A$ 负定，当且仅当其奇数阶顺序主子式为负、偶数阶顺序主子式为正，即
+>
+> $$
+> (-1)^k |A_k| > 0 \qquad (k = 1, 2, \dots, n).
+> $$
 
-    $$
-    (-1)^k |A_k| > 0 \qquad (k = 1, 2, \dots, n).
-    $$
+> [!IMPORTANT]
+> **定理 10.6（半正定矩阵的等价条件）**
+>
+> 设 $A$ 为 $n$ 阶实对称矩阵，$r = \operatorname{rank}(A)$，则以下五个命题等价：
+>
+> 1. 实二次型 $f(X) = X^T A X$（或矩阵 $A$）半正定；
+> 2. $f(X)$ 的负惯性指数为 $0$（即正惯性指数 $p = r$）；
+> 3. $A$ 的所有特征值均非负；
+> 4. $A$ 与 $\operatorname{diag}(E_r, O_{n-r})$ 在 $\mathbb{R}$ 上合同；
+> 5. 存在 $n$ 阶实矩阵 $B$（不必可逆），使得 $A = B^T B$。
 
-!!! theorem math-env numbered "定理 10.6（半正定矩阵的等价条件）"
-    设 $A$ 为 $n$ 阶实对称矩阵，$r = \operatorname{rank}(A)$，则以下五个命题等价：
+> [!WARNING]
+> **注（半正定与顺序主子式的陷阱）**
+>
+> 各阶顺序主子式 $|A_k| \geqslant 0$ 是 $A$ 半正定的**必要条件**，但**不是充分条件**。例如 $A = \begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$ 满足 $|A_1| = 0 \geqslant 0,\ |A_2| = 0 \geqslant 0$，却是半负定的。实对称矩阵 $A$ 半正定的充要条件是 $A$ 的**所有主子式**（不仅是顺序主子式）均非负。
 
-    1. 实二次型 $f(X) = X^T A X$（或矩阵 $A$）半正定；
-    2. $f(X)$ 的负惯性指数为 $0$（即正惯性指数 $p = r$）；
-    3. $A$ 的所有特征值均非负；
-    4. $A$ 与 $\operatorname{diag}(E_r, O_{n-r})$ 在 $\mathbb{R}$ 上合同；
-    5. 存在 $n$ 阶实矩阵 $B$（不必可逆），使得 $A = B^T B$。
-
-!!! remark math-env unnumbered "注（半正定与顺序主子式的陷阱）"
-    各阶顺序主子式 $|A_k| \geqslant 0$ 是 $A$ 半正定的**必要条件**，但**不是充分条件**。例如 $A = \begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$ 满足 $|A_1| = 0 \geqslant 0,\ |A_2| = 0 \geqslant 0$，却是半负定的。实对称矩阵 $A$ 半正定的充要条件是 $A$ 的**所有主子式**（不仅是顺序主子式）均非负。
-
-!!! example math-env numbered "例 10.6（用 Sylvester 判别法判别正定性）"
-    判断实对称矩阵 $A = \begin{pmatrix} 3 & 0 & 3 \\ 0 & 1 & -2 \\ 3 & -2 & 8 \end{pmatrix}$ 是否正定。
-
-    *解*：依次计算顺序主子式：
-
-    $$
-    |A_1| = 3 > 0, \qquad
-    |A_2| = \begin{vmatrix} 3 & 0 \\ 0 & 1 \end{vmatrix} = 3 > 0, \qquad
-    |A_3| = |A| = 3(8 - 4) + 3(0 - 3) = 3 > 0.
-    $$
-
-    所有顺序主子式均为正，由定理 10.5 可知 $A$ 是正定矩阵。
+> [!NOTE]
+> **例 10.6（用 Sylvester 判别法判别正定性）**
+>
+> 判断实对称矩阵 $A = \begin{pmatrix} 3 & 0 & 3 \\ 0 & 1 & -2 \\ 3 & -2 & 8 \end{pmatrix}$ 是否正定。
+>
+> *解*：依次计算顺序主子式：
+>
+> $$
+> |A_1| = 3 > 0, \qquad
+> |A_2| = \begin{vmatrix} 3 & 0 \\ 0 & 1 \end{vmatrix} = 3 > 0, \qquad
+> |A_3| = |A| = 3(8 - 4) + 3(0 - 3) = 3 > 0.
+> $$
+>
+> 所有顺序主子式均为正，由定理 10.5 可知 $A$ 是正定矩阵。
 
 ---
 
@@ -613,46 +655,48 @@ z = \sin\psi\sin\varphi\,x^* + \cos\psi\sin\varphi\,y^* + \cos\varphi\,z^*.
 \tag{10.10}
 $$
 
-!!! example math-env numbered "例 10.7（由坐标平面求空间直角坐标变换）"
-    设 $I = \{O;\, e_1, e_2, e_3\}$ 与 $I^* = \{O^*;\, e_1^*, e_2^*, e_3^*\}$ 为两个右手直角坐标系，已知 $I^*$ 的三张坐标平面在 $I$ 中的方程为
-
-    $$
-    O^*y^*z^*:\ x - y + z + 1 = 0, \qquad
-    O^*x^*z^*:\ x + 2y + z - 5 = 0, \qquad
-    O^*x^*y^*:\ x - z - 1 = 0.
-    $$
-
-    求：(1) 从 $I$ 到 $I^*$ 的点坐标变换公式；(2) $I$ 中平面 $2x + 3y + z + 5 = 0$ 在 $I^*$ 中的方程；(3) $I^*$ 中平面 $2x^* + \sqrt{2}\,y^* = 0$ 在 $I$ 中的方程。
-
-    *解*：(1) 三张坐标平面的法向量依次为 $n_1 = (1, -1, 1)^T,\ n_2 = (1, 2, 1)^T,\ n_3 = (1, 0, -1)^T$，易验两两正交。单位化并使 $(e_1^*, e_2^*, e_3^*)$ 成右手系（注意 $n_1 \times n_2 = (-3, 0, 3)^T = -3n_3$，故 $e_3^*$ 取 $-n_3$ 方向）：
-
-    $$
-    e_1^* = \frac{1}{\sqrt{3}}(1, -1, 1)^T, \qquad
-    e_2^* = \frac{1}{\sqrt{6}}(1, 2, 1)^T, \qquad
-    e_3^* = \frac{1}{\sqrt{2}}(-1, 0, 1)^T.
-    $$
-
-    联立三张平面方程解得新原点 $O^*$ 在 $I$ 中的坐标为 $(1, 2, 0)$。于是从 $I$ 到 $I^*$ 的点坐标变换公式为
-
-    $$
-    \begin{cases}
-    x = \dfrac{1}{\sqrt{3}}x^* + \dfrac{1}{\sqrt{6}}y^* - \dfrac{1}{\sqrt{2}}z^* + 1, \\[6pt]
-    y = -\dfrac{1}{\sqrt{3}}x^* + \dfrac{2}{\sqrt{6}}y^* + 2, \\[6pt]
-    z = \dfrac{1}{\sqrt{3}}x^* + \dfrac{1}{\sqrt{6}}y^* + \dfrac{1}{\sqrt{2}}z^*.
-    \end{cases}
-    $$
-
-    (2) 将上述公式代入 $2x + 3y + z + 5 = 0$，得 $\frac{9}{\sqrt{6}}y^* - \frac{1}{\sqrt{2}}z^* + 13 = 0$，两端同乘 $\sqrt{2}$ 化简为 $3\sqrt{3}\,y^* - z^* + 13\sqrt{2} = 0$。
-
-    (3) 由逆变换公式 $X^* = C^T(X - X_0)$，得
-
-    $$
-    x^* = \frac{1}{\sqrt{3}}(x - y + z + 1), \qquad
-    y^* = \frac{1}{\sqrt{6}}(x + 2y + z - 5), \qquad
-    z^* = \frac{1}{\sqrt{2}}(-x + z + 1).
-    $$
-
-    代入 $2x^* + \sqrt{2}\,y^* = 0$，化简得 $x + z = 1$。
+> [!NOTE]
+> **例 10.7（由坐标平面求空间直角坐标变换）**
+>
+> 设 $I = \{O;\, e_1, e_2, e_3\}$ 与 $I^* = \{O^*;\, e_1^*, e_2^*, e_3^*\}$ 为两个右手直角坐标系，已知 $I^*$ 的三张坐标平面在 $I$ 中的方程为
+>
+> $$
+> O^*y^*z^*:\ x - y + z + 1 = 0, \qquad
+> O^*x^*z^*:\ x + 2y + z - 5 = 0, \qquad
+> O^*x^*y^*:\ x - z - 1 = 0.
+> $$
+>
+> 求：(1) 从 $I$ 到 $I^*$ 的点坐标变换公式；(2) $I$ 中平面 $2x + 3y + z + 5 = 0$ 在 $I^*$ 中的方程；(3) $I^*$ 中平面 $2x^* + \sqrt{2}\,y^* = 0$ 在 $I$ 中的方程。
+>
+> *解*：(1) 三张坐标平面的法向量依次为 $n_1 = (1, -1, 1)^T,\ n_2 = (1, 2, 1)^T,\ n_3 = (1, 0, -1)^T$，易验两两正交。单位化并使 $(e_1^*, e_2^*, e_3^*)$ 成右手系（注意 $n_1 \times n_2 = (-3, 0, 3)^T = -3n_3$，故 $e_3^*$ 取 $-n_3$ 方向）：
+>
+> $$
+> e_1^* = \frac{1}{\sqrt{3}}(1, -1, 1)^T, \qquad
+> e_2^* = \frac{1}{\sqrt{6}}(1, 2, 1)^T, \qquad
+> e_3^* = \frac{1}{\sqrt{2}}(-1, 0, 1)^T.
+> $$
+>
+> 联立三张平面方程解得新原点 $O^*$ 在 $I$ 中的坐标为 $(1, 2, 0)$。于是从 $I$ 到 $I^*$ 的点坐标变换公式为
+>
+> $$
+> \begin{cases}
+> x = \dfrac{1}{\sqrt{3}}x^* + \dfrac{1}{\sqrt{6}}y^* - \dfrac{1}{\sqrt{2}}z^* + 1, \\[6pt]
+> y = -\dfrac{1}{\sqrt{3}}x^* + \dfrac{2}{\sqrt{6}}y^* + 2, \\[6pt]
+> z = \dfrac{1}{\sqrt{3}}x^* + \dfrac{1}{\sqrt{6}}y^* + \dfrac{1}{\sqrt{2}}z^*.
+> \end{cases}
+> $$
+>
+> (2) 将上述公式代入 $2x + 3y + z + 5 = 0$，得 $\frac{9}{\sqrt{6}}y^* - \frac{1}{\sqrt{2}}z^* + 13 = 0$，两端同乘 $\sqrt{2}$ 化简为 $3\sqrt{3}\,y^* - z^* + 13\sqrt{2} = 0$。
+>
+> (3) 由逆变换公式 $X^* = C^T(X - X_0)$，得
+>
+> $$
+> x^* = \frac{1}{\sqrt{3}}(x - y + z + 1), \qquad
+> y^* = \frac{1}{\sqrt{6}}(x + 2y + z - 5), \qquad
+> z^* = \frac{1}{\sqrt{2}}(-x + z + 1).
+> $$
+>
+> 代入 $2x^* + \sqrt{2}\,y^* = 0$，化简得 $x + z = 1$。
 
 ---
 
@@ -724,11 +768,13 @@ I_2 = \lambda_1 \lambda_2 + \lambda_1 \lambda_3 + \lambda_2 \lambda_3, \qquad
 I_3 = \lambda_1 \lambda_2 \lambda_3.
 $$
 
-!!! theorem math-env numbered "定理 10.7（不变量与半不变量定理）"
-    1. $I_1, I_2, I_3, I_4$ 在空间直角坐标轴的旋转与平移下均保持不变，称为二次曲面的**不变量（invariants）**。
-    2. $K_1, K_2$ 在坐标轴的旋转下保持不变，称为二次曲面的**半不变量（semi-invariants）**；而且：
-        - 当 $I_3 = I_4 = 0$ 时，$K_2$ 在坐标轴的平移下也不变；
-        - 当 $I_2 = I_3 = I_4 = K_2 = 0$ 时，$K_1$ 在坐标轴的平移下也不变。
+> [!IMPORTANT]
+> **定理 10.7（不变量与半不变量定理）**
+>
+> 1. $I_1, I_2, I_3, I_4$ 在空间直角坐标轴的旋转与平移下均保持不变，称为二次曲面的**不变量（invariants）**。
+> 2. $K_1, K_2$ 在坐标轴的旋转下保持不变，称为二次曲面的**半不变量（semi-invariants）**；而且：
+>     - 当 $I_3 = I_4 = 0$ 时，$K_2$ 在坐标轴的平移下也不变；
+>     - 当 $I_2 = I_3 = I_4 = K_2 = 0$ 时，$K_1$ 在坐标轴的平移下也不变。
 
 ### 7.3 五大类型与 17 种二次曲面分类表
 
@@ -803,111 +849,115 @@ $$
 
 ### 7.4 典型例题
 
-!!! example math-env numbered "例 10.8（正交变换加平移化简二次曲面方程）"
-    化二次曲面方程
+> [!NOTE]
+> **例 10.8（正交变换加平移化简二次曲面方程）**
+>
+> 化二次曲面方程
+>
+> $$
+> 3x^2 + 2y^2 + z^2 - 4xy - 4yz + 6x + 4y - 4z + 12 = 0
+> $$
+>
+> 为标准方程，指出曲面类型，并写出坐标变换公式。
+>
+> *解*：二次齐次部分的矩阵为
+>
+> $$
+> A = \begin{pmatrix}
+> 3 & -2 & 0 \\
+> -2 & 2 & -2 \\
+> 0 & -2 & 1
+> \end{pmatrix}.
+> $$
+>
+> 特征多项式为 $|A - \lambda E| = -(\lambda - 5)(\lambda - 2)(\lambda + 1)$，得特征值 $\lambda_1 = 5,\ \lambda_2 = 2,\ \lambda_3 = -1$。分别求对应的特征向量并单位化：
+>
+> $$
+> e_1^* = \frac{1}{3}(2, -2, 1)^T, \qquad
+> e_2^* = \frac{1}{3}(2, 1, -2)^T, \qquad
+> e_3^* = \frac{1}{3}(1, 2, 2)^T.
+> $$
+>
+> 作坐标轴旋转
+>
+> $$
+> \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \frac{1}{3} \begin{pmatrix}
+> 2 & 2 & 1 \\
+> -2 & 1 & 2 \\
+> 1 & -2 & 2
+> \end{pmatrix} \begin{pmatrix} x^* \\ y^* \\ z^* \end{pmatrix},
+> $$
+>
+> 代入原方程，一次项化为 $6x + 4y - 4z = 8y^* + 2z^*$，故原方程变为
+>
+> $$
+> 5x^{*2} + 2y^{*2} - z^{*2} + 8y^* + 2z^* + 12 = 0.
+> $$
+>
+> 配方得 $5x^{*2} + 2(y^* + 2)^2 - (z^* - 1)^2 + 5 = 0$。作坐标轴平移 $x' = x^*,\ y' = y^* + 2,\ z' = z^* - 1$，得标准方程
+>
+> $$
+> 5x'^2 + 2y'^2 - z'^2 + 5 = 0 \quad \Longleftrightarrow \quad x'^2 + \frac{2}{5}y'^2 - \frac{1}{5}z'^2 = -1,
+> $$
+>
+> 这是一个双叶双曲面。将旋转与平移合成，总坐标变换公式为
+>
+> $$
+> \begin{cases}
+> x = \dfrac{2}{3}x' + \dfrac{2}{3}y' + \dfrac{1}{3}z' - 1, \\[6pt]
+> y = -\dfrac{2}{3}x' + \dfrac{1}{3}y' + \dfrac{2}{3}z', \\[6pt]
+> z = \dfrac{1}{3}x' - \dfrac{2}{3}y' + \dfrac{2}{3}z' + 2.
+> \end{cases}
+> $$
 
-    $$
-    3x^2 + 2y^2 + z^2 - 4xy - 4yz + 6x + 4y - 4z + 12 = 0
-    $$
-
-    为标准方程，指出曲面类型，并写出坐标变换公式。
-
-    *解*：二次齐次部分的矩阵为
-
-    $$
-    A = \begin{pmatrix}
-    3 & -2 & 0 \\
-    -2 & 2 & -2 \\
-    0 & -2 & 1
-    \end{pmatrix}.
-    $$
-
-    特征多项式为 $|A - \lambda E| = -(\lambda - 5)(\lambda - 2)(\lambda + 1)$，得特征值 $\lambda_1 = 5,\ \lambda_2 = 2,\ \lambda_3 = -1$。分别求对应的特征向量并单位化：
-
-    $$
-    e_1^* = \frac{1}{3}(2, -2, 1)^T, \qquad
-    e_2^* = \frac{1}{3}(2, 1, -2)^T, \qquad
-    e_3^* = \frac{1}{3}(1, 2, 2)^T.
-    $$
-
-    作坐标轴旋转
-
-    $$
-    \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \frac{1}{3} \begin{pmatrix}
-    2 & 2 & 1 \\
-    -2 & 1 & 2 \\
-    1 & -2 & 2
-    \end{pmatrix} \begin{pmatrix} x^* \\ y^* \\ z^* \end{pmatrix},
-    $$
-
-    代入原方程，一次项化为 $6x + 4y - 4z = 8y^* + 2z^*$，故原方程变为
-
-    $$
-    5x^{*2} + 2y^{*2} - z^{*2} + 8y^* + 2z^* + 12 = 0.
-    $$
-
-    配方得 $5x^{*2} + 2(y^* + 2)^2 - (z^* - 1)^2 + 5 = 0$。作坐标轴平移 $x' = x^*,\ y' = y^* + 2,\ z' = z^* - 1$，得标准方程
-
-    $$
-    5x'^2 + 2y'^2 - z'^2 + 5 = 0 \quad \Longleftrightarrow \quad x'^2 + \frac{2}{5}y'^2 - \frac{1}{5}z'^2 = -1,
-    $$
-
-    这是一个双叶双曲面。将旋转与平移合成，总坐标变换公式为
-
-    $$
-    \begin{cases}
-    x = \dfrac{2}{3}x' + \dfrac{2}{3}y' + \dfrac{1}{3}z' - 1, \\[6pt]
-    y = -\dfrac{2}{3}x' + \dfrac{1}{3}y' + \dfrac{2}{3}z', \\[6pt]
-    z = \dfrac{1}{3}x' - \dfrac{2}{3}y' + \dfrac{2}{3}z' + 2.
-    \end{cases}
-    $$
-
-!!! example math-env numbered "例 10.9（利用不变量直接判别曲面并写标准方程）"
-    利用不变量与半不变量判定下列二次曲面的类型，并写出其标准方程：
-
-    1. $2x^2 + 2y^2 - 4z^2 - 5xy - 2xz - 2yz - 2x - 2y + z = 0$；
-    2. $4x^2 + y^2 + z^2 + 4xy + 2yz + 4xz - 24x + 32 = 0$。
-
-    *解*：
-
-    1. 写出矩阵 $A = \begin{pmatrix} 2 & -\frac{5}{2} & -1 \\ -\frac{5}{2} & 2 & -1 \\ -1 & -1 & -4 \end{pmatrix}$，直接计算不变量：
-
-        $$
-        I_1 = 0, \qquad
-        I_2 = -\frac{81}{4}, \qquad
-        I_3 = 0, \qquad
-        I_4 = \begin{vmatrix}
-        2 & -\frac{5}{2} & -1 & -1 \\
-        -\frac{5}{2} & 2 & -1 & -1 \\
-        -1 & -1 & -4 & \frac{1}{2} \\
-        -1 & -1 & \frac{1}{2} & 0
-        \end{vmatrix} = \frac{729}{16} \neq 0.
-        $$
-
-        属于第二类。由特征方程 $-\lambda^3 + \frac{81}{4}\lambda = 0$ 得特征值 $\lambda_1 = \frac{9}{2},\ \lambda_2 = -\frac{9}{2},\ \lambda_3 = 0$，又 $\sqrt{-I_4/I_2} = \frac{3}{2}$，故标准方程为
-
-        $$
-        \frac{9}{2}x'^2 - \frac{9}{2}y'^2 \pm 3z' = 0 \quad \Longleftrightarrow \quad 3(x'^2 - y'^2) = \pm 2z',
-        $$
-
-        表示双曲抛物面。
-
-    2. 写出矩阵 $A = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end{pmatrix}$，计算得 $I_1 = 6,\ I_2 = 0,\ I_3 = 0,\ I_4 = 0$，再算半不变量 $K_2$：
-
-        $$
-        K_2 = \begin{vmatrix} 4 & 2 & -12 \\ 2 & 1 & 0 \\ -12 & 0 & 32 \end{vmatrix}
-        + \begin{vmatrix} 4 & 2 & -12 \\ 2 & 1 & 0 \\ -12 & 0 & 32 \end{vmatrix}
-        + \begin{vmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 32 \end{vmatrix}
-        = -144 - 144 + 0 = -288 \neq 0.
-        $$
-
-        属于第四类。特征值为 $\lambda_1 = 6,\ \lambda_2 = \lambda_3 = 0$，且 $\sqrt{-K_2/I_1} = \sqrt{48} = 4\sqrt{3}$，故标准方程为
-
-        $$
-        6x'^2 \pm 8\sqrt{3}\,y' = 0 \quad \Longleftrightarrow \quad x'^2 = \pm \frac{4\sqrt{3}}{3}y',
-        $$
-
-        表示抛物柱面。
+> [!NOTE]
+> **例 10.9（利用不变量直接判别曲面并写标准方程）**
+>
+> 利用不变量与半不变量判定下列二次曲面的类型，并写出其标准方程：
+>
+> 1. $2x^2 + 2y^2 - 4z^2 - 5xy - 2xz - 2yz - 2x - 2y + z = 0$；
+> 2. $4x^2 + y^2 + z^2 + 4xy + 2yz + 4xz - 24x + 32 = 0$。
+>
+> *解*：
+>
+> 1. 写出矩阵 $A = \begin{pmatrix} 2 & -\frac{5}{2} & -1 \\ -\frac{5}{2} & 2 & -1 \\ -1 & -1 & -4 \end{pmatrix}$，直接计算不变量：
+>
+>     $$
+>     I_1 = 0, \qquad
+>     I_2 = -\frac{81}{4}, \qquad
+>     I_3 = 0, \qquad
+>     I_4 = \begin{vmatrix}
+>     2 & -\frac{5}{2} & -1 & -1 \\
+>     -\frac{5}{2} & 2 & -1 & -1 \\
+>     -1 & -1 & -4 & \frac{1}{2} \\
+>     -1 & -1 & \frac{1}{2} & 0
+>     \end{vmatrix} = \frac{729}{16} \neq 0.
+>     $$
+>
+>     属于第二类。由特征方程 $-\lambda^3 + \frac{81}{4}\lambda = 0$ 得特征值 $\lambda_1 = \frac{9}{2},\ \lambda_2 = -\frac{9}{2},\ \lambda_3 = 0$，又 $\sqrt{-I_4/I_2} = \frac{3}{2}$，故标准方程为
+>
+>     $$
+>     \frac{9}{2}x'^2 - \frac{9}{2}y'^2 \pm 3z' = 0 \quad \Longleftrightarrow \quad 3(x'^2 - y'^2) = \pm 2z',
+>     $$
+>
+>     表示双曲抛物面。
+>
+> 2. 写出矩阵 $A = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end{pmatrix}$，计算得 $I_1 = 6,\ I_2 = 0,\ I_3 = 0,\ I_4 = 0$，再算半不变量 $K_2$：
+>
+>     $$
+>     K_2 = \begin{vmatrix} 4 & 2 & -12 \\ 2 & 1 & 0 \\ -12 & 0 & 32 \end{vmatrix}
+>     + \begin{vmatrix} 4 & 2 & -12 \\ 2 & 1 & 0 \\ -12 & 0 & 32 \end{vmatrix}
+>     + \begin{vmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 32 \end{vmatrix}
+>     = -144 - 144 + 0 = -288 \neq 0.
+>     $$
+>
+>     属于第四类。特征值为 $\lambda_1 = 6,\ \lambda_2 = \lambda_3 = 0$，且 $\sqrt{-K_2/I_1} = \sqrt{48} = 4\sqrt{3}$，故标准方程为
+>
+>     $$
+>     6x'^2 \pm 8\sqrt{3}\,y' = 0 \quad \Longleftrightarrow \quad x'^2 = \pm \frac{4\sqrt{3}}{3}y',
+>     $$
+>
+>     表示抛物柱面。
 
 ---
 

@@ -12,15 +12,17 @@ tags:
 
 > 几何空间 $\mathbb{R}^3$ 中的向量、同型矩阵、多项式与实值函数虽然形态各异，但它们所具备的加法和数乘运算遵循完全相同的规律。本章通过公理化方式建立线性空间（linear space）的初步理论，借助线性相关性、秩、基与维数把抽象空间转化为坐标计算，并由此打通矩阵的秩与向量组的秩，给出齐次与非齐次线性方程组解的完整结构。
 
-!!! note math-env unnumbered "记号约定"
-    若没有特别说明，本章采用以下记号：
-
-    - $\mathbb{F}$ 表示数域，$\mathbb{F}^{m \times n}$ 表示 $\mathbb{F}$ 上全体 $m \times n$ 矩阵构成的集合，$\mathbb{F}^n = \mathbb{F}^{n \times 1}$ 表示 $n$ 元列向量空间（在不引起混淆时，$\mathbb{F}^{1 \times n}$ 也简记为 $\mathbb{F}^n$）。
-    - $\mathbb{F}[x]$ 表示数域 $\mathbb{F}$ 上全体一元多项式函数构成的集合，$\mathbb{F}[x]_n$ 表示次数不超过 $n - 1$ 的一元多项式函数全体（包含零多项式）。
-    - $\theta$ 表示线性空间 $V$ 中的零向量，$-\alpha$ 表示向量 $\alpha$ 的负向量。
-    - $r(\alpha_1, \alpha_2, \dots, \alpha_s)$ 表示向量组的秩，$r(A)$ 表示矩阵 $A$ 的秩，$E$ 或 $E_n$ 表示单位矩阵。
-    - $\dim V$ 表示线性空间 $V$ 的维数，$L(\alpha_1, \dots, \alpha_s)$ 或 $\operatorname{Span}(\alpha_1, \dots, \alpha_s)$ 表示由向量组张成的子空间。
-    - $s, t, m, n$ 均表示正整数。
+> [!TIP]
+> **记号约定**
+>
+> 若没有特别说明，本章采用以下记号：
+>
+> - $\mathbb{F}$ 表示数域，$\mathbb{F}^{m \times n}$ 表示 $\mathbb{F}$ 上全体 $m \times n$ 矩阵构成的集合，$\mathbb{F}^n = \mathbb{F}^{n \times 1}$ 表示 $n$ 元列向量空间（在不引起混淆时，$\mathbb{F}^{1 \times n}$ 也简记为 $\mathbb{F}^n$）。
+> - $\mathbb{F}[x]$ 表示数域 $\mathbb{F}$ 上全体一元多项式函数构成的集合，$\mathbb{F}[x]_n$ 表示次数不超过 $n - 1$ 的一元多项式函数全体（包含零多项式）。
+> - $\theta$ 表示线性空间 $V$ 中的零向量，$-\alpha$ 表示向量 $\alpha$ 的负向量。
+> - $r(\alpha_1, \alpha_2, \dots, \alpha_s)$ 表示向量组的秩，$r(A)$ 表示矩阵 $A$ 的秩，$E$ 或 $E_n$ 表示单位矩阵。
+> - $\dim V$ 表示线性空间 $V$ 的维数，$L(\alpha_1, \dots, \alpha_s)$ 或 $\operatorname{Span}(\alpha_1, \dots, \alpha_s)$ 表示由向量组张成的子空间。
+> - $s, t, m, n$ 均表示正整数。
 
 ---
 
@@ -30,24 +32,28 @@ tags:
 
 ### 1.1 公理化定义
 
-!!! definition math-env numbered "定义 6.1.1（线性空间）"
-    设 $\mathbb{F}$ 是一个数域，$V$ 是一个非空集合。在 $V$ 上定义了一个二元运算（称为**加法**，记作 $+$，即对任意 $\alpha, \beta \in V$ 唯一对应 $\alpha + \beta \in V$）以及一个 $\mathbb{F}$ 与 $V$ 之间的运算（称为**数乘**，即对任意 $k \in \mathbb{F}, \alpha \in V$ 唯一对应 $k\alpha \in V$）。如果这两种运算满足以下 8 条公理：
-
-    1. **加法交换律**：$\alpha + \beta = \beta + \alpha$，$\forall \alpha, \beta \in V$；
-    2. **加法结合律**：$(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma)$，$\forall \alpha, \beta, \gamma \in V$；
-    3. **存在零元素**：存在 $\theta \in V$，使得 $\alpha + \theta = \alpha$，$\forall \alpha \in V$；
-    4. **存在负元素**：$\forall \alpha \in V$，存在 $\beta \in V$，使得 $\alpha + \beta = \theta$（称 $\beta$ 为 $\alpha$ 的负元素，记作 $-\alpha = \beta$）；
-    5. **数乘单位律**：$1\alpha = \alpha$，$\forall \alpha \in V$；
-    6. **数乘结合律**：$(kl)\alpha = k(l\alpha)$，$\forall \alpha \in V,\ \forall k, l \in \mathbb{F}$；
-    7. **数乘对数的分配律**：$(k + l)\alpha = k\alpha + l\alpha$，$\forall \alpha \in V,\ \forall k, l \in \mathbb{F}$；
-    8. **数乘对向量的分配律**：$k(\alpha + \beta) = k\alpha + k\beta$，$\forall \alpha, \beta \in V,\ \forall k \in \mathbb{F}$。
-
-    则称 $V$ 关于所定义的加法与数乘运算构成数域 $\mathbb{F}$ 上的一个**线性空间（linear space）**。
+> [!IMPORTANT]
+> **定义 6.1.1（线性空间）**
+>
+> 设 $\mathbb{F}$ 是一个数域，$V$ 是一个非空集合。在 $V$ 上定义了一个二元运算（称为**加法**，记作 $+$，即对任意 $\alpha, \beta \in V$ 唯一对应 $\alpha + \beta \in V$）以及一个 $\mathbb{F}$ 与 $V$ 之间的运算（称为**数乘**，即对任意 $k \in \mathbb{F}, \alpha \in V$ 唯一对应 $k\alpha \in V$）。如果这两种运算满足以下 8 条公理：
+>
+> 1. **加法交换律**：$\alpha + \beta = \beta + \alpha$，$\forall \alpha, \beta \in V$；
+> 2. **加法结合律**：$(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma)$，$\forall \alpha, \beta, \gamma \in V$；
+> 3. **存在零元素**：存在 $\theta \in V$，使得 $\alpha + \theta = \alpha$，$\forall \alpha \in V$；
+> 4. **存在负元素**：$\forall \alpha \in V$，存在 $\beta \in V$，使得 $\alpha + \beta = \theta$（称 $\beta$ 为 $\alpha$ 的负元素，记作 $-\alpha = \beta$）；
+> 5. **数乘单位律**：$1\alpha = \alpha$，$\forall \alpha \in V$；
+> 6. **数乘结合律**：$(kl)\alpha = k(l\alpha)$，$\forall \alpha \in V,\ \forall k, l \in \mathbb{F}$；
+> 7. **数乘对数的分配律**：$(k + l)\alpha = k\alpha + l\alpha$，$\forall \alpha \in V,\ \forall k, l \in \mathbb{F}$；
+> 8. **数乘对向量的分配律**：$k(\alpha + \beta) = k\alpha + k\beta$，$\forall \alpha, \beta \in V,\ \forall k \in \mathbb{F}$。
+>
+> 则称 $V$ 关于所定义的加法与数乘运算构成数域 $\mathbb{F}$ 上的一个**线性空间（linear space）**。
 
 因为线性空间中的运算规则与 $\mathbb{R}^3$ 中向量加法及数乘一致，线性空间 $V$ 也常称为**向量空间（vector space）**，$V$ 中的元素称为**向量（vector）**，零元素 $\theta$ 称为**零向量（zero vector）**，负元素 $-\alpha$ 称为**负向量（negative vector）**。
 
-!!! remark math-env unnumbered "注"
-    判断一个集合是否构成线性空间，必须明确三要素：集合 $V$、数域 $\mathbb{F}$ 以及加法与数乘的定义。首先需检验运算的**封闭性**（即运算结果仍在 $V$ 中），再逐条验证 8 条公理。同一集合取不同数域可能得到不同结构的线性空间，例如 $\mathbb{C}$ 既是 $\mathbb{C}$ 上的线性空间，也是 $\mathbb{R}$ 上的线性空间，但 $\mathbb{R}$ 关于通常加法与乘法不能构成 $\mathbb{C}$ 上的线性空间（对复数乘法不封闭）。
+> [!TIP]
+> **注**
+>
+> 判断一个集合是否构成线性空间，必须明确三要素：集合 $V$、数域 $\mathbb{F}$ 以及加法与数乘的定义。首先需检验运算的**封闭性**（即运算结果仍在 $V$ 中），再逐条验证 8 条公理。同一集合取不同数域可能得到不同结构的线性空间，例如 $\mathbb{C}$ 既是 $\mathbb{C}$ 上的线性空间，也是 $\mathbb{R}$ 上的线性空间，但 $\mathbb{R}$ 关于通常加法与乘法不能构成 $\mathbb{C}$ 上的线性空间（对复数乘法不封闭）。
 
 ### 1.2 常见线性空间实例
 
@@ -61,14 +67,16 @@ tags:
 
 线性空间的加法和数乘不必是“通常意义下的”加法与乘法，只要满足封闭性与 8 条公理即可。
 
-!!! example math-env numbered "例 6.1.1（非标准运算下的线性空间）"
-    设 $\mathbb{F} = \mathbb{R}$，$V = \mathbb{R}^+$（全体正实数）。在 $V$ 上定义加法 $\oplus$ 与数乘 $\circ$ 如下：
-
-    $$
-    \alpha \oplus \beta = \alpha\beta, \qquad k \circ \alpha = \alpha^k, \qquad \forall \alpha, \beta \in \mathbb{R}^+,\ \forall k \in \mathbb{R}.
-    $$
-
-    判断 $V$ 关于 $\oplus$ 与 $\circ$ 是否构成 $\mathbb{R}$ 上的线性空间。
+> [!NOTE]
+> **例 6.1.1（非标准运算下的线性空间）**
+>
+> 设 $\mathbb{F} = \mathbb{R}$，$V = \mathbb{R}^+$（全体正实数）。在 $V$ 上定义加法 $\oplus$ 与数乘 $\circ$ 如下：
+>
+> $$
+> \alpha \oplus \beta = \alpha\beta, \qquad k \circ \alpha = \alpha^k, \qquad \forall \alpha, \beta \in \mathbb{R}^+,\ \forall k \in \mathbb{R}.
+> $$
+>
+> 判断 $V$ 关于 $\oplus$ 与 $\circ$ 是否构成 $\mathbb{R}$ 上的线性空间。
 
 *解*：先验证封闭性。对任意 $\alpha, \beta \in \mathbb{R}^+$ 与 $k \in \mathbb{R}$，有 $\alpha\beta > 0$ 且 $\alpha^k > 0$，故两种运算均封闭。逐条检验 8 条公理：
 
@@ -85,14 +93,16 @@ tags:
 
 ### 1.3 基本运算性质
 
-!!! theorem math-env numbered "定理 6.1.1（线性空间的基本性质）"
-    设 $V$ 是数域 $\mathbb{F}$ 上的线性空间，则以下结论成立：
-
-    1. 零向量 $\theta$ 唯一；
-    2. 对任意 $\alpha \in V$，负向量 $-\alpha$ 唯一；
-    3. 对任意 $\alpha \in V$ 与 $k \in \mathbb{F}$，有 $0\alpha = \theta$，$k\theta = \theta$；
-    4. 对任意 $\alpha \in V$，有 $-\alpha = (-1)\alpha$；
-    5. 若 $k\alpha = \theta$，则 $k = 0$ 或 $\alpha = \theta$。
+> [!IMPORTANT]
+> **定理 6.1.1（线性空间的基本性质）**
+>
+> 设 $V$ 是数域 $\mathbb{F}$ 上的线性空间，则以下结论成立：
+>
+> 1. 零向量 $\theta$ 唯一；
+> 2. 对任意 $\alpha \in V$，负向量 $-\alpha$ 唯一；
+> 3. 对任意 $\alpha \in V$ 与 $k \in \mathbb{F}$，有 $0\alpha = \theta$，$k\theta = \theta$；
+> 4. 对任意 $\alpha \in V$，有 $-\alpha = (-1)\alpha$；
+> 5. 若 $k\alpha = \theta$，则 $k = 0$ 或 $\alpha = \theta$。
 
 *证明*：
 
@@ -129,22 +139,24 @@ tags:
 
 ### 2.1 线性组合与线性表示
 
-!!! definition math-env numbered "定义 6.2.1（线性组合与线性表示）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_s \in V$，$k_1, k_2, \dots, k_s \in \mathbb{F}$，称向量
-
-    $$
-    k_1\alpha_1 + k_2\alpha_2 + \cdots + k_s\alpha_s
-    $$
-
-    为向量组 $\alpha_1, \alpha_2, \dots, \alpha_s$ 的一个**线性组合（linear combination）**。
-
-    若对向量 $\beta \in V$，存在 $k_1, k_2, \dots, k_s \in \mathbb{F}$ 使得
-
-    $$
-    \beta = k_1\alpha_1 + k_2\alpha_2 + \cdots + k_s\alpha_s,
-    $$
-
-    则称 $\beta$ 可由 $\alpha_1, \alpha_2, \dots, \alpha_s$ **线性表示（linearly represented）**或**线性表出**，$k_1, k_2, \dots, k_s$ 称为表示系数。
+> [!IMPORTANT]
+> **定义 6.2.1（线性组合与线性表示）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_s \in V$，$k_1, k_2, \dots, k_s \in \mathbb{F}$，称向量
+>
+> $$
+> k_1\alpha_1 + k_2\alpha_2 + \cdots + k_s\alpha_s
+> $$
+>
+> 为向量组 $\alpha_1, \alpha_2, \dots, \alpha_s$ 的一个**线性组合（linear combination）**。
+>
+> 若对向量 $\beta \in V$，存在 $k_1, k_2, \dots, k_s \in \mathbb{F}$ 使得
+>
+> $$
+> \beta = k_1\alpha_1 + k_2\alpha_2 + \cdots + k_s\alpha_s,
+> $$
+>
+> 则称 $\beta$ 可由 $\alpha_1, \alpha_2, \dots, \alpha_s$ **线性表示（linearly represented）**或**线性表出**，$k_1, k_2, \dots, k_s$ 称为表示系数。
 
 仿照矩阵乘法，可将线性表示简记为形式乘积：
 
@@ -162,16 +174,18 @@ $$
 
 ### 2.2 线性相关与线性无关
 
-!!! definition math-env numbered "定义 6.2.2（线性相关与线性无关）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_s$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 中的向量组。若存在 $\mathbb{F}$ 中**不全为零**的数 $k_1, k_2, \dots, k_s$，使得
-
-    $$
-    k_1\alpha_1 + k_2\alpha_2 + \cdots + k_s\alpha_s = \theta,
-    $$
-
-    则称向量组 $\alpha_1, \alpha_2, \dots, \alpha_s$ **线性相关（linearly dependent）**。
-
-    反之，若上式当且仅当 $k_1 = k_2 = \cdots = k_s = 0$ 时才成立，则称 $\alpha_1, \alpha_2, \dots, \alpha_s$ **线性无关（linearly independent）**。
+> [!IMPORTANT]
+> **定义 6.2.2（线性相关与线性无关）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_s$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 中的向量组。若存在 $\mathbb{F}$ 中**不全为零**的数 $k_1, k_2, \dots, k_s$，使得
+>
+> $$
+> k_1\alpha_1 + k_2\alpha_2 + \cdots + k_s\alpha_s = \theta,
+> $$
+>
+> 则称向量组 $\alpha_1, \alpha_2, \dots, \alpha_s$ **线性相关（linearly dependent）**。
+>
+> 反之，若上式当且仅当 $k_1 = k_2 = \cdots = k_s = 0$ 时才成立，则称 $\alpha_1, \alpha_2, \dots, \alpha_s$ **线性无关（linearly independent）**。
 
 从定义可以直接读出几类基本情形：
 
@@ -190,11 +204,13 @@ $$
 
 ### 2.3 线性相关性的判别定理
 
-!!! theorem math-env numbered "定理 6.2.1（线性相关与线性表示的等价刻画）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_s$（$s \geqslant 2$）是数域 $\mathbb{F}$ 上线性空间 $V$ 的向量组，则：
-
-    1. $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性相关 $\iff$ 其中至少有一个向量可由其余 $s - 1$ 个向量线性表示；
-    2. $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性无关 $\iff$ 其中任一个向量都不能由其余 $s - 1$ 个向量线性表示。
+> [!IMPORTANT]
+> **定理 6.2.1（线性相关与线性表示的等价刻画）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_s$（$s \geqslant 2$）是数域 $\mathbb{F}$ 上线性空间 $V$ 的向量组，则：
+>
+> 1. $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性相关 $\iff$ 其中至少有一个向量可由其余 $s - 1$ 个向量线性表示；
+> 2. $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性无关 $\iff$ 其中任一个向量都不能由其余 $s - 1$ 个向量线性表示。
 
 *证明*：(1) 与 (2) 互为逆否命题，只需证明 (1)。
 
@@ -214,11 +230,15 @@ $$
 
 因为 $\alpha_t$ 的系数 $-1 \neq 0$，系数不全为零，故 $\alpha_1, \dots, \alpha_s$ 线性相关。
 
-!!! remark math-env unnumbered "注"
-    定理 6.2.1 说的是“存在某一个向量”可由其余向量线性表示，而不是“任意一个向量”都可由其余向量线性表示。例如 $\alpha_1 = (1, 0)^T$，$\alpha_2 = (0, 1)^T$，$\alpha_3 = (0, 0)^T$ 线性相关，但 $\alpha_1$ 不能由 $\alpha_2, \alpha_3$ 线性表示。
+> [!TIP]
+> **注**
+>
+> 定理 6.2.1 说的是“存在某一个向量”可由其余向量线性表示，而不是“任意一个向量”都可由其余向量线性表示。例如 $\alpha_1 = (1, 0)^T$，$\alpha_2 = (0, 1)^T$，$\alpha_3 = (0, 0)^T$ 线性相关，但 $\alpha_1$ 不能由 $\alpha_2, \alpha_3$ 线性表示。
 
-!!! theorem math-env numbered "定理 6.2.2（线性无关组添一向量后的唯一表示性）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_s, \beta \in V$。若 $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性无关，而 $\alpha_1, \alpha_2, \dots, \alpha_s, \beta$ 线性相关，则 $\beta$ 可由 $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性表示，且表示法唯一。
+> [!IMPORTANT]
+> **定理 6.2.2（线性无关组添一向量后的唯一表示性）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_s, \beta \in V$。若 $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性无关，而 $\alpha_1, \alpha_2, \dots, \alpha_s, \beta$ 线性相关，则 $\beta$ 可由 $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性表示，且表示法唯一。
 
 *证明*：由 $\alpha_1, \dots, \alpha_s, \beta$ 线性相关，存在不全为零的 $k_1, \dots, k_s, k_{s+1} \in \mathbb{F}$ 使
 
@@ -242,8 +262,10 @@ $$
 
 由定义还可直接得到一组常用的**部分与整体原则**：若向量组的一个部分组线性相关，则整个向量组线性相关；反之，若整个向量组线性无关，则其任意非空部分组都线性无关。
 
-!!! example math-env numbered "例 6.2.1（证明线性无关与求线性表示）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性无关，证明向量组 $\beta_1 = \alpha_1$，$\beta_2 = \alpha_1 + \alpha_2$，$\dots$，$\beta_s = \alpha_1 + \alpha_2 + \cdots + \alpha_s$ 也线性无关。
+> [!NOTE]
+> **例 6.2.1（证明线性无关与求线性表示）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_s$ 线性无关，证明向量组 $\beta_1 = \alpha_1$，$\beta_2 = \alpha_1 + \alpha_2$，$\dots$，$\beta_s = \alpha_1 + \alpha_2 + \cdots + \alpha_s$ 也线性无关。
 
 *证明*：设存在 $k_1, k_2, \dots, k_s \in \mathbb{F}$ 使得 $k_1\beta_1 + k_2\beta_2 + \cdots + k_s\beta_s = \theta$。代入 $\beta_i$ 的表达式并按 $\alpha_j$ 合并同类项，得
 
@@ -272,8 +294,10 @@ $$
 
 ### 3.1 向量组的线性表示与形式矩阵运算
 
-!!! definition math-env numbered "定义 6.3.1（向量组由另一向量组线性表示）"
-    设 $(\mathrm{I})\ \alpha_1, \alpha_2, \dots, \alpha_s$ 与 $(\mathrm{II})\ \beta_1, \beta_2, \dots, \beta_t$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 中的两个向量组。若 $(\mathrm{I})$ 中的每一个向量均可由 $(\mathrm{II})$ 线性表示，则称向量组 $(\mathrm{I})$ 可由向量组 $(\mathrm{II})$ **线性表示**。
+> [!IMPORTANT]
+> **定义 6.3.1（向量组由另一向量组线性表示）**
+>
+> 设 $(\mathrm{I})\ \alpha_1, \alpha_2, \dots, \alpha_s$ 与 $(\mathrm{II})\ \beta_1, \beta_2, \dots, \beta_t$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 中的两个向量组。若 $(\mathrm{I})$ 中的每一个向量均可由 $(\mathrm{II})$ 线性表示，则称向量组 $(\mathrm{I})$ 可由向量组 $(\mathrm{II})$ **线性表示**。
 
 按定义，若 $(\mathrm{I})$ 可由 $(\mathrm{II})$ 线性表示，则存在系数 $k_{ij} \in \mathbb{F}$（$i = 1, \dots, t$；$j = 1, \dots, s$）使得
 
@@ -299,8 +323,10 @@ $$
 
 ### 3.2 线性表出与向量个数的关系
 
-!!! theorem math-env numbered "定理 6.3.1（“多由少表出必相关”）"
-    设 $(\mathrm{I})\ \alpha_1, \dots, \alpha_s$ 与 $(\mathrm{II})\ \beta_1, \dots, \beta_t$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 中的两个向量组。若 $(\mathrm{I})$ 可由 $(\mathrm{II})$ 线性表示，且 $s > t$，则向量组 $\alpha_1, \dots, \alpha_s$ 必线性相关。
+> [!IMPORTANT]
+> **定理 6.3.1（“多由少表出必相关”）**
+>
+> 设 $(\mathrm{I})\ \alpha_1, \dots, \alpha_s$ 与 $(\mathrm{II})\ \beta_1, \dots, \beta_t$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 中的两个向量组。若 $(\mathrm{I})$ 可由 $(\mathrm{II})$ 线性表示，且 $s > t$，则向量组 $\alpha_1, \dots, \alpha_s$ 必线性相关。
 
 *证明*：因为 $(\mathrm{I})$ 可由 $(\mathrm{II})$ 线性表示，存在矩阵 $K \in \mathbb{F}^{t \times s}$ 使得
 
@@ -324,30 +350,38 @@ $$
 
 取定理 6.3.1 的逆否命题，立即得到核心推论：
 
-!!! corollary math-env numbered "推论 6.3.2（线性无关组个数不等式）"
-    若向量组 $\alpha_1, \dots, \alpha_s$ 可由向量组 $\beta_1, \dots, \beta_t$ 线性表示，且 $\alpha_1, \dots, \alpha_s$ 线性无关，则 $s \leqslant t$。
+> [!IMPORTANT]
+> **推论 6.3.2（线性无关组个数不等式）**
+>
+> 若向量组 $\alpha_1, \dots, \alpha_s$ 可由向量组 $\beta_1, \dots, \beta_t$ 线性表示，且 $\alpha_1, \dots, \alpha_s$ 线性无关，则 $s \leqslant t$。
 
 ### 3.3 向量组的等价与替换定理
 
-!!! definition math-env numbered "定义 6.3.2（向量组的等价）"
-    若向量组 $(\mathrm{I})\ \alpha_1, \dots, \alpha_s$ 可由向量组 $(\mathrm{II})\ \beta_1, \dots, \beta_t$ 线性表示，且向量组 $(\mathrm{II})$ 也可由向量组 $(\mathrm{I})$ 线性表示，则称向量组 $(\mathrm{I})$ 与 $(\mathrm{II})$ **等价（equivalent）**。
+> [!IMPORTANT]
+> **定义 6.3.2（向量组的等价）**
+>
+> 若向量组 $(\mathrm{I})\ \alpha_1, \dots, \alpha_s$ 可由向量组 $(\mathrm{II})\ \beta_1, \dots, \beta_t$ 线性表示，且向量组 $(\mathrm{II})$ 也可由向量组 $(\mathrm{I})$ 线性表示，则称向量组 $(\mathrm{I})$ 与 $(\mathrm{II})$ **等价（equivalent）**。
 
 向量组的等价关系与矩阵的等价关系类似，满足**自反性**（任一组与自身等价）、**对称性**（$(\mathrm{I})$ 与 $(\mathrm{II})$ 等价则 $(\mathrm{II})$ 与 $(\mathrm{I})$ 等价）和**传递性**（由形式矩阵运算的传递性保证）。
 
 一般地，等价向量组所含向量的个数未必相同，但如果两组都线性无关，它们的个数必定相等。
 
-!!! theorem math-env numbered "定理 6.3.3（等价线性无关组的等长性）"
-    若向量组 $\alpha_1, \dots, \alpha_s$ 与向量组 $\beta_1, \dots, \beta_t$ 等价，且两者均线性无关，则 $s = t$。
+> [!IMPORTANT]
+> **定理 6.3.3（等价线性无关组的等长性）**
+>
+> 若向量组 $\alpha_1, \dots, \alpha_s$ 与向量组 $\beta_1, \dots, \beta_t$ 等价，且两者均线性无关，则 $s = t$。
 
 *证明*：由推论 6.3.2，双向线性表出分别给出 $s \leqslant t$ 与 $t \leqslant s$，故 $s = t$。
 
 进一步地，推论 6.3.2 还可以加强为构造性的替换结论，它常用于在线性空间中对基做逐步替换。
 
-!!! theorem math-env numbered "定理 6.3.4（替换定理 / Steinitz 交换引理）"
-    设向量组 $(\mathrm{I})\ \alpha_1, \dots, \alpha_r$ 线性无关，且可由向量组 $(\mathrm{II})\ \beta_1, \dots, \beta_s$ 线性表示，则：
-
-    1. $r \leqslant s$；
-    2. 向量组 $(\mathrm{II})$ 中存在 $r$ 个向量，用 $(\mathrm{I})$ 中的向量 $\alpha_1, \dots, \alpha_r$ 替换这 $r$ 个向量后所得的新向量组与 $(\mathrm{II})$ 等价。
+> [!IMPORTANT]
+> **定理 6.3.4（替换定理 / Steinitz 交换引理）**
+>
+> 设向量组 $(\mathrm{I})\ \alpha_1, \dots, \alpha_r$ 线性无关，且可由向量组 $(\mathrm{II})\ \beta_1, \dots, \beta_s$ 线性表示，则：
+>
+> 1. $r \leqslant s$；
+> 2. 向量组 $(\mathrm{II})$ 中存在 $r$ 个向量，用 $(\mathrm{I})$ 中的向量 $\alpha_1, \dots, \alpha_r$ 替换这 $r$ 个向量后所得的新向量组与 $(\mathrm{II})$ 等价。
 
 *证明要点*：对 $r$ 施数学归纳法。
 
@@ -369,26 +403,32 @@ $$
 
 ### 4.1 极大线性无关组的定义与刻画
 
-!!! definition math-env numbered "定义 6.4.1（极大线性无关组）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_r$（$0 < r < +\infty$）是数域 $\mathbb{F}$ 上线性空间 $V$ 中向量组 $(\mathrm{I})$ 的一个部分组。若满足：
-
-    1. $\alpha_1, \alpha_2, \dots, \alpha_r$ 线性无关；
-    2. 向量组 $(\mathrm{I})$ 中的任一向量均可由 $\alpha_1, \alpha_2, \dots, \alpha_r$ 线性表示，
-
-    则称 $\alpha_1, \alpha_2, \dots, \alpha_r$ 为向量组 $(\mathrm{I})$ 的一个**极大线性无关组（maximal linearly independent subset）**。
+> [!IMPORTANT]
+> **定义 6.4.1（极大线性无关组）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_r$（$0 < r < +\infty$）是数域 $\mathbb{F}$ 上线性空间 $V$ 中向量组 $(\mathrm{I})$ 的一个部分组。若满足：
+>
+> 1. $\alpha_1, \alpha_2, \dots, \alpha_r$ 线性无关；
+> 2. 向量组 $(\mathrm{I})$ 中的任一向量均可由 $\alpha_1, \alpha_2, \dots, \alpha_r$ 线性表示，
+>
+> 则称 $\alpha_1, \alpha_2, \dots, \alpha_r$ 为向量组 $(\mathrm{I})$ 的一个**极大线性无关组（maximal linearly independent subset）**。
 
 结合定理 6.2.2，条件 (2) 等价于“不能再添入任何新向量而保持线性无关”，这正是“极大”一词的由来。
 
-!!! proposition math-env numbered "命题 6.4.1（极大线性无关组的等价刻画）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_r$ 是向量组 $(\mathrm{I})$ 的一个部分组，则 $\alpha_1, \alpha_2, \dots, \alpha_r$ 是 $(\mathrm{I})$ 的极大线性无关组，当且仅当：
-
-    1. $\alpha_1, \alpha_2, \dots, \alpha_r$ 线性无关；
-    2. 对 $(\mathrm{I})$ 中任一向量 $\beta$，向量组 $\alpha_1, \alpha_2, \dots, \alpha_r, \beta$ 都线性相关。
+> [!IMPORTANT]
+> **命题 6.4.1（极大线性无关组的等价刻画）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_r$ 是向量组 $(\mathrm{I})$ 的一个部分组，则 $\alpha_1, \alpha_2, \dots, \alpha_r$ 是 $(\mathrm{I})$ 的极大线性无关组，当且仅当：
+>
+> 1. $\alpha_1, \alpha_2, \dots, \alpha_r$ 线性无关；
+> 2. 对 $(\mathrm{I})$ 中任一向量 $\beta$，向量组 $\alpha_1, \alpha_2, \dots, \alpha_r, \beta$ 都线性相关。
 
 极大线性无关组一般不唯一，但它们在等价意义下和向量个数上都是确定的。
 
-!!! proposition math-env numbered "命题 6.4.2（极大线性无关组的等价性与等长性）"
-    数域 $\mathbb{F}$ 上线性空间 $V$ 中同一向量组的任意两个极大线性无关组彼此等价，且所含向量个数相同。对于有限向量组，其任一极大线性无关组与向量组本身等价。
+> [!IMPORTANT]
+> **命题 6.4.2（极大线性无关组的等价性与等长性）**
+>
+> 数域 $\mathbb{F}$ 上线性空间 $V$ 中同一向量组的任意两个极大线性无关组彼此等价，且所含向量个数相同。对于有限向量组，其任一极大线性无关组与向量组本身等价。
 
 *证明*：设 $\alpha_1, \dots, \alpha_s$ 与 $\beta_1, \dots, \beta_t$ 均为向量组 $(\mathrm{I})$ 的极大线性无关组。因为 $\beta_j \in (\mathrm{I})$，每个 $\beta_j$ 都可由 $\alpha_1, \dots, \alpha_s$ 线性表示；同理每个 $\alpha_i$ 都可由 $\beta_1, \dots, \beta_t$ 线性表示，故两组等价。又两组均线性无关，由定理 6.3.3 得 $s = t$。
 
@@ -396,8 +436,10 @@ $$
 
 ### 4.2 存在性与向量组的秩
 
-!!! theorem math-env numbered "定理 6.4.3（有限向量组极大线性无关组的存在性）"
-    数域 $\mathbb{F}$ 上线性空间 $V$ 中任何一个由有限个不全为零的向量组成的向量组，必存在极大线性无关组。
+> [!IMPORTANT]
+> **定理 6.4.3（有限向量组极大线性无关组的存在性）**
+>
+> 数域 $\mathbb{F}$ 上线性空间 $V$ 中任何一个由有限个不全为零的向量组成的向量组，必存在极大线性无关组。
 
 *证明（逐个扩充法）*：设向量组 $(\mathrm{I})$ 含有 $n$ 个不全为零的向量。
 
@@ -409,8 +451,10 @@ $$
 
 也可以对向量个数 $n$ 施数学归纳法证明：$n = 1$ 时显然成立；对 $n + 1$ 个向量，先取出含非零向量的 $n$ 个向量组成部分组 $(\mathrm{I}')$，取其极大线性无关组 $\alpha_1, \dots, \alpha_r$，再考察余下的向量 $\beta$ 是否可由 $\alpha_1, \dots, \alpha_r$ 线性表示，据此决定保持原组或添入 $\beta$。
 
-!!! definition math-env numbered "定义 6.4.2（向量组的秩）"
-    向量组的任意一个极大线性无关组所含向量的个数，称为该向量组的**秩（rank）**，记作 $r(\alpha_1, \alpha_2, \dots, \alpha_s)$。若一个有限向量组全为零向量（不存在极大线性无关组），规定其秩为 $0$。
+> [!IMPORTANT]
+> **定义 6.4.2（向量组的秩）**
+>
+> 向量组的任意一个极大线性无关组所含向量的个数，称为该向量组的**秩（rank）**，记作 $r(\alpha_1, \alpha_2, \dots, \alpha_s)$。若一个有限向量组全为零向量（不存在极大线性无关组），规定其秩为 $0$。
 
 向量组的秩实际上是“能够线性表示该向量组的所有部分组中所含向量个数的最小值”。
 
@@ -418,8 +462,10 @@ $$
 
 将定理 6.4.3 的逐个扩充法从任意一个线性无关部分组出发执行，即得扩充定理。
 
-!!! theorem math-env numbered "定理 6.4.4（线性无关部分组的扩充定理）"
-    数域 $\mathbb{F}$ 上线性空间 $V$ 中，任何一个有限秩向量组的任意一个线性无关部分组，都可以扩充为该向量组的一个极大线性无关组。
+> [!IMPORTANT]
+> **定理 6.4.4（线性无关部分组的扩充定理）**
+>
+> 数域 $\mathbb{F}$ 上线性空间 $V$ 中，任何一个有限秩向量组的任意一个线性无关部分组，都可以扩充为该向量组的一个极大线性无关组。
 
 设向量组 $(\mathrm{I}): \alpha_1, \dots, \alpha_s$ 的秩为 $r$（$r \leqslant s$），常用判别性质汇总如下：
 
@@ -440,8 +486,10 @@ $$
 
 设 $V$ 是数域 $\mathbb{F}$ 上的非零线性空间。把 $V$ 中所有向量视为一个向量组，若它存在由有限个向量构成的极大线性无关组，则称 $V$ 为**有限维线性空间（finite-dimensional linear space）**，并称其极大线性无关组所含向量的个数为 $V$ 的**维数（dimension）**，记作 $\dim V$；否则称 $V$ 为**无限维线性空间（infinite-dimensional linear space）**，记作 $\dim V = +\infty$。对于零空间 $\{\theta\}$，规定它是有限维的，且 $\dim\{\theta\} = 0$。
 
-!!! definition math-env numbered "定义 6.5.1（基）"
-    若 $\dim V = n$（$1 \leqslant n < +\infty$），$\alpha_1, \alpha_2, \dots, \alpha_n$ 是 $V$ 的一个极大线性无关组，则称 $\alpha_1, \alpha_2, \dots, \alpha_n$ 的任意一个有序排列为 $V$ 的一组**基（basis）**。
+> [!IMPORTANT]
+> **定义 6.5.1（基）**
+>
+> 若 $\dim V = n$（$1 \leqslant n < +\infty$），$\alpha_1, \alpha_2, \dots, \alpha_n$ 是 $V$ 的一个极大线性无关组，则称 $\alpha_1, \alpha_2, \dots, \alpha_n$ 的任意一个有序排列为 $V$ 的一组**基（basis）**。
 
 基与极大线性无关组的唯一区别在于次序：极大线性无关组不考虑向量排列顺序，而基中的向量是**有序的**（如同三维解析几何中坐标轴的排列顺序决定了左手系与右手系）。换言之，有序向量组 $\alpha_1, \dots, \alpha_n$ 是 $V$ 的一组基，当且仅当它同时满足：
 
@@ -463,8 +511,10 @@ $$
 \alpha = x_1\alpha_1 + x_2\alpha_2 + \cdots + x_n\alpha_n = (\alpha_1, \alpha_2, \dots, \alpha_n)\begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}.
 $$
 
-!!! definition math-env numbered "定义 6.5.2（坐标）"
-    称列向量 $X = (x_1, x_2, \dots, x_n)^T \in \mathbb{F}^n$ 为向量 $\alpha$ 在基 $\alpha_1, \alpha_2, \dots, \alpha_n$ 下的**坐标（coordinates）**，其第 $i$ 个分量 $x_i$ 称为第 $i$ 个坐标。
+> [!IMPORTANT]
+> **定义 6.5.2（坐标）**
+>
+> 称列向量 $X = (x_1, x_2, \dots, x_n)^T \in \mathbb{F}^n$ 为向量 $\alpha$ 在基 $\alpha_1, \alpha_2, \dots, \alpha_n$ 下的**坐标（coordinates）**，其第 $i$ 个分量 $x_i$ 称为第 $i$ 个坐标。
 
 选定一组基后，$V$ 中的每个向量与 $\mathbb{F}^n$ 中的坐标列向量形成一一对应，且这一对应保持线性运算：若 $\alpha, \beta$ 在该基下的坐标分别为 $X, Y$，则对任意 $k, l \in \mathbb{F}$，$k\alpha + l\beta$ 在该基下的坐标恰好是 $kX + lY$。由此，抽象有限维线性空间 $V$ 中的线性关系（线性表出、线性相关性、求秩等）都可以完全转化为 $\mathbb{F}^n$ 中坐标列向量的矩阵计算。
 
@@ -479,8 +529,10 @@ $$
 | $\mathbb{C}$ | $\mathbb{R}$ | $1,\ \mathrm{i}$ | $2$ |
 | $\mathbb{C}$ | $\mathbb{C}$ | $1$ | $1$ |
 
-!!! example math-env numbered "例 6.5.1（在 $\mathbb{F}^n$ 中验证基并求坐标）"
-    证明向量组 $\alpha_1 = (1, 1, \dots, 1)^T$，$\alpha_2 = (1, \dots, 1, 0)^T$，$\dots$，$\alpha_n = (1, 0, \dots, 0)^T$ 是 $\mathbb{F}^n$ 的一组基，并求任意向量 $\alpha = (a_1, a_2, \dots, a_n)^T$ 在该基下的坐标。
+> [!NOTE]
+> **例 6.5.1（在 $\mathbb{F}^n$ 中验证基并求坐标）**
+>
+> 证明向量组 $\alpha_1 = (1, 1, \dots, 1)^T$，$\alpha_2 = (1, \dots, 1, 0)^T$，$\dots$，$\alpha_n = (1, 0, \dots, 0)^T$ 是 $\mathbb{F}^n$ 的一组基，并求任意向量 $\alpha = (a_1, a_2, \dots, a_n)^T$ 在该基下的坐标。
 
 *解*：将 $\alpha_1, \dots, \alpha_n$ 按列排成矩阵 $A = (\alpha_1, \dots, \alpha_n)$，它是副对角线及以上全为 $1$、以下全为 $0$ 的方阵，其行列式 $|A| = (-1)^{\frac{n(n-1)}{2}} \neq 0$，故 $\alpha_1, \dots, \alpha_n$ 线性无关。又 $\dim \mathbb{F}^n = n$，所以 $\alpha_1, \dots, \alpha_n$ 是 $\mathbb{F}^n$ 的一组基。
 
@@ -523,13 +575,17 @@ $$
 (\beta_1, \beta_2, \dots, \beta_n) = (\alpha_1, \alpha_2, \dots, \alpha_n) M.
 $$
 
-!!! definition math-env numbered "定义 6.6.1（过渡矩阵）"
-    称矩阵 $M = (m_{ij})_{n \times n}$ 为从基 $\alpha_1, \alpha_2, \dots, \alpha_n$ 到基 $\beta_1, \beta_2, \dots, \beta_n$ 的**过渡矩阵（transition matrix）**。
+> [!IMPORTANT]
+> **定义 6.6.1（过渡矩阵）**
+>
+> 称矩阵 $M = (m_{ij})_{n \times n}$ 为从基 $\alpha_1, \alpha_2, \dots, \alpha_n$ 到基 $\beta_1, \beta_2, \dots, \beta_n$ 的**过渡矩阵（transition matrix）**。
 
 按构造，$M$ 的第 $j$ 列恰好是新基向量 $\beta_j$ 在旧基 $\alpha_1, \dots, \alpha_n$ 下的坐标（$j = 1, \dots, n$）。
 
-!!! proposition math-env numbered "命题 6.6.1（过渡矩阵的可逆性）"
-    从 $V$ 的一组基到另一组基的过渡矩阵 $M$ 必为可逆矩阵；且从基 $\beta_1, \dots, \beta_n$ 回到基 $\alpha_1, \dots, \alpha_n$ 的过渡矩阵为 $M^{-1}$。
+> [!IMPORTANT]
+> **命题 6.6.1（过渡矩阵的可逆性）**
+>
+> 从 $V$ 的一组基到另一组基的过渡矩阵 $M$ 必为可逆矩阵；且从基 $\beta_1, \dots, \beta_n$ 回到基 $\alpha_1, \dots, \alpha_n$ 的过渡矩阵为 $M^{-1}$。
 
 *证明*：对任意 $X_0 \in \mathbb{F}^n$，
 
@@ -567,15 +623,17 @@ $$
 
 实战中只需对增广矩阵 $(A \mid B)$ 实施初等行变换，将其化为 $(E \mid A^{-1}B)$，右侧块即为过渡矩阵 $M$。
 
-!!! example math-env numbered "例 6.6.1（多项式空间的 Lagrange 基与单位根过渡矩阵）"
-    1. 设 $a_1, a_2, \dots, a_n$ 是数域 $\mathbb{F}$ 中 $n$ 个互不相同的数，证明在 $n$ 维空间 $\mathbb{F}[x]_n$ 中，多项式
-
-        $$
-        f_j(x) = \prod_{\substack{k=1 \\ k \neq j}}^{n} (x - a_k), \qquad j = 1, 2, \dots, n
-        $$
-
-        构成一组基。
-    2. 取 $\mathbb{F} = \mathbb{C}$，$a_j = \varepsilon_j$ 为全体 $n$ 次单位根（即 $\varepsilon_{j+1} = \mathrm{e}^{\frac{2\pi \mathrm{i} j}{n}}$，$j = 0, 1, \dots, n-1$），求从基 $1, x, \dots, x^{n-1}$ 到基 $f_1(x), f_2(x), \dots, f_n(x)$ 的过渡矩阵。
+> [!NOTE]
+> **例 6.6.1（多项式空间的 Lagrange 基与单位根过渡矩阵）**
+>
+> 1. 设 $a_1, a_2, \dots, a_n$ 是数域 $\mathbb{F}$ 中 $n$ 个互不相同的数，证明在 $n$ 维空间 $\mathbb{F}[x]_n$ 中，多项式
+>
+>     $$
+>     f_j(x) = \prod_{\substack{k=1 \\ k \neq j}}^{n} (x - a_k), \qquad j = 1, 2, \dots, n
+>     $$
+>
+>     构成一组基。
+> 2. 取 $\mathbb{F} = \mathbb{C}$，$a_j = \varepsilon_j$ 为全体 $n$ 次单位根（即 $\varepsilon_{j+1} = \mathrm{e}^{\frac{2\pi \mathrm{i} j}{n}}$，$j = 0, 1, \dots, n-1$），求从基 $1, x, \dots, x^{n-1}$ 到基 $f_1(x), f_2(x), \dots, f_n(x)$ 的过渡矩阵。
 
 *解*：
 
@@ -605,8 +663,10 @@ $$
     \end{pmatrix}.
     $$
 
-!!! example math-env numbered "例 6.6.2（求在两组基下坐标相同的向量）"
-    设 $\mathbb{F}^3$ 中的向量 $\alpha$ 在两组基 $\alpha_1, \alpha_2, \alpha_3$ 与 $\beta_1, \beta_2, \beta_3$ 下的坐标均为 $X = (x_1, x_2, x_3)^T$，如何求出所有满足条件的向量 $\alpha$？
+> [!NOTE]
+> **例 6.6.2（求在两组基下坐标相同的向量）**
+>
+> 设 $\mathbb{F}^3$ 中的向量 $\alpha$ 在两组基 $\alpha_1, \alpha_2, \alpha_3$ 与 $\beta_1, \beta_2, \beta_3$ 下的坐标均为 $X = (x_1, x_2, x_3)^T$，如何求出所有满足条件的向量 $\alpha$？
 
 *解*：由条件有
 
@@ -632,8 +692,10 @@ $$
 
 设 $A = (a_{ij})_{m \times n} \in \mathbb{F}^{m \times n}$。将 $A$ 按行分块得行向量组 $\alpha_1, \alpha_2, \dots, \alpha_m \in \mathbb{F}^{1 \times n}$，该向量组的秩称为 $A$ 的**行秩（row rank）**；将 $A$ 按列分块得列向量组 $\beta_1, \beta_2, \dots, \beta_n \in \mathbb{F}^{m \times 1}$，该向量组的秩称为 $A$ 的**列秩（column rank）**。
 
-!!! lemma math-env numbered "引理 6.7.1（初等变换与行秩、列秩）"
-    矩阵的初等行变换不改变矩阵的行秩；矩阵的初等列变换不改变矩阵的列秩。
+> [!IMPORTANT]
+> **引理 6.7.1（初等变换与行秩、列秩）**
+>
+> 矩阵的初等行变换不改变矩阵的行秩；矩阵的初等列变换不改变矩阵的列秩。
 
 *证明*：设 $A$ 的行向量组为 $\alpha_1, \dots, \alpha_m$，对 $A$ 实施一次初等行变换得矩阵 $B$，其行向量组记为 $\gamma_1, \dots, \gamma_m$。
 
@@ -643,15 +705,19 @@ $$
 
 因此，$A$ 与 $B$ 的行向量组等价，从而行秩相等。同理可证初等列变换不改变矩阵的列秩。
 
-!!! lemma math-env numbered "引理 6.7.2（转置不改变向量组的秩）"
-    设 $\alpha_1, \alpha_2, \dots, \alpha_s \in \mathbb{F}^n$，则 $r(\alpha_1, \alpha_2, \dots, \alpha_s) = r(\alpha_1^T, \alpha_2^T, \dots, \alpha_s^T)$。
+> [!IMPORTANT]
+> **引理 6.7.2（转置不改变向量组的秩）**
+>
+> 设 $\alpha_1, \alpha_2, \dots, \alpha_s \in \mathbb{F}^n$，则 $r(\alpha_1, \alpha_2, \dots, \alpha_s) = r(\alpha_1^T, \alpha_2^T, \dots, \alpha_s^T)$。
 
 因为 $k_1\alpha_1 + \cdots + k_s\alpha_s = \theta \iff k_1\alpha_1^T + \cdots + k_s\alpha_s^T = \theta^T$，转置完全保持向量之间的线性关系，故极大线性无关组的个数不变。
 
 ### 7.2 三秩相等定理
 
-!!! theorem math-env numbered "定理 6.7.3（三秩相等定理）"
-    数域 $\mathbb{F}$ 上任意矩阵 $A \in \mathbb{F}^{m \times n}$ 的秩、行秩与列秩都相等。
+> [!IMPORTANT]
+> **定理 6.7.3（三秩相等定理）**
+>
+> 数域 $\mathbb{F}$ 上任意矩阵 $A \in \mathbb{F}^{m \times n}$ 的秩、行秩与列秩都相等。
 
 *证明*：先证 $A$ 的行秩等于 $r(A)$。记 $r = r(A)$。当 $r = 0$ 时 $A = O$，结论显然成立。当 $r > 0$ 时，由[第1章](01-linear-systems-and-matrices.md)与[第3章](03-invertible-matrices-and-rank.md)，$A$ 可仅经初等行变换化为行阶梯形矩阵 $B$，其前 $r$ 行非零（主元均非零，所在列标满足 $1 \leqslant j_1 < j_2 < \cdots < j_r \leqslant n$），后 $m - r$ 行全为零行。
 
@@ -659,8 +725,10 @@ $$
 
 再证列秩等于 $r(A)$：对转置矩阵 $A^T$ 应用上述结论，得 $A^T$ 的行秩等于 $r(A^T) = r(A)$。而 $A^T$ 的行向量组恰好是 $A$ 的列向量组的转置，由引理 6.7.2，$A$ 的列秩等于 $A^T$ 的行秩，故也等于 $r(A)$。
 
-!!! corollary math-env numbered "推论 6.7.4"
-    矩阵的初等行变换也不改变矩阵的列秩；矩阵的初等列变换也不改变矩阵的行秩。
+> [!IMPORTANT]
+> **推论 6.7.4**
+>
+> 矩阵的初等行变换也不改变矩阵的列秩；矩阵的初等列变换也不改变矩阵的行秩。
 
 这是因为初等变换不改变矩阵的秩，而行秩与列秩都等于矩阵的秩。
 
@@ -680,11 +748,15 @@ $$
 4. $C$ 中每个非零行的首非零元（主元）所在的列标 $j_1, j_2, \dots, j_r$，对应于原矩阵 $A$ 中的向量 $\alpha_{j_1}, \alpha_{j_2}, \dots, \alpha_{j_r}$，它们就构成原向量组的一个极大线性无关组；
 5. 若 $C$ 已化为行最简形，则 $C$ 的任一非主元列中的前 $r$ 个元素，直接给出了对应原向量用 $\alpha_{j_1}, \dots, \alpha_{j_r}$ 线性表示的系数。
 
-!!! remark math-env unnumbered "注"
-    求列向量组的极大线性无关组时，**只能做初等行变换**（若确需列交换，必须记录列标置换），切忌做一般初等列变换，否则会改变列向量之间的线性表示关系。
+> [!TIP]
+> **注**
+>
+> 求列向量组的极大线性无关组时，**只能做初等行变换**（若确需列交换，必须记录列标置换），切忌做一般初等列变换，否则会改变列向量之间的线性表示关系。
 
-!!! example math-env numbered "例 6.7.1（求极大线性无关组与线性表示）"
-    求 $\mathbb{F}^{1 \times 4}$ 中向量组 $\alpha_1 = (1, 1, 3, 1)$，$\alpha_2 = (-1, 1, -1, 3)$，$\alpha_3 = (5, -2, 8, -9)$，$\alpha_4 = (-1, 3, 1, 7)$ 的秩与一个极大线性无关组，并将其余向量用该极大线性无关组线性表示。
+> [!NOTE]
+> **例 6.7.1（求极大线性无关组与线性表示）**
+>
+> 求 $\mathbb{F}^{1 \times 4}$ 中向量组 $\alpha_1 = (1, 1, 3, 1)$，$\alpha_2 = (-1, 1, -1, 3)$，$\alpha_3 = (5, -2, 8, -9)$，$\alpha_4 = (-1, 3, 1, 7)$ 的秩与一个极大线性无关组，并将其余向量用该极大线性无关组线性表示。
 
 *解*：将四个向量转置为列向量组成矩阵 $A = (\alpha_1^T, \alpha_2^T, \alpha_3^T, \alpha_4^T)$，仅实施初等行变换：
 
@@ -744,18 +816,22 @@ $$
 
 ### 8.1 子空间的定义与判定
 
-!!! definition math-env numbered "定义 6.8.1（子空间）"
-    设 $V$ 是数域 $\mathbb{F}$ 上的线性空间，$W \subset V$ 是 $V$ 的非空子集。若 $W$ 关于 $V$ 的加法运算与数乘运算也构成数域 $\mathbb{F}$ 上的线性空间，则称 $W$ 为 $V$ 的一个**子空间（subspace）**。
+> [!IMPORTANT]
+> **定义 6.8.1（子空间）**
+>
+> 设 $V$ 是数域 $\mathbb{F}$ 上的线性空间，$W \subset V$ 是 $V$ 的非空子集。若 $W$ 关于 $V$ 的加法运算与数乘运算也构成数域 $\mathbb{F}$ 上的线性空间，则称 $W$ 为 $V$ 的一个**子空间（subspace）**。
 
 显然，仅含零向量的集合 $\{\theta\}$ 以及整个空间 $V$ 都是 $V$ 的子空间，称为 $V$ 的**平凡子空间（trivial subspaces）**；其余子空间称为非平凡子空间（或真子空间指 $W \subsetneq V$）。
 
 检验一个非空子集是否为子空间，不必重新验证全部 8 条公理，只需检查封闭性即可。
 
-!!! theorem math-env numbered "定理 6.8.1（子空间判定定理）"
-    设 $W$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 的非空子集，则 $W$ 是 $V$ 的子空间，当且仅当 $W$ 对 $V$ 的加法与数乘运算封闭，即：
-
-    1. $\forall w_1, w_2 \in W$，有 $w_1 + w_2 \in W$；
-    2. $\forall w \in W,\ \forall k \in \mathbb{F}$，有 $kw \in W$。
+> [!IMPORTANT]
+> **定理 6.8.1（子空间判定定理）**
+>
+> 设 $W$ 是数域 $\mathbb{F}$ 上线性空间 $V$ 的非空子集，则 $W$ 是 $V$ 的子空间，当且仅当 $W$ 对 $V$ 的加法与数乘运算封闭，即：
+>
+> 1. $\forall w_1, w_2 \in W$，有 $w_1 + w_2 \in W$；
+> 2. $\forall w \in W,\ \forall k \in \mathbb{F}$，有 $kw \in W$。
 
 *证明*：($\Rightarrow$) 由子空间定义直接得到。
 
@@ -813,14 +889,16 @@ $$
 
 因为子空间 $W$ 中的加法与数乘直接取自 $V$，一组向量在 $W$ 中线性无关当且仅当它在 $V$ 中线性无关。
 
-!!! theorem math-env numbered "定理 6.8.2（子空间的维数定理）"
-    若 $W$ 是数域 $\mathbb{F}$ 上有限维线性空间 $V$ 的子空间，则 $W$ 也是有限维的，且
-
-    $$
-    \dim W \leqslant \dim V.
-    $$
-
-    特别地，$\dim W = \dim V$ 当且仅当 $W = V$。
+> [!IMPORTANT]
+> **定理 6.8.2（子空间的维数定理）**
+>
+> 若 $W$ 是数域 $\mathbb{F}$ 上有限维线性空间 $V$ 的子空间，则 $W$ 也是有限维的，且
+>
+> $$
+> \dim W \leqslant \dim V.
+> $$
+>
+> 特别地，$\dim W = \dim V$ 当且仅当 $W = V$。
 
 *证明*：设 $\dim V = n$。若 $W = \{\theta\}$，则 $\dim W = 0 \leqslant n$，结论成立。若 $W \neq \{\theta\}$，则 $W$ 中存在非零向量，从而存在线性无关组。由于 $V$ 中任意 $n + 1$ 个向量都线性相关，$W$ 中任何线性无关组所含向量个数均不超过 $n$。
 
@@ -828,8 +906,10 @@ $$
 
 当 $\dim W = n$ 时，$W$ 的一组基 $\alpha_1, \dots, \alpha_n$ 是 $V$ 中 $n$ 个线性无关的向量，因而也是 $V$ 的一组基，故 $V = L(\alpha_1, \dots, \alpha_n) = W$。
 
-!!! example math-env numbered "例 6.8.1（证明两个生成子空间相等）"
-    在 $\mathbb{F}^4$ 中，设 $L_1 = L(\alpha_1, \alpha_2)$，$L_2 = L(\beta_1, \beta_2)$，其中 $\alpha_1 = (1, 1, 0, 0)^T$，$\alpha_2 = (1, 0, 1, 1)^T$，$\beta_1 = (2, -1, 3, 3)^T$，$\beta_2 = (0, 1, -1, -1)^T$。证明 $L_1 = L_2$。
+> [!NOTE]
+> **例 6.8.1（证明两个生成子空间相等）**
+>
+> 在 $\mathbb{F}^4$ 中，设 $L_1 = L(\alpha_1, \alpha_2)$，$L_2 = L(\beta_1, \beta_2)$，其中 $\alpha_1 = (1, 1, 0, 0)^T$，$\alpha_2 = (1, 0, 1, 1)^T$，$\beta_1 = (2, -1, 3, 3)^T$，$\beta_2 = (0, 1, -1, -1)^T$。证明 $L_1 = L_2$。
 
 *解*：直接检验互相线性表示：
 
@@ -861,8 +941,10 @@ $$
 
 先考察齐次线性方程组 $AX = \theta$。
 
-!!! proposition math-env numbered "命题 6.9.1（齐次解的线性封闭性）"
-    齐次线性方程组 $AX = \theta$ 的解向量的任意线性组合仍是该方程组的解。
+> [!IMPORTANT]
+> **命题 6.9.1（齐次解的线性封闭性）**
+>
+> 齐次线性方程组 $AX = \theta$ 的解向量的任意线性组合仍是该方程组的解。
 
 事实上，若 $AX_1 = \theta$，$AX_2 = \theta$，则对任意 $k_1, k_2 \in \mathbb{F}$，有 $A(k_1 X_1 + k_2 X_2) = k_1 AX_1 + k_2 AX_2 = \theta$。又零向量 $\theta$ 必为解，由定理 6.8.1，全体解构成的集合
 
@@ -872,8 +954,10 @@ $$
 
 是 $\mathbb{F}^n$ 的一个子空间，称为 $AX = \theta$ 的**解空间（solution space）**。
 
-!!! definition math-env numbered "定义 6.9.1（基础解系）"
-    当 $AX = \theta$ 有非零解（即 $r(A) < n$）时，其解空间 $W_0$ 的任意一组基（即 $W_0$ 的任意一个极大线性无关组）称为 $AX = \theta$ 的一组**基础解系（fundamental system of solutions）**。
+> [!IMPORTANT]
+> **定义 6.9.1（基础解系）**
+>
+> 当 $AX = \theta$ 有非零解（即 $r(A) < n$）时，其解空间 $W_0$ 的任意一组基（即 $W_0$ 的任意一个极大线性无关组）称为 $AX = \theta$ 的一组**基础解系（fundamental system of solutions）**。
 
 基础解系 $\eta_1, \dots, \eta_t$ 需满足三个条件：
 
@@ -883,18 +967,20 @@ $$
 
 下面通过行最简形构造基础解系，并确定解空间的维数。
 
-!!! theorem math-env numbered "定理 6.9.2（齐次线性方程组解空间的维数与通解）"
-    设 $A \in \mathbb{F}^{m \times n}$ 且 $r(A) = r$，则齐次线性方程组 $AX = \theta$ 的解空间 $W_0$ 的维数为
-
-    $$
-    \dim W_0 = n - r = n - r(A).
-    $$
-
-    当 $r < n$ 时，若 $\eta_1, \eta_2, \dots, \eta_{n-r}$ 是一组基础解系，则 $AX = \theta$ 的全部解（通解）为
-
-    $$
-    X = t_1\eta_1 + t_2\eta_2 + \cdots + t_{n-r}\eta_{n-r}, \qquad t_1, t_2, \dots, t_{n-r} \in \mathbb{F}.
-    $$
+> [!IMPORTANT]
+> **定理 6.9.2（齐次线性方程组解空间的维数与通解）**
+>
+> 设 $A \in \mathbb{F}^{m \times n}$ 且 $r(A) = r$，则齐次线性方程组 $AX = \theta$ 的解空间 $W_0$ 的维数为
+>
+> $$
+> \dim W_0 = n - r = n - r(A).
+> $$
+>
+> 当 $r < n$ 时，若 $\eta_1, \eta_2, \dots, \eta_{n-r}$ 是一组基础解系，则 $AX = \theta$ 的全部解（通解）为
+>
+> $$
+> X = t_1\eta_1 + t_2\eta_2 + \cdots + t_{n-r}\eta_{n-r}, \qquad t_1, t_2, \dots, t_{n-r} \in \mathbb{F}.
+> $$
 
 *证明*：当 $r = n$ 时，$AX = \theta$ 仅有零解，$W_0 = \{\theta\}$，$\dim W_0 = 0 = n - r$。
 
@@ -923,18 +1009,22 @@ $$
 
 对于非齐次线性方程组 $AX = b$（$b \neq \theta$），称相应的齐次线性方程组 $AX = \theta$ 为它的**导出组（associated homogeneous system）**。因为零向量不是 $AX = b$ 的解，非齐次方程组的解集不是线性子空间，但它与导出组的解空间 $W_0$ 有着清晰的平移关系。
 
-!!! proposition math-env numbered "命题 6.9.3（非齐次解与导出组解的联系）"
-    1. 非齐次线性方程组 $AX = b$ 的任意两个解之差是其导出组 $AX = \theta$ 的解；
-    2. 非齐次线性方程组 $AX = b$ 的一个解与其导出组 $AX = \theta$ 的任意一个解之和，仍是 $AX = b$ 的解。
+> [!IMPORTANT]
+> **命题 6.9.3（非齐次解与导出组解的联系）**
+>
+> 1. 非齐次线性方程组 $AX = b$ 的任意两个解之差是其导出组 $AX = \theta$ 的解；
+> 2. 非齐次线性方程组 $AX = b$ 的一个解与其导出组 $AX = \theta$ 的任意一个解之和，仍是 $AX = b$ 的解。
 
 *证明*：若 $A\xi_1 = b$，$A\xi_2 = b$，则 $A(\xi_1 - \xi_2) = A\xi_1 - A\xi_2 = b - b = \theta$。若 $A\eta_0 = b$ 且 $A\eta = \theta$，则 $A(\eta_0 + \eta) = A\eta_0 + A\eta = b + \theta = b$。
 
-!!! theorem math-env numbered "定理 6.9.4（非齐次线性方程组解的结构）"
-    设非齐次线性方程组 $AX = b$ 有解，$\eta_0$ 是它的一个选定解（称为**特解（particular solution）**），$W_0$ 是导出组 $AX = \theta$ 的解空间，$\eta_1, \dots, \eta_{n-r}$ 是导出组的一组基础解系（$r = r(A)$），则 $AX = b$ 的全部解构成的集合为
-
-    $$
-    \eta_0 + W_0 = \{\eta_0 + \eta \mid \eta \in W_0\} = \{\eta_0 + t_1\eta_1 + \cdots + t_{n-r}\eta_{n-r} \mid t_1, \dots, t_{n-r} \in \mathbb{F}\}.
-    $$
+> [!IMPORTANT]
+> **定理 6.9.4（非齐次线性方程组解的结构）**
+>
+> 设非齐次线性方程组 $AX = b$ 有解，$\eta_0$ 是它的一个选定解（称为**特解（particular solution）**），$W_0$ 是导出组 $AX = \theta$ 的解空间，$\eta_1, \dots, \eta_{n-r}$ 是导出组的一组基础解系（$r = r(A)$），则 $AX = b$ 的全部解构成的集合为
+>
+> $$
+> \eta_0 + W_0 = \{\eta_0 + \eta \mid \eta \in W_0\} = \{\eta_0 + t_1\eta_1 + \cdots + t_{n-r}\eta_{n-r} \mid t_1, \dots, t_{n-r} \in \mathbb{F}\}.
+> $$
 
 *证明*：由命题 6.9.3 (2)，$\eta_0 + W_0$ 中每个向量都是 $AX = b$ 的解。反之，设 $X$ 是 $AX = b$ 的任意解，由命题 6.9.3 (1) 知 $X - \eta_0 \in W_0$，记 $\eta = X - \eta_0 \in W_0$，则 $X = \eta_0 + \eta \in \eta_0 + W_0$。两向包含即证。
 
@@ -956,19 +1046,21 @@ $$
 5. 将常数列置零（即看导出组），让自由未知量依次取 $n - r$ 阶单位矩阵的各列，得导出组的一组基础解系 $\eta_1, \dots, \eta_{n-r}$；
 6. 写出通解 $X = \eta_0 + t_1\eta_1 + \cdots + t_{n-r}\eta_{n-r}$（$t_1, \dots, t_{n-r} \in \mathbb{F}$）。
 
-!!! example math-env numbered "例 6.9.1（用导出组基础解系表示非齐次方程组的通解）"
-    解线性方程组
-
-    $$
-    \begin{cases}
-    x_1 + x_2 + x_3 + x_4 + x_5 = 7, \\
-    3x_1 + 2x_2 + x_3 + x_4 - 3x_5 = -2, \\
-    x_2 + 2x_3 + 2x_4 + 6x_5 = 23, \\
-    5x_1 + 4x_2 - 3x_3 + 3x_4 - x_5 = 12,
-    \end{cases}
-    $$
-
-    并将其全部解用特解与导出组的基础解系表示。
+> [!NOTE]
+> **例 6.9.1（用导出组基础解系表示非齐次方程组的通解）**
+>
+> 解线性方程组
+>
+> $$
+> \begin{cases}
+> x_1 + x_2 + x_3 + x_4 + x_5 = 7, \\
+> 3x_1 + 2x_2 + x_3 + x_4 - 3x_5 = -2, \\
+> x_2 + 2x_3 + 2x_4 + 6x_5 = 23, \\
+> 5x_1 + 4x_2 - 3x_3 + 3x_4 - x_5 = 12,
+> \end{cases}
+> $$
+>
+> 并将其全部解用特解与导出组的基础解系表示。
 
 *解*：对增广矩阵 $\bar{A}$ 实施初等行变换：
 

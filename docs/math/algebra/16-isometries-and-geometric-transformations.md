@@ -12,14 +12,16 @@ tags:
 
 > 前面几章主要通过向量法与坐标法来研究空间几何，本章则转从“几何变换”的视角重新审视欧氏几何与仿射几何。几何变换移动的是点与几何图形本身而保持坐标系不变，与坐标变换正好相对；通过刻画平面与空间中的等距变换与仿射变换，并在克莱因埃尔朗根纲领的框架下对比它们的不变量，可以清晰地理解二次曲面的度量分类与仿射分类之间的区别。
 
-!!! note math-env unnumbered "记号约定"
-    若没有特别说明，本章采用以下记号：
-
-    - $\pi$ 表示欧氏空间中的一张平面，空间几何部分统一在三维欧氏空间 $\mathbb{R}^3$ 中讨论。
-    - $d(A, B)$ 表示两点 $A, B$ 之间的欧氏距离；$(a, b)$ 表示向量的内积。
-    - $\operatorname{id}_M$ 表示集合 $M$ 上的恒等变换；$\tau \circ \sigma$ 表示先施行 $\sigma$、再施行 $\tau$ 的复合映射。
-    - $O(n)$ 表示 $n$ 阶实正交矩阵构成的群，$SO(n) = \{A \in O(n) \mid \det A = 1\}$ 表示 $n$ 阶特殊正交群，$GL(n, \mathbb{R})$ 表示 $n$ 阶实可逆矩阵构成的群。
-    - 对平面或空间上的几何变换 $\sigma$，当它能诱导出向量空间上的变换时，仍沿用教材记号记为 $\sigma$（或按上下文区分点变换与向量变换）。
+> [!TIP]
+> **记号约定**
+>
+> 若没有特别说明，本章采用以下记号：
+>
+> - $\pi$ 表示欧氏空间中的一张平面，空间几何部分统一在三维欧氏空间 $\mathbb{R}^3$ 中讨论。
+> - $d(A, B)$ 表示两点 $A, B$ 之间的欧氏距离；$(a, b)$ 表示向量的内积。
+> - $\operatorname{id}_M$ 表示集合 $M$ 上的恒等变换；$\tau \circ \sigma$ 表示先施行 $\sigma$、再施行 $\tau$ 的复合映射。
+> - $O(n)$ 表示 $n$ 阶实正交矩阵构成的群，$SO(n) = \{A \in O(n) \mid \det A = 1\}$ 表示 $n$ 阶特殊正交群，$GL(n, \mathbb{R})$ 表示 $n$ 阶实可逆矩阵构成的群。
+> - 对平面或空间上的几何变换 $\sigma$，当它能诱导出向量空间上的变换时，仍沿用教材记号记为 $\sigma$（或按上下文区分点变换与向量变换）。
 
 ---
 
@@ -43,84 +45,92 @@ $$
 
 ### 1.2 平面等距变换的定义与基本例子
 
-!!! definition math-env numbered "定义 16.1.1（平面等距变换与正交变换）"
-    设 $\pi$ 是欧氏空间中的一张平面。如果 $\pi$ 上的一个变换 $\sigma: \pi \to \pi$ 保持任意两点间的距离不变，即对任意 $x, y \in \pi$ 均有
-
-    $$
-    d(\sigma(x), \sigma(y)) = d(x, y),
-    $$
-
-    则称 $\sigma$ 为 $\pi$ 上的**等距变换（isometry）**。
-
-    若存在点 $P \in \pi$ 满足 $\sigma(P) = P$，则称 $P$ 为 $\sigma$ 的**不动点（fixed point）**。至少有一个不动点的等距变换称为平面 $\pi$ 上的**正交变换（orthogonal transformation）**。
+> [!IMPORTANT]
+> **定义 16.1.1（平面等距变换与正交变换）**
+>
+> 设 $\pi$ 是欧氏空间中的一张平面。如果 $\pi$ 上的一个变换 $\sigma: \pi \to \pi$ 保持任意两点间的距离不变，即对任意 $x, y \in \pi$ 均有
+>
+> $$
+> d(\sigma(x), \sigma(y)) = d(x, y),
+> $$
+>
+> 则称 $\sigma$ 为 $\pi$ 上的**等距变换（isometry）**。
+>
+> 若存在点 $P \in \pi$ 满足 $\sigma(P) = P$，则称 $P$ 为 $\sigma$ 的**不动点（fixed point）**。至少有一个不动点的等距变换称为平面 $\pi$ 上的**正交变换（orthogonal transformation）**。
 
 若欧氏空间 $\mathbb{R}^n$ 上的线性正交变换 $\sigma$ 将过原点的平面 $\pi$ 映入自身（$\sigma(\pi) \subseteq \pi$），则限制映射 $\sigma|_{\pi}$ 以原点为不动点，自然是 $\pi$ 上的正交变换。
 
 平面上最基本的等距变换有以下四种：
 
-!!! example math-env numbered "例 16.1.1（平移、旋转、反射与滑移反射）"
-    1. **平移（translation）**：取定平行于 $\pi$ 的向量 $v$，定义 $P_v: \pi \to \pi$ 将点 $A$ 映到满足 $\overrightarrow{A P_v(A)} = v$ 的点 $P_v(A)$。$P_v$ 可逆且 $P_v^{-1} = P_{-v}$。在直角坐标系 $xOy$ 下，若 $v = (x_0, y_0)^T$，则点 $A(x, y)$ 与像点 $P_v(A)(x', y')$ 满足
-
-        $$
-        \begin{cases}
-        x' = x + x_0, \\
-        y' = y + y_0.
-        \end{cases}
-        $$
-
-        当 $v \neq 0$ 时，平移没有不动点。
-
-    2. **旋转（rotation）**：固定点 $O \in \pi$ 与旋转角 $\theta$，定义 $T_\theta: \pi \to \pi$ 将点 $A$ 映到把 $\overrightarrow{OA}$ 绕 $O$ 逆时针旋转 $\theta$ 角所得的点 $T_\theta(A)$。$T_\theta$ 是正交变换，其逆为 $T_{-\theta}$。在以 $O$ 为原点的直角坐标系 $\{O; e_1, e_2\}$ 中，利用极坐标 $x = \rho\cos\alpha, y = \rho\sin\alpha$ 与 $x' = \rho\cos(\alpha+\theta), y' = \rho\sin(\alpha+\theta)$，可得
-
-        $$
-        \begin{cases}
-        x' = x\cos\theta - y\sin\theta, \\
-        y' = x\sin\theta + y\cos\theta.
-        \end{cases}
-        $$
-
-        更一般地，若旋转中心为 $P_0(x_0, y_0)$，则坐标公式为
-
-        $$
-        \begin{cases}
-        x' = x_0 + (x - x_0)\cos\theta - (y - y_0)\sin\theta, \\
-        y' = y_0 + (x - x_0)\sin\theta + (y - y_0)\cos\theta.
-        \end{cases}
-        $$
-
-    3. **反射（reflection）**：固定 $\pi$ 上一条直线 $l$，定义 $\psi_l: \pi \to \pi$ 将点 $A$ 映为它关于直线 $l$ 的对称点 $\psi_l(A)$，称 $l$ 为反射轴。直线 $l$ 上每一点都是不动点，且 $\psi_l^{-1} = \psi_l$。
-
-        设直线 $l$ 的法式方程为 $x\cos\alpha - y\sin\alpha + p = 0$（法向量 $n = (\cos\alpha, -\sin\alpha)$）。由 $A\psi_l(A) \perp l$ 且中点落在 $l$ 上，联立
-
-        $$
-        \begin{cases}
-        (x' - x)\sin\alpha + (y' - y)\cos\alpha = 0, \\
-        \dfrac{x + x'}{2}\cos\alpha - \dfrac{y + y'}{2}\sin\alpha + p = 0,
-        \end{cases}
-        $$
-
-        解得反射变换在直角坐标系下的坐标公式：
-
-        $$
-        \begin{cases}
-        x' = -x\cos 2\alpha + y\sin 2\alpha - 2p\cos\alpha, \\
-        y' = x\sin 2\alpha + y\cos 2\alpha + 2p\sin\alpha.
-        \end{cases}
-        $$
-
-    4. **滑移反射（glide reflection）**：先作关于直线 $l$ 的反射 $\psi_l$，再沿平行于 $l$ 的非零向量 $v$ 作平移 $P_v$，所得复合变换 $P_v \circ \psi_l$（显然也等于 $\psi_l \circ P_v$）称为滑移反射。它没有不动点。
+> [!NOTE]
+> **例 16.1.1（平移、旋转、反射与滑移反射）**
+>
+> 1. **平移（translation）**：取定平行于 $\pi$ 的向量 $v$，定义 $P_v: \pi \to \pi$ 将点 $A$ 映到满足 $\overrightarrow{A P_v(A)} = v$ 的点 $P_v(A)$。$P_v$ 可逆且 $P_v^{-1} = P_{-v}$。在直角坐标系 $xOy$ 下，若 $v = (x_0, y_0)^T$，则点 $A(x, y)$ 与像点 $P_v(A)(x', y')$ 满足
+>
+>     $$
+>     \begin{cases}
+>     x' = x + x_0, \\
+>     y' = y + y_0.
+>     \end{cases}
+>     $$
+>
+>     当 $v \neq 0$ 时，平移没有不动点。
+>
+> 2. **旋转（rotation）**：固定点 $O \in \pi$ 与旋转角 $\theta$，定义 $T_\theta: \pi \to \pi$ 将点 $A$ 映到把 $\overrightarrow{OA}$ 绕 $O$ 逆时针旋转 $\theta$ 角所得的点 $T_\theta(A)$。$T_\theta$ 是正交变换，其逆为 $T_{-\theta}$。在以 $O$ 为原点的直角坐标系 $\{O; e_1, e_2\}$ 中，利用极坐标 $x = \rho\cos\alpha, y = \rho\sin\alpha$ 与 $x' = \rho\cos(\alpha+\theta), y' = \rho\sin(\alpha+\theta)$，可得
+>
+>     $$
+>     \begin{cases}
+>     x' = x\cos\theta - y\sin\theta, \\
+>     y' = x\sin\theta + y\cos\theta.
+>     \end{cases}
+>     $$
+>
+>     更一般地，若旋转中心为 $P_0(x_0, y_0)$，则坐标公式为
+>
+>     $$
+>     \begin{cases}
+>     x' = x_0 + (x - x_0)\cos\theta - (y - y_0)\sin\theta, \\
+>     y' = y_0 + (x - x_0)\sin\theta + (y - y_0)\cos\theta.
+>     \end{cases}
+>     $$
+>
+> 3. **反射（reflection）**：固定 $\pi$ 上一条直线 $l$，定义 $\psi_l: \pi \to \pi$ 将点 $A$ 映为它关于直线 $l$ 的对称点 $\psi_l(A)$，称 $l$ 为反射轴。直线 $l$ 上每一点都是不动点，且 $\psi_l^{-1} = \psi_l$。
+>
+>     设直线 $l$ 的法式方程为 $x\cos\alpha - y\sin\alpha + p = 0$（法向量 $n = (\cos\alpha, -\sin\alpha)$）。由 $A\psi_l(A) \perp l$ 且中点落在 $l$ 上，联立
+>
+>     $$
+>     \begin{cases}
+>     (x' - x)\sin\alpha + (y' - y)\cos\alpha = 0, \\
+>     \dfrac{x + x'}{2}\cos\alpha - \dfrac{y + y'}{2}\sin\alpha + p = 0,
+>     \end{cases}
+>     $$
+>
+>     解得反射变换在直角坐标系下的坐标公式：
+>
+>     $$
+>     \begin{cases}
+>     x' = -x\cos 2\alpha + y\sin 2\alpha - 2p\cos\alpha, \\
+>     y' = x\sin 2\alpha + y\cos 2\alpha + 2p\sin\alpha.
+>     \end{cases}
+>     $$
+>
+> 4. **滑移反射（glide reflection）**：先作关于直线 $l$ 的反射 $\psi_l$，再沿平行于 $l$ 的非零向量 $v$ 作平移 $P_v$，所得复合变换 $P_v \circ \psi_l$（显然也等于 $\psi_l \circ P_v$）称为滑移反射。它没有不动点。
 
 ### 1.3 平面等距变换的性质
 
 在讨论共线点在变换下的行为时，需要用到分比的概念。
 
-!!! definition math-env numbered "定义 16.1.2（共线三点的分比）"
-    设 $A, B, C$ 为共线三点且 $B \neq C$，满足 $\overrightarrow{AB} = \lambda \overrightarrow{BC}$ 的实数 $\lambda$ 称为共线三点 $A, B, C$ 的**分比（simple ratio）**，记作 $(A, B, C)$。点 $B$ 位于线段 $AC$ 内部时 $(A, B, C) = \frac{|AB|}{|BC|} > 0$；位于外部时 $(A, B, C) = -\frac{|AB|}{|BC|} < 0$。
+> [!IMPORTANT]
+> **定义 16.1.2（共线三点的分比）**
+>
+> 设 $A, B, C$ 为共线三点且 $B \neq C$，满足 $\overrightarrow{AB} = \lambda \overrightarrow{BC}$ 的实数 $\lambda$ 称为共线三点 $A, B, C$ 的**分比（simple ratio）**，记作 $(A, B, C)$。点 $B$ 位于线段 $AC$ 内部时 $(A, B, C) = \frac{|AB|}{|BC|} > 0$；位于外部时 $(A, B, C) = -\frac{|AB|}{|BC|} < 0$。
 
 平面等距变换保持丰富的几何结构：
 
-!!! proposition math-env numbered "命题 16.1.1（保共线性与保序性）"
-    平面上的等距变换 $\sigma$ 把共线的三点映成共线的三点，并保持点的顺序不变；从而 $\sigma$ 把直线映成直线，把线段映成线段。
+> [!IMPORTANT]
+> **命题 16.1.1（保共线性与保序性）**
+>
+> 平面上的等距变换 $\sigma$ 把共线的三点映成共线的三点，并保持点的顺序不变；从而 $\sigma$ 把直线映成直线，把线段映成线段。
 
 *证明*：若 $A, B, C$ 共线且 $B$ 在 $A, C$ 之间，则 $d(A, B) + d(B, C) = d(A, C)$。由 $\sigma$ 保距得
 
@@ -130,14 +140,18 @@ $$
 
 由三角不等式的取等条件，知 $\sigma(A), \sigma(B), \sigma(C)$ 共线且 $\sigma(B)$ 位于 $\sigma(A), \sigma(C)$ 之间。$\square$
 
-!!! proposition math-env numbered "命题 16.1.2（保度量与平行性）"
-    平面上的等距变换 $\sigma$ 满足：
+> [!IMPORTANT]
+> **命题 16.1.2（保度量与平行性）**
+>
+> 平面上的等距变换 $\sigma$ 满足：
+>
+> 1. 保持线段长度、共线三点的分比、线段间夹角以及向量的内积不变；
+> 2. 把平行直线映成平行直线，进而把平行四边形映成平行四边形。
 
-    1. 保持线段长度、共线三点的分比、线段间夹角以及向量的内积不变；
-    2. 把平行直线映成平行直线，进而把平行四边形映成平行四边形。
-
-!!! proposition math-env numbered "命题 16.1.3（可逆性）"
-    平面上的等距变换 $\sigma$ 是可逆变换，且其逆变换 $\sigma^{-1}$ 也是等距变换。
+> [!IMPORTANT]
+> **命题 16.1.3（可逆性）**
+>
+> 平面上的等距变换 $\sigma$ 是可逆变换，且其逆变换 $\sigma^{-1}$ 也是等距变换。
 
 *证明要点*：对任意 $A \neq B$，$d(\sigma(A), \sigma(B)) = d(A, B) > 0$，故 $\sigma$ 是单射。为证满射，任取 $\triangle ABC$ 及其像 $\triangle A'B'C'$（二者全等）。对 $\pi$ 上任意一点 $P$：若 $P$ 落在某条边（如 $A'B'$）上，在 $AB$ 边上按距离取点即可找到原像；若 $P$ 不在三边上，在 $AB$ 两侧分别作点 $D, E$ 使 $\triangle ABD \cong \triangle ABE \cong \triangle A'B'P$，则 $\triangle A'B'\sigma(D) \cong \triangle A'B'\sigma(E) \cong \triangle A'B'P$，必有 $P = \sigma(D)$ 或 $P = \sigma(E)$。故 $\sigma$ 是双射，从而可逆；逆变换保距由定义直接验证。$\square$
 
@@ -147,8 +161,10 @@ $$
 \sigma(\overrightarrow{AB}) = \overrightarrow{\sigma(A)\sigma(B)}.
 $$
 
-!!! proposition math-env numbered "命题 16.1.4（诱导向量变换的正交性）"
-    平面等距变换 $\sigma$ 诱导的向量变换是平面向量空间上的正交线性变换。
+> [!IMPORTANT]
+> **命题 16.1.4（诱导向量变换的正交性）**
+>
+> 平面等距变换 $\sigma$ 诱导的向量变换是平面向量空间上的正交线性变换。
 
 *证明*：对任意向量 $a, b$，取点 $A, B, C$ 使 $\overrightarrow{AB} = a, \overrightarrow{BC} = b$，则 $\overrightarrow{AC} = a + b$，由三角形法则立即得
 
@@ -206,9 +222,11 @@ $$
 
 由上述显式坐标公式直接可得等距变换的分解定理。
 
-!!! theorem math-env numbered "定理 16.1.5（平面等距变换的分解）"
-    1. 平面上的第一类等距变换可分解为一个绕原点的旋转与一个平移的复合。
-    2. 平面上的第二类等距变换可分解为一个第一类等距变换与一个反射的复合，从而可分解为旋转、平移与反射的复合。
+> [!IMPORTANT]
+> **定理 16.1.5（平面等距变换的分解）**
+>
+> 1. 平面上的第一类等距变换可分解为一个绕原点的旋转与一个平移的复合。
+> 2. 平面上的第二类等距变换可分解为一个第一类等距变换与一个反射的复合，从而可分解为旋转、平移与反射的复合。
 
 *证明*：(1) 对第一类等距变换，令 $\sigma_2$ 为绕原点转 $\theta$ 角的旋转，$\sigma_1$ 为沿向量 $(x_0, y_0)^T$ 的平移，直接验证 $\sigma = \sigma_1 \circ \sigma_2$。
 
@@ -225,12 +243,14 @@ $$
 
 从几何上更进一步，可以证明反射是平面等距变换的“基本积木”：
 
-!!! theorem math-env numbered "定理 16.1.6（平面等距变换的三反射分解与完全分类）"
-    平面上的任一等距变换都可以表示为**至多三个反射的复合**。具体地：
-
-    1. 两个平行轴反射的复合是平移（平移方向垂直于两轴，距离为两轴间距的 2 倍）；
-    2. 两个相交轴反射的复合是绕交点的旋转（旋转角为两轴夹角的 2 倍）；
-    3. 任一平面等距变换必属于以下四种类型之一：平移（含恒等变换）、旋转、反射或滑移反射。
+> [!IMPORTANT]
+> **定理 16.1.6（平面等距变换的三反射分解与完全分类）**
+>
+> 平面上的任一等距变换都可以表示为**至多三个反射的复合**。具体地：
+>
+> 1. 两个平行轴反射的复合是平移（平移方向垂直于两轴，距离为两轴间距的 2 倍）；
+> 2. 两个相交轴反射的复合是绕交点的旋转（旋转角为两轴夹角的 2 倍）；
+> 3. 任一平面等距变换必属于以下四种类型之一：平移（含恒等变换）、旋转、反射或滑移反射。
 
 *证明要点*：任意等距变换由不共线三点 $A, B, C$ 的像 $A', B', C'$ 唯一确定。若 $A \neq A'$，先作线段 $AA'$ 垂直平分线的反射 $\psi_1$，将 $A$ 映到 $A'$，记 $B_1 = \psi_1(B), C_1 = \psi_1(C)$。若 $B_1 \neq B'$，由 $d(A', B_1) = d(A, B) = d(A', B')$，线段 $B_1 B'$ 的垂直平分线必过 $A'$，作该轴的反射 $\psi_2$，保持 $A'$ 不动并将 $B_1$ 映到 $B'$，记 $C_2 = \psi_2(C_1)$。此时 $C_2$ 与 $C'$ 到 $A'$ 和 $B'$ 的距离分别相等，故要么 $C_2 = C'$（已由至多 2 个反射完成），要么 $C_2$ 与 $C'$ 关于直线 $A'B'$ 对称，再作关于 $A'B'$ 的反射 $\psi_3$ 即可。至于分类：1 个反射是反射，2 个反射按两轴平行或相交分别是平移或旋转，3 个反射（第二类变换）若有不动点则可化简为 1 个反射，若无不动点则是滑移反射。$\square$
 
@@ -241,19 +261,21 @@ $$
 | 反射 | 第二类（$-1$） | 1 | 整条反射轴 |
 | 滑移反射 | 第二类（$-1$） | 3 | 空集 |
 
-!!! example math-env numbered "例 16.1.2（求关于一般直线的反射变换公式）"
-    求平面直角坐标系中以直线 $l: x + y + 1 = 0$ 为反射轴的反射变换公式，并求原点 $O(0, 0)$ 与点 $A(1, 1)$ 的像。
-
-    *解*：将 $l$ 化为法式方程 $\frac{1}{\sqrt{2}}x + \frac{1}{\sqrt{2}}y + \frac{1}{\sqrt{2}} = 0$，即 $\cos\alpha = \frac{1}{\sqrt{2}}$，$\sin\alpha = -\frac{1}{\sqrt{2}}$，$p = \frac{1}{\sqrt{2}}$。由此 $\cos 2\alpha = 0$，$\sin 2\alpha = -1$，$2p\cos\alpha = 1$，$2p\sin\alpha = -1$。代入反射坐标公式得
-
-    $$
-    \begin{cases}
-    x' = -y - 1, \\
-    y' = -x - 1.
-    \end{cases}
-    $$
-
-    代入坐标即得 $O'(-1, -1)$，$A'(-2, -2)$。直接检验知线段 $OO'$ 与 $AA'$ 的中点都在 $x + y + 1 = 0$ 上，且方向向量均为 $(1, 1)$，与 $l$ 垂直。
+> [!NOTE]
+> **例 16.1.2（求关于一般直线的反射变换公式）**
+>
+> 求平面直角坐标系中以直线 $l: x + y + 1 = 0$ 为反射轴的反射变换公式，并求原点 $O(0, 0)$ 与点 $A(1, 1)$ 的像。
+>
+> *解*：将 $l$ 化为法式方程 $\frac{1}{\sqrt{2}}x + \frac{1}{\sqrt{2}}y + \frac{1}{\sqrt{2}} = 0$，即 $\cos\alpha = \frac{1}{\sqrt{2}}$，$\sin\alpha = -\frac{1}{\sqrt{2}}$，$p = \frac{1}{\sqrt{2}}$。由此 $\cos 2\alpha = 0$，$\sin 2\alpha = -1$，$2p\cos\alpha = 1$，$2p\sin\alpha = -1$。代入反射坐标公式得
+>
+> $$
+> \begin{cases}
+> x' = -y - 1, \\
+> y' = -x - 1.
+> \end{cases}
+> $$
+>
+> 代入坐标即得 $O'(-1, -1)$，$A'(-2, -2)$。直接检验知线段 $OO'$ 与 $AA'$ 的中点都在 $x + y + 1 = 0$ 上，且方向向量均为 $(1, 1)$，与 $l$ 垂直。
 
 ---
 
@@ -263,18 +285,24 @@ $$
 
 ### 2.1 定义与常见例子
 
-!!! definition math-env numbered "定义 16.2.1（平面仿射变换）"
-    平面 $\pi$ 上的一个可逆变换 $\sigma: \pi \to \pi$，如果将 $\pi$ 上的任一条直线都满射为一条直线，则称 $\sigma$ 为平面 $\pi$ 上的**仿射变换（affine transformation）**。
+> [!IMPORTANT]
+> **定义 16.2.1（平面仿射变换）**
+>
+> 平面 $\pi$ 上的一个可逆变换 $\sigma: \pi \to \pi$，如果将 $\pi$ 上的任一条直线都满射为一条直线，则称 $\sigma$ 为平面 $\pi$ 上的**仿射变换（affine transformation）**。
 
 由定义立即可得仿射变换把共线点组映成共线点组，把不共线点组映成不共线点组。反之，只需检验“保三点共线”就足以判定可逆变换是仿射变换。
 
-!!! proposition math-env numbered "命题 16.2.1（仿射变换的等价刻画）"
-    平面上的可逆变换 $\sigma$ 是仿射变换，当且仅当 $\sigma$ 将任意共线的三点映成共线的三点。
+> [!IMPORTANT]
+> **命题 16.2.1（仿射变换的等价刻画）**
+>
+> 平面上的可逆变换 $\sigma$ 是仿射变换，当且仅当 $\sigma$ 将任意共线的三点映成共线的三点。
 
 *证明要点*：必要性显然。证充分性时，先证 $\sigma$ 将任意不共线三点映成不共线三点：若不然，存在不共线三点 $A_0, B_0, C_0$ 的像共线于直线 $l'$。对平面上不在这三点两两连线上的任意一点 $P_0$，连线 $P_0 A_0$ 与 $B_0 C_0$ 交于点 $Q$（或与三边之二相交），由保共线性知 $\sigma(Q) \in l'$，进而 $\sigma(P_0) \in l'$，于是整个平面都被映入直线 $l'$，与 $\sigma$ 是单射矛盾。再对任一直线 $l$ 取两点 $A, B$，记过 $\sigma(A), \sigma(B)$ 的直线为 $l'$，则 $\sigma(l) \subseteq l'$。对任意 $P' \in l'$，由满射性存在 $P$ 使 $\sigma(P) = P'$；若 $P \notin l$，则不共线的 $A, B, P$ 被映成共线三点，矛盾，故 $P \in l$，即 $\sigma(l) = l'$。$\square$
 
-!!! corollary math-env numbered "推论 16.2.2"
-    平面仿射变换的逆变换仍是平面仿射变换。
+> [!IMPORTANT]
+> **推论 16.2.2**
+>
+> 平面仿射变换的逆变换仍是平面仿射变换。
 
 平面上常见的仿射变换包括：
 
@@ -302,15 +330,19 @@ $$
 
 ### 2.2 平面仿射变换的性质与基本定理
 
-!!! proposition math-env numbered "命题 16.2.3（保平行性）"
-    平面仿射变换把平行直线映成平行直线。
+> [!IMPORTANT]
+> **命题 16.2.3（保平行性）**
+>
+> 平面仿射变换把平行直线映成平行直线。
 
 *证明*：设 $l_1 \parallel l_2$，$l_1' = \sigma(l_1), l_2' = \sigma(l_2)$。若 $l_1'$ 与 $l_2'$ 交于点 $P$，则存在 $A \in l_1, B \in l_2$ 使 $\sigma(A) = \sigma(B) = P$，由 $l_1 \cap l_2 = \varnothing$ 知 $A \neq B$，与 $\sigma$ 是单射矛盾。$\square$
 
 由此仿射变换把平行四边形映成平行四边形，同样在平面向量空间上诱导出良定义的向量变换 $\sigma(\overrightarrow{AB}) = \overrightarrow{\sigma(A)\sigma(B)}$。一个核心结论是：即便没有任何度量假设，这个诱导向量变换也必然是线性的。
 
-!!! theorem math-env numbered "定理 16.2.4（诱导向量变换的线性性）"
-    平面仿射变换 $\sigma$ 诱导的向量变换是平面向量空间上的线性变换。
+> [!IMPORTANT]
+> **定理 16.2.4（诱导向量变换的线性性）**
+>
+> 平面仿射变换 $\sigma$ 诱导的向量变换是平面向量空间上的线性变换。
 
 *证明*：保持加法 $\sigma(a + b) = \sigma(a) + \sigma(b)$ 的证明与命题 16.1.4 相同。下面证 $\sigma(\lambda a) = \lambda \sigma(a)$（$\lambda \in \mathbb{R}$）。
 
@@ -329,11 +361,13 @@ $$
 
 由诱导向量变换的线性性，立即得到仿射变换最重要的三个几何不变量与基本定理：
 
-!!! proposition math-env numbered "命题 16.2.5（保分比与保面积比）"
-    平面仿射变换 $\sigma$ 保持：
-
-    1. **共线三点的分比不变**：$(\sigma(A), \sigma(B), \sigma(C)) = (A, B, C)$；
-    2. **平面图形的面积比不变**：对任意两个平面图形 $F_1, F_2$，其像图形面积之比等于原图形面积之比，且像图形面积与原图形面积之比为与图形选取无关的正常数，称为 $\sigma$ 的**变积系数（area scaling factor）**。
+> [!IMPORTANT]
+> **命题 16.2.5（保分比与保面积比）**
+>
+> 平面仿射变换 $\sigma$ 保持：
+>
+> 1. **共线三点的分比不变**：$(\sigma(A), \sigma(B), \sigma(C)) = (A, B, C)$；
+> 2. **平面图形的面积比不变**：对任意两个平面图形 $F_1, F_2$，其像图形面积之比等于原图形面积之比，且像图形面积与原图形面积之比为与图形选取无关的正常数，称为 $\sigma$ 的**变积系数（area scaling factor）**。
 
 *证明要点*：分比不变由 $\overrightarrow{AB} = \lambda\overrightarrow{BC} \implies \overrightarrow{A'B'} = \lambda\overrightarrow{B'C'}$ 直接得证。面积比方面，只需对任意两个三角形 $\triangle A_1B_1C_1$（边向量 $a_1, b_1$）与 $\triangle A_2B_2C_2$（边向量 $a_2, b_2$）证明。因 $a_1, b_1$ 不共线，设 $a_2 = k_1 a_1 + k_2 b_1$，$b_2 = l_1 a_1 + l_2 b_1$，则由线性性 $a_2' = k_1 a_1' + k_2 b_1'$，$b_2' = l_1 a_1' + l_2 b_1'$。外积给出
 
@@ -343,8 +377,10 @@ $$
 
 故 $\dfrac{S_{\triangle A_2'B_2'C_2'}}{S_{\triangle A_1'B_1'C_1'}} = \dfrac{|a_2' \times b_2'|}{|a_1' \times b_1'|} = |k_1 l_2 - k_2 l_1| = \dfrac{S_{\triangle A_2 B_2 C_2}}{S_{\triangle A_1 B_1 C_1}}$。移项即得 $\dfrac{S_{\triangle A_2'B_2'C_2'}}{S_{\triangle A_2B_2C_2}} = \dfrac{S_{\triangle A_1'B_1'C_1'}}{S_{\triangle A_1B_1C_1}}$ 为常数。$\square$
 
-!!! theorem math-env numbered "定理 16.2.6（平面仿射变换基本定理）"
-    任一平面仿射变换被不共线三点的像唯一确定；反之，给定平面上任意两组不共线三点 $A, B, C$ 与 $A', B', C'$，存在唯一的平面仿射变换 $\sigma$ 使得 $\sigma(A) = A', \sigma(B) = B', \sigma(C) = C'$。
+> [!IMPORTANT]
+> **定理 16.2.6（平面仿射变换基本定理）**
+>
+> 任一平面仿射变换被不共线三点的像唯一确定；反之，给定平面上任意两组不共线三点 $A, B, C$ 与 $A', B', C'$，存在唯一的平面仿射变换 $\sigma$ 使得 $\sigma(A) = A', \sigma(B) = B', \sigma(C) = C'$。
 
 *证明*：对平面上任意一点 $D$，由 $A, B, C$ 不共线，存在唯一实数 $\lambda, \mu$ 使 $\overrightarrow{AD} = \lambda\overrightarrow{AB} + \mu\overrightarrow{AC}$。由诱导向量变换的线性性，
 
@@ -393,8 +429,10 @@ $$
 
 与矩阵的奇异值分解（或极分解）相对应，任意平面仿射变换都可以拆解为最直观的几何动作。
 
-!!! theorem math-env numbered "定理 16.2.7（平面仿射变换的分解）"
-    平面上任一仿射变换 $\sigma$ 都可分解为 $\sigma = \sigma_1 \circ \sigma_2 \circ \sigma_3$，其中 $\sigma_1$ 是平移，$\sigma_2$ 是保持原点不动、沿两个互相垂直方向的伸缩变换之积，$\sigma_3$ 是保持原点不动的正交变换。
+> [!IMPORTANT]
+> **定理 16.2.7（平面仿射变换的分解）**
+>
+> 平面上任一仿射变换 $\sigma$ 都可分解为 $\sigma = \sigma_1 \circ \sigma_2 \circ \sigma_3$，其中 $\sigma_1$ 是平移，$\sigma_2$ 是保持原点不动、沿两个互相垂直方向的伸缩变换之积，$\sigma_3$ 是保持原点不动的正交变换。
 
 *证明*：在直角坐标系 $\{O; e_1, e_2\}$ 下将 $\sigma$ 写为 $\sigma = \sigma_1 \circ \tau$，其中 $\sigma_1$ 为平移 $(x', y') = (x + x_0, y + y_0)$，$\tau$ 为保持原点不动的线性仿射变换，其矩阵为可逆矩阵 $C$。
 
@@ -413,77 +451,83 @@ $$
 
 下面通过三个典型例题展示仿射变换的计算技巧与几何应用。
 
-!!! example math-env numbered "例 16.2.1（求直线在仿射变换下的像）"
-    设仿射变换 $\sigma$ 在仿射坐标系 $\{O; e_1, e_2\}$ 下的坐标变换公式为
+> [!NOTE]
+> **例 16.2.1（求直线在仿射变换下的像）**
+>
+> 设仿射变换 $\sigma$ 在仿射坐标系 $\{O; e_1, e_2\}$ 下的坐标变换公式为
+>
+> $$
+> \begin{cases}
+> x' = x + 2, \\
+> y' = 3x - y + 1,
+> \end{cases}
+> $$
+>
+> 求直线 $l: 2x + y - 1 = 0$ 在 $\sigma$ 下的像 $\sigma(l)$ 的方程。
+>
+> *解（方法一：反解代入）*：由变换公式解出 $x = x' - 2$，$y = 3x' - y' - 5$，代入 $2x + y - 1 = 0$ 得
+>
+> $$
+> 2(x' - 2) + (3x' - y' - 5) - 1 = 0 \implies 5x' - y' - 10 = 0.
+> $$
+>
+> 故 $\sigma(l)$ 的方程为 $5x - y - 10 = 0$。
+>
+> *解（方法二：待定像方程）*：设 $\sigma(l)$ 的方程为 $Ax + By + C = 0$，将 $x', y'$ 的表达式代入得 $A(x + 2) + B(3x - y + 1) + C = 0$。它与 $2x + y - 1 = 0$ 表示同一条直线，故
+>
+> $$
+> \frac{A + 3B}{2} = \frac{-B}{1} = \frac{2A + B + C}{-1},
+> $$
+>
+> 解得 $A : B : C = -5 : 1 : 10$，同样得到 $5x - y - 10 = 0$。
 
-    $$
-    \begin{cases}
-    x' = x + 2, \\
-    y' = 3x - y + 1,
-    \end{cases}
-    $$
+> [!NOTE]
+> **例 16.2.2（由两条直线和一个点的像反求仿射变换）**
+>
+> 在仿射坐标系 $\{O; e_1, e_2\}$ 中，仿射变换 $\sigma$ 把直线 $2x - y = 0$ 变成 $x - 1 = 0$，把直线 $x + 2y - 1 = 0$ 变成 $y + 1 = 0$，并把点 $(0, 1)$ 变成点 $(-1, 8)$。求 $\sigma$ 的坐标变换公式。
+>
+> *解*：直接待定六个系数计算量较大，利用直线方程的原像关系可以一步到位。因为直线 $x' - 1 = 0$ 的原像方程是 $2x - y = 0$，且 $x' - 1$ 是 $x, y$ 的一次式，必存在非零常数 $s$ 使得
+>
+> $$
+> x' - 1 = s(2x - y).
+> $$
+>
+> 将 $(x, y) = (0, 1)$ 与 $(x', y') = (-1, 8)$ 代入，得 $-1 - 1 = s(-1)$，故 $s = 2$，于是 $x' = 4x - 2y + 1$。
+>
+> 同理，直线 $y' + 1 = 0$ 的原像为 $x + 2y - 1 = 0$，存在非零常数 $t$ 使得
+>
+> $$
+> y' + 1 = t(x + 2y - 1).
+> $$
+>
+> 代入 $(0, 1) \mapsto (-1, 8)$ 得 $8 + 1 = t(0 + 2 - 1)$，故 $t = 9$，于是 $y' = 9x + 18y - 10$。所求坐标变换公式为
+>
+> $$
+> \begin{cases}
+> x' = 4x - 2y + 1, \\
+> y' = 9x + 18y - 10.
+> \end{cases}
+> $$
 
-    求直线 $l: 2x + y - 1 = 0$ 在 $\sigma$ 下的像 $\sigma(l)$ 的方程。
-
-    *解（方法一：反解代入）*：由变换公式解出 $x = x' - 2$，$y = 3x' - y' - 5$，代入 $2x + y - 1 = 0$ 得
-
-    $$
-    2(x' - 2) + (3x' - y' - 5) - 1 = 0 \implies 5x' - y' - 10 = 0.
-    $$
-
-    故 $\sigma(l)$ 的方程为 $5x - y - 10 = 0$。
-
-    *解（方法二：待定像方程）*：设 $\sigma(l)$ 的方程为 $Ax + By + C = 0$，将 $x', y'$ 的表达式代入得 $A(x + 2) + B(3x - y + 1) + C = 0$。它与 $2x + y - 1 = 0$ 表示同一条直线，故
-
-    $$
-    \frac{A + 3B}{2} = \frac{-B}{1} = \frac{2A + B + C}{-1},
-    $$
-
-    解得 $A : B : C = -5 : 1 : 10$，同样得到 $5x - y - 10 = 0$。
-
-!!! example math-env numbered "例 16.2.2（由两条直线和一个点的像反求仿射变换）"
-    在仿射坐标系 $\{O; e_1, e_2\}$ 中，仿射变换 $\sigma$ 把直线 $2x - y = 0$ 变成 $x - 1 = 0$，把直线 $x + 2y - 1 = 0$ 变成 $y + 1 = 0$，并把点 $(0, 1)$ 变成点 $(-1, 8)$。求 $\sigma$ 的坐标变换公式。
-
-    *解*：直接待定六个系数计算量较大，利用直线方程的原像关系可以一步到位。因为直线 $x' - 1 = 0$ 的原像方程是 $2x - y = 0$，且 $x' - 1$ 是 $x, y$ 的一次式，必存在非零常数 $s$ 使得
-
-    $$
-    x' - 1 = s(2x - y).
-    $$
-
-    将 $(x, y) = (0, 1)$ 与 $(x', y') = (-1, 8)$ 代入，得 $-1 - 1 = s(-1)$，故 $s = 2$，于是 $x' = 4x - 2y + 1$。
-
-    同理，直线 $y' + 1 = 0$ 的原像为 $x + 2y - 1 = 0$，存在非零常数 $t$ 使得
-
-    $$
-    y' + 1 = t(x + 2y - 1).
-    $$
-
-    代入 $(0, 1) \mapsto (-1, 8)$ 得 $8 + 1 = t(0 + 2 - 1)$，故 $t = 9$，于是 $y' = 9x + 18y - 10$。所求坐标变换公式为
-
-    $$
-    \begin{cases}
-    x' = 4x - 2y + 1, \\
-    y' = 9x + 18y - 10.
-    \end{cases}
-    $$
-
-!!! example math-env numbered "例 16.2.3（用变积系数求椭圆面积）"
-    证明椭圆 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$（$a, b > 0$）围成的面积为 $\pi ab$。
-
-    *证明*：作仿射变换 $\sigma$：
-
-    $$
-    \begin{cases}
-    x' = \dfrac{x}{a}, \\
-    y' = \dfrac{y}{b}.
-    \end{cases}
-    $$
-
-    其变换矩阵为 $C = \operatorname{diag}(1/a, 1/b)$，变积系数为 $|\det C| = \frac{1}{ab}$。在 $\sigma$ 下，椭圆变为单位圆 $x'^2 + y'^2 = 1$（面积为 $\pi$）。由变积系数定义得
-
-    $$
-    \frac{\pi}{S_{\text{椭圆}}} = \frac{1}{ab} \implies S_{\text{椭圆}} = \pi ab. \qquad \square
-    $$
+> [!NOTE]
+> **例 16.2.3（用变积系数求椭圆面积）**
+>
+> 证明椭圆 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$（$a, b > 0$）围成的面积为 $\pi ab$。
+>
+> *证明*：作仿射变换 $\sigma$：
+>
+> $$
+> \begin{cases}
+> x' = \dfrac{x}{a}, \\
+> y' = \dfrac{y}{b}.
+> \end{cases}
+> $$
+>
+> 其变换矩阵为 $C = \operatorname{diag}(1/a, 1/b)$，变积系数为 $|\det C| = \frac{1}{ab}$。在 $\sigma$ 下，椭圆变为单位圆 $x'^2 + y'^2 = 1$（面积为 $\pi$）。由变积系数定义得
+>
+> $$
+> \frac{\pi}{S_{\text{椭圆}}} = \frac{1}{ab} \implies S_{\text{椭圆}} = \pi ab. \qquad \square
+> $$
 
 ---
 
@@ -493,8 +537,10 @@ $$
 
 ### 3.1 定义、基本例子与性质
 
-!!! definition math-env numbered "定义 16.3.1（空间等距变换与正交变换）"
-    三维空间 $\mathbb{R}^3$ 到自身的一个变换 $\sigma$，若保持任意两点间的距离不变，则称为**空间等距变换（spatial isometry）**。至少有一个不动点的空间等距变换称为**空间正交变换（spatial orthogonal transformation）**。
+> [!IMPORTANT]
+> **定义 16.3.1（空间等距变换与正交变换）**
+>
+> 三维空间 $\mathbb{R}^3$ 到自身的一个变换 $\sigma$，若保持任意两点间的距离不变，则称为**空间等距变换（spatial isometry）**。至少有一个不动点的空间等距变换称为**空间正交变换（spatial orthogonal transformation）**。
 
 三维空间中的基本等距变换包括：
 
@@ -504,13 +550,15 @@ $$
 
 与平面情形几乎相同的论证可以证明以下性质：
 
-!!! proposition math-env numbered "命题 16.3.1（空间等距变换的基本性质）"
-    空间等距变换 $\sigma$ 具有如下性质：
-
-    1. $\sigma$ 是可逆变换，且 $\sigma^{-1}$ 仍是空间等距变换；
-    2. 把共线点组映成共线点组，把直线映成直线，把平行直线映成平行直线；
-    3. 保持线段长度、向量夹角与向量内积不变；
-    4. 诱导的向量变换 $\sigma(\overrightarrow{AB}) = \overrightarrow{\sigma(A)\sigma(B)}$ 是 $\mathbb{R}^3$ 上的正交线性变换。
+> [!IMPORTANT]
+> **命题 16.3.1（空间等距变换的基本性质）**
+>
+> 空间等距变换 $\sigma$ 具有如下性质：
+>
+> 1. $\sigma$ 是可逆变换，且 $\sigma^{-1}$ 仍是空间等距变换；
+> 2. 把共线点组映成共线点组，把直线映成直线，把平行直线映成平行直线；
+> 3. 保持线段长度、向量夹角与向量内积不变；
+> 4. 诱导的向量变换 $\sigma(\overrightarrow{AB}) = \overrightarrow{\sigma(A)\sigma(B)}$ 是 $\mathbb{R}^3$ 上的正交线性变换。
 
 ### 3.2 坐标变换公式与分类
 
@@ -535,8 +583,10 @@ $$
 
 三维空间的第一类正交变换有一个极为优美的经典结论（欧拉旋转定理）：
 
-!!! theorem math-env numbered "定理 16.3.2（有不动点的第一类空间等距变换）"
-    第一类空间等距变换 $\sigma$ 若有不动点，则 $\sigma$ 必是绕过该不动点的某条直线的旋转。
+> [!IMPORTANT]
+> **定理 16.3.2（有不动点的第一类空间等距变换）**
+>
+> 第一类空间等距变换 $\sigma$ 若有不动点，则 $\sigma$ 必是绕过该不动点的某条直线的旋转。
 
 *证明*：**第一步（寻找不动直线）**。取不动点为新直角坐标系原点 $O$，则 $\sigma$ 的坐标形式为 $X' = CX$，其中 $C \in SO(3)$。考察不动点方程 $(C - E)X = 0$。由于 $C^T C = E$ 且 $\det C = 1$，有
 
@@ -566,14 +616,18 @@ $$
 
 将上述讨论推广到第二类变换及一般无不动点的情形，得到以下分解定理。
 
-!!! theorem math-env numbered "定理 16.3.3（有不动点的第二类空间等距变换）"
-    第二类空间等距变换 $\sigma$ 若有不动点，则它必是一个镜面反射与一个绕某固定直线旋转的复合。更精确地，可以选取该旋转轴与反射面垂直且交于不动点，此时二者可交换，称这种变换为**旋转反射（rotoreflection）**。
+> [!IMPORTANT]
+> **定理 16.3.3（有不动点的第二类空间等距变换）**
+>
+> 第二类空间等距变换 $\sigma$ 若有不动点，则它必是一个镜面反射与一个绕某固定直线旋转的复合。更精确地，可以选取该旋转轴与反射面垂直且交于不动点，此时二者可交换，称这种变换为**旋转反射（rotoreflection）**。
 
 *证明要点*：取不动点为原点，矩阵 $C \in O(3)$ 满足 $\det C = -1$。类似计算 $\det(C + E) = \det(C + C C^T) = \det(C)\det(E + C^T) = -\det(C + E)$，得 $\det(C + E) = 0$，故 $-1$ 是 $C$ 的特征值。取对应于特征值 $-1$ 的单位特征向量作为 $e_3$ 建立直角坐标系，则 $C = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & -1 \end{pmatrix}$，它正是绕 $z$ 轴旋转 $\theta$ 角与关于 $xOy$ 平面镜面反射的可交换复合。$\square$
 
-!!! theorem math-env numbered "定理 16.3.4（一般空间等距变换的分解）"
-    1. 第一类空间等距变换可分解为绕某固定直线的旋转与平移的复合。
-    2. 第二类空间等距变换可分解为一个镜面反射与一个第一类空间等距变换的复合。
+> [!IMPORTANT]
+> **定理 16.3.4（一般空间等距变换的分解）**
+>
+> 1. 第一类空间等距变换可分解为绕某固定直线的旋转与平移的复合。
+> 2. 第二类空间等距变换可分解为一个镜面反射与一个第一类空间等距变换的复合。
 
 进一步地，对一般无不动点的空间等距变换，将平移向量分解为平行于特征轴（或反射面）和垂直于它的两个分量，垂直分量可被吸收到旋转轴（或反射面）的平移中，从而得到三维空间等距变换的完整几何分类：
 
@@ -586,47 +640,51 @@ $$
 | 旋转反射（rotoreflection） | 第二类（$-1$） | 绕定直线 $l$ 旋转（$\theta \neq 0$）并与关于垂直于 $l$ 的平面 $\pi$ 的反射复合 | 唯一不动点 $l \cap \pi$（当 $\theta = \pi$ 时即中心反演） |
 | 滑移反射（glide reflection） | 第二类（$-1$） | 关于平面 $\pi$ 反射并与平行于 $\pi$ 的非零平移复合 | 无不动点 |
 
-!!! remark math-env unnumbered "注"
-    在三维空间中，两个平行平面的镜面反射之积是空间平移，两个相交平面的镜面反射之积是绕两平面交线的旋转。相应地，三维空间中的任一等距变换都可表示为至多四个镜面反射的复合。
+> [!TIP]
+> **注**
+>
+> 在三维空间中，两个平行平面的镜面反射之积是空间平移，两个相交平面的镜面反射之积是绕两平面交线的旋转。相应地，三维空间中的任一等距变换都可表示为至多四个镜面反射的复合。
 
-!!! example math-env numbered "例 16.3.1（求空间旋转的不动直线与旋转角）"
-    验证空间变换
-
-    $$
-    \begin{cases}
-    x' = \dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y - \dfrac{1}{2}z, \\[6pt]
-    y' = \dfrac{1}{\sqrt{2}}x + \dfrac{1}{\sqrt{2}}z, \\[6pt]
-    z' = -\dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y + \dfrac{1}{2}z
-    \end{cases}
-    $$
-
-    是第一类空间等距变换，并求它的旋转轴方程与旋转角。
-
-    *解*：写出变换矩阵
-
-    $$
-    C = \begin{pmatrix}
-    \frac{1}{2} & -\frac{1}{\sqrt{2}} & -\frac{1}{2} \\[4pt]
-    \frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}} \\[4pt]
-    -\frac{1}{2} & -\frac{1}{\sqrt{2}} & \frac{1}{2}
-    \end{pmatrix}.
-    $$
-
-    直接计算列向量内积知 $C^T C = E$，且 $\det C = \frac{1}{\sqrt{2}}\left(\frac{1}{2\sqrt{2}} + \frac{1}{2\sqrt{2}}\right) + \frac{1}{\sqrt{2}}\left(\frac{1}{2\sqrt{2}} + \frac{1}{2\sqrt{2}}\right) = 1$，故 $\sigma$ 是保持原点不动的第一类空间等距变换（必为绕过原点直线的旋转）。
-
-    求旋转轴：解 $(C - E)X = 0$，即
-
-    $$
-    \begin{cases}
-    -\dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y - \dfrac{1}{2}z = 0, \\[6pt]
-    \dfrac{1}{\sqrt{2}}x - y + \dfrac{1}{\sqrt{2}}z = 0, \\[6pt]
-    -\dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y - \dfrac{1}{2}z = 0.
-    \end{cases}
-    $$
-
-    两式相加消去 $y$（由第一式得 $y = -\frac{1}{\sqrt{2}}(x + z)$，代入第二式得 $\sqrt{2}(x + z) = 0$），解得 $x + z = 0, y = 0$。故旋转轴的方向向量为 $u = (1, 0, -1)^T$，直线方程为 $\dfrac{x}{1} = \dfrac{y}{0} = \dfrac{z}{-1}$。
-
-    求旋转角：旋转矩阵在不同标准正交基下相似，其迹不变，故 $\operatorname{tr}(C) = 1 + 2\cos\theta$。这里 $\operatorname{tr}(C) = \frac{1}{2} + 0 + \frac{1}{2} = 1$，于是 $\cos\theta = 0$，旋转角为 $\theta = \pm\dfrac{\pi}{2}$（具体正负取决于旋转轴的正向选取：取单位轴向量 $e_3' = \frac{1}{\sqrt{2}}(1, 0, -1)^T$ 与垂直向量 $e_1' = (0, 1, 0)^T$，则 $C e_1' = \left(-\frac{1}{\sqrt{2}}, 0, -\frac{1}{\sqrt{2}}\right)^T = -(e_3' \times e_1')$，按右手定则对应绕 $e_3'$ 旋转 $-\frac{\pi}{2}$，即绕 $-e_3'$ 旋转 $\frac{\pi}{2}$）。
+> [!NOTE]
+> **例 16.3.1（求空间旋转的不动直线与旋转角）**
+>
+> 验证空间变换
+>
+> $$
+> \begin{cases}
+> x' = \dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y - \dfrac{1}{2}z, \\[6pt]
+> y' = \dfrac{1}{\sqrt{2}}x + \dfrac{1}{\sqrt{2}}z, \\[6pt]
+> z' = -\dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y + \dfrac{1}{2}z
+> \end{cases}
+> $$
+>
+> 是第一类空间等距变换，并求它的旋转轴方程与旋转角。
+>
+> *解*：写出变换矩阵
+>
+> $$
+> C = \begin{pmatrix}
+> \frac{1}{2} & -\frac{1}{\sqrt{2}} & -\frac{1}{2} \\[4pt]
+> \frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}} \\[4pt]
+> -\frac{1}{2} & -\frac{1}{\sqrt{2}} & \frac{1}{2}
+> \end{pmatrix}.
+> $$
+>
+> 直接计算列向量内积知 $C^T C = E$，且 $\det C = \frac{1}{\sqrt{2}}\left(\frac{1}{2\sqrt{2}} + \frac{1}{2\sqrt{2}}\right) + \frac{1}{\sqrt{2}}\left(\frac{1}{2\sqrt{2}} + \frac{1}{2\sqrt{2}}\right) = 1$，故 $\sigma$ 是保持原点不动的第一类空间等距变换（必为绕过原点直线的旋转）。
+>
+> 求旋转轴：解 $(C - E)X = 0$，即
+>
+> $$
+> \begin{cases}
+> -\dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y - \dfrac{1}{2}z = 0, \\[6pt]
+> \dfrac{1}{\sqrt{2}}x - y + \dfrac{1}{\sqrt{2}}z = 0, \\[6pt]
+> -\dfrac{1}{2}x - \dfrac{1}{\sqrt{2}}y - \dfrac{1}{2}z = 0.
+> \end{cases}
+> $$
+>
+> 两式相加消去 $y$（由第一式得 $y = -\frac{1}{\sqrt{2}}(x + z)$，代入第二式得 $\sqrt{2}(x + z) = 0$），解得 $x + z = 0, y = 0$。故旋转轴的方向向量为 $u = (1, 0, -1)^T$，直线方程为 $\dfrac{x}{1} = \dfrac{y}{0} = \dfrac{z}{-1}$。
+>
+> 求旋转角：旋转矩阵在不同标准正交基下相似，其迹不变，故 $\operatorname{tr}(C) = 1 + 2\cos\theta$。这里 $\operatorname{tr}(C) = \frac{1}{2} + 0 + \frac{1}{2} = 1$，于是 $\cos\theta = 0$，旋转角为 $\theta = \pm\dfrac{\pi}{2}$（具体正负取决于旋转轴的正向选取：取单位轴向量 $e_3' = \frac{1}{\sqrt{2}}(1, 0, -1)^T$ 与垂直向量 $e_1' = (0, 1, 0)^T$，则 $C e_1' = \left(-\frac{1}{\sqrt{2}}, 0, -\frac{1}{\sqrt{2}}\right)^T = -(e_3' \times e_1')$，按右手定则对应绕 $e_3'$ 旋转 $-\frac{\pi}{2}$，即绕 $-e_3'$ 旋转 $\frac{\pi}{2}$）。
 
 ---
 
@@ -634,20 +692,24 @@ $$
 
 ### 4.1 定义与基本性质
 
-!!! definition math-env numbered "定义 16.4.1（空间仿射变换）"
-    三维空间 $\mathbb{R}^3$ 到自身的一个可逆变换 $\sigma$，如果将任一平面都映成平面，则称 $\sigma$ 为**空间仿射变换（spatial affine transformation）**。
+> [!IMPORTANT]
+> **定义 16.4.1（空间仿射变换）**
+>
+> 三维空间 $\mathbb{R}^3$ 到自身的一个可逆变换 $\sigma$，如果将任一平面都映成平面，则称 $\sigma$ 为**空间仿射变换（spatial affine transformation）**。
 
 与平面情形类似，空间仿射变换的逆变换仍是空间仿射变换。因为直线可视为两平面的交线，平行直线共面且不相交，由此直接推出以下一系列性质：
 
-!!! proposition math-env numbered "命题 16.4.1（空间仿射变换的基本性质）"
-    空间仿射变换 $\sigma$ 满足：
-
-    1. 把共线点组映成共线点组，共面点组映成共面点组；
-    2. 把直线映成直线，平行直线映成平行直线，平行平面映成平行平面；
-    3. 诱导的向量变换 $\sigma(\overrightarrow{AB}) = \overrightarrow{\sigma(A)\sigma(B)}$ 是 $\mathbb{R}^3$ 上的可逆线性变换；
-    4. 保持共线三点的分比不变；
-    5. 保持两个平行平面上（或同一平面上）平面图形的面积比不变，也保持空间中任意两个立体图形的体积比不变；
-    6. **唯一确定性**：空间仿射变换被不共面四点的像唯一确定（反之，任意两组不共面四点之间存在唯一空间仿射变换）。
+> [!IMPORTANT]
+> **命题 16.4.1（空间仿射变换的基本性质）**
+>
+> 空间仿射变换 $\sigma$ 满足：
+>
+> 1. 把共线点组映成共线点组，共面点组映成共面点组；
+> 2. 把直线映成直线，平行直线映成平行直线，平行平面映成平行平面；
+> 3. 诱导的向量变换 $\sigma(\overrightarrow{AB}) = \overrightarrow{\sigma(A)\sigma(B)}$ 是 $\mathbb{R}^3$ 上的可逆线性变换；
+> 4. 保持共线三点的分比不变；
+> 5. 保持两个平行平面上（或同一平面上）平面图形的面积比不变，也保持空间中任意两个立体图形的体积比不变；
+> 6. **唯一确定性**：空间仿射变换被不共面四点的像唯一确定（反之，任意两组不共面四点之间存在唯一空间仿射变换）。
 
 ### 4.2 空间仿射坐标系与坐标变换公式
 
@@ -671,17 +733,21 @@ $$
 
 对 3 阶实对称正定矩阵 $C^T C$ 重复定理 16.2.7 的论证，可得空间仿射变换分解定理。
 
-!!! theorem math-env numbered "定理 16.4.2（空间仿射变换的分解）"
-    任一空间仿射变换都可分解为空间正交变换、沿三个互相垂直方向的伸缩变换以及平移的复合。
+> [!IMPORTANT]
+> **定理 16.4.2（空间仿射变换的分解）**
+>
+> 任一空间仿射变换都可分解为空间正交变换、沿三个互相垂直方向的伸缩变换以及平移的复合。
 
-!!! example math-env numbered "例 16.4.1（用空间仿射变换求椭球体体积）"
-    求椭球面 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1$（$a, b, c > 0$）所围成区域的体积。
-
-    *解*：考虑空间仿射变换 $\sigma: (x, y, z) \mapsto \left(\frac{x}{a}, \frac{y}{b}, \frac{z}{c}\right)$。其变换矩阵为 $C = \operatorname{diag}(1/a, 1/b, 1/c)$，体积变积系数为 $|\det C| = \frac{1}{abc}$。$\sigma$ 将椭球体映为单位球体 $x'^2 + y'^2 + z'^2 \leqslant 1$（体积为 $\frac{4}{3}\pi$），因此
-
-    $$
-    \frac{\frac{4}{3}\pi}{V_{\text{椭球}}} = \frac{1}{abc} \implies V_{\text{椭球}} = \frac{4}{3}\pi abc.
-    $$
+> [!NOTE]
+> **例 16.4.1（用空间仿射变换求椭球体体积）**
+>
+> 求椭球面 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1$（$a, b, c > 0$）所围成区域的体积。
+>
+> *解*：考虑空间仿射变换 $\sigma: (x, y, z) \mapsto \left(\frac{x}{a}, \frac{y}{b}, \frac{z}{c}\right)$。其变换矩阵为 $C = \operatorname{diag}(1/a, 1/b, 1/c)$，体积变积系数为 $|\det C| = \frac{1}{abc}$。$\sigma$ 将椭球体映为单位球体 $x'^2 + y'^2 + z'^2 \leqslant 1$（体积为 $\frac{4}{3}\pi$），因此
+>
+> $$
+> \frac{\frac{4}{3}\pi}{V_{\text{椭球}}} = \frac{1}{abc} \implies V_{\text{椭球}} = \frac{4}{3}\pi abc.
+> $$
 
 ---
 
@@ -691,13 +757,15 @@ $$
 
 ### 5.1 变换群与埃尔朗根纲领
 
-!!! definition math-env numbered "定义 16.5.1（变换群）"
-    设 $S$ 是一个点集，$G$ 为 $S$ 上若干变换构成的非空集合。若 $G$ 满足：
-
-    1. **封闭性**：对任意 $\sigma, \tau \in G$，有 $\sigma \circ \tau \in G$；
-    2. **逆元存在性**：对任意 $\sigma \in G$，逆变换 $\sigma^{-1}$ 存在且 $\sigma^{-1} \in G$，
-
-    则称 $G$ 为 $S$ 上的一个**变换群（transformation group）**。
+> [!IMPORTANT]
+> **定义 16.5.1（变换群）**
+>
+> 设 $S$ 是一个点集，$G$ 为 $S$ 上若干变换构成的非空集合。若 $G$ 满足：
+>
+> 1. **封闭性**：对任意 $\sigma, \tau \in G$，有 $\sigma \circ \tau \in G$；
+> 2. **逆元存在性**：对任意 $\sigma \in G$，逆变换 $\sigma^{-1}$ 存在且 $\sigma^{-1} \in G$，
+>
+> 则称 $G$ 为 $S$ 上的一个**变换群（transformation group）**。
 
 由定义，取任意 $\sigma \in G$，则 $\sigma \circ \sigma^{-1} = \operatorname{id}_S \in G$，故变换群必包含恒等变换，且映射复合自动满足结合律。
 
@@ -727,11 +795,13 @@ $$
 
 ### 5.2 二次曲面的度量分类和仿射分类
 
-!!! definition math-env numbered "定义 16.5.2（度量等价与仿射等价）"
-    设 $F_1, F_2$ 是空间中的两个几何图形：
-
-    - 若存在空间等距变换 $f$ 使得 $f(F_1) = F_2$，则称 $F_1$ 与 $F_2$ **度量等价（metrically equivalent）**（即全等）；
-    - 若存在空间仿射变换 $f$ 使得 $f(F_1) = F_2$，则称 $F_1$ 与 $F_2$ **仿射等价（affinely equivalent）**。
+> [!IMPORTANT]
+> **定义 16.5.2（度量等价与仿射等价）**
+>
+> 设 $F_1, F_2$ 是空间中的两个几何图形：
+>
+> - 若存在空间等距变换 $f$ 使得 $f(F_1) = F_2$，则称 $F_1$ 与 $F_2$ **度量等价（metrically equivalent）**（即全等）；
+> - 若存在空间仿射变换 $f$ 使得 $f(F_1) = F_2$，则称 $F_1$ 与 $F_2$ **仿射等价（affinely equivalent）**。
 
 因为欧氏群和仿射群都是群，度量等价与仿射等价都满足自反性、对称性与传递性，因而是空间图形集合上的**等价关系（equivalence relation）**，各自将图形集合划分为互不相交的等价类。度量等价必蕴含仿射等价，反之则不然：
 

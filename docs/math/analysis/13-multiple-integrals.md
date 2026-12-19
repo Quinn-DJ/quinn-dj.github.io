@@ -9,8 +9,10 @@ tags:
 
 # 第13章：重积分
 
-!!! note math-env unnumbered "记号约定"
-    本章默认积分区域 $D \subset \mathbb{R}^2$ 或 $\Omega \subset \mathbb{R}^n$ 为零边界有界闭区域（边界由有限段光滑曲线或光滑曲面组成）。记 $mD$ 为 $D$ 的 Jordan 面积，$\Delta\sigma_i$ 或 $\Delta V_i$ 为划分中子区域的面积或体积，$\lambda = \max_i \operatorname{diam}\Delta\Omega_i$ 为划分的细度。
+> [!TIP]
+> **记号约定**
+>
+> 本章默认积分区域 $D \subset \mathbb{R}^2$ 或 $\Omega \subset \mathbb{R}^n$ 为零边界有界闭区域（边界由有限段光滑曲线或光滑曲面组成）。记 $mD$ 为 $D$ 的 Jordan 面积，$\Delta\sigma_i$ 或 $\Delta V_i$ 为划分中子区域的面积或体积，$\lambda = \max_i \operatorname{diam}\Delta\Omega_i$ 为划分的细度。
 
 ## 1. 有界闭区域上的重积分
 
@@ -18,22 +20,28 @@ tags:
 
 对有界平面点集 $D \subset U = [a, b] \times [c, d]$，用平行于坐标轴的直线网划分 $U$：记完全含于 $D$ 内的小矩形面积和为 $mA$，与 $\overline{D}$ 相交非空的小矩形面积和为 $mB$。分别取上、下确界得内面积 $mD_* = \sup mA$ 与外面积 $mD^* = \inf mB$（满足 $mD_* \leqslant mD^*$）。
 
-!!! theorem math-env numbered "定理 13.1.1（Jordan 可测面积的充要条件）"
-    有界点集 $D \subset \mathbb{R}^2$ 可求面积（即 $mD_* = mD^* = mD$）当且仅当其边界 $\partial D$ 的面积为零（称为**零边界区域**）。光滑曲线段面积为零，故由分段光滑曲线围成的有界区域均是可求面积的。
+> [!IMPORTANT]
+> **定理 13.1.1（Jordan 可测面积的充要条件）**
+>
+> 有界点集 $D \subset \mathbb{R}^2$ 可求面积（即 $mD_* = mD^* = mD$）当且仅当其边界 $\partial D$ 的面积为零（称为**零边界区域**）。光滑曲线段面积为零，故由分段光滑曲线围成的有界区域均是可求面积的。
 
 注意连续曲线的面积未必为零（**Peano 曲线**可将 $[0, 1]$ 连续映满二维实心三角形，面积大于零）；Dirichlet 函数下方区域 $S = \{(x, y) \mid 0 \leqslant x \leqslant 1, 0 \leqslant y \leqslant D(x)\}$ 的边界为整个单位正方形，不可求面积。
 
 ### 1.2 重积分的定义与可积条件
 
-!!! definition math-env numbered "定义 13.1.1（$n$ 重积分）"
-    设 $\Omega \subset \mathbb{R}^n$ 为零边界闭区域，$f$ 在 $\Omega$ 上有界。将 $\Omega$ 划分为 $m$ 个零边界子区域 $\Delta\Omega_1, \dots, \Delta\Omega_m$，在每块任取介点 $\boldsymbol{x}_i \in \Delta\Omega_i$。若当划分细度 $\lambda \to 0$ 时，积分和 $\sum_{i=1}^m f(\boldsymbol{x}_i)\Delta V_i$ 趋于与划分及介点无关的极限 $I$，则称 $f$ 在 $\Omega$ 上可积，记作
-
-    $$\int_\Omega f\,\mathrm{d}V = \lim_{\lambda \to 0} \sum_{i=1}^m f(\boldsymbol{x}_i)\Delta V_i.$$
+> [!IMPORTANT]
+> **定义 13.1.1（$n$ 重积分）**
+>
+> 设 $\Omega \subset \mathbb{R}^n$ 为零边界闭区域，$f$ 在 $\Omega$ 上有界。将 $\Omega$ 划分为 $m$ 个零边界子区域 $\Delta\Omega_1, \dots, \Delta\Omega_m$，在每块任取介点 $\boldsymbol{x}_i \in \Delta\Omega_i$。若当划分细度 $\lambda \to 0$ 时，积分和 $\sum_{i=1}^m f(\boldsymbol{x}_i)\Delta V_i$ 趋于与划分及介点无关的极限 $I$，则称 $f$ 在 $\Omega$ 上可积，记作
+>
+> $$\int_\Omega f\,\mathrm{d}V = \lim_{\lambda \to 0} \sum_{i=1}^m f(\boldsymbol{x}_i)\Delta V_i.$$
 
 与一元定积分平行，设 $M_i, m_i, \omega_i = M_i - m_i$ 为 $f$ 在 $\Delta\Omega_i$ 上的上下确界与振幅，则 $f$ 在 $\Omega$ 上可积当且仅当 $\lim_{\lambda \to 0} \sum_{i=1}^m \omega_i \Delta V_i = 0$。
 
-!!! theorem math-env numbered "定理 13.1.2（连续函数可积性）"
-    若 $f$ 在零边界闭区域 $\Omega$ 上连续（更一般地，有界且至多在有限条零面积曲线或零体积曲面上间断），则 $f$ 在 $\Omega$ 上可积。
+> [!IMPORTANT]
+> **定理 13.1.2（连续函数可积性）**
+>
+> 若 $f$ 在零边界闭区域 $\Omega$ 上连续（更一般地，有界且至多在有限条零面积曲线或零体积曲面上间断），则 $f$ 在 $\Omega$ 上可积。
 
 ---
 
@@ -52,12 +60,14 @@ tags:
 
 ### 2.2 化重积分为累次积分（Fubini 定理）
 
-!!! theorem math-env numbered "定理 13.2.1（矩形区域上的累次积分定理）"
-    设 $f(x, y)$ 在闭矩形 $D = [a, b] \times [c, d]$ 上可积。若对每个 $x \in [a, b]$，单变量积分 $h(x) = \int_c^d f(x, y)\,\mathrm{d}y$ 存在，则 $h(x)$ 在 $[a, b]$ 上可积，且
-
-    $$\iint_D f(x, y)\,\mathrm{d}x\mathrm{d}y = \int_a^b \mathrm{d}x \int_c^d f(x, y)\,\mathrm{d}y.$$
-
-    若 $f$ 在 $n$ 维闭矩形上连续，则 $n$ 重积分等于按**任意次序**排列的 $n$ 次累次积分。
+> [!IMPORTANT]
+> **定理 13.2.1（矩形区域上的累次积分定理）**
+>
+> 设 $f(x, y)$ 在闭矩形 $D = [a, b] \times [c, d]$ 上可积。若对每个 $x \in [a, b]$，单变量积分 $h(x) = \int_c^d f(x, y)\,\mathrm{d}y$ 存在，则 $h(x)$ 在 $[a, b]$ 上可积，且
+>
+> $$\iint_D f(x, y)\,\mathrm{d}x\mathrm{d}y = \int_a^b \mathrm{d}x \int_c^d f(x, y)\,\mathrm{d}y.$$
+>
+> 若 $f$ 在 $n$ 维闭矩形上连续，则 $n$ 重积分等于按**任意次序**排列的 $n$ 次累次积分。
 
 对一般曲边区域，通过补零延拓至外接闭矩形，即得常用累次积分公式：
 
@@ -70,10 +80,12 @@ tags:
 
 ## 3. 重积分的变量代换
 
-!!! theorem math-env numbered "定理 13.3.1（$n$ 重积分变量代换公式）"
-    设开集 $U \subset \mathbb{R}^n$ 上的 $C^1$ 一一映射 $T: \boldsymbol{y} = T(\boldsymbol{x})$ 满足 Jacobi 行列式 $\frac{\partial(y_1, \dots, y_n)}{\partial(x_1, \dots, x_n)} \ne 0$，$\Omega \subset U$ 为零边界闭区域，$f$ 在 $T(\Omega)$ 上连续，则
-
-    $$\int_{T(\Omega)} f(y_1, \dots, y_n)\,\mathrm{d}y_1\cdots\mathrm{d}y_n = \int_\Omega f(T(\boldsymbol{x})) \left| \frac{\partial(y_1, \dots, y_n)}{\partial(x_1, \dots, x_n)} \right| \mathrm{d}x_1\cdots\mathrm{d}x_n.$$
+> [!IMPORTANT]
+> **定理 13.3.1（$n$ 重积分变量代换公式）**
+>
+> 设开集 $U \subset \mathbb{R}^n$ 上的 $C^1$ 一一映射 $T: \boldsymbol{y} = T(\boldsymbol{x})$ 满足 Jacobi 行列式 $\frac{\partial(y_1, \dots, y_n)}{\partial(x_1, \dots, x_n)} \ne 0$，$\Omega \subset U$ 为零边界闭区域，$f$ 在 $T(\Omega)$ 上连续，则
+>
+> $$\int_{T(\Omega)} f(y_1, \dots, y_n)\,\mathrm{d}y_1\cdots\mathrm{d}y_n = \int_\Omega f(T(\boldsymbol{x})) \left| \frac{\partial(y_1, \dots, y_n)}{\partial(x_1, \dots, x_n)} \right| \mathrm{d}x_1\cdots\mathrm{d}x_n.$$
 
 *二维情形证明思路*：先对只改变一个坐标的**本原映射**（如 $T_x: x = u, y = y(u, v)$）用中值定理证明小矩形面积伸缩比 $mT(R) = |J(\tilde{u}, \tilde{v})|\,mR$，从而证明公式对本原映射成立；再由逆映射定理将任意非退化 $C^1$ 映射局部拆为两个本原映射之复合 $T = T_2 \circ T_1$，配合 Heine-Borel 有限覆盖与区域可加性即完成一般证明。
 
@@ -98,17 +110,21 @@ tags:
 
 与一元反常积分存在「条件收敛」不同，**高维反常重积分的可积性与绝对可积性完全等价**：
 
-!!! theorem math-env numbered "定理 13.4.1（反常重积分的绝对收敛等价性与 $p$-判别法）"
-    1. **可积 $\iff$ 绝对可积**（定理 13.4.2）：$f$ 在无界区域 $D$（或含奇点的区域 $D$）上反常可积当且仅当 $|f|$ 在 $D$ 上反常可积。对非负函数，只需检验**任意一列**递增穷竭子区域 $D_n \uparrow D$ 的积分极限存在即可。
-    2. **基准 $p$-判别法**（$\mathbb{R}^n$ 情形，记 $r = \|\boldsymbol{x}\|$）：
-        - 无界区域 $r \geqslant a > 0$ 上：$\int \frac{\mathrm{d}V}{r^p}$ 收敛 $\iff p > n$；
-        - 含原点奇点区域 $0 < r \leqslant a$ 上：$\int \frac{\mathrm{d}V}{r^p}$ 收敛 $\iff p < n$。
-    3. **计算法则**：当累次积分与绝对值累次积分均存在时，反常重积分等于累次积分；变量代换公式对反常重积分同样成立（一端收敛推出另一端收敛且值相等）。
+> [!IMPORTANT]
+> **定理 13.4.1（反常重积分的绝对收敛等价性与 $p$-判别法）**
+>
+> 1. **可积 $\iff$ 绝对可积**（定理 13.4.2）：$f$ 在无界区域 $D$（或含奇点的区域 $D$）上反常可积当且仅当 $|f|$ 在 $D$ 上反常可积。对非负函数，只需检验**任意一列**递增穷竭子区域 $D_n \uparrow D$ 的积分极限存在即可。
+> 2. **基准 $p$-判别法**（$\mathbb{R}^n$ 情形，记 $r = \|\boldsymbol{x}\|$）：
+>     - 无界区域 $r \geqslant a > 0$ 上：$\int \frac{\mathrm{d}V}{r^p}$ 收敛 $\iff p > n$；
+>     - 含原点奇点区域 $0 < r \leqslant a$ 上：$\int \frac{\mathrm{d}V}{r^p}$ 收敛 $\iff p < n$。
+> 3. **计算法则**：当累次积分与绝对值累次积分均存在时，反常重积分等于累次积分；变量代换公式对反常重积分同样成立（一端收敛推出另一端收敛且值相等）。
 
-!!! example math-env numbered "例 13.4.1（Poisson 积分）"
-    利用极坐标计算 $\iint_{\mathbb{R}^2} \mathrm{e}^{-(x^2 + y^2)}\,\mathrm{d}x\mathrm{d}y = \int_0^{2\pi}\mathrm{d}\theta \int_0^{+\infty} r\mathrm{e}^{-r^2}\,\mathrm{d}r = \pi$。另一方面按直角坐标化为累次积分得 $\left(\int_{-\infty}^{+\infty}\mathrm{e}^{-x^2}\,\mathrm{d}x\right)^2 = \pi$，故得 **Poisson 积分**：
-
-    $$\int_0^{+\infty} \mathrm{e}^{-x^2}\,\mathrm{d}x = \frac{\sqrt{\pi}}{2}.$$
+> [!NOTE]
+> **例 13.4.1（Poisson 积分）**
+>
+> 利用极坐标计算 $\iint_{\mathbb{R}^2} \mathrm{e}^{-(x^2 + y^2)}\,\mathrm{d}x\mathrm{d}y = \int_0^{2\pi}\mathrm{d}\theta \int_0^{+\infty} r\mathrm{e}^{-r^2}\,\mathrm{d}r = \pi$。另一方面按直角坐标化为累次积分得 $\left(\int_{-\infty}^{+\infty}\mathrm{e}^{-x^2}\,\mathrm{d}x\right)^2 = \pi$，故得 **Poisson 积分**：
+>
+> $$\int_0^{+\infty} \mathrm{e}^{-x^2}\,\mathrm{d}x = \frac{\sqrt{\pi}}{2}.$$
 
 ---
 
@@ -124,17 +140,21 @@ tags:
 - **$1$-形式** $\Lambda^1$：以 $\{\mathrm{d}x_1, \dots, \mathrm{d}x_n\}$ 为基的线性组合 $\sum_{i=1}^n a_i(\boldsymbol{x})\,\mathrm{d}x_i$；
 - **$k$-形式** $\Lambda^k$（$1 \leqslant k \leqslant n$）：以严格递增指标组 $\mathrm{d}x_{i_1} \wedge \dots \wedge \mathrm{d}x_{i_k}$（$1 \leqslant i_1 < \dots < i_k \leqslant n$，共 $\binom{n}{k}$ 个）为基的线性组合。当 $k > n$ 时 $\Lambda^k = \{0\}$。
 
-!!! definition math-env numbered "定义 13.5.1（微分形式的外积）"
-    对基本元规定反称性 $\mathrm{d}x_i \wedge \mathrm{d}x_j = -\mathrm{d}x_j \wedge \mathrm{d}x_i$（从而 $\mathrm{d}x_i \wedge \mathrm{d}x_i = 0$），按双线性与结合律延拓至整个外代数 $\Lambda = \bigoplus_{k=0}^n \Lambda^k$，即得**外积**（wedge product）$\omega \wedge \eta$。
+> [!IMPORTANT]
+> **定义 13.5.1（微分形式的外积）**
+>
+> 对基本元规定反称性 $\mathrm{d}x_i \wedge \mathrm{d}x_j = -\mathrm{d}x_j \wedge \mathrm{d}x_i$（从而 $\mathrm{d}x_i \wedge \mathrm{d}x_i = 0$），按双线性与结合律延拓至整个外代数 $\Lambda = \bigoplus_{k=0}^n \Lambda^k$，即得**外积**（wedge product）$\omega \wedge \eta$。
 
-!!! theorem math-env numbered "定理 13.5.1（外积的基本性质与坐标变换公式）"
-    设 $\omega \in \Lambda^p, \eta \in \Lambda^q$：
-
-    1. **分次反交换律**：$\omega \wedge \eta = (-1)^{pq} \eta \wedge \omega$。特别地，当 $p$ 为奇数时 $\omega \wedge \omega = 0$（当 $p$ 为偶数时未必为零，例如在 $\mathbb{R}^4$ 中 $(\mathrm{d}x_1 \wedge \mathrm{d}x_2 + \mathrm{d}x_3 \wedge \mathrm{d}x_4)^2 = 2\,\mathrm{d}x_1 \wedge \mathrm{d}x_2 \wedge \mathrm{d}x_3 \wedge \mathrm{d}x_4$）。
-    2. **维数截断**：当 $p + q > n$ 时 $\omega \wedge \eta = 0$。
-    3. **坐标变换与 Jacobi 行列式**：若 $\boldsymbol{y} = T(\boldsymbol{x})$ 为 $C^1$ 坐标变换，将 $\mathrm{d}y_i = \sum_{k=1}^n \frac{\partial y_i}{\partial x_k}\,\mathrm{d}x_k$ 代入外积并展开，自动得到
-
-        $$\mathrm{d}y_1 \wedge \mathrm{d}y_2 \wedge \dots \wedge \mathrm{d}y_n = \frac{\partial(y_1, \dots, y_n)}{\partial(x_1, \dots, x_n)}\,\mathrm{d}x_1 \wedge \mathrm{d}x_2 \wedge \dots \wedge \mathrm{d}x_n.$$
+> [!IMPORTANT]
+> **定理 13.5.1（外积的基本性质与坐标变换公式）**
+>
+> 设 $\omega \in \Lambda^p, \eta \in \Lambda^q$：
+>
+> 1. **分次反交换律**：$\omega \wedge \eta = (-1)^{pq} \eta \wedge \omega$。特别地，当 $p$ 为奇数时 $\omega \wedge \omega = 0$（当 $p$ 为偶数时未必为零，例如在 $\mathbb{R}^4$ 中 $(\mathrm{d}x_1 \wedge \mathrm{d}x_2 + \mathrm{d}x_3 \wedge \mathrm{d}x_4)^2 = 2\,\mathrm{d}x_1 \wedge \mathrm{d}x_2 \wedge \mathrm{d}x_3 \wedge \mathrm{d}x_4$）。
+> 2. **维数截断**：当 $p + q > n$ 时 $\omega \wedge \eta = 0$。
+> 3. **坐标变换与 Jacobi 行列式**：若 $\boldsymbol{y} = T(\boldsymbol{x})$ 为 $C^1$ 坐标变换，将 $\mathrm{d}y_i = \sum_{k=1}^n \frac{\partial y_i}{\partial x_k}\,\mathrm{d}x_k$ 代入外积并展开，自动得到
+>
+>     $$\mathrm{d}y_1 \wedge \mathrm{d}y_2 \wedge \dots \wedge \mathrm{d}y_n = \frac{\partial(y_1, \dots, y_n)}{\partial(x_1, \dots, x_n)}\,\mathrm{d}x_1 \wedge \mathrm{d}x_2 \wedge \dots \wedge \mathrm{d}x_n.$$
 
 ---
 

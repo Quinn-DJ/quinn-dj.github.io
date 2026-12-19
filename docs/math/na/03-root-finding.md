@@ -94,12 +94,14 @@ $$
 
 只要 $M|x_0 - \alpha| < 1$，误差就会以**双指数（double exponential）**速度趋于 $0$。下面用严格定理把“迭代点始终留在 $\tilde{I}$ 内”这一前提补全。
 
-!!! theorem math-env numbered "Theorem 3.1（Newton 法的局部收敛性）"
-    设 $f: I \to \mathbb{R}$ 为 $C^2$ 函数，$\alpha$ 是 $f$ 的单根（即 $f(\alpha) = 0$ 且 $f'(\alpha) \neq 0$）。则存在 $\delta > 0$，使得只要初值满足 $|x_0 - \alpha| < \delta$，Newton 法生成的序列 $\{x_n\}$ 就收敛于 $\alpha$，且存在常数 $K > 0$ 与 $0 < C < 1$，满足
-
-    $$
-    |x_n - \alpha| \le K C^{2^n}.
-    $$
+> [!IMPORTANT]
+> **Theorem 3.1（Newton 法的局部收敛性）**
+>
+> 设 $f: I \to \mathbb{R}$ 为 $C^2$ 函数，$\alpha$ 是 $f$ 的单根（即 $f(\alpha) = 0$ 且 $f'(\alpha) \neq 0$）。则存在 $\delta > 0$，使得只要初值满足 $|x_0 - \alpha| < \delta$，Newton 法生成的序列 $\{x_n\}$ 就收敛于 $\alpha$，且存在常数 $K > 0$ 与 $0 < C < 1$，满足
+>
+> $$
+> |x_n - \alpha| \le K C^{2^n}.
+> $$
 
 **证明**：因为 $f'$ 连续且 $f'(\alpha) \neq 0$，存在 $\tilde{\delta} > 0$ 使得 $f'(x) \neq 0$ 在闭区间 $[\alpha - \tilde{\delta}, \alpha + \tilde{\delta}] \subset I$ 上成立。定义
 
@@ -133,32 +135,34 @@ $$
 
 Theorem 3.1 只保证**局部**收敛。如果初值选得不够近，即便函数光滑单调且只有唯一单根，Newton 法也可能直接发散。
 
-!!! example math-env numbered "Example 3.1（Newton 法发散的例子）"
-    考虑函数
-
-    $$
-    f(x) = \frac{x}{\sqrt{1 + x^2}},
-    $$
-
-    其导数为
-
-    $$
-    f'(x) = \frac{\sqrt{1 + x^2} - \dfrac{x^2}{\sqrt{1 + x^2}}}{1 + x^2} = \frac{1}{(1 + x^2)^{3/2}} > 0.
-    $$
-
-    函数在 $\mathbb{R}$ 上严格递增，唯一零点为 $\alpha = 0$。写出 Newton 迭代公式：
-
-    $$
-    x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
-    = x_n - \frac{\dfrac{x_n}{\sqrt{1 + x_n^2}}}{\dfrac{1}{(1 + x_n^2)^{3/2}}}
-    = x_n - x_n(1 + x_n^2) = -x_n^3.
-    $$
-
-    迭代行为完全取决于初值 $|x_0|$：
-
-    - $|x_0| < 1$ 时，$x_n \to 0$（且呈三次收敛）；
-    - $|x_0| = 1$ 时，序列在 $1$ 和 $-1$ 之间振荡；
-    - $|x_0| > 1$（例如 $x_0 = 2$）时，$|x_n| = |x_0|^{3^n} \to +\infty$，迭代剧烈发散。
+> [!NOTE]
+> **Example 3.1（Newton 法发散的例子）**
+>
+> 考虑函数
+>
+> $$
+> f(x) = \frac{x}{\sqrt{1 + x^2}},
+> $$
+>
+> 其导数为
+>
+> $$
+> f'(x) = \frac{\sqrt{1 + x^2} - \dfrac{x^2}{\sqrt{1 + x^2}}}{1 + x^2} = \frac{1}{(1 + x^2)^{3/2}} > 0.
+> $$
+>
+> 函数在 $\mathbb{R}$ 上严格递增，唯一零点为 $\alpha = 0$。写出 Newton 迭代公式：
+>
+> $$
+> x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+> = x_n - \frac{\dfrac{x_n}{\sqrt{1 + x_n^2}}}{\dfrac{1}{(1 + x_n^2)^{3/2}}}
+> = x_n - x_n(1 + x_n^2) = -x_n^3.
+> $$
+>
+> 迭代行为完全取决于初值 $|x_0|$：
+>
+> - $|x_0| < 1$ 时，$x_n \to 0$（且呈三次收敛）；
+> - $|x_0| = 1$ 时，序列在 $1$ 和 $-1$ 之间振荡；
+> - $|x_0| > 1$（例如 $x_0 = 2$）时，$|x_n| = |x_0|^{3^n} \to +\infty$，迭代剧烈发散。
 
 ---
 
@@ -166,27 +170,29 @@ Theorem 3.1 只保证**局部**收敛。如果初值选得不够近，即便函�
 
 为了定量比较不同求根算法的快慢，数值分析用**收敛阶（order of convergence）**刻画误差衰减速率。
 
-!!! definition math-env numbered "Definition 3.1（Q-收敛阶与 R-线性收敛）"
-    设序列 $\{x_n\}$ 收敛于 $\alpha$。
-
-    1. **Q-阶收敛（Q-order convergence）**：若存在 $p \ge 1$ 与常数 $C > 0$（当 $p = 1$ 时要求 $0 < C < 1$），使得
-
-        $$
-        \lim_{n \to \infty} \frac{|x_{n+1} - \alpha|}{|x_n - \alpha|^p} = C,
-        $$
-
-        则称 $\{x_n\}$ 以 **Q-阶 $p$** 收敛于 $\alpha$。特别地：
-
-        - 若存在 $M < 1$ 使得 $|x_{n+1} - \alpha| \le M|x_n - \alpha|$，称至少 **Q-线性（Q-linearly）**收敛；
-        - 若存在 $M > 0$ 使得 $|x_{n+1} - \alpha| \le M|x_n - \alpha|^2$，称至少 **Q-二次（Q-quadratically）**收敛（若还需 $|x_0 - \alpha| < 1/M$，则称局部二次收敛）。
-
-    2. **R-线性收敛（R-linear convergence）**：若存在常数 $K > 0$ 与 $0 < C < 1$，使得对所有 $n$ 有
-
-        $$
-        |x_n - \alpha| \le K C^n,
-        $$
-
-        也称 $\{x_n\}$（在 R 意义下）线性收敛于 $\alpha$。
+> [!IMPORTANT]
+> **Definition 3.1（Q-收敛阶与 R-线性收敛）**
+>
+> 设序列 $\{x_n\}$ 收敛于 $\alpha$。
+>
+> 1. **Q-阶收敛（Q-order convergence）**：若存在 $p \ge 1$ 与常数 $C > 0$（当 $p = 1$ 时要求 $0 < C < 1$），使得
+>
+>     $$
+>     \lim_{n \to \infty} \frac{|x_{n+1} - \alpha|}{|x_n - \alpha|^p} = C,
+>     $$
+>
+>     则称 $\{x_n\}$ 以 **Q-阶 $p$** 收敛于 $\alpha$。特别地：
+>
+>     - 若存在 $M < 1$ 使得 $|x_{n+1} - \alpha| \le M|x_n - \alpha|$，称至少 **Q-线性（Q-linearly）**收敛；
+>     - 若存在 $M > 0$ 使得 $|x_{n+1} - \alpha| \le M|x_n - \alpha|^2$，称至少 **Q-二次（Q-quadratically）**收敛（若还需 $|x_0 - \alpha| < 1/M$，则称局部二次收敛）。
+>
+> 2. **R-线性收敛（R-linear convergence）**：若存在常数 $K > 0$ 与 $0 < C < 1$，使得对所有 $n$ 有
+>
+>     $$
+>     |x_n - \alpha| \le K C^n,
+>     $$
+>
+>     也称 $\{x_n\}$（在 R 意义下）线性收敛于 $\alpha$。
 
 对照前面两个算法，可以立刻看清 Q-线性与 R-线性的区别：
 
@@ -230,26 +236,28 @@ $$
 
 为了简洁地分析割线法误差，引入**差商（divided difference）**记号。
 
-!!! definition math-env numbered "Definition 3.2（一阶与二阶差商）"
-    - 对互异两点 $a, b$，定义**一阶差商（first divided difference）**：
-
-        $$
-        f[a, b] \triangleq \frac{f(b) - f(a)}{b - a} = \frac{f(a) - f(b)}{a - b} = f[b, a].
-        $$
-
-    - 对互异三点 $a, b, c$，定义**二阶差商（second divided difference）**：
-
-        $$
-        f[a, b, c] \triangleq \frac{f[b, c] - f[a, b]}{c - a}.
-        $$
-
-    差商关于节点次序完全**对称（symmetric）**：
-
-    $$
-    f[a, b, c] = f[b, a, c] = f[c, b, a] = \cdots
-    $$
-
-    （将二阶差商展开为 $f(a), f(b), f(c)$ 的线性组合后，各项系数在节点任意置换下保持不变。）
+> [!IMPORTANT]
+> **Definition 3.2（一阶与二阶差商）**
+>
+> - 对互异两点 $a, b$，定义**一阶差商（first divided difference）**：
+>
+>     $$
+>     f[a, b] \triangleq \frac{f(b) - f(a)}{b - a} = \frac{f(a) - f(b)}{a - b} = f[b, a].
+>     $$
+>
+> - 对互异三点 $a, b, c$，定义**二阶差商（second divided difference）**：
+>
+>     $$
+>     f[a, b, c] \triangleq \frac{f[b, c] - f[a, b]}{c - a}.
+>     $$
+>
+> 差商关于节点次序完全**对称（symmetric）**：
+>
+> $$
+> f[a, b, c] = f[b, a, c] = f[c, b, a] = \cdots
+> $$
+>
+> （将二阶差商展开为 $f(a), f(b), f(c)$ 的线性组合后，各项系数在节点任意置换下保持不变。）
 
 ### 割线法的误差递推式
 

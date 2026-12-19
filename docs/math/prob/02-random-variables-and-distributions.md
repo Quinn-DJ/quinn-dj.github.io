@@ -12,13 +12,15 @@ tags:
 
 > 本章把随机试验的结果数值化为随机变量，借助分布列、分布函数和密度函数刻画单个变量与多维随机向量的概率分布，并进一步讨论独立性、条件分布、函数变换以及数理统计中最常用的三大抽样分布。
 
-!!! note math-env unnumbered "记号约定"
-    若没有特别说明，本章采用以下记号：
-
-    - 用希腊字母 $\xi, \eta, \zeta$ 或大写字母 $X, Y, Z$ 表示随机变量；粗体 $\boldsymbol{\xi}, \boldsymbol{X}$ 表示随机向量。
-    - 简记 $\{\omega : \xi(\omega) \in B\}$ 为 $\{\xi \in B\}$，其概率记作 $\mathbb{P}(\xi \in B)$。
-    - 后续讨论的随机变量（或随机向量）的函数，未加声明时均假定为 Borel 可测函数。
-    - 记号 $\mathrm{a.e.}$ 表示“几乎处处成立”（即除去一个零测集外处处成立）。
+> [!TIP]
+> **记号约定**
+>
+> 若没有特别说明，本章采用以下记号：
+>
+> - 用希腊字母 $\xi, \eta, \zeta$ 或大写字母 $X, Y, Z$ 表示随机变量；粗体 $\boldsymbol{\xi}, \boldsymbol{X}$ 表示随机向量。
+> - 简记 $\{\omega : \xi(\omega) \in B\}$ 为 $\{\xi \in B\}$，其概率记作 $\mathbb{P}(\xi \in B)$。
+> - 后续讨论的随机变量（或随机向量）的函数，未加声明时均假定为 Borel 可测函数。
+> - 记号 $\mathrm{a.e.}$ 表示“几乎处处成立”（即除去一个零测集外处处成立）。
 
 ---
 
@@ -28,29 +30,35 @@ tags:
 
 随机试验的结果既可能是数值，也可能是非数值。为了用微积分、测度论等数学工具统一处理概率问题，需要将样本空间中的样本点映射到实数轴上。
 
-!!! definition math-env numbered "定义 2.1（随机变量与概率分布）"
-    设 $\xi(\omega)$ 是定义在概率空间 $(\Omega, \mathscr{F}, \mathbb{P})$ 上的单值实函数。若对任一一维 Borel 集 $B \in \mathscr{B}$，均有
+> [!IMPORTANT]
+> **定义 2.1（随机变量与概率分布）**
+>
+> 设 $\xi(\omega)$ 是定义在概率空间 $(\Omega, \mathscr{F}, \mathbb{P})$ 上的单值实函数。若对任一一维 Borel 集 $B \in \mathscr{B}$，均有
+>
+> $$
+> \xi^{-1}(B) = \{\omega : \xi(\omega) \in B\} \in \mathscr{F},
+> $$
+>
+> 则称 $\xi(\omega)$ 为**随机变量（random variable）**，称集函数 $\mathbb{P}(\xi \in B)$（$B \in \mathscr{B}$）为 $\xi$ 的**概率分布（probability distribution）**。
 
-    $$
-    \xi^{-1}(B) = \{\omega : \xi(\omega) \in B\} \in \mathscr{F},
-    $$
-
-    则称 $\xi(\omega)$ 为**随机变量（random variable）**，称集函数 $\mathbb{P}(\xi \in B)$（$B \in \mathscr{B}$）为 $\xi$ 的**概率分布（probability distribution）**。
-
-!!! remark math-env unnumbered "注"
-    - 随机变量对应《实变函数》中的有限值可测函数；若允许取值 $\pm\infty$，则称为广义随机变量。
-    - 直接写出每个 Borel 集的概率通常很困难，实际中往往只需对一类特殊的 Borel 集（如单点集或半无限区间 $(-\infty, x]$）确定概率，就能唯一决定整个概率分布。
+> [!TIP]
+> **注**
+>
+> - 随机变量对应《实变函数》中的有限值可测函数；若允许取值 $\pm\infty$，则称为广义随机变量。
+> - 直接写出每个 Borel 集的概率通常很困难，实际中往往只需对一类特殊的 Borel 集（如单点集或半无限区间 $(-\infty, x]$）确定概率，就能唯一决定整个概率分布。
 
 ### 离散型随机变量与分布列
 
-!!! definition math-env numbered "定义 2.2（离散型随机变量与分布列）"
-    若随机变量 $\xi$ 可能取的实数值至多有可列个（有限个或可列无穷个）$x_1, x_2, \dots, x_n$（$n \leqslant \infty$），则称 $\xi$ 为**离散型随机变量（discrete random variable）**。称
-
-    $$
-    \mathbb{P}(\xi = x_i) = p(x_i) =: p_i, \qquad i = 1, 2, \dots, n
-    $$
-
-    为 $\xi$ 的**分布列（distribution sequence）**或分布律，有时也称为概率质量函数（probability mass function, PMF）。
+> [!IMPORTANT]
+> **定义 2.2（离散型随机变量与分布列）**
+>
+> 若随机变量 $\xi$ 可能取的实数值至多有可列个（有限个或可列无穷个）$x_1, x_2, \dots, x_n$（$n \leqslant \infty$），则称 $\xi$ 为**离散型随机变量（discrete random variable）**。称
+>
+> $$
+> \mathbb{P}(\xi = x_i) = p(x_i) =: p_i, \qquad i = 1, 2, \dots, n
+> $$
+>
+> 为 $\xi$ 的**分布列（distribution sequence）**或分布律，有时也称为概率质量函数（probability mass function, PMF）。
 
 分布列满足两条基本性质：
 
@@ -78,12 +86,14 @@ $$
 | 负二项分布 | $\mathrm{NB}(r, p)$ | $0, 1, 2, \dots$ | $\mathrm{C}_{k+r-1}^{r-1} p^r q^k$ |
 | 超几何分布 | $\mathrm{HGeo}(n, M, N)$ | $\max\{0, n+M-N\}$ 至 $\min\{n, M\}$ | $\dfrac{\mathrm{C}_M^k \mathrm{C}_{N-M}^{n-k}}{\mathrm{C}_N^n}$ |
 
-!!! remark math-env unnumbered "注（重点与背景）"
-    离散型随机变量中，重点掌握 **0-1($p$) 分布、二项分布、泊松分布、几何分布**。
-
-    - 0-1($p$) 分布可用事件 $A$ 的示性函数 $I\{A\}$ 构造（$A$ 发生取 1，不发生取 0），也是 $n = 1$ 时的二项分布。
-    - 几何分布刻画独立重复伯努利试验中“首次成功所需的试验次数”；帕斯卡分布刻画“第 $r$ 次成功时的总试验次数”（$r = 1$ 即几何分布）；负二项分布刻画“第 $r$ 次成功前的失败次数”，满足 $\xi \sim \mathrm{NB}(r, p) \implies \xi + r \sim \mathrm{Pascal}(r, p)$。
-    - 超几何分布对应总体为 $N$（含 $M$ 件次品）时不放回抽检 $n$ 件得到的次品数；也可推广到多分类总体（含 $n_1, n_2, \dots, n_m$ 件各类产品，抽查 $r$ 件恰有 $k_1, \dots, k_m$ 件的概率为 $\frac{\mathrm{C}_{n_1}^{k_1}\cdots\mathrm{C}_{n_m}^{k_m}}{\mathrm{C}_N^r}$）。
+> [!TIP]
+> **注（重点与背景）**
+>
+> 离散型随机变量中，重点掌握 **0-1($p$) 分布、二项分布、泊松分布、几何分布**。
+>
+> - 0-1($p$) 分布可用事件 $A$ 的示性函数 $I\{A\}$ 构造（$A$ 发生取 1，不发生取 0），也是 $n = 1$ 时的二项分布。
+> - 几何分布刻画独立重复伯努利试验中“首次成功所需的试验次数”；帕斯卡分布刻画“第 $r$ 次成功时的总试验次数”（$r = 1$ 即几何分布）；负二项分布刻画“第 $r$ 次成功前的失败次数”，满足 $\xi \sim \mathrm{NB}(r, p) \implies \xi + r \sim \mathrm{Pascal}(r, p)$。
+> - 超几何分布对应总体为 $N$（含 $M$ 件次品）时不放回抽检 $n$ 件得到的次品数；也可推广到多分类总体（含 $n_1, n_2, \dots, n_m$ 件各类产品，抽查 $r$ 件恰有 $k_1, \dots, k_m$ 件的概率为 $\frac{\mathrm{C}_{n_1}^{k_1}\cdots\mathrm{C}_{n_m}^{k_m}}{\mathrm{C}_N^r}$）。
 
 #### 二项分布的性质与极限定理
 
@@ -101,12 +111,14 @@ $$
 
 当 $n \to \infty$ 时，按 $p$ 的大小不同，二项分布有两个核心极限定理：
 
-!!! theorem math-env numbered "定理 2.1（Poisson 定理）"
-    设 $p = p_n$ 随 $n$ 变化。若存在常数 $\lambda > 0$ 使 $n p_n \to \lambda$（$n \to \infty$），则对任意固定的 $k = 0, 1, 2, \dots$，
-
-    $$
-    \lim_{n \to \infty} b(k; n, p_n) = \frac{\lambda^k}{k!} e^{-\lambda}.
-    $$
+> [!IMPORTANT]
+> **定理 2.1（Poisson 定理）**
+>
+> 设 $p = p_n$ 随 $n$ 变化。若存在常数 $\lambda > 0$ 使 $n p_n \to \lambda$（$n \to \infty$），则对任意固定的 $k = 0, 1, 2, \dots$，
+>
+> $$
+> \lim_{n \to \infty} b(k; n, p_n) = \frac{\lambda^k}{k!} e^{-\lambda}.
+> $$
 
 *证明*：记 $\lambda_n = n p_n$，则 $p_n = \lambda_n / n$ 且 $\lambda_n \to \lambda$。由初等不等式 $|a^n - b^n| \leqslant n|a - b|$（$|a|, |b| \leqslant 1$）得
 
@@ -124,22 +136,26 @@ b(k; n, p_n)
 \end{aligned}
 $$
 
-!!! remark math-env unnumbered "注（泊松逼近的适用条件与放宽）"
-    - 实际计算中，当 $n$ 很大（$n \geqslant 50$）、$p$ 很小（$p \leqslant 0.1$）且 $np$ 不太大时，可取 $\lambda = np$ 用泊松分布近似二项分布。
-    - 泊松近似对伯努利试验的两个限制都可适度放宽：若 $n$ 个事件 $A_1, \dots, A_n$ 只需**近似独立**，且各自发生的概率 $p_i$ 都很小（不必相等），则这 $n$ 个事件发生的总次数仍近似服从 $\mathrm{P}(\lambda)$，其中 $\lambda = \sum_{i=1}^n p_i$。这也是单位时间、区间、面积或体积内的稀有计数过程常建为泊松分布的理论依据。
+> [!TIP]
+> **注（泊松逼近的适用条件与放宽）**
+>
+> - 实际计算中，当 $n$ 很大（$n \geqslant 50$）、$p$ 很小（$p \leqslant 0.1$）且 $np$ 不太大时，可取 $\lambda = np$ 用泊松分布近似二项分布。
+> - 泊松近似对伯努利试验的两个限制都可适度放宽：若 $n$ 个事件 $A_1, \dots, A_n$ 只需**近似独立**，且各自发生的概率 $p_i$ 都很小（不必相等），则这 $n$ 个事件发生的总次数仍近似服从 $\mathrm{P}(\lambda)$，其中 $\lambda = \sum_{i=1}^n p_i$。这也是单位时间、区间、面积或体积内的稀有计数过程常建为泊松分布的理论依据。
 
-!!! theorem math-env numbered "定理 2.2（de Moivre–Laplace 定理）"
-    设 $\xi_n \sim \mathrm{B}(n, p)$，$p = p_n$，$q = 1 - p$ 满足 $npq \to \infty$（$n \to \infty$）。记 $x = x(n) = \dfrac{j - np}{\sqrt{npq}}$。则在任意有限区间 $[a, b]$ 上，对 $x \in [a, b]$ 一致地有
-
-    $$
-    \mathbb{P}(\xi_n = j) \sim \frac{1}{\sqrt{2\pi npq}} e^{-x^2/2}, \qquad n \to \infty.
-    $$
-
-    进一步有积分形式（de Moivre–Laplace 中心极限定理）：
-
-    $$
-    \mathbb{P}\left(a \leqslant \frac{\xi_n - np}{\sqrt{npq}} \leqslant b\right) \longrightarrow \frac{1}{\sqrt{2\pi}} \int_a^b e^{-x^2/2}\,\mathrm{d}x, \qquad n \to \infty.
-    $$
+> [!IMPORTANT]
+> **定理 2.2（de Moivre–Laplace 定理）**
+>
+> 设 $\xi_n \sim \mathrm{B}(n, p)$，$p = p_n$，$q = 1 - p$ 满足 $npq \to \infty$（$n \to \infty$）。记 $x = x(n) = \dfrac{j - np}{\sqrt{npq}}$。则在任意有限区间 $[a, b]$ 上，对 $x \in [a, b]$ 一致地有
+>
+> $$
+> \mathbb{P}(\xi_n = j) \sim \frac{1}{\sqrt{2\pi npq}} e^{-x^2/2}, \qquad n \to \infty.
+> $$
+>
+> 进一步有积分形式（de Moivre–Laplace 中心极限定理）：
+>
+> $$
+> \mathbb{P}\left(a \leqslant \frac{\xi_n - np}{\sqrt{npq}} \leqslant b\right) \longrightarrow \frac{1}{\sqrt{2\pi}} \int_a^b e^{-x^2/2}\,\mathrm{d}x, \qquad n \to \infty.
+> $$
 
 #### 几何分布的无记忆性
 
@@ -151,8 +167,10 @@ $$
 
 这一性质称为**无记忆性（memorylessness）**：已知前 $m$ 次试验均失败，之后直到首次成功还需的试验次数分布与从头开始完全相同。不仅如此，无记忆性在正整数值随机变量中唯一刻画了几何分布：
 
-!!! theorem math-env numbered "定理 2.3（几何分布的无记忆性刻画）"
-    若取正整数值的随机变量 $\xi$ 具有无记忆性，则 $\xi$ 必服从几何分布。
+> [!IMPORTANT]
+> **定理 2.3（几何分布的无记忆性刻画）**
+>
+> 若取正整数值的随机变量 $\xi$ 具有无记忆性，则 $\xi$ 必服从几何分布。
 
 *证明*：记 $p = \mathbb{P}(\xi = k + 1 \mid \xi > k)$（由无记忆性它与 $k$ 无关），$q_k = \mathbb{P}(\xi > k)$，$p_k = \mathbb{P}(\xi = k)$。由于 $p_{k+1} = q_k - q_{k+1}$ 且 $p_{k+1} / q_k = p$，立得 $q_{k+1} / q_k = 1 - p$。又 $q_0 = 1$，故 $q_k = (1 - p)^k$，从而 $p_k = q_{k-1} - q_k = (1 - p)^{k-1} p$（$k = 1, 2, \dots$）。
 
@@ -178,14 +196,16 @@ $$
 
 分布列只适用于离散型随机变量。当随机变量可在连续区间上取值时，需要一个适用于一切随机变量的统一工具。由于一维 Borel 集可由左开右闭区间 $(a, b]$ 生成，而 $\mathbb{P}(a < \xi \leqslant b) = \mathbb{P}(\xi \leqslant b) - \mathbb{P}(\xi \leqslant a)$，只需刻画 $\mathbb{P}(\xi \leqslant x)$ 即可。
 
-!!! definition math-env numbered "定义 2.3（累积分布函数）"
-    设 $\xi$ 为概率空间 $(\Omega, \mathscr{F}, \mathbb{P})$ 上的随机变量，称函数
-
-    $$
-    F(x) = \mathbb{P}(\xi \leqslant x), \qquad x \in \mathbb{R}
-    $$
-
-    为 $\xi$ 的**累积分布函数（cumulative distribution function, CDF）**，简称分布函数。
+> [!IMPORTANT]
+> **定义 2.3（累积分布函数）**
+>
+> 设 $\xi$ 为概率空间 $(\Omega, \mathscr{F}, \mathbb{P})$ 上的随机变量，称函数
+>
+> $$
+> F(x) = \mathbb{P}(\xi \leqslant x), \qquad x \in \mathbb{R}
+> $$
+>
+> 为 $\xi$ 的**累积分布函数（cumulative distribution function, CDF）**，简称分布函数。
 
 常见事件概率均可由分布函数表示（其中 $F(a - 0) := \lim_{x \to a^-} F(x)$）：
 
@@ -195,12 +215,14 @@ $$
 - $\mathbb{P}(\xi > a) = 1 - F(a)$；
 - $\mathbb{P}(a < \xi < b) = F(b - 0) - F(a)$。
 
-!!! theorem math-env numbered "定理 2.4（分布函数的充要条件）"
-    实函数 $F(x)$ 是某个随机变量的分布函数，当且仅当它满足下列三条性质：
-
-    1. **单调不减性**：若 $a < b$，则 $F(a) \leqslant F(b)$；
-    2. **规范极限**：$F(-\infty) := \lim_{x \to -\infty} F(x) = 0$，$F(\infty) := \lim_{x \to \infty} F(x) = 1$；
-    3. **右连续性**：$F(x + 0) := \lim_{\varepsilon \to 0^+} F(x + \varepsilon) = F(x)$。
+> [!IMPORTANT]
+> **定理 2.4（分布函数的充要条件）**
+>
+> 实函数 $F(x)$ 是某个随机变量的分布函数，当且仅当它满足下列三条性质：
+>
+> 1. **单调不减性**：若 $a < b$，则 $F(a) \leqslant F(b)$；
+> 2. **规范极限**：$F(-\infty) := \lim_{x \to -\infty} F(x) = 0$，$F(\infty) := \lim_{x \to \infty} F(x) = 1$；
+> 3. **右连续性**：$F(x + 0) := \lim_{\varepsilon \to 0^+} F(x + \varepsilon) = F(x)$。
 
 *必要性证明*：性质 1 由 $F(b) - F(a) = \mathbb{P}(a < \xi \leqslant b) \geqslant 0$ 立得。由单调有界性，$F(-\infty) = \lim_{n\to\infty} F(-n)$；因 $\{\xi \leqslant -n\} \searrow \varnothing$，由概率测度的上连续性得 $F(-\infty) = \mathbb{P}(\varnothing) = 0$，同理 $F(\infty) = 1$。对右连续性，因 $\{\xi \leqslant x + 1/n\} \searrow \{\xi \leqslant x\}$，再次由上连续性得 $\lim_{n\to\infty} F(x + 1/n) = F(x)$。充分性可由后文的广义逆变换构造直接证得。
 
@@ -214,14 +236,16 @@ $$
 
 ### 连续型随机变量与概率密度函数
 
-!!! definition math-env numbered "定义 2.4（连续型随机变量与概率密度函数）"
-    若随机变量 $\xi$ 可取某区间中的一切值，且存在非负可积函数 $p(x)$ 使分布函数满足
-
-    $$
-    F(x) = \int_{-\infty}^x p(y)\,\mathrm{d}y, \qquad x \in \mathbb{R},
-    $$
-
-    则称 $\xi$ 为**连续型随机变量（continuous random variable）**，称 $p(x)$ 为 $\xi$ 的**概率密度函数（probability density function, PDF）**，简称密度函数。此时 $F(x)$ 是绝对连续函数。
+> [!IMPORTANT]
+> **定义 2.4（连续型随机变量与概率密度函数）**
+>
+> 若随机变量 $\xi$ 可取某区间中的一切值，且存在非负可积函数 $p(x)$ 使分布函数满足
+>
+> $$
+> F(x) = \int_{-\infty}^x p(y)\,\mathrm{d}y, \qquad x \in \mathbb{R},
+> $$
+>
+> 则称 $\xi$ 为**连续型随机变量（continuous random variable）**，称 $p(x)$ 为 $\xi$ 的**概率密度函数（probability density function, PDF）**，简称密度函数。此时 $F(x)$ 是绝对连续函数。
 
 连续型随机变量及其密度函数有以下核心性质：
 
@@ -238,14 +262,16 @@ $$
     - 计算区间概率时端点是否包含无影响：$\mathbb{P}(x < \xi \leqslant y) = \mathbb{P}(x \leqslant \xi \leqslant y) = \mathbb{P}(x \leqslant \xi < y) = \mathbb{P}(x < \xi < y)$。
 4. **密度函数的充要条件与局部含义**：$\mathbb{R}$ 上的可积函数 $p(x)$ 可作密度函数，当且仅当它满足**非负性** $p(x) \geqslant 0$ 与**规范性** $\int_{-\infty}^{\infty} p(y)\,\mathrm{d}y = 1$。在连续点 $x$ 处有 $p(x) \approx \frac{\mathbb{P}(x < \xi \leqslant x + \Delta x)}{\Delta x}$，它反映 $\xi$ 落在 $x$ 邻近小区间内的概率密集程度。
 
-!!! remark math-env unnumbered "注（随机变量的分类与 Lebesgue 分解）"
-    随机变量并不只有离散型与连续型两类，还存在离散与连续的混合型，以及分布函数处处连续但非绝对连续的**奇异型**分布。一般地，任何分布函数都可唯一分解为
-
-    $$
-    F(x) = \alpha_1 F_1(x) + \alpha_2 F_2(x) + \alpha_3 F_3(x), \qquad \alpha_i \geqslant 0,\; \sum_{i=1}^3 \alpha_i = 1,
-    $$
-
-    其中 $F_1, F_2, F_3$ 分别为离散型、连续型和奇异型分布函数。日常使用时，一般随机变量用分布函数描述，离散型多用分布列，连续型多用密度函数。
+> [!TIP]
+> **注（随机变量的分类与 Lebesgue 分解）**
+>
+> 随机变量并不只有离散型与连续型两类，还存在离散与连续的混合型，以及分布函数处处连续但非绝对连续的**奇异型**分布。一般地，任何分布函数都可唯一分解为
+>
+> $$
+> F(x) = \alpha_1 F_1(x) + \alpha_2 F_2(x) + \alpha_3 F_3(x), \qquad \alpha_i \geqslant 0,\; \sum_{i=1}^3 \alpha_i = 1,
+> $$
+>
+> 其中 $F_1, F_2, F_3$ 分别为离散型、连续型和奇异型分布函数。日常使用时，一般随机变量用分布函数描述，离散型多用分布列，连续型多用密度函数。
 
 ### 常见的连续型分布
 
@@ -264,13 +290,15 @@ $$
 
 其中 $\Gamma(r) = \int_0^{\infty} x^{r-1} e^{-x}\,\mathrm{d}x$ 为 Gamma 函数，$\mathrm{B}(a, b) = \int_0^1 x^{a-1}(1-x)^{b-1}\,\mathrm{d}x = \dfrac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$ 为 Beta 函数。
 
-!!! remark math-env unnumbered "注（重点与分布间联系）"
-    连续型随机变量中，重点掌握**均匀分布、正态分布、指数分布**。几种分布之间有直接的特例关系：
-
-    - $\mathrm{Gamma}(r, \lambda)$ 中 $r$ 为形状参数、$\lambda$ 为速率参数（$1/\lambda$ 为尺度参数）；$r$ 为正整数时称为埃尔朗（Erlang）分布，$r = 1$ 时退化为指数分布 $\mathrm{Exp}(\lambda)$。
-    - $\mathrm{Weibull}(\mu, \sigma, \alpha)$ 在 $\alpha = 1, \mu = 0$ 时退化为 $\mathrm{Exp}(1/\sigma)$。
-    - $\mathrm{Beta}(1, 1)$ 即为 $(0, 1)$ 上的均匀分布。
-    - $\mathrm{Cauchy}(1, 0)$ 为标准柯西分布，密度为 $\dfrac{1}{\pi(1+x^2)}$。
+> [!TIP]
+> **注（重点与分布间联系）**
+>
+> 连续型随机变量中，重点掌握**均匀分布、正态分布、指数分布**。几种分布之间有直接的特例关系：
+>
+> - $\mathrm{Gamma}(r, \lambda)$ 中 $r$ 为形状参数、$\lambda$ 为速率参数（$1/\lambda$ 为尺度参数）；$r$ 为正整数时称为埃尔朗（Erlang）分布，$r = 1$ 时退化为指数分布 $\mathrm{Exp}(\lambda)$。
+> - $\mathrm{Weibull}(\mu, \sigma, \alpha)$ 在 $\alpha = 1, \mu = 0$ 时退化为 $\mathrm{Exp}(1/\sigma)$。
+> - $\mathrm{Beta}(1, 1)$ 即为 $(0, 1)$ 上的均匀分布。
+> - $\mathrm{Cauchy}(1, 0)$ 为标准柯西分布，密度为 $\dfrac{1}{\pi(1+x^2)}$。
 
 #### 均匀分布的性质
 
@@ -314,8 +342,10 @@ $$
 
 这就是指数分布的**无记忆性**：若把 $\xi$ 视为元件寿命，已知已工作 $s$ 时刻未损坏，其剩余寿命分布与全新时完全相同。它同样在连续型分布中具有唯一性：
 
-!!! theorem math-env numbered "定理 2.5（指数分布的无记忆性刻画）"
-    指数分布是唯一具有无记忆性 $\mathbb{P}(\xi > s + t \mid \xi > s) = \mathbb{P}(\xi > t)$（$\forall s, t > 0$）的连续型分布。
+> [!IMPORTANT]
+> **定理 2.5（指数分布的无记忆性刻画）**
+>
+> 指数分布是唯一具有无记忆性 $\mathbb{P}(\xi > s + t \mid \xi > s) = \mathbb{P}(\xi > t)$（$\forall s, t > 0$）的连续型分布。
 
 *证明*：记 $G(x) = \mathbb{P}(\xi > x)$，由无记忆性得 $G(s + t) = G(s)G(t)$（$s, t > 0$）。因 $G(x)$ 单调，由柯西函数方程引理（满足 $f(x+y)=f(x)f(y)$ 的连续或单调函数必为 $f(x) = a^x$）得 $G(x) = a^x$（$x > 0$）。因 $G$ 是概率且非退化，必有 $0 < a < 1$，记 $a = e^{-\lambda}$（$\lambda > 0$），则 $x > 0$ 时 $F(x) = 1 - e^{-\lambda x}$；再由单调不减与右连续性知 $x \leqslant 0$ 时 $F(x) \leqslant F(0) = \lim_{x \to 0^+} F(x) = 0$，故 $\xi \sim \mathrm{Exp}(\lambda)$。
 
@@ -341,19 +371,23 @@ $$
 \mathbb{P}(\xi = x_i) = \sum_{j=1}^n p_{ij} =: p_{i\cdot}, \qquad \mathbb{P}(\eta = y_j) = \sum_{i=1}^m p_{ij} =: p_{\cdot j}.
 $$
 
-!!! remark math-env unnumbered "注"
-    联合分布列可以唯一确定边际分布列，但反过来仅凭边际分布列无法确定联合分布列，因为联合分布还包含分量之间的相依关系。
+> [!TIP]
+> **注**
+>
+> 联合分布列可以唯一确定边际分布列，但反过来仅凭边际分布列无法确定联合分布列，因为联合分布还包含分量之间的相依关系。
 
 ### 联合分布函数
 
-!!! definition math-env numbered "定义 2.5（联合分布函数）"
-    对任意 $(x_1, \dots, x_n) \in \mathbb{R}^n$，称 $n$ 元函数
-
-    $$
-    F(x_1, x_2, \dots, x_n) = \mathbb{P}(\xi_1 \leqslant x_1, \xi_2 \leqslant x_2, \dots, \xi_n \leqslant x_n)
-    $$
-
-    为 $n$ 维随机向量 $\boldsymbol{\xi} = (\xi_1, \dots, \xi_n)$ 的**联合分布函数（joint distribution function）**。
+> [!IMPORTANT]
+> **定义 2.5（联合分布函数）**
+>
+> 对任意 $(x_1, \dots, x_n) \in \mathbb{R}^n$，称 $n$ 元函数
+>
+> $$
+> F(x_1, x_2, \dots, x_n) = \mathbb{P}(\xi_1 \leqslant x_1, \xi_2 \leqslant x_2, \dots, \xi_n \leqslant x_n)
+> $$
+>
+> 为 $n$ 维随机向量 $\boldsymbol{\xi} = (\xi_1, \dots, \xi_n)$ 的**联合分布函数（joint distribution function）**。
 
 在二维情形 $F(x, y) = \mathbb{P}(\xi \leqslant x, \eta \leqslant y)$ 中，对半开半闭矩形 $I = (a_1, b_1] \times (a_2, b_2]$，有
 
@@ -380,14 +414,16 @@ $$
 
 ### 连续型随机向量
 
-!!! definition math-env numbered "定义 2.6（连续型随机向量与联合密度函数）"
-    若存在 $n$ 元非负可积函数 $p(x_1, \dots, x_n)$ 使联合分布函数满足
-
-    $$
-    F(x_1, \dots, x_n) = \int_{-\infty}^{x_1}\cdots\int_{-\infty}^{x_n} p(y_1, \dots, y_n)\,\mathrm{d}y_1\cdots\mathrm{d}y_n,
-    $$
-
-    则称 $\boldsymbol{\xi}$ 为 **$n$ 维连续型随机向量**，$p(x_1, \dots, x_n)$ 为其**联合概率密度函数（joint PDF）**。
+> [!IMPORTANT]
+> **定义 2.6（连续型随机向量与联合密度函数）**
+>
+> 若存在 $n$ 元非负可积函数 $p(x_1, \dots, x_n)$ 使联合分布函数满足
+>
+> $$
+> F(x_1, \dots, x_n) = \int_{-\infty}^{x_1}\cdots\int_{-\infty}^{x_n} p(y_1, \dots, y_n)\,\mathrm{d}y_1\cdots\mathrm{d}y_n,
+> $$
+>
+> 则称 $\boldsymbol{\xi}$ 为 **$n$ 维连续型随机向量**，$p(x_1, \dots, x_n)$ 为其**联合概率密度函数（joint PDF）**。
 
 联合密度函数满足非负性 $p \geqslant 0$ 与规范性 $\int_{\mathbb{R}^n} p(\boldsymbol{x})\,\mathrm{d}\boldsymbol{x} = 1$，并且有：
 
@@ -433,16 +469,18 @@ $$
 
 ## 随机变量的独立性
 
-!!! definition math-env numbered "定义 2.7（随机变量的独立性）"
-    1. **两个随机变量独立**：设 $\xi, \eta$ 定义在同一概率空间上。若对任意 $(x, y) \in \mathbb{R}^2$ 均有
-
-        $$
-        \mathbb{P}(\xi \leqslant x, \eta \leqslant y) = \mathbb{P}(\xi \leqslant x)\,\mathbb{P}(\eta \leqslant y), \qquad \text{即 } F(x, y) = F_\xi(x) F_\eta(y),
-        $$
-
-        则称 $\xi$ 与 $\eta$ **相互独立（independent）**；否则称它们**相依（dependent）**。
-    2. **$n$ 个随机变量独立**：若联合分布函数等于各边际分布函数的乘积 $F(x_1, \dots, x_n) = \prod_{i=1}^n F_i(x_i)$（$\forall \boldsymbol{x} \in \mathbb{R}^n$），则称 $\xi_1, \dots, \xi_n$ 相互独立。
-    3. **可列个随机变量独立**：若其中任意有限个随机变量都相互独立，则称该可列随机变量族相互独立。
+> [!IMPORTANT]
+> **定义 2.7（随机变量的独立性）**
+>
+> 1. **两个随机变量独立**：设 $\xi, \eta$ 定义在同一概率空间上。若对任意 $(x, y) \in \mathbb{R}^2$ 均有
+>
+>     $$
+>     \mathbb{P}(\xi \leqslant x, \eta \leqslant y) = \mathbb{P}(\xi \leqslant x)\,\mathbb{P}(\eta \leqslant y), \qquad \text{即 } F(x, y) = F_\xi(x) F_\eta(y),
+>     $$
+>
+>     则称 $\xi$ 与 $\eta$ **相互独立（independent）**；否则称它们**相依（dependent）**。
+> 2. **$n$ 个随机变量独立**：若联合分布函数等于各边际分布函数的乘积 $F(x_1, \dots, x_n) = \prod_{i=1}^n F_i(x_i)$（$\forall \boldsymbol{x} \in \mathbb{R}^n$），则称 $\xi_1, \dots, \xi_n$ 相互独立。
+> 3. **可列个随机变量独立**：若其中任意有限个随机变量都相互独立，则称该可列随机变量族相互独立。
 
 离散型与连续型情形下，独立性有更便于直接检验的等价形式：
 
@@ -495,14 +533,16 @@ F_{\eta\mid\xi}(y \mid x)
 \end{aligned}
 $$
 
-!!! definition math-env numbered "定义 2.8（连续型条件密度与条件分布函数）"
-    设 $(\xi, \eta)$ 有联合密度 $p(x, y)$，$\xi$ 有边际密度 $p_\xi(x)$。在满足 $p_\xi(x) > 0$ 的点 $x$ 处，称
-
-    $$
-    p_{\eta\mid\xi}(y \mid x) := \frac{p(x, y)}{p_\xi(x)}, \qquad F_{\eta\mid\xi}(y \mid x) := \int_{-\infty}^y p_{\eta\mid\xi}(v \mid x)\,\mathrm{d}v \qquad (y \in \mathbb{R})
-    $$
-
-    分别为在 $\xi = x$ 条件下 $\eta$ 的**条件密度函数**与**条件分布函数**（在 $p_\xi(x) = 0$ 处通常约定条件密度为 $0$）。
+> [!IMPORTANT]
+> **定义 2.8（连续型条件密度与条件分布函数）**
+>
+> 设 $(\xi, \eta)$ 有联合密度 $p(x, y)$，$\xi$ 有边际密度 $p_\xi(x)$。在满足 $p_\xi(x) > 0$ 的点 $x$ 处，称
+>
+> $$
+> p_{\eta\mid\xi}(y \mid x) := \frac{p(x, y)}{p_\xi(x)}, \qquad F_{\eta\mid\xi}(y \mid x) := \int_{-\infty}^y p_{\eta\mid\xi}(v \mid x)\,\mathrm{d}v \qquad (y \in \mathbb{R})
+> $$
+>
+> 分别为在 $\xi = x$ 条件下 $\eta$ 的**条件密度函数**与**条件分布函数**（在 $p_\xi(x) = 0$ 处通常约定条件密度为 $0$）。
 
 类似地可定义 $p_{\xi\mid\eta}(x \mid y) = p(x, y) / p_\eta(y)$，并有连续情形的乘法公式与贝叶斯公式：
 
@@ -570,15 +610,17 @@ $$
 
 一般地，若 $\xi$ 具有密度 $p(x)$，则 $\eta = f(\xi)$ 的分布函数为 $G(y) = \int_{\{x : f(x) \leqslant y\}} p(x)\,\mathrm{d}x$。在光滑可逆变换下可直接写出 $\eta$ 的密度函数：
 
-!!! theorem math-env numbered "定理 2.6（一维光滑可逆变换公式）"
-    设 $\xi$ 为连续型随机变量，密度为 $p(x)$；$y = f(x)$ 严格单调，且反函数 $f^{-1}(y)$ 在其定义域（即 $f$ 的值域）内具有连续导函数。则 $\eta = f(\xi)$ 仍是连续型随机变量，密度函数为
-
-    $$
-    g(y) = \begin{cases}
-    p\big(f^{-1}(y)\big)\,\big|\big(f^{-1}(y)\big)'\big|, & y \in f \text{ 的值域}, \\
-    0, & \text{其他}.
-    \end{cases}
-    $$
+> [!IMPORTANT]
+> **定理 2.6（一维光滑可逆变换公式）**
+>
+> 设 $\xi$ 为连续型随机变量，密度为 $p(x)$；$y = f(x)$ 严格单调，且反函数 $f^{-1}(y)$ 在其定义域（即 $f$ 的值域）内具有连续导函数。则 $\eta = f(\xi)$ 仍是连续型随机变量，密度函数为
+>
+> $$
+> g(y) = \begin{cases}
+> p\big(f^{-1}(y)\big)\,\big|\big(f^{-1}(y)\big)'\big|, & y \in f \text{ 的值域}, \\
+> 0, & \text{其他}.
+> \end{cases}
+> $$
 
 *证明（严格单调递增情形）*：设 $f$ 的值域为 $(A, B)$。$y \leqslant A$ 时 $G(y) = 0$；$A < y < B$ 时，作换元 $x = f^{-1}(u)$ 得
 
@@ -649,44 +691,52 @@ $$
 
 对于多维随机向量的光滑可逆变换，有与一维平行的 Jacobi 变换定理：
 
-!!! theorem math-env numbered "定理 2.7（多维光滑可逆变换公式）"
-    设 $(\xi_1, \dots, \xi_n)$ 为连续型随机向量，联合密度为 $p(x_1, \dots, x_n)$；变换 $y_j = f_j(x_1, \dots, x_n)$（$j = 1, \dots, n$）存在唯一反函数组 $x_j = x_j(y_1, \dots, y_n)$，在其定义域内具有连续偏导数，且 Jacobi 行列式
+> [!IMPORTANT]
+> **定理 2.7（多维光滑可逆变换公式）**
+>
+> 设 $(\xi_1, \dots, \xi_n)$ 为连续型随机向量，联合密度为 $p(x_1, \dots, x_n)$；变换 $y_j = f_j(x_1, \dots, x_n)$（$j = 1, \dots, n$）存在唯一反函数组 $x_j = x_j(y_1, \dots, y_n)$，在其定义域内具有连续偏导数，且 Jacobi 行列式
+>
+> $$
+> J = \frac{\partial(x_1, \dots, x_n)}{\partial(y_1, \dots, y_n)} = \det\left(\frac{\partial x_i}{\partial y_j}\right)_{n \times n} \neq 0.
+> $$
+>
+> 则 $(\eta_1, \dots, \eta_n)$ 为连续型随机向量，其联合密度函数为
+>
+> $$
+> g(y_1, \dots, y_n) = \begin{cases}
+> p\big(x_1(\boldsymbol{y}), \dots, x_n(\boldsymbol{y})\big)\cdot |J|, & \boldsymbol{y} \in (f_1, \dots, f_n) \text{ 的值域}, \\
+> 0, & \text{其他}.
+> \end{cases}
+> $$
 
-    $$
-    J = \frac{\partial(x_1, \dots, x_n)}{\partial(y_1, \dots, y_n)} = \det\left(\frac{\partial x_i}{\partial y_j}\right)_{n \times n} \neq 0.
-    $$
-
-    则 $(\eta_1, \dots, \eta_n)$ 为连续型随机向量，其联合密度函数为
-
-    $$
-    g(y_1, \dots, y_n) = \begin{cases}
-    p\big(x_1(\boldsymbol{y}), \dots, x_n(\boldsymbol{y})\big)\cdot |J|, & \boldsymbol{y} \in (f_1, \dots, f_n) \text{ 的值域}, \\
-    0, & \text{其他}.
-    \end{cases}
-    $$
-
-!!! remark math-env unnumbered "注（常用应用与推论）"
-    - 应用定理 2.7 需确认三个条件：原向量连续、变换可逆且 $J \neq 0$、反函数偏导连续；也可推广至分区域光滑可逆变换（各区域密度相加）。
-    - 求随机向量单个函数的分布时，常可人为补充若干辅助函数凑成可逆变换，先求联合密度再积分求边际密度。
-    - **多元正态的线性变换**：若 $\boldsymbol{\xi} \sim \mathrm{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$，$\boldsymbol{C}$ 为 $n \times n$ 可逆常数矩阵，则 $\boldsymbol{\eta} = \boldsymbol{a} + \boldsymbol{C}\boldsymbol{\xi} \sim \mathrm{N}(\boldsymbol{a} + \boldsymbol{C}\boldsymbol{\mu},\; \boldsymbol{C}\boldsymbol{\Sigma}\boldsymbol{C}')$。
+> [!TIP]
+> **注（常用应用与推论）**
+>
+> - 应用定理 2.7 需确认三个条件：原向量连续、变换可逆且 $J \neq 0$、反函数偏导连续；也可推广至分区域光滑可逆变换（各区域密度相加）。
+> - 求随机向量单个函数的分布时，常可人为补充若干辅助函数凑成可逆变换，先求联合密度再积分求边际密度。
+> - **多元正态的线性变换**：若 $\boldsymbol{\xi} \sim \mathrm{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$，$\boldsymbol{C}$ 为 $n \times n$ 可逆常数矩阵，则 $\boldsymbol{\eta} = \boldsymbol{a} + \boldsymbol{C}\boldsymbol{\xi} \sim \mathrm{N}(\boldsymbol{a} + \boldsymbol{C}\boldsymbol{\mu},\; \boldsymbol{C}\boldsymbol{\Sigma}\boldsymbol{C}')$。
 
 关于独立随机变量的函数，有如下一般性保持定理：
 
-!!! theorem math-env numbered "定理 2.8（独立随机变量的分组函数仍独立）"
-    设 $X_1, X_2, \dots, X_n$ 相互独立，$1 \leqslant n_1 < n_2 < \cdots < n_k = n$，$f_1, f_2, \dots, f_k$ 分别为对应维数的 Borel 函数，则
-
-    $$
-    f_1(X_1, \dots, X_{n_1}),\; f_2(X_{n_1+1}, \dots, X_{n_2}),\; \dots,\; f_k(X_{n_{k-1}+1}, \dots, X_{n_k})
-    $$
-
-    相互独立。
+> [!IMPORTANT]
+> **定理 2.8（独立随机变量的分组函数仍独立）**
+>
+> 设 $X_1, X_2, \dots, X_n$ 相互独立，$1 \leqslant n_1 < n_2 < \cdots < n_k = n$，$f_1, f_2, \dots, f_k$ 分别为对应维数的 Borel 函数，则
+>
+> $$
+> f_1(X_1, \dots, X_{n_1}),\; f_2(X_{n_1+1}, \dots, X_{n_2}),\; \dots,\; f_k(X_{n_{k-1}+1}, \dots, X_{n_k})
+> $$
+>
+> 相互独立。
 
 ### 数理统计中的三个重要分布
 
 先给出 Gamma 分布对第一参数的可加性，它是构造 $\chi^2$ 分布的直接桥梁。
 
-!!! lemma math-env numbered "引理 2.1（Gamma 分布的可加性）"
-    若 $\xi_1 \sim \mathrm{Gamma}(r_1, \lambda)$、$\xi_2 \sim \mathrm{Gamma}(r_2, \lambda)$ 且相互独立，则 $\xi_1 + \xi_2 \sim \mathrm{Gamma}(r_1 + r_2, \lambda)$。
+> [!IMPORTANT]
+> **引理 2.1（Gamma 分布的可加性）**
+>
+> 若 $\xi_1 \sim \mathrm{Gamma}(r_1, \lambda)$、$\xi_2 \sim \mathrm{Gamma}(r_2, \lambda)$ 且相互独立，则 $\xi_1 + \xi_2 \sim \mathrm{Gamma}(r_1 + r_2, \lambda)$。
 
 *证明*：对 $z > 0$，由连续卷积公式并作换元 $x = zt$：
 
@@ -703,52 +753,62 @@ $z \leqslant 0$ 时密度为 $0$，即得证。
 
 #### 1. $\chi^2$ 分布
 
-!!! definition math-env numbered "定义 2.9（$\chi^2$ 分布）"
-    称 $\mathrm{Gamma}(n/2, 1/2)$（$n$ 为正整数）为自由度（degree of freedom）为 $n$ 的 **$\chi^2(n)$ 分布**，其密度函数为
+> [!IMPORTANT]
+> **定义 2.9（$\chi^2$ 分布）**
+>
+> 称 $\mathrm{Gamma}(n/2, 1/2)$（$n$ 为正整数）为自由度（degree of freedom）为 $n$ 的 **$\chi^2(n)$ 分布**，其密度函数为
+>
+> $$
+> p(x) = \begin{cases}
+> \dfrac{(1/2)^{n/2}}{\Gamma(n/2)} x^{n/2 - 1} e^{-x/2}, & x > 0, \\
+> 0, & x \leqslant 0.
+> \end{cases}
+> $$
 
-    $$
-    p(x) = \begin{cases}
-    \dfrac{(1/2)^{n/2}}{\Gamma(n/2)} x^{n/2 - 1} e^{-x/2}, & x > 0, \\
-    0, & x \leqslant 0.
-    \end{cases}
-    $$
-
-!!! theorem math-env numbered "定理 2.9（$\chi^2$ 分布的性质）"
-    1. **可加性**：若 $\xi_1 \sim \chi^2(n_1)$、$\xi_2 \sim \chi^2(n_2)$ 且相互独立，则 $\xi_1 + \xi_2 \sim \chi^2(n_1 + n_2)$。
-    2. **标准正态平方和**：若 $\xi_1, \dots, \xi_n$ 独立同分布且均服从 $\mathrm{N}(0, 1)$，则
-
-        $$
-        \eta = \xi_1^2 + \xi_2^2 + \cdots + \xi_n^2 \sim \chi^2(n).
-        $$
+> [!IMPORTANT]
+> **定理 2.9（$\chi^2$ 分布的性质）**
+>
+> 1. **可加性**：若 $\xi_1 \sim \chi^2(n_1)$、$\xi_2 \sim \chi^2(n_2)$ 且相互独立，则 $\xi_1 + \xi_2 \sim \chi^2(n_1 + n_2)$。
+> 2. **标准正态平方和**：若 $\xi_1, \dots, \xi_n$ 独立同分布且均服从 $\mathrm{N}(0, 1)$，则
+>
+>     $$
+>     \eta = \xi_1^2 + \xi_2^2 + \cdots + \xi_n^2 \sim \chi^2(n).
+>     $$
 
 *证明*：性质 1 直接由引理 2.1 得到。对性质 2，由分段光滑可逆变换知 $\xi_i^2$ 的密度在 $x > 0$ 上为 $\frac{1}{\sqrt{2\pi x}} e^{-x/2}$；因 $\Gamma(1/2) = \sqrt{\pi}$，故 $\xi_i^2 \sim \chi^2(1)$，再结合定理 2.8 与性质 1 即得 $\sum_{i=1}^n \xi_i^2 \sim \chi^2(n)$。
 
 #### 2. $t$ 分布
 
-!!! definition math-env numbered "定义 2.10（$t$ 分布）"
-    若 $\xi \sim \mathrm{N}(0, 1)$、$\eta \sim \chi^2(n)$ 且相互独立，则称随机变量 $T = \dfrac{\xi}{\sqrt{\eta / n}}$ 服从自由度为 $n$ 的 **$t(n)$ 分布**，记作 $T \sim t(n)$，其密度函数为
-
-    $$
-    p(x) = \frac{\Gamma\big((n+1)/2\big)}{\sqrt{n\pi}\,\Gamma(n/2)}\left(1 + \frac{x^2}{n}\right)^{-(n+1)/2}, \qquad x \in \mathbb{R}.
-    $$
+> [!IMPORTANT]
+> **定义 2.10（$t$ 分布）**
+>
+> 若 $\xi \sim \mathrm{N}(0, 1)$、$\eta \sim \chi^2(n)$ 且相互独立，则称随机变量 $T = \dfrac{\xi}{\sqrt{\eta / n}}$ 服从自由度为 $n$ 的 **$t(n)$ 分布**，记作 $T \sim t(n)$，其密度函数为
+>
+> $$
+> p(x) = \frac{\Gamma\big((n+1)/2\big)}{\sqrt{n\pi}\,\Gamma(n/2)}\left(1 + \frac{x^2}{n}\right)^{-(n+1)/2}, \qquad x \in \mathbb{R}.
+> $$
 
 利用 Stirling 渐近式 $\Gamma(x) \sim \sqrt{2\pi} e^{-x} x^{x - 1/2}$（$x \to \infty$），可以证明当自由度 $n \to \infty$ 时，$t(n)$ 分布的密度函数逐点收敛于标准正态密度 $\frac{1}{\sqrt{2\pi}} e^{-x^2/2}$。
 
 #### 3. $F$ 分布
 
-!!! definition math-env numbered "定义 2.11（$F$ 分布）"
-    若 $\xi \sim \chi^2(m)$、$\eta \sim \chi^2(n)$ 且相互独立，则称随机变量 $F = \dfrac{\xi / m}{\eta / n}$ 服从第一自由度为 $m$、第二自由度为 $n$ 的 **$F(m, n)$ 分布**，记作 $F \sim F(m, n)$，其密度函数为
+> [!IMPORTANT]
+> **定义 2.11（$F$ 分布）**
+>
+> 若 $\xi \sim \chi^2(m)$、$\eta \sim \chi^2(n)$ 且相互独立，则称随机变量 $F = \dfrac{\xi / m}{\eta / n}$ 服从第一自由度为 $m$、第二自由度为 $n$ 的 **$F(m, n)$ 分布**，记作 $F \sim F(m, n)$，其密度函数为
+>
+> $$
+> p(x) = \begin{cases}
+> \dfrac{\Gamma\big((m+n)/2\big)}{\Gamma(m/2)\Gamma(n/2)}\, m^{m/2} n^{n/2} \dfrac{x^{m/2 - 1}}{(mx + n)^{(m+n)/2}}, & x > 0, \\
+> 0, & x \leqslant 0.
+> \end{cases}
+> $$
 
-    $$
-    p(x) = \begin{cases}
-    \dfrac{\Gamma\big((m+n)/2\big)}{\Gamma(m/2)\Gamma(n/2)}\, m^{m/2} n^{n/2} \dfrac{x^{m/2 - 1}}{(mx + n)^{(m+n)/2}}, & x > 0, \\
-    0, & x \leqslant 0.
-    \end{cases}
-    $$
-
-!!! theorem math-env numbered "定理 2.10（$F$ 分布的性质）"
-    1. 若 $F \sim F(m, n)$，则 $\dfrac{1}{F} \sim F(n, m)$。
-    2. 若 $T \sim t(n)$，则 $T^2 \sim F(1, n)$。
+> [!IMPORTANT]
+> **定理 2.10（$F$ 分布的性质）**
+>
+> 1. 若 $F \sim F(m, n)$，则 $\dfrac{1}{F} \sim F(n, m)$。
+> 2. 若 $T \sim t(n)$，则 $T^2 \sim F(1, n)$。
 
 *证明*：性质 1 由定义直接对称互换分子分母即得。对性质 2，写 $T^2 = \frac{\xi^2}{\eta / n}$，其中 $\xi^2 \sim \chi^2(1)$、$\eta \sim \chi^2(n)$ 且相互独立，故 $T^2 \sim F(1, n)$。
 

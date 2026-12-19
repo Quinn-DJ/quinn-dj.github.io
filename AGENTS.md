@@ -103,9 +103,9 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
   | OOP | `# NN: 中文 (English)` | `## 中文` + `### 中文` | Yes (`#`) | `04-operator-overloading.md` |
   | DSA | `# 第 N 章：中文` | `## 中文` (unnumbered) | No | `chap-06.md` |
   | Numerical linear algebra | `# NN: 中文` | `## 中文: $formula$` | No | `02-matrix-decomposition.md` |
-  | Numerical analysis (`math/na`) | `# 第 N 讲：中文标题` | `## 中文` + `### 中文` (unnumbered) + `math-env` theorem blocks | No | `01-computer-arithmetic.md` |
-  | ODE | `# 第N章：中文` | `## N. 中文` + `math-env` theorem blocks | No | `01-basic-concepts.md` |
-  | Analysis / Algebra / Prob | `# 第N章：中文` | `## 中文` + `### 中文` (unnumbered) + `math-env` theorem blocks | No | `01-sets-and-mappings.md` |
+  | Numerical analysis (`math/na`) | `# 第 N 讲：中文标题` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-computer-arithmetic.md` |
+  | ODE | `# 第N章：中文` | `## N. 中文` + GitHub callouts | No | `01-basic-concepts.md` |
+  | Analysis / Algebra / Prob | `# 第N章：中文` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-sets-and-mappings.md` |
   | Future / new series | `# 第 N 讲/章：中文标题` | `## 中文` + `### 中文` (unnumbered) | No | |
 
 - **No section heading numbers**: For new notes (including Numerical Analysis and future series), do not add numeric prefixes (`1.`, `1.1`, etc.) to `##` / `###` headings. Keep section headings unnumbered (`## 中文`, `### 中文`).
@@ -156,7 +156,7 @@ Body: motivation and intuition first, then formalization, then procedures, with 
 - Every Markdown content page should declare a `title` in Front Matter. Keep the title focused on the topic, without lecture or chapter numbers; the H1 keeps the series numbering. Course notes also use a minimal `up` hierarchy field and a stable course tag plus two or three reusable topic tags; avoid one-off tags and do not add other display metadata unless the page needs it.
 - Research records (`notes/`) use front matter; the intro should say why you wrote it and how you understand it, not read like an abstract.
 - Research records written by AI and not human-proofread should carry a `> [!WARNING]` AI disclaimer, following `docs/notes/eml.md`.
-- ODE notes use `math-env` admonition blocks (`!!! definition math-env numbered "定义 1.1"`, `!!! theorem/lemma/example/note math-env ...`) styled by `docs/stylesheets/math-env.css` (see `docs/math/ode/style-preview.md` for variants); other series use GitHub callouts (`> [!NOTE]`, etc.).
+- Math series (ODE, Analysis, Algebra, Prob, Numerical Analysis) use Typora 2.0–compatible GitHub callouts instead of `!!! math-env` blocks (see `docs/math/ode/style-preview.md`): `> [!IMPORTANT]` for definitions / theorems / propositions / lemmas / corollaries, `> [!NOTE]` for examples / problems / solutions, `> [!TIP]` for remarks / notes, `> [!WARNING]` for pitfalls (易错点), with the title on the first bold line inside the callout; proofs use italic lead-in `*证明*：` followed by normal body prose outside any callout. Other series also use GitHub callouts (`> [!NOTE]`, etc.).
 
 ### 3.3 Content rules
 
@@ -235,7 +235,7 @@ Interactive component rules (see `rb234`):
 | Tool | Syntax | Purpose |
 |------|--------|---------|
 | GitHub callouts | `> [!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!IMPORTANT]`, `[!QUOTE]`, `[!CAUTION]` | Default callout style across course notes and research records |
-| Math theorem blocks | `!!! definition/theorem/example/note math-env numbered\|unnumbered "标题"` | ODE theorem/definition/example environments (`docs/stylesheets/math-env.css`) |
+| Math callouts | `> [!IMPORTANT]` / `[!NOTE]` / `[!TIP]` / `[!WARNING]` + `*证明*：` | Typora 2.0–compatible math theorem/example/remark/pitfall environments (`docs/math/ode/style-preview.md`) |
 | Tables | Standard Markdown tables | Comparisons, mappings, terminology |
 | attr_list | `{ #anchor }`, `{.class}` | Heading anchors and element classes |
 | footnotes | `[^1]` | Footnotes and sources |

@@ -10,13 +10,15 @@ tags:
 
 # 第一章：集合与映射
 
-!!! note math-env unnumbered "记号约定"
-    若没有特别说明，本章及后续章节采用以下记号：
-
-    - $\mathbb{N}^+$ 表示全体正整数的集合，$\mathbb{Z}$ 表示全体整数的集合，$\mathbb{Q}$ 表示全体有理数的集合，$\mathbb{R}$ 表示全体实数的集合，$\mathbb{R}^+$ 表示全体正实数的集合，$\mathbb{R}^-$ 表示全体负实数的集合。
-    - $\varnothing$ 表示空集；$x \in S$ 表示 $x$ 属于集合 $S$，$x \notin S$ 表示 $x$ 不属于集合 $S$。
-    - $\Rightarrow$ 表示“蕴含”（由左边推出右边），$\Leftrightarrow$ 表示“当且仅当”（左右两命题等价）。
-    - $D_f$ 与 $R_f$ 分别表示映射（或函数）$f$ 的定义域与值域。
+> [!TIP]
+> **记号约定**
+>
+> 若没有特别说明，本章及后续章节采用以下记号：
+>
+> - $\mathbb{N}^+$ 表示全体正整数的集合，$\mathbb{Z}$ 表示全体整数的集合，$\mathbb{Q}$ 表示全体有理数的集合，$\mathbb{R}$ 表示全体实数的集合，$\mathbb{R}^+$ 表示全体正实数的集合，$\mathbb{R}^-$ 表示全体负实数的集合。
+> - $\varnothing$ 表示空集；$x \in S$ 表示 $x$ 属于集合 $S$，$x \notin S$ 表示 $x$ 不属于集合 $S$。
+> - $\Rightarrow$ 表示“蕴含”（由左边推出右边），$\Leftrightarrow$ 表示“当且仅当”（左右两命题等价）。
+> - $D_f$ 与 $R_f$ 分别表示映射（或函数）$f$ 的定义域与值域。
 
 ---
 
@@ -89,30 +91,36 @@ tags:
 - 对 $(A \cap B)^c = A^c \cup B^c$：
   $x \in (A \cap B)^c \iff x \notin A \cap B \iff x \notin A \text{ 或 } x \notin B \iff x \in A^c \text{ 或 } x \in B^c \iff x \in A^c \cup B^c$。
 
-!!! remark math-env unnumbered "注"
-    集合的并与交运算不满足消去律：$A \cup B = A \cup C$ 不能推出 $B = C$，$A \cap B = A \cap C$ 也不能推出 $B = C$。
+> [!TIP]
+> **注**
+>
+> 集合的并与交运算不满足消去律：$A \cup B = A \cup C$ 不能推出 $B = C$，$A \cap B = A \cap C$ 也不能推出 $B = C$。
 
 ### 有限集与无限集
 
 若集合 $S$ 由确定的非负整数 $n$ 个元素组成，则称 $S$ 为**有限集（finite set）**；不是有限集的集合称为**无限集（infinite set）**。
 
-!!! definition math-env unnumbered "定义（可列集）"
-    如果一个无限集中的元素可以按某种规律排成一个序列，即该集合可表示为
-
-    $$
-    \{a_1, a_2, \dots, a_n, \dots\},
-    $$
-
-    则称其为**可列集（countable / denumerable set）**。
+> [!IMPORTANT]
+> **定义（可列集）**
+>
+> 如果一个无限集中的元素可以按某种规律排成一个序列，即该集合可表示为
+>
+> $$
+> \{a_1, a_2, \dots, a_n, \dots\},
+> $$
+>
+> 则称其为**可列集（countable / denumerable set）**。
 
 每个无限集必包含一个可列子集，但并非每个无限集都是可列集（第二章将证明 $\mathbb{R}$ 不是可列集）。证明一个无限集是可列集，关键在于构造一种排列规则，使所有元素既无重复又无遗漏地排成一列。
 
-!!! example math-env numbered "例 1.1.2（整数集的可列性）"
-    整数集 $\mathbb{Z}$ 是可列集，因为全体整数可以按如下规则排成一列：
-
-    $$
-    0,\ 1,\ -1,\ 2,\ -2,\ \dots,\ n,\ -n,\ \dots
-    $$
+> [!NOTE]
+> **例 1.1.2（整数集的可列性）**
+>
+> 整数集 $\mathbb{Z}$ 是可列集，因为全体整数可以按如下规则排成一列：
+>
+> $$
+> 0,\ 1,\ -1,\ 2,\ -2,\ \dots,\ n,\ -n,\ \dots
+> $$
 
 设 $A_n$（$n = 1, 2, 3, \dots$）为可列个集合，其并定义为
 
@@ -120,8 +128,10 @@ $$
 \bigcup_{n=1}^{\infty} A_n = \{x \mid \text{存在 } n \in \mathbb{N}^+ \text{ 使 } x \in A_n\}.
 $$
 
-!!! theorem math-env numbered "定理 1.1.1（可列个可列集之并）"
-    可列个可列集之并也是可列集。
+> [!IMPORTANT]
+> **定理 1.1.1（可列个可列集之并）**
+>
+> 可列个可列集之并也是可列集。
 
 *证明*：对每个 $n \in \mathbb{N}^+$，记 $A_n = \{x_{n1}, x_{n2}, x_{n3}, \dots, x_{nk}, \dots\}$，将 $\bigcup_{n=1}^{\infty} A_n$ 的元素排成无穷矩阵：
 
@@ -143,8 +153,10 @@ $$
 
 该排列覆盖矩阵中所有元素。由于不同集合 $A_i$ 与 $A_j$（$i \neq j$）可能有公共元素，在排列中对重复出现的元素只保留首次出现者并删去其余，即得 $\bigcup_{n=1}^{\infty} A_n$ 的无重复排列。因此 $\bigcup_{n=1}^{\infty} A_n$ 是可列集。
 
-!!! theorem math-env numbered "定理 1.1.2（有理数集的可列性）"
-    有理数集 $\mathbb{Q}$ 是可列集。
+> [!IMPORTANT]
+> **定理 1.1.2（有理数集的可列性）**
+>
+> 有理数集 $\mathbb{Q}$ 是可列集。
 
 *证明*：因为 $(-\infty, +\infty) = \bigcup_{n \in \mathbb{Z}} (n, n + 1]$ 是可列个左开右闭区间之并，由定理 1.1.1，只需证明 $(0, 1]$ 中的有理数全体是可列集。
 
@@ -180,33 +192,37 @@ $$
 
 ### 映射、逆映射与复合映射
 
-!!! definition math-env numbered "定义 1.2.1（映射）"
-    设 $X, Y$ 是两个给定的集合。若按某种规则 $f$，对 $X$ 中的每一个元素 $x$，都存在 $Y$ 中唯一确定的元素 $y$ 与之对应，则称 $f$ 是 $X$ 到 $Y$ 的一个**映射（mapping）**，记作
-
-    $$
-    \begin{aligned}
-    f \colon X &\to Y, \\
-    x &\mapsto y = f(x).
-    \end{aligned}
-    $$
-
-    其中 $y$ 称为 $x$ 在映射 $f$ 下的**像（image）**，$x$ 称为 $y$ 的一个**逆像（inverse image / 原像）**；$X$ 称为 $f$ 的**定义域（domain）**，记作 $D_f$；$X$ 中所有元素的像组成的集合称为 $f$ 的**值域（range）**，记作
-
-    $$
-    R_f = \{y \in Y \mid \text{存在 } x \in X \text{ 使 } y = f(x)\}.
-    $$
+> [!IMPORTANT]
+> **定义 1.2.1（映射）**
+>
+> 设 $X, Y$ 是两个给定的集合。若按某种规则 $f$，对 $X$ 中的每一个元素 $x$，都存在 $Y$ 中唯一确定的元素 $y$ 与之对应，则称 $f$ 是 $X$ 到 $Y$ 的一个**映射（mapping）**，记作
+>
+> $$
+> \begin{aligned}
+> f \colon X &\to Y, \\
+> x &\mapsto y = f(x).
+> \end{aligned}
+> $$
+>
+> 其中 $y$ 称为 $x$ 在映射 $f$ 下的**像（image）**，$x$ 称为 $y$ 的一个**逆像（inverse image / 原像）**；$X$ 称为 $f$ 的**定义域（domain）**，记作 $D_f$；$X$ 中所有元素的像组成的集合称为 $f$ 的**值域（range）**，记作
+>
+> $$
+> R_f = \{y \in Y \mid \text{存在 } x \in X \text{ 使 } y = f(x)\}.
+> $$
 
 构成映射的三要素为定义域 $X$、到达域 $Y$（满足 $R_f \subset Y$）与对应规则 $f$。映射要求像唯一，但不要求逆像唯一：
 
 - 对应规则 $x \mapsto y$（$y^2 = x$，$X = \mathbb{R}^+$，$Y = \mathbb{R}$）不是映射，因为每个 $x > 0$ 对应 $\pm\sqrt{x}$ 两个值；若将到达域限制为 $Y = \mathbb{R}^-$，则成为映射。
 - $f \colon \mathbb{R} \to \mathbb{R}$，$x \mapsto x^2$ 是映射，尽管 $y = 4$ 有 $x = \pm 2$ 两个逆像。
 
-!!! definition math-env numbered "定义 1.2.2（单射、满射与双射）"
-    设 $f \colon X \to Y$ 是一个映射：
-
-    - **单射（injective）**：逆像也唯一，即对任意 $x_1, x_2 \in X$，$x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)$；
-    - **满射（surjective）**：$R_f = Y$；
-    - **双射（bijective / 一一对应）**：既是单射又是满射。
+> [!IMPORTANT]
+> **定义 1.2.2（单射、满射与双射）**
+>
+> 设 $f \colon X \to Y$ 是一个映射：
+>
+> - **单射（injective）**：逆像也唯一，即对任意 $x_1, x_2 \in X$，$x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)$；
+> - **满射（surjective）**：$R_f = Y$；
+> - **双射（bijective / 一一对应）**：既是单射又是满射。
 
 **逆映射（inverse mapping）**：设 $f \colon X \to Y$ 是单射，则对每个 $y \in R_f$，满足 $f(x) = y$ 的 $x \in X$ 唯一确定。由此定义的映射
 
@@ -230,10 +246,12 @@ $$
 
 复合运算的关键条件是 $R_g \subset D_f$，且复合顺序不可随意交换（即使 $f \circ g$ 与 $g \circ f$ 均有意义，两者一般也不同）。
 
-!!! example math-env numbered "例 1.2.6（限制定义域以构成复合映射）"
-    设 $g \colon \mathbb{R} \to \mathbb{R}$，$u = 1 - x^2$；$f \colon \mathbb{R}^+ \to \mathbb{R}$，$y = \lg u$。因为 $R_g = (-\infty, 1] \not\subset D_f = \mathbb{R}^+$，不能直接构成 $f \circ g$。
-
-    若将 $g$ 的定义域限制为 $X = (-1, 1)$，记新映射为 $g^*$，则 $R_{g^*} = (0, 1] \subset D_f$，从而得到复合映射 $f \circ g^* \colon (-1, 1) \to \mathbb{R}$，$x \mapsto \lg(1 - x^2)$。
+> [!NOTE]
+> **例 1.2.6（限制定义域以构成复合映射）**
+>
+> 设 $g \colon \mathbb{R} \to \mathbb{R}$，$u = 1 - x^2$；$f \colon \mathbb{R}^+ \to \mathbb{R}$，$y = \lg u$。因为 $R_g = (-\infty, 1] \not\subset D_f = \mathbb{R}^+$，不能直接构成 $f \circ g$。
+>
+> 若将 $g$ 的定义域限制为 $X = (-1, 1)$，记新映射为 $g^*$，则 $R_{g^*} = (0, 1] \subset D_f$，从而得到复合映射 $f \circ g^* \colon (-1, 1) \to \mathbb{R}$，$x \mapsto \lg(1 - x^2)$。
 
 特别地，单射 $f \colon X \to Y$ 与其逆映射 $f^{-1}$ 复合满足两个恒等式：
 
@@ -266,8 +284,10 @@ $$
 
 由基本初等函数经过有限次四则运算与复合运算所产生的函数称为**初等函数（elementary function）**。初等函数未显式指明定义域时，默认取其**自然定义域**（使表达式有意义的自变量最大取值范围）。
 
-!!! remark math-env unnumbered "注（函数的等同性）"
-    两个函数相等，当且仅当它们的对应规则与定义域均相同，与自变量、因变量所用的字母无关。例如 $f(x) = \sin x$（$D_f = \mathbb{R}$）与 $g(x) = \frac{x \sin x}{x}$（$D_g = \mathbb{R} \setminus \{0\}$）不是同一个函数。
+> [!TIP]
+> **注（函数的等同性）**
+>
+> 两个函数相等，当且仅当它们的对应规则与定义域均相同，与自变量、因变量所用的字母无关。例如 $f(x) = \sin x$（$D_f = \mathbb{R}$）与 $g(x) = \frac{x \sin x}{x}$（$D_g = \mathbb{R} \setminus \{0\}$）不是同一个函数。
 
 ### 函数的表示方法
 
@@ -320,71 +340,85 @@ $$
 
 ### 函数的简单特性
 
-!!! definition math-env numbered "定义 1.2.3（有界性）"
-    若存在两个常数 $m, M$，使函数 $y = f(x)$（$x \in D$）满足
+> [!IMPORTANT]
+> **定义 1.2.3（有界性）**
+>
+> 若存在两个常数 $m, M$，使函数 $y = f(x)$（$x \in D$）满足
+>
+> $$
+> m \leqslant f(x) \leqslant M, \qquad x \in D,
+> $$
+>
+> 则称 $f$ 在 $D$ 上**有界（bounded）**，其中 $m$ 为下界，$M$ 为上界。
+>
+> 该定义等价于：存在常数 $M > 0$，使对一切 $x \in D$ 有 $|f(x)| \leqslant M$。有界函数的上界与下界均不唯一。
 
-    $$
-    m \leqslant f(x) \leqslant M, \qquad x \in D,
-    $$
-
-    则称 $f$ 在 $D$ 上**有界（bounded）**，其中 $m$ 为下界，$M$ 为上界。
-
-    该定义等价于：存在常数 $M > 0$，使对一切 $x \in D$ 有 $|f(x)| \leqslant M$。有界函数的上界与下界均不唯一。
-
-!!! definition math-env numbered "定义 1.2.4（单调性）"
-    对函数 $y = f(x)$（$x \in D$），若对任意 $x_1, x_2 \in D$ 且 $x_1 < x_2$：
-
-    - 恒有 $f(x_1) \leqslant f(x_2)$（或 $f(x_1) < f(x_2)$），则称 $f$ 在 $D$ 上**单调增加**（或**严格单调增加**），记作 $f \uparrow$（或 $f$ 严格 $\uparrow$）；
-    - 恒有 $f(x_1) \geqslant f(x_2)$（或 $f(x_1) > f(x_2)$），则称 $f$ 在 $D$ 上**单调减少**（或**严格单调减少**），记作 $f \downarrow$（或 $f$ 严格 $\downarrow$）。
+> [!IMPORTANT]
+> **定义 1.2.4（单调性）**
+>
+> 对函数 $y = f(x)$（$x \in D$），若对任意 $x_1, x_2 \in D$ 且 $x_1 < x_2$：
+>
+> - 恒有 $f(x_1) \leqslant f(x_2)$（或 $f(x_1) < f(x_2)$），则称 $f$ 在 $D$ 上**单调增加**（或**严格单调增加**），记作 $f \uparrow$（或 $f$ 严格 $\uparrow$）；
+> - 恒有 $f(x_1) \geqslant f(x_2)$（或 $f(x_1) > f(x_2)$），则称 $f$ 在 $D$ 上**单调减少**（或**严格单调减少**），记作 $f \downarrow$（或 $f$ 严格 $\downarrow$）。
 
 函数可能在自然定义域上不单调，但在部分子区间上单调（如 $y = x^2$ 在 $(-\infty, 0]$ 上严格单调减少，在 $[0, +\infty)$ 上严格单调增加；$y = [x]$ 单调增加但非严格单调增加）。
 
-!!! definition math-env numbered "定义 1.2.5（奇偶性）"
-    设函数 $f$ 的定义域 $D$ 关于原点对称（即 $x \in D \Leftrightarrow -x \in D$）：
+> [!IMPORTANT]
+> **定义 1.2.5（奇偶性）**
+>
+> 设函数 $f$ 的定义域 $D$ 关于原点对称（即 $x \in D \Leftrightarrow -x \in D$）：
+>
+> - 若对一切 $x \in D$ 有 $f(-x) = f(x)$，则称 $f$ 为**偶函数（even function）**，其图像关于 $y$ 轴对称；
+> - 若对一切 $x \in D$ 有 $f(-x) = -f(x)$，则称 $f$ 为**奇函数（odd function）**，其图像关于原点对称。
 
-    - 若对一切 $x \in D$ 有 $f(-x) = f(x)$，则称 $f$ 为**偶函数（even function）**，其图像关于 $y$ 轴对称；
-    - 若对一切 $x \in D$ 有 $f(-x) = -f(x)$，则称 $f$ 为**奇函数（odd function）**，其图像关于原点对称。
+> [!NOTE]
+> **例 1.2.16（奇偶性判定）**
+>
+> 设 $f(x) = \frac{1}{1 + a^x} - \frac{1}{2}$（$a > 0,\ a \neq 1$），定义域为 $\mathbb{R}$。因为
+>
+> $$
+> f(-x) = \frac{1}{1 + a^{-x}} - \frac{1}{2} = \frac{a^x}{1 + a^x} - \frac{1}{2} = \left(1 - \frac{1}{1 + a^x}\right) - \frac{1}{2} = -\left(\frac{1}{1 + a^x} - \frac{1}{2}\right) = -f(x),
+> $$
+>
+> 故 $f(x)$ 是奇函数。
 
-!!! example math-env numbered "例 1.2.16（奇偶性判定）"
-    设 $f(x) = \frac{1}{1 + a^x} - \frac{1}{2}$（$a > 0,\ a \neq 1$），定义域为 $\mathbb{R}$。因为
-
-    $$
-    f(-x) = \frac{1}{1 + a^{-x}} - \frac{1}{2} = \frac{a^x}{1 + a^x} - \frac{1}{2} = \left(1 - \frac{1}{1 + a^x}\right) - \frac{1}{2} = -\left(\frac{1}{1 + a^x} - \frac{1}{2}\right) = -f(x),
-    $$
-
-    故 $f(x)$ 是奇函数。
-
-!!! definition math-env numbered "定义 1.2.6（周期性）"
-    设函数 $f$ 的定义域为 $D$。若存在常数 $T > 0$，使对一切 $x \in D$ 有 $x \pm T \in D$ 且
-
-    $$
-    f(x + T) = f(x),
-    $$
-
-    则称 $f$ 为**周期函数（periodic function）**，$T$ 称为它的一个周期。若存在满足上述条件的最小正数 $T$，则称其为 $f$ 的**最小周期（最小正周期）**。
+> [!IMPORTANT]
+> **定义 1.2.6（周期性）**
+>
+> 设函数 $f$ 的定义域为 $D$。若存在常数 $T > 0$，使对一切 $x \in D$ 有 $x \pm T \in D$ 且
+>
+> $$
+> f(x + T) = f(x),
+> $$
+>
+> 则称 $f$ 为**周期函数（periodic function）**，$T$ 称为它的一个周期。若存在满足上述条件的最小正数 $T$，则称其为 $f$ 的**最小周期（最小正周期）**。
 
 并非每个周期函数都存在最小周期。
 
-!!! example math-env numbered "例 1.2.17（Dirichlet 函数）"
-    定义在 $\mathbb{R}$ 上的 **Dirichlet 函数**
-
-    $$
-    D(x) = \begin{cases}
-    1, & x \in \mathbb{Q}, \\
-    0, & x \in \mathbb{R} \setminus \mathbb{Q}
-    \end{cases}
-    $$
-
-    是周期函数，任何正有理数都是它的周期（有理数与无理数分别加有理数后仍保持有理或无理）。由于不存在最小的正有理数，Dirichlet 函数没有最小周期。
+> [!NOTE]
+> **例 1.2.17（Dirichlet 函数）**
+>
+> 定义在 $\mathbb{R}$ 上的 **Dirichlet 函数**
+>
+> $$
+> D(x) = \begin{cases}
+> 1, & x \in \mathbb{Q}, \\
+> 0, & x \in \mathbb{R} \setminus \mathbb{Q}
+> \end{cases}
+> $$
+>
+> 是周期函数，任何正有理数都是它的周期（有理数与无理数分别加有理数后仍保持有理或无理）。由于不存在最小的正有理数，Dirichlet 函数没有最小周期。
 
 ### 两个常用不等式
 
-!!! theorem math-env numbered "定理 1.2.1（三角不等式）"
-    对任意实数 $a, b$，成立
-
-    $$
-    \big||a| - |b|\big| \leqslant |a + b| \leqslant |a| + |b|.
-    $$
+> [!IMPORTANT]
+> **定理 1.2.1（三角不等式）**
+>
+> 对任意实数 $a, b$，成立
+>
+> $$
+> \big||a| - |b|\big| \leqslant |a + b| \leqslant |a| + |b|.
+> $$
 
 *证明*：对任意 $a, b \in \mathbb{R}$，有 $-|a||b| \leqslant ab \leqslant |a||b|$，故
 
@@ -394,23 +428,27 @@ $$
 
 即 $(|a| - |b|)^2 \leqslant (a + b)^2 \leqslant (|a| + |b|)^2$。两端开方即得所证不等式。
 
-!!! definition math-env numbered "定义 1.2.7（三种平均值）"
-    设 $a_1, a_2, \dots, a_n$ 为 $n$ 个正数，分别称
+> [!IMPORTANT]
+> **定义 1.2.7（三种平均值）**
+>
+> 设 $a_1, a_2, \dots, a_n$ 为 $n$ 个正数，分别称
+>
+> $$
+> \frac{a_1 + a_2 + \cdots + a_n}{n}, \qquad \sqrt[n]{a_1 a_2 \cdots a_n}, \qquad \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}}
+> $$
+>
+> 为它们的**算术平均值（arithmetic mean）**、**几何平均值（geometric mean）**与**调和平均值（harmonic mean）**。
 
-    $$
-    \frac{a_1 + a_2 + \cdots + a_n}{n}, \qquad \sqrt[n]{a_1 a_2 \cdots a_n}, \qquad \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}}
-    $$
-
-    为它们的**算术平均值（arithmetic mean）**、**几何平均值（geometric mean）**与**调和平均值（harmonic mean）**。
-
-!!! theorem math-env numbered "定理 1.2.2（平均值不等式）"
-    对任意 $n$ 个正数 $a_1, a_2, \dots, a_n$，成立
-
-    $$
-    \frac{a_1 + a_2 + \cdots + a_n}{n} \geqslant \sqrt[n]{a_1 a_2 \cdots a_n} \geqslant \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}},
-    $$
-
-    等号当且仅当 $a_1 = a_2 = \cdots = a_n$ 时成立。
+> [!IMPORTANT]
+> **定理 1.2.2（平均值不等式）**
+>
+> 对任意 $n$ 个正数 $a_1, a_2, \dots, a_n$，成立
+>
+> $$
+> \frac{a_1 + a_2 + \cdots + a_n}{n} \geqslant \sqrt[n]{a_1 a_2 \cdots a_n} \geqslant \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}},
+> $$
+>
+> 等号当且仅当 $a_1 = a_2 = \cdots = a_n$ 时成立。
 
 *证明*：先证左边不等式（算术-几何平均值不等式）。
 

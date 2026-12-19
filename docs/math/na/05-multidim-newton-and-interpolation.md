@@ -25,12 +25,14 @@ $$
 
 为了避开高维三阶张量记号，可以用沿线段的一元积分把 $F(x_n)$ 表示出来。
 
-!!! theorem math-env numbered "Theorem 5.1（高维 Newton 法的局部二次收敛）"
-    设 $F: \mathbb{R}^d \to \mathbb{R}^d$ 为 $C^2$ 映射，$F(\alpha) = 0$ 且 $DF(\alpha)$ 可逆。则存在半径 $\delta > 0$ 与常数 $M > 0$，使得只要初值满足 $\|x_0 - \alpha\| < \delta$，迭代序列 $\{x_n\}$ 就始终留在球 $B(\alpha, \delta)$ 内并满足
-
-    $$
-    \|x_{n+1} - \alpha\| \le M\|x_n - \alpha\|^2.
-    $$
+> [!IMPORTANT]
+> **Theorem 5.1（高维 Newton 法的局部二次收敛）**
+>
+> 设 $F: \mathbb{R}^d \to \mathbb{R}^d$ 为 $C^2$ 映射，$F(\alpha) = 0$ 且 $DF(\alpha)$ 可逆。则存在半径 $\delta > 0$ 与常数 $M > 0$，使得只要初值满足 $\|x_0 - \alpha\| < \delta$，迭代序列 $\{x_n\}$ 就始终留在球 $B(\alpha, \delta)$ 内并满足
+>
+> $$
+> \|x_{n+1} - \alpha\| \le M\|x_n - \alpha\|^2.
+> $$
 
 **证明**：先将单步误差改写为积分形式。构造一元向量值函数 $g(t) = F\bigl(\alpha + t(x_n - \alpha)\bigr)$（$t \in [0, 1]$），有 $g(0) = F(\alpha) = 0$，$g(1) = F(x_n)$。由微积分基本定理：
 
@@ -108,8 +110,10 @@ $$
 
 给定 $n + 1$ 个互不相同的**节点（node）** $x_0, x_1, \dots, x_n$ 及函数值 $f(x_0), f(x_1), \dots, f(x_n)$，希望找一个次数不超过 $n$ 的多项式 $p \in \mathcal{P}_n$ 经过所有给定点，即满足 $p(x_i) = f(x_i)$（$i = 0, 1, \dots, n$）。这样的 $p$ 称为 $f$ 在这些节点上的**插值多项式（interpolation polynomial）**。
 
-!!! theorem math-env numbered "Theorem 5.2（插值多项式的存在唯一性）"
-    对任意 $n + 1$ 个互不相同的节点 $x_0, x_1, \dots, x_n$ 和任意给定函数值 $f(x_0), \dots, f(x_n)$，存在唯一的多项式 $p \in \mathcal{P}_n$，使得 $p(x_i) = f(x_i)$ 对所有 $i = 0, 1, \dots, n$ 成立。
+> [!IMPORTANT]
+> **Theorem 5.2（插值多项式的存在唯一性）**
+>
+> 对任意 $n + 1$ 个互不相同的节点 $x_0, x_1, \dots, x_n$ 和任意给定函数值 $f(x_0), \dots, f(x_n)$，存在唯一的多项式 $p \in \mathcal{P}_n$，使得 $p(x_i) = f(x_i)$ 对所有 $i = 0, 1, \dots, n$ 成立。
 
 **证明**：设 $p(x) = a_0 + a_1 x + \cdots + a_n x^n$，插值条件等价于关于系数向量 $(a_0, a_1, \dots, a_n)^T$ 的线性方程组
 
@@ -161,12 +165,14 @@ $$
 
 记节点多项式 $\pi_{n+1}(x) = (x - x_0)(x - x_1)\cdots(x - x_n)$。上述推导可以原样推广到任意次数 $n$。
 
-!!! theorem math-env numbered "Theorem 5.3（多项式插值余项定理）"
-    设节点 $a = x_0 < x_1 < \cdots < x_n = b$，$f \in C^{n+1}[a, b]$，$p_n \in \mathcal{P}_n$ 为 $f$ 在这些节点上的插值多项式。则对任意 $x \in [a, b]$，存在 $\xi = \xi(x) \in (a, b)$，使得
-
-    $$
-    f(x) - p_n(x) = \frac{f^{(n+1)}(\xi)}{(n + 1)!}\,\pi_{n+1}(x).
-    $$
+> [!IMPORTANT]
+> **Theorem 5.3（多项式插值余项定理）**
+>
+> 设节点 $a = x_0 < x_1 < \cdots < x_n = b$，$f \in C^{n+1}[a, b]$，$p_n \in \mathcal{P}_n$ 为 $f$ 在这些节点上的插值多项式。则对任意 $x \in [a, b]$，存在 $\xi = \xi(x) \in (a, b)$，使得
+>
+> $$
+> f(x) - p_n(x) = \frac{f^{(n+1)}(\xi)}{(n + 1)!}\,\pi_{n+1}(x).
+> $$
 
 **证明**：当 $x = x_i$ 时两端均为 $0$，结论平凡成立。固定 $x \in [a, b] \setminus \{x_0, \dots, x_n\}$，构造辅助函数
 
@@ -232,12 +238,14 @@ $$
 
 Lagrange 插值在新增节点时需要重算所有基函数。如果希望按节点逐次递推更新，可以采用 Newton 插值基底 $\pi_0(x) \equiv 1$，$\pi_k(x) = (x - x_0)(x - x_1)\cdots(x - x_{k-1})$（$k \ge 1$）。
 
-!!! definition math-env numbered "Definition 5.1（$n$ 阶差商）"
-    规定零阶差商 $f[x_0] = f(x_0)$，一阶差商 $f[x_0, x_1] = \dfrac{f(x_1) - f(x_0)}{x_1 - x_0}$。对 $n \ge 2$，递归定义 **$n$ 阶差商（$n$-th divided difference）**：
-
-    $$
-    f[x_0, x_1, \dots, x_n] \triangleq \frac{f[x_0, x_1, \dots, x_{n-1}] - f[x_0, x_1, \dots, x_{n-2}, x_n]}{x_{n-1} - x_n}.
-    $$
+> [!IMPORTANT]
+> **Definition 5.1（$n$ 阶差商）**
+>
+> 规定零阶差商 $f[x_0] = f(x_0)$，一阶差商 $f[x_0, x_1] = \dfrac{f(x_1) - f(x_0)}{x_1 - x_0}$。对 $n \ge 2$，递归定义 **$n$ 阶差商（$n$-th divided difference）**：
+>
+> $$
+> f[x_0, x_1, \dots, x_n] \triangleq \frac{f[x_0, x_1, \dots, x_{n-1}] - f[x_0, x_1, \dots, x_{n-2}, x_n]}{x_{n-1} - x_n}.
+> $$
 
 用高阶差商作系数，写出 **Newton 插值公式**：
 

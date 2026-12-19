@@ -21,12 +21,14 @@ tags:
 
 一阶差商直接由 Lagrange 中值定理给出：$f[x_n, x_{n-1}] = f'(\xi)$，其中 $\xi$ 介于 $x_n$ 与 $x_{n-1}$ 之间。二阶差商有对应的中值结论。
 
-!!! lemma math-env numbered "Lemma 4.1（二阶差商中值定理）"
-    设 $a, b, c$ 互不相同且 $f \in C^2$，则存在介于 $\min(a, b, c)$ 与 $\max(a, b, c)$ 之间的点 $\xi$，使得
-
-    $$
-    f[a, b, c] = \frac{1}{2} f''(\xi).
-    $$
+> [!IMPORTANT]
+> **Lemma 4.1（二阶差商中值定理）**
+>
+> 设 $a, b, c$ 互不相同且 $f \in C^2$，则存在介于 $\min(a, b, c)$ 与 $\max(a, b, c)$ 之间的点 $\xi$，使得
+>
+> $$
+> f[a, b, c] = \frac{1}{2} f''(\xi).
+> $$
 
 **证明**：构造以 $a, b, c$ 为节点的二次插值多项式
 
@@ -132,14 +134,16 @@ $$
 
 先看存在性：若 $g \in C[a, b]$ 且 $g([a, b]) \subset [a, b]$，则 $f(a) = g(a) - a \ge 0$，$f(b) = g(b) - b \le 0$，由连续函数介值定理，必存在 $\alpha \in [a, b]$ 使得 $g(\alpha) = \alpha$。加上压缩条件，可以同时保证唯一性与全局线性收敛。
 
-!!! theorem math-env numbered "Theorem 4.1（压缩映射定理）"
-    设 $g: [a, b] \to [a, b]$ 为**压缩映射（contractive mapping）**，即存在常数 $0 \le \lambda < 1$，使得对任意 $x, y \in [a, b]$ 都有
-
-    $$
-    |g(x) - g(y)| \le \lambda |x - y|.
-    $$
-
-    则 $g$ 在 $[a, b]$ 上存在唯一不动点 $\alpha$，且对任意初值 $x_0 \in [a, b]$，不动点迭代 $x_{n+1} = g(x_n)$ 至少 Q-线性收敛于 $\alpha$。
+> [!IMPORTANT]
+> **Theorem 4.1（压缩映射定理）**
+>
+> 设 $g: [a, b] \to [a, b]$ 为**压缩映射（contractive mapping）**，即存在常数 $0 \le \lambda < 1$，使得对任意 $x, y \in [a, b]$ 都有
+>
+> $$
+> |g(x) - g(y)| \le \lambda |x - y|.
+> $$
+>
+> 则 $g$ 在 $[a, b]$ 上存在唯一不动点 $\alpha$，且对任意初值 $x_0 \in [a, b]$，不动点迭代 $x_{n+1} = g(x_n)$ 至少 Q-线性收敛于 $\alpha$。
 
 **证明**：压缩映射必然连续，故由介值定理存在不动点 $\alpha \in [a, b]$。
 
@@ -170,29 +174,31 @@ $$
     g(x) = \frac{x(x^2 + 3R)}{3x^2 + R}, \qquad x_{n+1} = g(x_n).
     $$
 
-!!! example math-env numbered "Example 4.1（Halley 法的局部三次收敛）"
-    先验证正不动点为 $\alpha = \sqrt{R}$：
-
-    $$
-    g(\alpha) = \alpha
-    \iff \frac{\alpha(\alpha^2 + 3R)}{3\alpha^2 + R} = \alpha
-    \iff \alpha^2 + 3R = 3\alpha^2 + R
-    \iff 2\alpha^2 = 2R
-    \iff \alpha = \sqrt{R}.
-    $$
-
-    对 $g(x)$ 求导可得 $g'(x) = \dfrac{3(x^2 - R)^2}{(3x^2 + R)^2}$，因而在 $\alpha = \sqrt{R}$ 处有 $g'(\alpha) = 0$、$g''(\alpha) = 0$ 且 $g'''(\alpha) \neq 0$。在 $\alpha$ 处做三阶 Taylor 展开：
-
-    $$
-    \begin{aligned}
-    |x_{n+1} - \alpha|
-    &= |g(x_n) - g(\alpha)| \\
-    &= \left|\underbrace{g'(\alpha)}_{0}(x_n - \alpha) + \frac{1}{2}\underbrace{g''(\alpha)}_{0}(x_n - \alpha)^2 + \frac{1}{6}g'''(\xi)(x_n - \alpha)^3\right| \\
-    &\le \frac{1}{6}|g'''(\xi)|\,|x_n - \alpha|^3.
-    \end{aligned}
-    $$
-
-    因此 $|x_{n+1} - \sqrt{R}| \le C|x_n - \sqrt{R}|^3$，具有**局部三次收敛（locally cubic convergence）**。
+> [!NOTE]
+> **Example 4.1（Halley 法的局部三次收敛）**
+>
+> 先验证正不动点为 $\alpha = \sqrt{R}$：
+>
+> $$
+> g(\alpha) = \alpha
+> \iff \frac{\alpha(\alpha^2 + 3R)}{3\alpha^2 + R} = \alpha
+> \iff \alpha^2 + 3R = 3\alpha^2 + R
+> \iff 2\alpha^2 = 2R
+> \iff \alpha = \sqrt{R}.
+> $$
+>
+> 对 $g(x)$ 求导可得 $g'(x) = \dfrac{3(x^2 - R)^2}{(3x^2 + R)^2}$，因而在 $\alpha = \sqrt{R}$ 处有 $g'(\alpha) = 0$、$g''(\alpha) = 0$ 且 $g'''(\alpha) \neq 0$。在 $\alpha$ 处做三阶 Taylor 展开：
+>
+> $$
+> \begin{aligned}
+> |x_{n+1} - \alpha|
+> &= |g(x_n) - g(\alpha)| \\
+> &= \left|\underbrace{g'(\alpha)}_{0}(x_n - \alpha) + \frac{1}{2}\underbrace{g''(\alpha)}_{0}(x_n - \alpha)^2 + \frac{1}{6}g'''(\xi)(x_n - \alpha)^3\right| \\
+> &\le \frac{1}{6}|g'''(\xi)|\,|x_n - \alpha|^3.
+> \end{aligned}
+> $$
+>
+> 因此 $|x_{n+1} - \sqrt{R}| \le C|x_n - \sqrt{R}|^3$，具有**局部三次收敛（locally cubic convergence）**。
 
 一般地，若不动点迭代函数 $g \in C^p$ 在不动点 $\alpha$ 处满足 $g'(\alpha) = g''(\alpha) = \cdots = g^{(p-1)}(\alpha) = 0$ 且 $g^{(p)}(\alpha) \neq 0$，则该迭代在 $\alpha$ 附近具有局部 $p$ 阶收敛。
 

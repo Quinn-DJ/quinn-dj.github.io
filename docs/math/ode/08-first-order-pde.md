@@ -209,110 +209,118 @@ $$
 
 若 Jacobian 变为零，特征线可能相交，解可能出现多值或梯度爆破。这是拟线性方程区别于线性方程的重要现象。
 
-!!! example math-env numbered "例 8.1（Burgers 方程）"
-    求解
+> [!NOTE]
+> **例 8.1（Burgers 方程）**
+>
+> 求解
+>
+> $$
+> \begin{cases}
+> u_t+u u_x=0,\\
+> u(0,x)=x.
+> \end{cases}
+> $$
 
-    $$
-    \begin{cases}
-    u_t+u u_x=0,\\
-    u(0,x)=x.
-    \end{cases}
-    $$
+> [!NOTE]
+> **解**
+>
+> 特征方程组为
+>
+> $$
+> \begin{cases}
+> \dfrac{dt}{ds}=1,&t(0)=0,\\[4pt]
+> \dfrac{dx}{ds}=u,&x(0)=x_0,\\[4pt]
+> \dfrac{du}{ds}=0,&u(0)=x_0.
+> \end{cases}
+> $$
+>
+> 因此
+>
+> $$
+> t=s,
+> \qquad
+> u=x_0,
+> \qquad
+> x=x_0s+x_0=x_0(1+t).
+> $$
+>
+> 当 $t\ne-1$ 时，
+>
+> $$
+> x_0=\frac{x}{1+t},
+> $$
+>
+> 所以
+>
+> $$
+> u(t,x)=\frac{x}{1+t}.
+> $$
+>
+> 在 $t=-1$ 处，特征线全部挤到原点，Jacobian 为零，古典解无法继续向后延伸。向前演化时，这个初值在 $t>0$ 上仍然正常。
 
-!!! solution math-env unnumbered "解"
-    特征方程组为
+> [!NOTE]
+> **例 8.2**
+>
+> 求解
+>
+> $$
+> \begin{cases}
+> u_t+x u_x=x,\\
+> u(0,x)=x^3.
+> \end{cases}
+> $$
 
-    $$
-    \begin{cases}
-    \dfrac{dt}{ds}=1,&t(0)=0,\\[4pt]
-    \dfrac{dx}{ds}=u,&x(0)=x_0,\\[4pt]
-    \dfrac{du}{ds}=0,&u(0)=x_0.
-    \end{cases}
-    $$
-
-    因此
-
-    $$
-    t=s,
-    \qquad
-    u=x_0,
-    \qquad
-    x=x_0s+x_0=x_0(1+t).
-    $$
-
-    当 $t\ne-1$ 时，
-
-    $$
-    x_0=\frac{x}{1+t},
-    $$
-
-    所以
-
-    $$
-    u(t,x)=\frac{x}{1+t}.
-    $$
-
-    在 $t=-1$ 处，特征线全部挤到原点，Jacobian 为零，古典解无法继续向后延伸。向前演化时，这个初值在 $t>0$ 上仍然正常。
-
-!!! example math-env numbered "例 8.2"
-    求解
-
-    $$
-    \begin{cases}
-    u_t+x u_x=x,\\
-    u(0,x)=x^3.
-    \end{cases}
-    $$
-
-!!! solution math-env unnumbered "解"
-    特征方程组为
-
-    $$
-    \begin{cases}
-    \dfrac{dt}{ds}=1,&t(0)=0,\\[4pt]
-    \dfrac{dx}{ds}=x,&x(0)=x_0,\\[4pt]
-    \dfrac{du}{ds}=x,&u(0)=x_0^3.
-    \end{cases}
-    $$
-
-    前两条给出
-
-    $$
-    t=s,
-    \qquad
-    x=x_0e^s.
-    $$
-
-    于是
-
-    $$
-    \frac{du}{ds}=x=x_0e^s.
-    $$
-
-    积分得到
-
-    $$
-    u=x_0^3+x_0(e^s-1).
-    $$
-
-    代回
-
-    $$
-    s=t,
-    \qquad
-    x_0=xe^{-t},
-    $$
-
-    得到
-
-    $$
-    \begin{aligned}
-    u(t,x)
-    &=x^3e^{-3t}
-    +xe^{-t}(e^t-1)\\
-    &=x^3e^{-3t}+x(1-e^{-t}).
-    \end{aligned}
-    $$
+> [!NOTE]
+> **解**
+>
+> 特征方程组为
+>
+> $$
+> \begin{cases}
+> \dfrac{dt}{ds}=1,&t(0)=0,\\[4pt]
+> \dfrac{dx}{ds}=x,&x(0)=x_0,\\[4pt]
+> \dfrac{du}{ds}=x,&u(0)=x_0^3.
+> \end{cases}
+> $$
+>
+> 前两条给出
+>
+> $$
+> t=s,
+> \qquad
+> x=x_0e^s.
+> $$
+>
+> 于是
+>
+> $$
+> \frac{du}{ds}=x=x_0e^s.
+> $$
+>
+> 积分得到
+>
+> $$
+> u=x_0^3+x_0(e^s-1).
+> $$
+>
+> 代回
+>
+> $$
+> s=t,
+> \qquad
+> x_0=xe^{-t},
+> $$
+>
+> 得到
+>
+> $$
+> \begin{aligned}
+> u(t,x)
+> &=x^3e^{-3t}
+> +xe^{-t}(e^t-1)\\
+> &=x^3e^{-3t}+x(1-e^{-t}).
+> \end{aligned}
+> $$
 
 ---
 
@@ -402,106 +410,109 @@ $$
 
 对于线性方程，这里的 $A,B,C$ 不含 $u$，特征线可以直接在 $(x,y)$ 平面里求。拟线性方程中，特征曲线同时带着 $u$ 运动，不同的 $u$ 值会让特征线发生弯曲或相交。
 
-!!! example math-env numbered "例 8.3"
-    求解
+> [!NOTE]
+> **例 8.3**
+>
+> 求解
+>
+> $$
+> uu_t+u_x=1,
+> $$
+>
+> 并使其经过曲线
+>
+> $$
+> t=a,
+> \qquad
+> x=a,
+> \qquad
+> u=\frac a2.
+> $$
 
-    $$
-    uu_t+u_x=1,
-    $$
-
-    并使其经过曲线
-
-    $$
-    t=a,
-    \qquad
-    x=a,
-    \qquad
-    u=\frac a2.
-    $$
-
-!!! solution math-env unnumbered "解"
-
-    **特征线法。** 特征方程组为
-
-    $$
-    \begin{cases}
-    \dfrac{dt}{ds}=u,&t(0)=a,\\[4pt]
-    \dfrac{dx}{ds}=1,&x(0)=a,\\[4pt]
-    \dfrac{du}{ds}=1,&u(0)=\dfrac a2.
-    \end{cases}
-    $$
-
-    由后两条方程，
-
-    $$
-    x=a+s,
-    \qquad
-    u=\frac a2+s.
-    $$
-
-    代入第一条，
-
-    $$
-    t=a+\frac a2s+\frac{s^2}{2}.
-    $$
-
-    因为 $s=x-a$，消去 $s,a$ 后可得隐式关系
-
-    $$
-    t-\frac12u^2
-    =2(x-u)-\frac12(x-u)^2.
-    $$
-
-    当 $x\ne2$ 时，还能显式写成
-
-    $$
-    u(t,x)
-    =\frac{x^2-4x+2t}{2(x-2)}.
-    $$
-
-    **首次积分法。** 有
-
-    $$
-    \frac{dt}{u}
-    =\frac{dx}{1}
-    =\frac{du}{1}.
-    $$
-
-    从 $dx=du$ 得到
-
-    $$
-    x-u=C_2.
-    $$
-
-    从 $dt=u\,du$ 得到
-
-    $$
-    t-\frac12u^2=C_1.
-    $$
-
-    因此通解是一个隐式关系
-
-    $$
-    \Phi\left(t-\frac12u^2,x-u\right)=0.
-    $$
-
-    在初始曲线上令 $u=a/2$，则
-
-    $$
-    C_2=\frac a2,
-    \qquad
-    C_1=a-\frac{a^2}{8}
-    =2C_2-\frac12C_2^2.
-    $$
-
-    所以
-
-    $$
-    t-\frac12u^2
-    =2(x-u)-\frac12(x-u)^2.
-    $$
-
-    这与特征线法得到的关系一致。
+> [!NOTE]
+> **解**
+>
+> **特征线法。** 特征方程组为
+>
+> $$
+> \begin{cases}
+> \dfrac{dt}{ds}=u,&t(0)=a,\\[4pt]
+> \dfrac{dx}{ds}=1,&x(0)=a,\\[4pt]
+> \dfrac{du}{ds}=1,&u(0)=\dfrac a2.
+> \end{cases}
+> $$
+>
+> 由后两条方程，
+>
+> $$
+> x=a+s,
+> \qquad
+> u=\frac a2+s.
+> $$
+>
+> 代入第一条，
+>
+> $$
+> t=a+\frac a2s+\frac{s^2}{2}.
+> $$
+>
+> 因为 $s=x-a$，消去 $s,a$ 后可得隐式关系
+>
+> $$
+> t-\frac12u^2
+> =2(x-u)-\frac12(x-u)^2.
+> $$
+>
+> 当 $x\ne2$ 时，还能显式写成
+>
+> $$
+> u(t,x)
+> =\frac{x^2-4x+2t}{2(x-2)}.
+> $$
+>
+> **首次积分法。** 有
+>
+> $$
+> \frac{dt}{u}
+> =\frac{dx}{1}
+> =\frac{du}{1}.
+> $$
+>
+> 从 $dx=du$ 得到
+>
+> $$
+> x-u=C_2.
+> $$
+>
+> 从 $dt=u\,du$ 得到
+>
+> $$
+> t-\frac12u^2=C_1.
+> $$
+>
+> 因此通解是一个隐式关系
+>
+> $$
+> \Phi\left(t-\frac12u^2,x-u\right)=0.
+> $$
+>
+> 在初始曲线上令 $u=a/2$，则
+>
+> $$
+> C_2=\frac a2,
+> \qquad
+> C_1=a-\frac{a^2}{8}
+> =2C_2-\frac12C_2^2.
+> $$
+>
+> 所以
+>
+> $$
+> t-\frac12u^2
+> =2(x-u)-\frac12(x-u)^2.
+> $$
+>
+> 这与特征线法得到的关系一致。
 
 ---
 

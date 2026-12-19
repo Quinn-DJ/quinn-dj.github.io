@@ -19,23 +19,25 @@ tags:
 
 把一个数值问题抽象为数学模型 $y = f(x)$，其中 $x$ 是输入，$y$ 是精确解；将计算机上运行的数值算法记为 $\hat{y} = f_A(x)$。衡量算法输出 $\hat{y}$ 与精确解 $y$ 偏差的直接方式是**前向误差（forward error）**，而从“算法结果恰好是哪个略微扰动过的输入的精确解”出发衡量偏差的方式，称为**后向误差（backward error）**。
 
-!!! definition math-env numbered "Definition 2.1（前向误差与后向误差）"
-    对标量模型 $y = f(x)$（$x \neq 0,\ y \neq 0$）及算法 $\hat{y} = f_A(x)$，定义：
-
-    - **前向绝对误差（forward absolute error）**：$|\hat{y} - y|$；
-    - **前向相对误差（forward relative error）**：$\dfrac{|\hat{y} - y|}{|y|}$；
-    - **后向相对误差（backward relative error）**：
-
-        $$
-        \inf_{f_A(x) = f(x_A)} \frac{|x_A - x|}{|x|}.
-        $$
-
-    对于向量值模型 $\vec{y} = f(\vec{x})$ 与算法 $\hat{y} = f_A(\vec{x})$，将绝对值替换为向量范数即可：
-
-    $$
-    \text{前向相对误差} = \frac{\|\hat{y} - \vec{y}\|}{\|\vec{y}\|}, \qquad
-    \text{后向相对误差} = \inf_{f_A(\vec{x}) = f(\vec{x}_A)} \frac{\|\vec{x}_A - \vec{x}\|}{\|\vec{x}\|}.
-    $$
+> [!IMPORTANT]
+> **Definition 2.1（前向误差与后向误差）**
+>
+> 对标量模型 $y = f(x)$（$x \neq 0,\ y \neq 0$）及算法 $\hat{y} = f_A(x)$，定义：
+>
+> - **前向绝对误差（forward absolute error）**：$|\hat{y} - y|$；
+> - **前向相对误差（forward relative error）**：$\dfrac{|\hat{y} - y|}{|y|}$；
+> - **后向相对误差（backward relative error）**：
+>
+>     $$
+>     \inf_{f_A(x) = f(x_A)} \frac{|x_A - x|}{|x|}.
+>     $$
+>
+> 对于向量值模型 $\vec{y} = f(\vec{x})$ 与算法 $\hat{y} = f_A(\vec{x})$，将绝对值替换为向量范数即可：
+>
+> $$
+> \text{前向相对误差} = \frac{\|\hat{y} - \vec{y}\|}{\|\vec{y}\|}, \qquad
+> \text{后向相对误差} = \inf_{f_A(\vec{x}) = f(\vec{x}_A)} \frac{\|\vec{x}_A - \vec{x}\|}{\|\vec{x}\|}.
+> $$
 
 如果对所有允许输入，算法 $f_A$ 的后向误差都很小（通常与机器精度同量级，即 $O(\epsilon_u)$），就称算法 $f_A$ 是**后向稳定的（backward stable）**。
 
@@ -66,44 +68,46 @@ $$
 
 以二元减法 $f(\vec{x}) = x_1 - x_2$ 为例，考察浮点算法 $f_A(\vec{x}) = \mathrm{fl}\bigl(\mathrm{fl}(x_1) - \mathrm{fl}(x_2)\bigr)$。第 1 讲已经看到，当 $x_1 \approx x_2$ 时，前向相对误差 $\frac{|f(\vec{x}) - f_A(\vec{x})|}{|f(\vec{x})|}$ 可能大到完全失真。但从后向误差来看，结果出人意料。
 
-!!! example math-env numbered "Example 2.1（浮点减法是后向稳定的）"
-    由机器算术模型，存在 $|\delta_1|, |\delta_2|, |\delta_3| \le \epsilon_u$，使得
-
-    $$
-    \begin{aligned}
-    f_A(\vec{x})
-    &= \mathrm{fl}\bigl(x_1(1 + \delta_1) - x_2(1 + \delta_2)\bigr) \\
-    &= x_1(1 + \delta_1)(1 + \delta_3) - x_2(1 + \delta_2)(1 + \delta_3)
-    = f(\vec{x}_A),
-    \end{aligned}
-    $$
-
-    其中扰动后的输入为
-
-    $$
-    \vec{x}_A = \bigl(x_1(1 + \delta_1)(1 + \delta_3),\; x_2(1 + \delta_2)(1 + \delta_3)\bigr).
-    $$
-
-    在 2-范数下估计相对输入扰动（记 $\eta_i = \delta_i + \delta_3 + \delta_i\delta_3$，有 $|\eta_i| \le 2\epsilon_u + \epsilon_u^2$）：
-
-    $$
-    \begin{aligned}
-    \frac{\|\vec{x}_A - \vec{x}\|_2}{\|\vec{x}\|_2}
-    &= \frac{\sqrt{x_1^2 \eta_1^2 + x_2^2 \eta_2^2}}{\sqrt{x_1^2 + x_2^2}} \\
-    &\le \frac{|x_1|\,|\eta_1| + |x_2|\,|\eta_2|}{\sqrt{x_1^2 + x_2^2}}
-    \le |\eta_1| + |\eta_2| \le 4\epsilon_u + 2\epsilon_u^2.
-    \end{aligned}
-    $$
-
-    （上述推导使用了 $\sqrt{a^2 + b^2} \le |a| + |b|$ 与 $\frac{|x_i|}{\sqrt{x_1^2 + x_2^2}} \le 1$；直接提公因子 $\max(|\eta_1|, |\eta_2|)$ 还能把常数收紧到 $2\epsilon_u + \epsilon_u^2$。）
-
-    因此，无论 $x_1$ 与 $x_2$ 多么接近，后向误差总满足
-
-    $$
-    \inf_{f(\vec{x}_A) = f_A(\vec{x})} \frac{\|\vec{x}_A - \vec{x}\|_2}{\|\vec{x}\|_2} \le 4\epsilon_u + \text{h.o.t.},
-    $$
-
-    浮点减法 $f_A$ 是后向稳定的。
+> [!NOTE]
+> **Example 2.1（浮点减法是后向稳定的）**
+>
+> 由机器算术模型，存在 $|\delta_1|, |\delta_2|, |\delta_3| \le \epsilon_u$，使得
+>
+> $$
+> \begin{aligned}
+> f_A(\vec{x})
+> &= \mathrm{fl}\bigl(x_1(1 + \delta_1) - x_2(1 + \delta_2)\bigr) \\
+> &= x_1(1 + \delta_1)(1 + \delta_3) - x_2(1 + \delta_2)(1 + \delta_3)
+> = f(\vec{x}_A),
+> \end{aligned}
+> $$
+>
+> 其中扰动后的输入为
+>
+> $$
+> \vec{x}_A = \bigl(x_1(1 + \delta_1)(1 + \delta_3),\; x_2(1 + \delta_2)(1 + \delta_3)\bigr).
+> $$
+>
+> 在 2-范数下估计相对输入扰动（记 $\eta_i = \delta_i + \delta_3 + \delta_i\delta_3$，有 $|\eta_i| \le 2\epsilon_u + \epsilon_u^2$）：
+>
+> $$
+> \begin{aligned}
+> \frac{\|\vec{x}_A - \vec{x}\|_2}{\|\vec{x}\|_2}
+> &= \frac{\sqrt{x_1^2 \eta_1^2 + x_2^2 \eta_2^2}}{\sqrt{x_1^2 + x_2^2}} \\
+> &\le \frac{|x_1|\,|\eta_1| + |x_2|\,|\eta_2|}{\sqrt{x_1^2 + x_2^2}}
+> \le |\eta_1| + |\eta_2| \le 4\epsilon_u + 2\epsilon_u^2.
+> \end{aligned}
+> $$
+>
+> （上述推导使用了 $\sqrt{a^2 + b^2} \le |a| + |b|$ 与 $\frac{|x_i|}{\sqrt{x_1^2 + x_2^2}} \le 1$；直接提公因子 $\max(|\eta_1|, |\eta_2|)$ 还能把常数收紧到 $2\epsilon_u + \epsilon_u^2$。）
+>
+> 因此，无论 $x_1$ 与 $x_2$ 多么接近，后向误差总满足
+>
+> $$
+> \inf_{f(\vec{x}_A) = f_A(\vec{x})} \frac{\|\vec{x}_A - \vec{x}\|_2}{\|\vec{x}\|_2} \le 4\epsilon_u + \text{h.o.t.},
+> $$
+>
+> 浮点减法 $f_A$ 是后向稳定的。
 
 这说明当 $x_1 \approx x_2$ 时前向误差爆表，错不在浮点减法算法，而在减法问题本身对输入极其敏感。刻画这种敏感度的量就是条件数。
 
@@ -127,45 +131,49 @@ $$
 \frac{|f(\hat{x}) - f(x)|}{|f(x)|} \le \left(\frac{|f'(x)|\,|x|}{|f(x)|}\right) \frac{|\hat{x} - x|}{|x|} + \text{h.o.t.}
 $$
 
-!!! definition math-env numbered "Definition 2.2（条件数）"
-    - 对可微标量函数 $y = f(x)$，其在 $x$ 处的**条件数（condition number）**定义为
+> [!IMPORTANT]
+> **Definition 2.2（条件数）**
+>
+> - 对可微标量函数 $y = f(x)$，其在 $x$ 处的**条件数（condition number）**定义为
+>
+>     $$
+>     C_f(x) = \left|\frac{x f'(x)}{f(x)}\right|.
+>     $$
+>
+> - 对可微向量值函数 $\vec{y} = f(\vec{x})$，记 $Df(\vec{x})$ 为其 Jacobi 矩阵，则条件数推广为
+>
+>     $$
+>     C_f(\vec{x}) = \frac{\|\vec{x}\|\,\|Df(\vec{x})\|}{\|f(\vec{x})\|}.
+>     $$
+>
+> 若 $C_f$ 较小，称问题 $f$ 是**良态的（well-conditioned）**；若 $C_f$ 很大，称问题 $f$ 是**病态的（ill-conditioned）**。
 
-        $$
-        C_f(x) = \left|\frac{x f'(x)}{f(x)}\right|.
-        $$
-
-    - 对可微向量值函数 $\vec{y} = f(\vec{x})$，记 $Df(\vec{x})$ 为其 Jacobi 矩阵，则条件数推广为
-
-        $$
-        C_f(\vec{x}) = \frac{\|\vec{x}\|\,\|Df(\vec{x})\|}{\|f(\vec{x})\|}.
-        $$
-
-    若 $C_f$ 较小，称问题 $f$ 是**良态的（well-conditioned）**；若 $C_f$ 很大，称问题 $f$ 是**病态的（ill-conditioned）**。
-
-!!! example math-env numbered "Example 2.2（典型函数的条件数）"
-    1. **平方函数** $f(x) = x^2$：
-
-        $$
-        C_f(x) = \left|\frac{2x \cdot x}{x^2}\right| = 2.
-        $$
-
-        条件数恒为 $2$，处处良态。
-
-    2. **反正弦函数** $f(x) = \arcsin x$：导数为 $f'(x) = \frac{1}{\sqrt{1 - x^2}}$，故
-
-        $$
-        C_f(x) = \left|\frac{x}{\arcsin x\,\sqrt{1 - x^2}}\right|.
-        $$
-
-        当 $x \approx \pm 1$ 时分母趋于 $0$，$C_f(x) \gg 1$，问题在端点附近高度病态。
-
-    3. **二元减法** $f(\vec{x}) = x_1 - x_2$：梯度为 $Df(\vec{x}) = \nabla f(\vec{x}) = (1, -1)$，2-范数 $\|\nabla f(\vec{x})\|_2 = \sqrt{2}$，于是
-
-        $$
-        C_f(\vec{x}) = \frac{\sqrt{x_1^2 + x_2^2}\,\sqrt{2}}{|x_1 - x_2|}.
-        $$
-
-        当 $x_1 \approx x_2$ 时 $C_f(\vec{x}) \gg 1$，减法本身就是病态问题。
+> [!NOTE]
+> **Example 2.2（典型函数的条件数）**
+>
+> 1. **平方函数** $f(x) = x^2$：
+>
+>     $$
+>     C_f(x) = \left|\frac{2x \cdot x}{x^2}\right| = 2.
+>     $$
+>
+>     条件数恒为 $2$，处处良态。
+>
+> 2. **反正弦函数** $f(x) = \arcsin x$：导数为 $f'(x) = \frac{1}{\sqrt{1 - x^2}}$，故
+>
+>     $$
+>     C_f(x) = \left|\frac{x}{\arcsin x\,\sqrt{1 - x^2}}\right|.
+>     $$
+>
+>     当 $x \approx \pm 1$ 时分母趋于 $0$，$C_f(x) \gg 1$，问题在端点附近高度病态。
+>
+> 3. **二元减法** $f(\vec{x}) = x_1 - x_2$：梯度为 $Df(\vec{x}) = \nabla f(\vec{x}) = (1, -1)$，2-范数 $\|\nabla f(\vec{x})\|_2 = \sqrt{2}$，于是
+>
+>     $$
+>     C_f(\vec{x}) = \frac{\sqrt{x_1^2 + x_2^2}\,\sqrt{2}}{|x_1 - x_2|}.
+>     $$
+>
+>     当 $x_1 \approx x_2$ 时 $C_f(\vec{x}) \gg 1$，减法本身就是病态问题。
 
 ### 前向误差、条件数与后向误差的关系
 
@@ -238,33 +246,35 @@ $$
 
 当 $|r| > 1$ 且次数 $n$ 较大时，分子中的 $r^{2n-2}$ 会极其庞大，高次多项式求根极易成为病态问题。
 
-!!! example math-env numbered "Example 2.3（Wilkinson 多项式）"
-    考察具有 $n$ 个互异整数单根的多项式
-
-    $$
-    p(\lambda) = (\lambda - 1)(\lambda - 2)\cdots(\lambda - n),
-    $$
-
-    并取扰动 $\hat{p}(\lambda) = p(\lambda) + \varepsilon \lambda^n$（即 $g(\lambda) = \lambda^n$）。
-
-    对于最大根 $r = n$，易得 $p'(n) = (n - 1)!$，代入一阶公式：
-
-    $$
-    \delta r \approx -\varepsilon\,\frac{n^n}{p'(n)} = -\varepsilon\,\frac{n^n}{(n - 1)!}.
-    $$
-
-    借助 Stirling 近似 $n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n$，扰动放大因子满足
-
-    $$
-    \frac{n^n}{(n - 1)!} = \frac{n^{n+1}}{n!} \sim \sqrt{\frac{n}{2\pi}}\,e^n,
-    $$
-
-    随次数 $n$ 呈指数增长：
-
-    - 当 $n = 20$ 时，$\dfrac{20^{20}}{19!} \approx 8.6 \times 10^8$（约 $10^9$ 量级）；
-    - 当 $n = 40$ 时，$\dfrac{40^{40}}{39!} \approx 5.9 \times 10^{17}$（约 $10^{17}$ 量级）。
-
-    这意味着在 $n = 40$ 时，哪怕系数上仅有双精度机器精度量级（$\varepsilon \approx 10^{-16}$）的舍入扰动，也会把根 $r = 40$ 彻底冲毁。
+> [!NOTE]
+> **Example 2.3（Wilkinson 多项式）**
+>
+> 考察具有 $n$ 个互异整数单根的多项式
+>
+> $$
+> p(\lambda) = (\lambda - 1)(\lambda - 2)\cdots(\lambda - n),
+> $$
+>
+> 并取扰动 $\hat{p}(\lambda) = p(\lambda) + \varepsilon \lambda^n$（即 $g(\lambda) = \lambda^n$）。
+>
+> 对于最大根 $r = n$，易得 $p'(n) = (n - 1)!$，代入一阶公式：
+>
+> $$
+> \delta r \approx -\varepsilon\,\frac{n^n}{p'(n)} = -\varepsilon\,\frac{n^n}{(n - 1)!}.
+> $$
+>
+> 借助 Stirling 近似 $n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n$，扰动放大因子满足
+>
+> $$
+> \frac{n^n}{(n - 1)!} = \frac{n^{n+1}}{n!} \sim \sqrt{\frac{n}{2\pi}}\,e^n,
+> $$
+>
+> 随次数 $n$ 呈指数增长：
+>
+> - 当 $n = 20$ 时，$\dfrac{20^{20}}{19!} \approx 8.6 \times 10^8$（约 $10^9$ 量级）；
+> - 当 $n = 40$ 时，$\dfrac{40^{40}}{39!} \approx 5.9 \times 10^{17}$（约 $10^{17}$ 量级）。
+>
+> 这意味着在 $n = 40$ 时，哪怕系数上仅有双精度机器精度量级（$\varepsilon \approx 10^{-16}$）的舍入扰动，也会把根 $r = 40$ 彻底冲毁。
 
 ---
 
@@ -285,16 +295,18 @@ $$
 = \underbrace{\left(\sup_{\vec{u} \neq \vec{0}} \frac{\|A\vec{u}\|}{\|\vec{u}\|}\right)}_{\triangleq \|A\|}\|A^{-1}\| = \|A\|\,\|A^{-1}\|.
 $$
 
-!!! definition math-env numbered "Definition 2.3（算子范数与矩阵条件数）"
-    由向量范数 $\|\cdot\|$ 诱导出的**算子范数（operator norm）**定义为
-
-    $$
-    \|A\| = \sup_{\vec{u} \neq \vec{0}} \frac{\|A\vec{u}\|}{\|\vec{u}\|}.
-    $$
-
-    它满足三角不等式 $\|A + B\| \le \|A\| + \|B\|$、有限性 $\|A\| < +\infty$（有限维空间上）以及相容性 $\|A\vec{x}\| \le \|A\|\,\|\vec{x}\|$、$\|AB\| \le \|A\|\,\|B\|$。
-
-    非奇异矩阵 $A$ 的**条件数（matrix condition number）**定义为 $\kappa(A) = \|A\|\,\|A^{-1}\|$。若 $\kappa(A)$ 较小称 $A$ 良态，若 $\kappa(A)$ 很大称 $A$ 病态。
+> [!IMPORTANT]
+> **Definition 2.3（算子范数与矩阵条件数）**
+>
+> 由向量范数 $\|\cdot\|$ 诱导出的**算子范数（operator norm）**定义为
+>
+> $$
+> \|A\| = \sup_{\vec{u} \neq \vec{0}} \frac{\|A\vec{u}\|}{\|\vec{u}\|}.
+> $$
+>
+> 它满足三角不等式 $\|A + B\| \le \|A\| + \|B\|$、有限性 $\|A\| < +\infty$（有限维空间上）以及相容性 $\|A\vec{x}\| \le \|A\|\,\|\vec{x}\|$、$\|AB\| \le \|A\|\,\|B\|$。
+>
+> 非奇异矩阵 $A$ 的**条件数（matrix condition number）**定义为 $\kappa(A) = \|A\|\,\|A^{-1}\|$。若 $\kappa(A)$ 较小称 $A$ 良态，若 $\kappa(A)$ 很大称 $A$ 病态。
 
 三种常见向量范数诱导出的矩阵范数如下：
 
@@ -302,24 +314,26 @@ $$
 - 由 1-范数诱导：**列和范数** $\|A\|_1 = \max_{1 \le j \le n} \sum_{i=1}^{n} |a_{ij}|$；
 - 由 $\infty$-范数诱导：**行和范数** $\|A\|_\infty = \max_{1 \le i \le n} \sum_{j=1}^{n} |a_{ij}|$。
 
-!!! example math-env numbered "Example 2.4（Hilbert 矩阵）"
-    $n$ 阶 **Hilbert 矩阵**定义为 $A = \left(\dfrac{1}{i + j - 1}\right)_{1 \le i, j \le n}$。例如 $n = 3$ 时为
-
-    $$
-    A = \begin{bmatrix}
-    1 & \tfrac{1}{2} & \tfrac{1}{3} \\
-    \tfrac{1}{2} & \tfrac{1}{3} & \tfrac{1}{4} \\
-    \tfrac{1}{3} & \tfrac{1}{4} & \tfrac{1}{5}
-    \end{bmatrix}.
-    $$
-
-    它的 2-范数条件数随维数 $n$ 呈指数爆炸：
-
-    $$
-    \kappa_2(A) \approx \frac{(1 + \sqrt{2})^{4n + 4}}{2^{15/4}\sqrt{\pi n}}.
-    $$
-
-    Hilbert 矩阵是数值线性代数中最著名的病态矩阵例子之一。
+> [!NOTE]
+> **Example 2.4（Hilbert 矩阵）**
+>
+> $n$ 阶 **Hilbert 矩阵**定义为 $A = \left(\dfrac{1}{i + j - 1}\right)_{1 \le i, j \le n}$。例如 $n = 3$ 时为
+>
+> $$
+> A = \begin{bmatrix}
+> 1 & \tfrac{1}{2} & \tfrac{1}{3} \\
+> \tfrac{1}{2} & \tfrac{1}{3} & \tfrac{1}{4} \\
+> \tfrac{1}{3} & \tfrac{1}{4} & \tfrac{1}{5}
+> \end{bmatrix}.
+> $$
+>
+> 它的 2-范数条件数随维数 $n$ 呈指数爆炸：
+>
+> $$
+> \kappa_2(A) \approx \frac{(1 + \sqrt{2})^{4n + 4}}{2^{15/4}\sqrt{\pi n}}.
+> $$
+>
+> Hilbert 矩阵是数值线性代数中最著名的病态矩阵例子之一。
 
 ### 同时扰动矩阵与右端项的误差界
 
@@ -327,19 +341,23 @@ $$
 
 证明需要用到一个关于矩阵求逆的常用引理（Neumann 级数界）。
 
-!!! lemma math-env numbered "Lemma 2.1（Neumann 级数界）"
-    若方阵 $B$ 满足 $\|B\| < 1$（算子范数），则 $I - B$ 可逆，其逆矩阵可展开为级数 $(I - B)^{-1} = I + B + B^2 + B^3 + \cdots$，且
+> [!IMPORTANT]
+> **Lemma 2.1（Neumann 级数界）**
+>
+> 若方阵 $B$ 满足 $\|B\| < 1$（算子范数），则 $I - B$ 可逆，其逆矩阵可展开为级数 $(I - B)^{-1} = I + B + B^2 + B^3 + \cdots$，且
+>
+> $$
+> \|(I - B)^{-1}\| \le \|I\| + \|B\| + \|B\|^2 + \cdots = \frac{1}{1 - \|B\|}.
+> $$
 
-    $$
-    \|(I - B)^{-1}\| \le \|I\| + \|B\| + \|B\|^2 + \cdots = \frac{1}{1 - \|B\|}.
-    $$
-
-!!! theorem math-env numbered "Theorem 2.1（线性方程组扰动定理）"
-    设 $A \in \mathbb{R}^{n \times n}$ 非奇异，$Au = b$（$b \neq 0$），$(A + \delta A)(u + \delta u) = b + \delta b$。若扰动足够小使得 $\kappa(A)\dfrac{\|\delta A\|}{\|A\|} < 1$，则
-
-    $$
-    \frac{\|\delta u\|}{\|u\|} \le \frac{\kappa(A)}{1 - \kappa(A)\dfrac{\|\delta A\|}{\|A\|}} \left(\frac{\|\delta A\|}{\|A\|} + \frac{\|\delta b\|}{\|b\|}\right).
-    $$
+> [!IMPORTANT]
+> **Theorem 2.1（线性方程组扰动定理）**
+>
+> 设 $A \in \mathbb{R}^{n \times n}$ 非奇异，$Au = b$（$b \neq 0$），$(A + \delta A)(u + \delta u) = b + \delta b$。若扰动足够小使得 $\kappa(A)\dfrac{\|\delta A\|}{\|A\|} < 1$，则
+>
+> $$
+> \frac{\|\delta u\|}{\|u\|} \le \frac{\kappa(A)}{1 - \kappa(A)\dfrac{\|\delta A\|}{\|A\|}} \left(\frac{\|\delta A\|}{\|A\|} + \frac{\|\delta b\|}{\|b\|}\right).
+> $$
 
 **证明**：将 $(A + \delta A)(u + \delta u) = b + \delta b$ 展开并消去 $Au = b$，得
 
