@@ -17,7 +17,6 @@ extra_css = [
   "stylesheets/extra.css",
   "stylesheets/link.css",
   "stylesheets/customize.css",
-  "stylesheets/math-env.css",
   "stylesheets/rb234.css",
   "stylesheets/graph.css",
   # "https://unpkg.com/katex@0/dist/katex.min.css",

@@ -31,7 +31,7 @@ quinn-dj.github.io/
 │   ├── links/index.md         # friend links
 │   ├── tags.md                # tag index page (<!-- material/tags -->)
 │   ├── robots.txt             # crawler rules
-│   ├── stylesheets/           # extra.css, link.css, customize.css, math-env.css, rb234.css
+│   ├── stylesheets/           # extra.css, link.css, customize.css, rb234.css, graph.css
 │   ├── javascripts/           # mathjax.js, rb234.js (katex.js is not enabled)
 │   └── overrides/             # theme overrides: 404.html, main.html, partials/{meta,footer,copyright,comments}.html
 ├── tools/figures/             # figure generators: build-ads-figures.js, build-ads02..11-figures.js, build-ode-figures.js
@@ -67,7 +67,7 @@ The project pins Zensical 0.1.4 in `requirements.txt`. The CLI is installed at `
 
 ### Config layout (`zensical.toml`)
 
-- `[project]`: site name, `site_url`, `strict = true`, `docs_dir = "docs"`, `site_dir = "site"`, `extra_javascript` / `extra_css` (including the jsDelivr `lxgw-wenkai-webfont@1.7.0` CSS and `math-env.css`), and `nav`.
+- `[project]`: site name, `site_url`, `strict = true`, `docs_dir = "docs"`, `site_dir = "site"`, `extra_javascript` / `extra_css` (including the jsDelivr `lxgw-wenkai-webfont@1.7.0` CSS), and `nav`.
 - `[project.theme]`: `variant = "modern"` (Material for MkDocs theme), `custom_dir = "docs/overrides"`, `language = "zh"`, features (tabs/sections/instant/search, etc.), and three palettes (follow system / light indigo / dark slate black), refined site-wide to the Oxford Indigo palette in `docs/stylesheets/extra.css`.
 - `[project.plugins.*]`: `tags`, `redirects`, `glightbox` (`auto = true`), `markdown-exec` (plus Zensical's built-in search).
 - `[project.markdown_extensions]`: see section 4.
