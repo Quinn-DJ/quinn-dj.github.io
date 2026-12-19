@@ -18,3 +18,4 @@ tags:
 - [第 5 讲：高维 Newton 法收敛证明与多项式插值](05-multidim-newton-and-interpolation.md)
 - [第 6 讲：差商性质、Chebyshev 节点与 Hermite 插值](06-divided-differences-chebyshev-and-hermite.md)
 - [第 7 讲：最佳一致逼近、Chebyshev 交错定理与 Weierstrass 定理](07-best-uniform-approximation-and-weierstrass.md)
+- [第 8 讲：最佳一致逼近唯一性、Bernstein 逼近速率与 Jackson 定理](08-bernstein-convergence-and-jackson.md)
