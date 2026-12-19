@@ -16,3 +16,4 @@ tags:
 - [第 3 讲：非线性方程求根：二分法、Newton 法与割线法](03-root-finding.md)
 - [第 4 讲：割线法收敛阶、不动点迭代与高维 Newton 法](04-secant-fixed-point-and-multidim-newton.md)
 - [第 5 讲：高维 Newton 法收敛证明与多项式插值](05-multidim-newton-and-interpolation.md)
+- [第 6 讲：差商性质、Chebyshev 节点与 Hermite 插值](06-divided-differences-chebyshev-and-hermite.md)
