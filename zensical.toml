@@ -100,7 +100,8 @@ nav = [
       { "08. 最佳一致逼近唯一性、Bernstein 逼近速率与 Jackson 定理" = "math/na/08-bernstein-convergence-and-jackson.md" },
       { "09. 样条函数与三次样条插值" = "math/na/09-cubic-splines.md" },
       { "10. 三次样条误差证明、最佳平方逼近与正交多项式" = "math/na/10-spline-error-and-orthogonal-polynomials.md" },
-      { "11. 离散最小二乘、QR 分解与复合梯形公式" = "math/na/11-discrete-least-squares-qr-and-trapezoidal.md" }
+      { "11. 离散最小二乘、QR 分解与复合梯形公式" = "math/na/11-discrete-least-squares-qr-and-trapezoidal.md" },
+      { "12. 插值型求积、Simpson 公式与 Gauss 求积" = "math/na/12-interpolatory-quadrature-simpson-and-gauss.md" }
     ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },
