@@ -16,6 +16,7 @@ CONFIG_PATH = REPO_ROOT / "zensical.toml"
 OUTPUT_PATH = DOCS_DIR / "assets" / "graph-data.json"
 
 EXCLUDED_NAMES = {"index.md", "tags.md", "style-preview.md", "README.md"}
+EXCLUDED_NAV_SECTIONS = {"DSA 解题报告"}
 LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)")
 FENCE_RE = re.compile(r"```.*?```", re.S)
 
@@ -97,6 +98,8 @@ def main() -> None:
         if not rel.endswith(".md"):
             continue
         if pathlib.PurePosixPath(rel).name in EXCLUDED_NAMES:
+            continue
+        if any(p in EXCLUDED_NAV_SECTIONS for p in parents):
             continue
         if not (DOCS_DIR / rel).exists():
             continue
