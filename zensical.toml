@@ -98,7 +98,8 @@ nav = [
       { "06. 差商性质、Chebyshev 节点与 Hermite 插值" = "math/na/06-divided-differences-chebyshev-and-hermite.md" },
       { "07. 最佳一致逼近、Chebyshev 交错定理与 Weierstrass 定理" = "math/na/07-best-uniform-approximation-and-weierstrass.md" },
       { "08. 最佳一致逼近唯一性、Bernstein 逼近速率与 Jackson 定理" = "math/na/08-bernstein-convergence-and-jackson.md" },
-      { "09. 样条函数与三次样条插值" = "math/na/09-cubic-splines.md" }
+      { "09. 样条函数与三次样条插值" = "math/na/09-cubic-splines.md" },
+      { "10. 三次样条误差证明、最佳平方逼近与正交多项式" = "math/na/10-spline-error-and-orthogonal-polynomials.md" }
     ] },
     { "概率论" = [
       { "index" = "math/prob/index.md" },
