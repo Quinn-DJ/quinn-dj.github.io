@@ -186,11 +186,86 @@ $$
 > + \frac{b - a}{2}\,f\!\left(\frac{a + b}{2} + \frac{b - a}{2\sqrt{3}}\right).
 > $$
 
-下一讲将继续证明一般 $n$ 点 Gauss 求积的代数精度达到最优值 $2n - 1$，并讨论其权重正性与误差公式。
+下一节证明一般 $n$ 点 Gauss 求积的代数精度达到最优值 $2n - 1$，并给出节点计算与误差公式。
+
+### 代数精度定理与 Golub-Welsch 算法
+
+> [!IMPORTANT]
+> **Theorem 12.2（$n$ 点 Gauss 求积的代数精度）**
+>
+> 以 $n$ 次 Legendre 多项式 $L_n$ 的 $n$ 个零点为节点的插值型求积公式 $G_n(f)$ 对所有 $f \in \mathcal{P}_{2n-1}$ 精确成立（代数精度为 $2n - 1$）。
+
+*证明*：对任意 $f \in \mathcal{P}_{2n-1}$，用带余除法除以 $n$ 次多项式 $L_n$：
+
+$$
+f = L_n q_{n-1} + r_{n-1}, \qquad q_{n-1}, r_{n-1} \in \mathcal{P}_{n-1}.
+$$
+
+因为 $L_n \perp \mathrm{span}\{L_0, \dots, L_{n-1}\} = \mathcal{P}_{n-1}$，故 $\int_{-1}^{1} L_n q_{n-1}\,dx = 0$。同时 $G_n$ 是 $n$ 点插值型求积，对 $r_{n-1} \in \mathcal{P}_{n-1}$ 精确成立，于是
+
+$$
+\int_{-1}^{1} f(x)\,dx = \int_{-1}^{1} r_{n-1}(x)\,dx = G_n(r_{n-1}).
+$$
+
+另一方面，在每个求积节点 $x_i$ 上都有 $L_n(x_i) = 0$，所以 $f(x_i) = L_n(x_i)q_{n-1}(x_i) + r_{n-1}(x_i) = r_{n-1}(x_i)$，从而 $G_n(r_{n-1}) = G_n(f)$。合并即得 $\int_{-1}^{1} f(x)\,dx = G_n(f)$。$\square$
+
+若被积函数带有正权函数 $\rho(x)$（即计算 $\int_{-1}^{1} f(x)\rho(x)\,dx$），只需把 $L_n$ 替换为关于权 $\rho$ 正交的 $n$ 次正交多项式，上述证明原样成立。
+
+在节点求解上，$L_1, \dots, L_9$ 的零点均可写成根式（例如 $L_9(x) = \frac{1}{128}x(12155x^8 - 25740x^6 + 18018x^4 - 4620x^2 + 315)$，令 $t = x^2$ 即化为四次方程），而 $n \ge 10$ 时不再有一般根式解。实际计算采用 **Golub-Welsch 算法**：$L_n$ 的 $n$ 个零点 $x_1, \dots, x_n$ 恰好是 $n \times n$ 对称三对角矩阵的特征值：
+
+$$
+\begin{bmatrix}
+0 & \beta_1 & & \\
+\beta_1 & 0 & \beta_2 & \\
+& \beta_2 & \ddots & \beta_{n-1} \\
+& & \beta_{n-1} & 0
+\end{bmatrix} \vec{v} = x_i \vec{v}, \qquad
+\beta_i = \frac{i}{\sqrt{4i^2 - 1}}.
+$$
+
+### 两点 Gauss 求积的精确误差
+
+> [!IMPORTANT]
+> **Theorem 12.3（两点 Gauss 求积误差公式）**
+>
+> 设 $f \in C^4[a, b]$，则两点 Gauss 求积满足
+>
+> $$
+> \int_{-1}^{1} f(x)\,dx - G_2(f) = \frac{1}{135} f^{(4)}(\eta), \qquad \eta \in (-1, 1),
+> $$
+>
+> 经仿射变换映到一般区间 $[a, b]$ 后有
+>
+> $$
+> \int_a^b f(x)\,dx - G_2(f) = \frac{(b - a)^5}{4320}\,f^{(4)}(\xi), \qquad \xi \in (a, b).
+> $$
+
+*证明*：先在 $[-1, 1]$ 上构造以 $x_1 = -\frac{1}{\sqrt{3}}$、$x_2 = \frac{1}{\sqrt{3}}$ 为节点的三次 Hermite 插值多项式 $p_3 \in \mathcal{P}_3$，满足 $p_3(x_i) = f(x_i)$ 且 $p_3'(x_i) = f'(x_i)$（$i = 1, 2$）。由于 $G_2$ 代数精度为 $3$，有 $\int_{-1}^{1} p_3(x)\,dx = G_2(p_3) = p_3(x_1) + p_3(x_2) = f(x_1) + f(x_2) = G_2(f)$。
+
+结合三次 Hermite 余项公式 $f(x) - p_3(x) = \frac{f^{(4)}(\xi_x)}{4!}(x - x_1)^2(x - x_2)^2$，因 $(x - x_1)^2(x - x_2)^2 = \left(x^2 - \frac{1}{3}\right)^2 \ge 0$ 不变号，应用加权积分中值定理：
+
+$$
+\begin{aligned}
+\int_{-1}^{1} f(x)\,dx - G_2(f)
+&= \frac{1}{24} f^{(4)}(\eta)\int_{-1}^{1} \left(x^2 - \frac{1}{3}\right)^2 dx \\
+&= \frac{1}{24} f^{(4)}(\eta)\cdot\frac{8}{45} = \frac{1}{135} f^{(4)}(\eta).
+\end{aligned}
+$$
+
+对一般区间 $[a, b]$，令 $x = \frac{a + b}{2} + \frac{b - a}{2}t$（$t \in [-1, 1]$）并记 $g(t) = f\!\left(\frac{a + b}{2} + \frac{b - a}{2}t\right)$，则 $g^{(4)}(t) = \left(\frac{b - a}{2}\right)^4 f^{(4)}(x)$，于是
+
+$$
+\int_a^b f(x)\,dx - G_2(f)
+= \frac{b - a}{2}\left[\int_{-1}^{1} g(t)\,dt - G_2(g)\right]
+= \frac{b - a}{2}\cdot\frac{1}{135}\left(\frac{b - a}{2}\right)^4 f^{(4)}(\xi)
+= \frac{(b - a)^5}{4320}\,f^{(4)}(\xi).
+$$
+
+对比 Simpson 公式的系数 $\frac{1}{2880}$，两点 Gauss 求积少用 1 个求积节点，误差系数反而更小。$\square$
 
 ---
 
 ## 参考资料
 
-1. 课堂手写笔记：`Dec-16-2026.pdf`（本讲全部内容取自课堂板书，包括插值型求积、代数精度、用三次 Hermite 插值证明 Simpson 误差、闭型/开型 Newton-Cotes 公式、复合 Simpson 公式及两点 Gauss 求积；修正了第 3 页梯形误差回顾中指数笔误 $(b - a)^2 \to (b - a)^3$、第 7 页复合 Simpson 全局误差界漏写的系数 $(b - a)$，并补全了第 8 页 $n = 1$ 开型 Newton-Cotes 的代数精度 $= 1$）。
+1. 课堂手写笔记：`Dec-16-2026.pdf` 与 `Dec-17-2026.pdf`（两份文件为同一讲的连续板书，前 9 页完全一致，`Dec-17-2026.pdf` 第 9–14 页补完了 Gauss 求积代数精度定理、Golub-Welsch 矩阵与两点 Gauss 误差推导；修正了第 3 页梯形误差回顾中指数笔误 $(b - a)^2 \to (b - a)^3$、第 7 页复合 Simpson 全局误差界漏写的系数 $(b - a)$，并补全了第 8 页 $n = 1$ 开型 Newton-Cotes 的代数精度 $= 1$）。
 2. 课程讲义：Qinghai Zhang, *Notes on Numerical Analysis and Numerical Methods for Differential Equations* (Spring 2026)（用于核对术语译名与数值求积公式）。
