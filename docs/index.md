@@ -652,12 +652,13 @@ hide:
         <div class="bp-profile-top">
           <img class="bp-avatar" src="https://avatars.githubusercontent.com/u/184342973" alt="Quinn avatar">
           <div>
-            <div class="bp-pill-badge">ZJU · A College Student</div>
+            <div class="bp-pill-badge">ZJU · An Undergraduate</div>
             <h1 class="bp-h1">Hi, I'm Quinn.</h1>
           </div>
         </div>
         <p class="bp-bio">
-          欢迎来到我的博客！这里是存放数学笔记、算法推演与编程实验的个人角落。想翻阅具体内容，可以从上方导航栏进入各学科分区。
+          欢迎来到我的博客！<br>
+          在这里可以找到我的各个笔记、以及一些折腾的记录～
         </p>
         <div class="bp-type-line" aria-live="off">
           <span>&gt;_</span>
@@ -681,18 +682,16 @@ hide:
       <section class="bp-card">
         <div class="bp-kicker">INTERESTS · 关注方向</div>
         <div class="bp-tags">
-          <span class="bp-tag">数学与推理</span>
-          <span class="bp-tag">数据结构与算法</span>
-          <span class="bp-tag">数值计算</span>
-          <span class="bp-tag">C++ / 系统性能</span>
-          <span class="bp-tag">可视化交互</span>
+          <span class="bp-tag">计算数学</span>
+          <span class="bp-tag">数据结构</span>
+          <span class="bp-tag">C++</span>
         </div>
       </section>
 
       <section class="bp-card bp-card-tint" style="flex: 1;">
         <div class="bp-kicker">EPIGRAPH</div>
         <p class="bp-quote">
-          “这些漂亮的数学问题带给我很多思考的乐趣，这些乐趣让我感觉在一生之中稍有所得，比那些在思想真空中挣扎一世的人幸福。”
+          这些漂亮的数学问题带给我很多思考的乐趣，这些乐趣让我感觉在一生之中稍有所得，比那些在思想真空中挣扎一世的人幸福。
         </p>
       </section>
     </div>
@@ -738,8 +737,8 @@ hide:
 (() => {
   const PHRASES = [
     "生如逆旅，一苇以航。",
-    "A College Student!",
-    "Math is a science of patterns."
+    "Math is a science of patterns.",
+    "人间缺憾美  转角就有新见地。"
   ];
   let typeTimer = null;
 
