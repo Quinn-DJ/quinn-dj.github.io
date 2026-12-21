@@ -13,7 +13,7 @@ tags:
 
 ---
 
-## 1. 二叉搜索树
+## 二叉搜索树
 
 二叉搜索树（binary search tree, BST）的查找时间是 $T_p = O(\text{height})$，而树高最坏会退化到 $O(N)$。插同一组数 $1$ 到 $12$，只换插入顺序：
 
@@ -29,9 +29,9 @@ tags:
 
 ---
 
-## 2. AVL 树（AVL Trees）
+## AVL 树（AVL Trees）
 
-### 2.1 定义
+### 定义
 
 AVL 树由 Adelson-Velskii 与 Landis 在 1962 年提出，是最早的自平衡二叉搜索树。
 
@@ -59,7 +59,7 @@ AVL 树里每个节点的平衡因子只能取 $0, \pm 1$：
 
 若某节点的 $|BF| \ge 2$，就以它为根做旋转，把树"扶正"。
 
-### 2.2 树高的上界
+### 树高的上界
 
 设 $n_h$ 是高度为 $h$ 的高度平衡树中最少的节点数。想让节点数尽量少，根的两棵子树就得尽量"瘦"：一棵高度 $h-1$，另一棵高度 $h-2$，高度差恰好是 1。
 
@@ -81,7 +81,7 @@ $$n_h \approx \frac{1}{\sqrt5}\,\varphi^{h+3} - 1 \ \Longrightarrow\ h = O(\log 
 
 所以 $N$ 个节点的 AVL 树高度和 $\log N$ 同阶，大约 $1.44\log_2 N$，查找、插入、删除都能保证 $O(\log N)$。
 
-### 2.3 旋转（Rotations）
+### 旋转（Rotations）
 
 插入或删除一个节点后，从修改位置往上找第一个平衡因子变成 $\pm 2$ 的节点，它就是问题发现者（trouble finder）$A$，导致它失衡的那个新节点则是问题制造者（trouble maker）。对 $A$ 做一次旋转，树就恢复了平衡。
 
@@ -134,7 +134,7 @@ LR 双旋转拆成两步看：先对 $B$ 左旋，把情形变成 LL，再对 $A
 - 实现上可以给每个节点存一个高度（height）字段，用到时再用左右子树高度差算 $BF$；
 - 参考资料 [1] 的 Figures 4.42–4.48 给了 AVL 节点的声明和各操作函数的写法。
 
-把一整年插进去：按 Mar、May、Nov、Aug、Apr、Jan、Dec、July、Feb、June、Oct、Sept 的顺序插入（月份按名字的字典序比较），一共触发 6 次旋转。把月份按字典序编号成 1 到 12，用 2.4 节的代码跑一遍就能复现这张表。
+把一整年插进去：按 Mar、May、Nov、Aug、Apr、Jan、Dec、July、Feb、June、Oct、Sept 的顺序插入（月份按名字的字典序比较），一共触发 6 次旋转。把月份按字典序编号成 1 到 12，用下文“代码实现”里的代码跑一遍就能复现这张表。
 
 | 插入 | 失衡点 | 旋转 |
 |------|--------|------|
@@ -162,7 +162,7 @@ Jan(−1)
             └── Sept(0)
 ```
 
-### 2.4 代码实现
+### 代码实现
 
 节点里存一个 `height` 字段，空树高度取 $-1$。用到 `std::max`，记得 include `<algorithm>`。
 
@@ -253,15 +253,15 @@ OI Wiki 的 [AVL 树](https://oi-wiki.org/ds/avl/) 页面挂了一份完整实�
 
 ---
 
-## 3. 伸展树（Splay Trees）
+## 伸展树（Splay Trees）
 
-### 3.1 目标与思想
+### 目标与思想
 
 伸展树的承诺是：从空树开始的任意 $M$ 次连续树操作（any M consecutive tree operations starting from an empty tree），总时间不超过 $O(M \log N)$。
 
 它说的不是"每次操作都是 $O(\log N)$"。单次操作最坏可以到 $O(N)$，比如去访问一条退化链的末端；但均摊（amortized）到每次只有 $O(\log N)$，而且"不存在坏的输入序列"（there are no bad input sequences）。具体做法是：节点一被访问，就用一串旋转把它推到根，"自调整"（self-adjusting），最近访问过的元素下次更容易碰到。
 
-### 3.2 朴素的"逐层单旋到根"行不通
+### 朴素的"逐层单旋到根"行不通
 
 如果每次访问完只是把被访问节点和父节点反复单旋，一步步挪到根（move-to-root），均摊界是没有保证的。按 $N, N-1, \dots, 1$ 的顺序插入，得到一条 $N$ 在根、$1$ 在最深处的左链，然后依次访问 $1, 2, \dots, N$，代价就能算出来。
 
@@ -277,7 +277,7 @@ OI Wiki 的 [AVL 树](https://oi-wiki.org/ds/avl/) 页面挂了一份完整实�
 
 $N$ 翻倍，朴素做法的总次数涨到接近四倍，就是 $\Theta(N^2)$；splay 那边只涨到两倍出头，是 $O(N\log N)$。区别在于访问之后树的样子：splay 会把路径上大多数节点的深度砍掉一半，$N = 15$ 那个例子做完之后最大深度是 8，而朴素单旋做完还是 14。
 
-### 3.3 正确的做法：三种 splay 操作
+### 正确的做法：三种 splay 操作
 
 对任意非根节点 $X$，记父节点为 $P$、祖父节点为 $G$（grandparent）：
 
@@ -324,7 +324,7 @@ splay 的效果不只是把被访问节点挪到根，路径上多数节点的�
 
 链被折成了高度大约减半的树，后面的访问明显更快。更大的例子可以看参考资料 [1] 的 Figures 4.52–4.60，那里有 32 个节点。
 
-### 3.4 删除（Deletion）
+### 删除（Deletion）
 
 伸展树的删除（delete）比 AVL 省事得多：
 
@@ -333,7 +333,7 @@ splay 的效果不只是把被访问节点挪到根，路径上多数节点的�
 3. FindMax($T_L$)：在左子树里找最大值，它会被 splay 到 $T_L$ 的根，且没有右孩子；
 4. 拼接：把 $T_R$ 接成这个根节点的右子树。
 
-### 3.5 代码实现
+### 代码实现
 
 整套东西其实只有两个函数：`rotate` 把节点上旋一层，`splay` 按 3.3 的三种情况反复调用它。
 
@@ -436,7 +436,7 @@ bool erase(Node *&root, int v) {
 
 OI Wiki 的 [Splay 树](https://oi-wiki.org/ds/splay/) 用的是数组模拟指针的写法，维护 `fa / ch / val / cnt / sz`，代码在 [splay-1.cpp](https://github.com/OI-wiki/OI-wiki/blob/master/docs/ds/code/splay/splay-1.cpp)。那份代码还写了按排名访问、前驱、后继这些操作，想做完整平衡树的题可以直接拿来改。
 
-### 3.6 伸展树与 AVL 树
+### 伸展树与 AVL 树
 
 | | AVL 树 | 伸展树 |
 |------|--------|--------|
@@ -448,9 +448,9 @@ OI Wiki 的 [Splay 树](https://oi-wiki.org/ds/splay/) 用的是数组模拟指�
 
 ---
 
-## 4. 均摊分析（Amortized Analysis）
+## 均摊分析（Amortized Analysis）
 
-### 4.1 三种界与三种方法
+### 三种界与三种方法
 
 这一节要给出的是均摊时间界（amortized time bound）：任意 $M$ 次连续操作的总时间不超过 $O(M\log N)$。
 
@@ -468,7 +468,7 @@ $$\text{worst-case bound} \ \ge\ \text{amortized bound} \ \ge\ \text{average-cas
 | 记账法（accounting method） | 每次操作"多收钱"存为信用（credit），供以后"还账" |
 | 势能法（potential method） | 把信用形式化为势能函数 $\Phi$，机械化地推导 |
 
-### 4.2 聚合分析（Aggregate Analysis）
+### 聚合分析（Aggregate Analysis）
 
 思路是证明：对所有的 $n$，$n$ 次操作最坏情况下总共耗时 $T(n)$，均摊到每次就是 $T(n)/n$。
 
@@ -494,7 +494,7 @@ $$T_{\text{amortized}} = O(n)/n = O(1)$$
 
 如果只盯着单次 MultiPop 的 $O(n)$，很容易误判成 $O(n^2)$。但每个对象只会被弹出一次，总代价还是 $O(n)$。
 
-### 4.3 记账法（Accounting Method）
+### 记账法（Accounting Method）
 
 做法是给每次操作定一个均摊代价 $\hat c_i$。如果 $\hat c_i$ 比实际代价 $c_i$ 大，差额就当作信用（credit）存在数据结构里的某些对象上；哪次操作入不敷出，就用存下的信用补上。
 
@@ -514,7 +514,7 @@ $$\sum_{i=1}^{n} \hat c_i \ \ge\ \sum_{i=1}^{n} c_i$$
 
 $$\sum_{i=1}^n \hat c_i = O(n) \ \ge\ \sum_{i=1}^n c_i,\qquad T_{\text{amortized}} = O(1)$$
 
-### 4.4 势能法（Potential Method）
+### 势能法（Potential Method）
 
 把"信用"抽象成定义在整个数据结构状态上的势能函数（potential function）$\Phi$：
 
@@ -540,7 +540,7 @@ $$\sum_{i=1}^{n} \hat c_i = \sum_{i=1}^{n} c_i + \Phi(D_n) - \Phi(D_0)$$
 
 每个元素的势恰好够付一次弹出，所以 $\sum \hat c_i = O(n)$。
 
-### 4.5 伸展树的势能分析
+### 伸展树的势能分析
 
 目标是证明 $T_{\text{amortized}} = O(\log N)$。
 

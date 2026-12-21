@@ -14,9 +14,9 @@ tags:
 >
 > 本章始终设 $[a, b]$ 为有限闭区间（$a < b$）。记 $R[a, b]$ 为 $[a, b]$ 上 Riemann 可积函数的全体，$C[a, b]$ 为 $[a, b]$ 上连续函数的全体。对区间划分 $P: a = x_0 < x_1 < \dots < x_n = b$，记 $\Delta x_i = x_i - x_{i-1}$，划分的细度（模）为 $\|P\| = \lambda = \max_{1 \leqslant i \leqslant n} \Delta x_i$。
 
-## 1. 定积分的概念和可积条件
+## 定积分的概念和可积条件
 
-### 1.1 Riemann 可积与定积分的定义
+### Riemann 可积与定积分的定义
 
 > [!IMPORTANT]
 > **定义 7.1.1（Riemann 可积与定积分）**
@@ -52,7 +52,7 @@ $$D(x) = \begin{cases} 1, & x \in \mathbb{Q}, \\ 0, & x \notin \mathbb{Q} \end{c
 
 在 $[0, 1]$ 上有界，但对任意划分 $P$，若介点全取有理点则 $\sigma = 1$，全取无理点则 $\sigma = 0$，故 $D(x) \notin R[0, 1]$。
 
-### 1.2 Darboux 和与 Darboux 定理
+### Darboux 和与 Darboux 定理
 
 设 $f$ 在 $[a, b]$ 上有界，记 $M = \sup_{[a, b]} f$，$m = \inf_{[a, b]} f$。对划分 $P$，记每个小区间 $[x_{i-1}, x_i]$ 上的上确界、下确界和振幅分别为
 
@@ -107,7 +107,7 @@ $$L \leqslant \overline{S}(P) \leqslant \overline{S}(P') + k(M - m)\|P\| \leqsla
 
 下积分的证明完全对称。
 
-### 1.3 可积的充要条件与三大可积函数类
+### 可积的充要条件与三大可积函数类
 
 > [!IMPORTANT]
 > **定理 7.1.2（Riemann 可积充要条件）**
@@ -161,9 +161,9 @@ $$L \leqslant \overline{S}(P) \leqslant \overline{S}(P') + k(M - m)\|P\| \leqsla
 
 ---
 
-## 2. 定积分的基本性质
+## 定积分的基本性质
 
-### 2.1 线性性、乘积、保序性与区间可加性
+### 线性性、乘积、保序性与区间可加性
 
 为叙述统一，当 $a = b$ 时规定 $\int_a^a f(x)\,\mathrm{d}x = 0$；当 $a > b$ 且 $f \in R[b, a]$ 时规定 $\int_a^b f(x)\,\mathrm{d}x = -\int_b^a f(x)\,\mathrm{d}x$。
 
@@ -194,7 +194,7 @@ $$L \leqslant \overline{S}(P) \leqslant \overline{S}(P') + k(M - m)\|P\| \leqsla
 - 乘积可积性：设 $|f| \leqslant K, |g| \leqslant K$，对任意 $x', x'' \in [x_{i-1}, x_i]$，有 $|f(x')g(x') - f(x'')g(x'')| \leqslant K|f(x') - f(x'')| + K|g(x') - g(x'')|$，故 $\omega_i(fg) \leqslant K(\omega_i(f) + \omega_i(g))$，由定理 7.1.2 即得。
 - 绝对可积性：由 $||f(x')| - |f(x'')|| \leqslant |f(x') - f(x'')|$ 得 $\omega_i(|f|) \leqslant \omega_i(f)$，故 $|f| \in R[a, b]$；再由 $-|f| \leqslant f \leqslant |f|$ 与保序性得积分不等式。注意逆命题不成立：取 $f(x) = 2D(x) - 1$，则 $|f(x)| \equiv 1$ 可积，但 $f$ 不可积。
 
-### 2.2 积分第一中值定理与常用积分不等式
+### 积分第一中值定理与常用积分不等式
 
 > [!IMPORTANT]
 > **定理 7.2.2（积分第一中值定理）**
@@ -234,9 +234,9 @@ $$m \int_a^b g(x)\,\mathrm{d}x \leqslant \int_a^b f(x)g(x)\,\mathrm{d}x \leqslan
 
 ---
 
-## 3. 微积分基本定理
+## 微积分基本定理
 
-### 3.1 变上限积分与 Newton-Leibniz 公式
+### 变上限积分与 Newton-Leibniz 公式
 
 > [!IMPORTANT]
 > **定理 7.3.1（变上限积分的连续性与可微性）**
@@ -280,7 +280,7 @@ $$F(x_i) - F(x_{i-1}) = F'(\xi_i)\Delta x_i = f(\xi_i)\Delta x_i.$$
 >
 > 定理 7.3.2 要求 $F$ 在**整个**闭区间 $[a, b]$ 上都是 $f$ 的原函数（从而至少在 $[a, b]$ 上连续）。若直接套用不定积分表中的分式/反三角表达式，必须检查它在积分区间内部有无间断点。例如计算 $\int_0^{2\pi} \frac{\mathrm{d}x}{2 + \cos x}$ 时，若盲目取 $F(x) = \frac{2}{\sqrt{3}}\arctan\left(\frac{1}{\sqrt{3}}\tan\frac{x}{2}\right)$ 并代入 $0$ 与 $2\pi$，会得到错误结果 $0$，因为 $F$ 在 $x = \pi$ 处有第一类间断点。正确做法是按 $x = \pi$ 拆分区间取单侧极限，或利用周期性与偶性化为 $2\int_0^{\pi} \frac{\mathrm{d}x}{2 + \cos x} = \frac{2\pi}{\sqrt{3}}$。
 
-### 3.2 定积分的分部积分法与换元法
+### 定积分的分部积分法与换元法
 
 > [!IMPORTANT]
 > **定理 7.3.3（定积分分部积分法）**
@@ -335,7 +335,7 @@ $$F(x_i) - F(x_{i-1}) = F'(\xi_i)\Delta x_i = f(\xi_i)\Delta x_i.$$
 
 注意定积分换元法**不要求 $\varphi$ 单调**，但必须满足 $\varphi(t)$ 的像落在 $f$ 的连续区间 $[a, b]$ 内，且换元同时改变上下限，无需回代原变量。
 
-### 3.3 对称性与周期性积分性质
+### 对称性与周期性积分性质
 
 > [!IMPORTANT]
 > **定理 7.3.5（奇偶函数与周期函数的定积分）**
@@ -351,9 +351,9 @@ $$F(x_i) - F(x_{i-1}) = F'(\xi_i)\Delta x_i = f(\xi_i)\Delta x_i.$$
 
 ---
 
-## 4. 定积分在几何计算中的应用
+## 定积分在几何计算中的应用
 
-### 4.1 平面图形的面积与曲线弧长
+### 平面图形的面积与曲线弧长
 
 **平面图形面积**：
 
@@ -386,7 +386,7 @@ $$l(P) = \sum_{i=1}^n \sqrt{x'^2(\xi_i) + y'^2(\eta_i)}\,\Delta t_i.$$
 
 由 $|\sqrt{x'^2(\xi_i) + y'^2(\eta_i)} - \sqrt{x'^2(\xi_i) + y'^2(\xi_i)}| \leqslant |y'(\eta_i) - y'(\xi_i)|$ 及 $y'$ 在 $[\alpha, \beta]$ 上的一致连续性，当 $\|P\| \to 0$ 时 $l(P)$ 与 Riemann 和 $\sum \sqrt{x'^2(\xi_i) + y'^2(\xi_i)}\,\Delta t_i$ 之差趋于 $0$，且增加分点使 $l(P)$ 不减，故 $\sup_P l(P) = \lim_{\|P\| \to 0} l(P) = \int_\alpha^\beta \sqrt{x'^2(t) + y'^2(t)}\,\mathrm{d}t$。
 
-### 4.2 体积、旋转曲面面积与曲线曲率
+### 体积、旋转曲面面积与曲线曲率
 
 - **平行截面体积**：若立体介于 $x = a$ 与 $x = b$ 之间，且垂直于 $x$ 轴的截面面积 $A(x)$ 在 $[a, b]$ 上连续，则立体体积为
 
@@ -415,7 +415,7 @@ $$l(P) = \sum_{i=1}^n \sqrt{x'^2(\xi_i) + y'^2(\eta_i)}\,\Delta t_i.$$
 
 ---
 
-## 5. 微元法与实际应用
+## 微元法与实际应用
 
 当所求的整体量 $Q$ 对应于区间 $[a, b]$ 且对区间具有可加性时，将其按微元法转化为定积分包含三个步骤：
 
@@ -432,7 +432,7 @@ $$l(P) = \sum_{i=1}^n \sqrt{x'^2(\xi_i) + y'^2(\eta_i)}\,\Delta t_i.$$
 
 ---
 
-## 6. 数值积分
+## 数值积分
 
 当被积函数的原函数不是初等函数，或函数仅以离散采样表给出时，需构造形如
 
@@ -445,7 +445,7 @@ $$\int_a^b f(x)\,\mathrm{d}x \approx \sum_{i=0}^n A_i f(x_i)$$
 >
 > 若数值求积公式对所有次数不超过 $m$ 的多项式都精确成立（余项为零），而对某个 $m + 1$ 次多项式不精确成立，则称该求积公式具有 $m$ 次**代数精度**（degree of algebraic precision）。
 
-### 6.1 Newton-Cotes 求积公式
+### Newton-Cotes 求积公式
 
 将 $[a, b]$ 作 $n$ 等分，步长 $h = \frac{b - a}{n}$，取等距节点 $x_i = a + ih$（$i = 0, 1, \dots, n$），用 $f$ 在这些节点上的 $n$ 次 Lagrange 插值多项式 $L_n(x)$ 代替 $f(x)$ 进行积分，得到 **Newton-Cotes 求积公式**：
 
@@ -470,7 +470,7 @@ $$C_i^{(n)} = \frac{(-1)^{n-i}}{n \cdot i!(n - i)!} \int_0^n \prod_{\substack{j=
 
 当 $n \geqslant 8$ 时，Cotes 系数 $C_i^{(n)}$ 中会出现负数，导致舍入误差放大且高阶插值可能出现 Runge 现象，因此实际计算中不提高单区间阶数，而是采用复化求积法。
 
-### 6.2 复化求积公式与 Romberg 算法
+### 复化求积公式与 Romberg 算法
 
 将 $[a, b]$ 分为 $m$ 个子区间，在每个子区间上分别应用低阶求积公式再求和，称为**复化求积公式**：
 
@@ -488,7 +488,7 @@ $$T_m^{(k+1)} = \frac{4^{k+1} T_{2m}^{(k)} - T_m^{(k)}}{4^{k+1} - 1}, \qquad k =
 
 其中 $T_m^{(1)} = \frac{4T_{2m} - T_m}{3}$ 恰好是复化 Simpson 公式 $S_m$，$T_m^{(2)} = \frac{16S_{2m} - S_m}{15}$ 恰好是复化 Cotes 公式，误差阶逐次提升为 $O(h^{2k+2})$。
 
-### 6.3 Gauss 型求积公式
+### Gauss 型求积公式
 
 Newton-Cotes 公式固定了等距节点，只利用 $n + 1$ 个权系数的自由度；若同时把 $n + 1$ 个节点 $x_0, x_1, \dots, x_n$ 也作为待定参数，共有 $2n + 2$ 个自由度，最高可达到 $2n + 1$ 次代数精度。
 

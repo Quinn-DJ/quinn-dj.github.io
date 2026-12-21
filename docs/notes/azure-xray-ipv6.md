@@ -12,7 +12,7 @@ tags:
 
 # Azure IPv6 提速操作记录
 
-## 零、环境信息
+## 环境信息
 
 Azure VM 信息：
 
@@ -38,7 +38,7 @@ Hysteria2
 1. 排查代理速度低于 10Mbps 原因；
 3. 通过 IPv6 绕过校园网 IPv4 的 50 Mbps 限制。
 
-## 一、初始测速与问题定位
+## 初始测速与问题定位
 
 在 Azure 本机进行回环测试：
 
@@ -88,7 +88,7 @@ Traceroute 显示 CERNET 流量经过移动国际出口，约 269 ms 后才进�
 >
 > CERNET is for *The China Education and Research Network*, aka 中国教育和科研计算机网
 
-## 二、启用 BBR
+## 启用 BBR
 
 ### 为什么启用 BBR
 
@@ -153,9 +153,9 @@ sudo sysctl --system
 
 由于校园网 IPv4 限制为 50 Mbps，因此 BBR 在高延迟、有丢包的环境下明显改善了吞吐，但重传次数有所增加，这是主动探测可用带宽的结果。
 
-## 三、配置 Azure IPv6 双栈
+## 配置 Azure IPv6 双栈
 
-### 1. 配置 VNet 和 Subnet
+### 配置 VNet 和 Subnet
 
 在 Azure 门户：
 
@@ -187,7 +187,7 @@ ip -6 route show default
 curl -6 --max-time 10 https://ifconfig.me
 ```
 
-### 2. 创建公网 IPv6
+### 创建公网 IPv6
 
 创建 Standard、Static IPv6 公网 IP：
 
@@ -208,7 +208,7 @@ IPV6_ADDRESS
 IPV6_DOMAIN_NAME
 ```
 
-### 3. 给网卡增加 IPv6 配置
+### 给网卡增加 IPv6 配置
 
 在 VM 主网卡的 IP 配置中新增：
 
@@ -226,7 +226,7 @@ Primary：否
 >
 > 注意：Azure 不允许同一个 DNS 名称标签在不同公网 IP 之间重复使用，因此需要为 IPv6 公网 IP 设置独立标签。
 
-### 4. IPv6 原始速度
+### IPv6 原始速度
 
 启用 BBR 后：
 
@@ -237,7 +237,7 @@ Primary：否
 
 由于校园网 IPv6 上限约为 1000 Mbps，IPv6 已经明显突破 IPv4 的 50 Mbps 限制。
 
-## 四、使用 IPv6 域名重新安装 vasma
+## 使用 IPv6 域名重新安装 vasma
 
 因为需要让证书、SNI 和订阅地址都使用 IPv6 域名，选择重新安装。
 
@@ -276,7 +276,7 @@ CA：Let's Encrypt
 
 证书通过 HTTP-01 验证，需要放行入站 TCP 80。
 
-## 五、修复 TLS 证书误判
+## 修复 TLS 证书误判
 
 首次申请证书时，脚本错误检测到旧证书：
 
@@ -324,7 +324,7 @@ Peer certificate: CN=IPV6_DOMAIN_NAME
 Verification: OK
 ```
 
-## 六、修复 Xray 与 sing-box 端口冲突
+## 修复 Xray 与 sing-box 端口冲突
 
 Xray 配置检查通过：
 
@@ -372,7 +372,7 @@ TCP 443   → xray
 UDP 15604 → xray
 ```
 
-## 七、修复订阅更新
+## 修复订阅更新
 
 重新安装后，订阅服务端口**可能**发生变化。
 
@@ -404,7 +404,7 @@ curl -6 -v --connect-timeout 10 '订阅链接'
 
 返回 Base64 文本说明订阅服务正常。
 
-## 八、常用验证命令
+## 常用验证命令
 
 ```bash
 # BBR 状态
@@ -432,7 +432,7 @@ ss -tnp state established '( sport = :443 )'
 tcpdump -ni any 'udp port 15604'
 ```
 
-## 九、保留 IPv4 回退节点
+## 保留 IPv4 回退节点
 
 新的订阅和证书使用 IPv6 域名。在只有 IPv4 的网络中，可以手动保留一个 VLESS 回退节点：
 

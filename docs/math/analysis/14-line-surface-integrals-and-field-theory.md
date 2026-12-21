@@ -17,9 +17,9 @@ tags:
 
 ---
 
-## 1. 第一类曲线积分与第一类曲面积分
+## 第一类曲线积分与第一类曲面积分
 
-### 1.1 第一类曲线积分
+### 第一类曲线积分
 
 > [!IMPORTANT]
 > **定义 14.1.1（第一类曲线积分）**
@@ -68,7 +68,7 @@ $$
 >
 > *解*：由轮换对称性，$\int_L x^2\,\mathrm{d}s = \int_L y^2\,\mathrm{d}s = \int_L z^2\,\mathrm{d}s = \frac{1}{3}\int_L (x^2 + y^2 + z^2)\,\mathrm{d}s$。在 $L$ 上有 $x^2 + y^2 + z^2 = a^2$，且 $L$ 是半径为 $a$ 的大圆（弧长 $2\pi a$），故 $\int_L x^2\,\mathrm{d}s = \int_L y^2\,\mathrm{d}s = \frac{2}{3}\pi a^3$。同理 $\int_L x\,\mathrm{d}s = \int_L y\,\mathrm{d}s = \int_L z\,\mathrm{d}s = \frac{1}{3}\int_L (x + y + z)\,\mathrm{d}s = 0$。从而 $I = \frac{4}{3}\pi a^3$。
 
-### 1.2 光滑曲面的面积与 Schwarz 反例
+### 光滑曲面的面积与 Schwarz 反例
 
 设简单曲面 $\Sigma$ 由一一对应映射 $\boldsymbol{r}(u, v) = \bigl(x(u, v), y(u, v), z(u, v)\bigr)$（$(u, v) \in D$）给出，其中 $D \subset \mathbb{R}^2$ 是具分段光滑边界的有界闭区域，$x, y, z$ 具有连续偏导数，且 Jacobi 矩阵
 
@@ -124,7 +124,7 @@ $$
 >
 > 当 $m, n \to \infty$ 时，所有三角形直径均趋于 $0$，但若 $n/m^2 \to l \in [0, +\infty]$，则 $S_{mn} \to 2\pi r\sqrt{\frac{\pi^4 r^2 l^2}{4} + h^2}$。仅当 $l = 0$（等价于三角形所在平面与母线夹角 $\theta$ 满足 $\tan\theta \to 0$，即内接面片趋于切平面）时，极限才等于 $2\pi r h$；若 $l > 0$ 则极限严格偏大，若 $n/m^2 \to +\infty$ 则发散。
 
-### 1.3 第一类曲面积分
+### 第一类曲面积分
 
 > [!IMPORTANT]
 > **定义 14.1.2（第一类曲面积分）**
@@ -162,9 +162,9 @@ $$
 
 ---
 
-## 2. 第二类曲线积分与第二类曲面积分
+## 第二类曲线积分与第二类曲面积分
 
-### 2.1 第二类曲线积分
+### 第二类曲线积分
 
 > [!IMPORTANT]
 > **定义 14.2.1（第二类曲线积分）**
@@ -197,7 +197,7 @@ $$
 
 特别地，若 $L$ 为平面曲线 $y = y(x)$（$x: a \to b$），则 $\int_L P\,\mathrm{d}x + Q\,\mathrm{d}y = \int_a^b \bigl[P(x, y(x)) + Q(x, y(x))y'(x)\bigr]\,\mathrm{d}x$。
 
-### 2.2 曲面的侧与定向
+### 曲面的侧与定向
 
 > [!IMPORTANT]
 > **定义 14.2.2（双侧曲面与定向曲面）**
@@ -212,7 +212,7 @@ $$
 
 在 $\pm$ 中取定其一即确定曲面的一侧。对显式曲面 $z = z(x, y)$，有 $\boldsymbol{n} = \pm\frac{(-z_x, -z_y, 1)}{\sqrt{1 + z_x^2 + z_y^2}}$，取“$+$”对应 $\cos\gamma > 0$（上侧），取“$-$”对应 $\cos\gamma < 0$（下侧）。
 
-### 2.3 第二类曲面积分
+### 第二类曲面积分
 
 > [!IMPORTANT]
 > **定义 14.2.3（第二类曲面积分）**
@@ -271,9 +271,9 @@ $$
 
 ---
 
-## 3. Green 公式、Gauss 公式和 Stokes 公式
+## Green 公式、Gauss 公式和 Stokes 公式
 
-### 3.1 Green 公式
+### Green 公式
 
 除端点重合外自身不相交的平面闭曲线称为**简单闭曲线**（Jordan curve）。若平面区域 $D$ 内任意闭曲线均可不经过 $D$ 外之点而连续收缩到 $D$ 内一点（直观上不含“洞”），称 $D$ 为**单连通区域**（simply connected domain）；否则称**复连通区域**（multiply connected domain）。规定 $\partial D$ 的**正向**（诱导定向）：沿 $\partial D$ 行走时区域 $D$ 始终位于左侧（外边界逆时针，内边界顺时针）。
 
@@ -312,7 +312,7 @@ Green 公式的三个常用推论：
 
 3. **非闭曲线补线法**：积分路径 $L$ 不封闭时，可添加简单线段使之封闭，再减去附加线段上的积分。
 
-### 3.2 平面曲线积分与路径无关的条件
+### 平面曲线积分与路径无关的条件
 
 > [!IMPORTANT]
 > **定义 14.3.1（路径无关）**
@@ -373,7 +373,7 @@ $$
 >
 > 这说明定理 14.3.2 中“单连通”与“偏导数处处连续”均不可省略。
 
-### 3.3 Gauss 公式
+### Gauss 公式
 
 若空间区域 $\Omega \subset \mathbb{R}^3$ 内任意封闭曲面所围立体仍属于 $\Omega$（不含内部空腔），称 $\Omega$ 为**二维单连通区域**；否则称二维复连通区域。空间区域 $\Omega$ 的边界 $\partial\Omega$ 的**诱导定向**规定为外侧（对复连通区域，外边界取外侧、内边界取内侧，相对区域本身仍指向区域外部）。
 
@@ -404,7 +404,7 @@ $$
 
 对非封闭曲面的第二类曲面积分，常用**补面法**添加简单平面片使之封闭，应用 Gauss 公式后再减去补面上的积分；对含奇点的封闭曲面，可在奇点外挖去小球面，类似例 14.3.1 处理。
 
-### 3.4 Stokes 公式
+### Stokes 公式
 
 设 $\Sigma$ 为有界非封闭定向光滑双侧曲面。按**右手定则**规定 $\partial\Sigma$ 的正向（诱导定向）：与 $\Sigma$ 选定侧法向量同向站立，沿 $\partial\Sigma$ 正向行走时曲面 $\Sigma$ 位于左侧。
 
@@ -439,11 +439,11 @@ $$
 
 ---
 
-## 4. 微分形式的外微分
+## 微分形式的外微分
 
-### 4.1 外微分的定义与性质
+### 外微分的定义与性质
 
-承接第 13 章第 5 节的微分形式空间 $\Lambda = \Lambda^0 \oplus \Lambda^1 \oplus \dots \oplus \Lambda^n$，对 $U \subset \mathbb{R}^n$ 上的 $k$-形式
+承接第 13 章的微分形式空间 $\Lambda = \Lambda^0 \oplus \Lambda^1 \oplus \dots \oplus \Lambda^n$，对 $U \subset \mathbb{R}^n$ 上的 $k$-形式
 
 $$
 \omega = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant n} g_{i_1 \dots i_k}(\boldsymbol{x})\,\mathrm{d}x_{i_1} \wedge \dots \wedge \mathrm{d}x_{i_k},
@@ -498,7 +498,7 @@ $$
 
     再对一般单项 $\omega = a\,\mathrm{d}x_I$，由性质 1 得 $\mathrm{d}^2\omega = \mathrm{d}(\mathrm{d}a \wedge \mathrm{d}x_I) = (\mathrm{d}^2 a)\wedge\mathrm{d}x_I - \mathrm{d}a \wedge \mathrm{d}(\mathrm{d}x_I) = 0$。$\square$
 
-### 4.2 统一 Stokes 公式
+### 统一 Stokes 公式
 
 将有向微元与正面积/正体积微元等同后，古典微积分的四大积分定理全部统一为**广义 Stokes 公式**：
 
@@ -515,15 +515,15 @@ $$
 
 ---
 
-## 5. 场论初步
+## 场论初步
 
 若在区域 $\Omega \subset \mathbb{R}^3$ 上每一点对应一个确定的实数 $f(x, y, z)$（或向量 $\boldsymbol{a}(x, y, z)$），称其为**数量场**（scalar field，或**向量场** vector field）；不依赖时间 $t$ 的场称为稳定场。
 
-### 5.1 数量场与梯度
+### 数量场与梯度
 
 对 $C^1$ 数量场 $f(x, y, z)$，其**梯度**（gradient）为向量场 $\operatorname{grad} f = (f_x, f_y, f_z)$，沿单位方向 $\boldsymbol{l}$ 的方向导数满足 $\frac{\partial f}{\partial \boldsymbol{l}} = \operatorname{grad} f \cdot \boldsymbol{l}$。曲面 $f(x, y, z) = c$ 称为 $f$ 的**等值面**。在 $\operatorname{grad} f \neq \boldsymbol{0}$ 处，梯度方向垂直于等值面且指向函数值增长最快的方向，最大方向导数即为 $\|\operatorname{grad} f\|$；梯度与坐标系选取无关。
 
-### 5.2 通量、散度与向量线
+### 通量、散度与向量线
 
 > [!IMPORTANT]
 > **定义 14.5.1（通量与散度）**
@@ -571,7 +571,7 @@ $$
 >
 > 电力线方程 $\frac{\mathrm{d}x}{x} = \frac{\mathrm{d}y}{y} = \frac{\mathrm{d}z}{z}$ 解为自原点发出的射线族。
 
-### 5.3 环量与旋度
+### 环量与旋度
 
 > [!IMPORTANT]
 > **定义 14.5.2（环量与旋度）**
@@ -602,7 +602,7 @@ $$
 >
 > 沿 $z$ 轴的电流 $I$ 产生磁场 $\boldsymbol{B} = \frac{\mu_0 I}{2\pi(x^2 + y^2)}(-y\boldsymbol{i} + x\boldsymbol{j})$，在 $x^2 + y^2 \neq 0$ 处有 $\operatorname{rot}\boldsymbol{B} = \boldsymbol{0}$。对空间中任意逆时针（从 $z$ 轴正向看）简单闭曲线 $\Gamma$：若 $\Gamma$ 不包围 $z$ 轴，由 Stokes 公式得 $\int_\Gamma \boldsymbol{B}\cdot\mathrm{d}\boldsymbol{s} = 0$；若 $\Gamma$ 环绕 $z$ 轴一次，仿例 14.3.1 在以 $\Gamma$ 为边界的曲面上切出垂直于 $z$ 轴的闭截线 $C$，应用 Stokes 公式化归为平面积分，得 $\int_\Gamma \boldsymbol{B}\cdot\mathrm{d}\boldsymbol{s} = \mu_0 I$。
 
-### 5.4 Hamilton 算子与场论恒等式
+### Hamilton 算子与场论恒等式
 
 引入 **Hamilton 算子**（Nabla 算子）$\nabla = \boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}$，则梯度、散度、旋度与 **Laplace 算子** $\Delta$ 统一表为：
 
@@ -648,7 +648,7 @@ $$
 
 - 在无热源均匀介质中，结合 Fourier 热流定律与 Gauss 公式可导出热传导方程 $\frac{\partial U}{\partial t} = a^2\Delta U$（$a^2 = \frac{k}{c\rho}$）；稳态时化为 $\Delta U = 0$，其 Neumann 边值问题 $\frac{\partial U}{\partial\boldsymbol{n}}\big|_{\partial\Omega} = f$ 必须满足相容性条件 $\iint_{\partial\Omega} f\,\mathrm{d}S = 0$。
 
-### 5.5 保守场与势函数
+### 保守场与势函数
 
 > [!IMPORTANT]
 > **定义 14.5.3–14.5.4（有势场、势函数与保守场）**
@@ -661,7 +661,7 @@ $$
 > [!TIP]
 > **注 14.5.1（空间单连通与二维单连通的区分）**
 >
-> 若 $\Omega \subset \mathbb{R}^3$ 内任意闭曲线均可不离 $\Omega$ 而连续收缩为一点，称 $\Omega$ 为**空间单连通区域**（一维单连通）。注意它与 3.3 节的二维单连通互不包含：
+> 若 $\Omega \subset \mathbb{R}^3$ 内任意闭曲线均可不离 $\Omega$ 而连续收缩为一点，称 $\Omega$ 为**空间单连通区域**（一维单连通）。注意它与前文 Green 公式一节的二维单连通互不包含：
 >
 > - 空心球 $\{1 < x^2 + y^2 + z^2 < 3\}$ 是空间单连通的，但不是二维单连通的；
 > - 环面内部是二维单连通的，但不是空间单连通的。

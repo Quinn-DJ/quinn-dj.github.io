@@ -14,9 +14,9 @@ tags:
 >
 > 本章默认积分区域 $D \subset \mathbb{R}^2$ 或 $\Omega \subset \mathbb{R}^n$ 为零边界有界闭区域（边界由有限段光滑曲线或光滑曲面组成）。记 $mD$ 为 $D$ 的 Jordan 面积，$\Delta\sigma_i$ 或 $\Delta V_i$ 为划分中子区域的面积或体积，$\lambda = \max_i \operatorname{diam}\Delta\Omega_i$ 为划分的细度。
 
-## 1. 有界闭区域上的重积分
+## 有界闭区域上的重积分
 
-### 1.1 Jordan 面积与零边界区域
+### Jordan 面积与零边界区域
 
 对有界平面点集 $D \subset U = [a, b] \times [c, d]$，用平行于坐标轴的直线网划分 $U$：记完全含于 $D$ 内的小矩形面积和为 $mA$，与 $\overline{D}$ 相交非空的小矩形面积和为 $mB$。分别取上、下确界得内面积 $mD_* = \sup mA$ 与外面积 $mD^* = \inf mB$（满足 $mD_* \leqslant mD^*$）。
 
@@ -27,7 +27,7 @@ tags:
 
 注意连续曲线的面积未必为零（**Peano 曲线**可将 $[0, 1]$ 连续映满二维实心三角形，面积大于零）；Dirichlet 函数下方区域 $S = \{(x, y) \mid 0 \leqslant x \leqslant 1, 0 \leqslant y \leqslant D(x)\}$ 的边界为整个单位正方形，不可求面积。
 
-### 1.2 重积分的定义与可积条件
+### 重积分的定义与可积条件
 
 > [!IMPORTANT]
 > **定义 13.1.1（$n$ 重积分）**
@@ -45,9 +45,9 @@ tags:
 
 ---
 
-## 2. 重积分的性质与计算
+## 重积分的性质与计算
 
-### 2.1 重积分的基本性质
+### 重积分的基本性质
 
 在零边界闭区域 $\Omega$ 上，重积分与一元定积分具有完全平行的性质：
 
@@ -58,7 +58,7 @@ tags:
 - **绝对可积与乘积可积**：$f, g$ 可积 $\implies |f|, fg$ 可积，且 $\left|\int_\Omega f\,\mathrm{d}V\right| \leqslant \int_\Omega |f|\,\mathrm{d}V$；
 - **积分中值定理**：$f, g$ 可积且 $g$ 不变号，则 $\int_\Omega fg\,\mathrm{d}V = \mu \int_\Omega g\,\mathrm{d}V$（$\mu \in [m, M]$）；若 $f$ 连续，存在 $\boldsymbol{\xi} \in \Omega$ 使 $\int_\Omega fg\,\mathrm{d}V = f(\boldsymbol{\xi})\int_\Omega g\,\mathrm{d}V$。
 
-### 2.2 化重积分为累次积分（Fubini 定理）
+### 化重积分为累次积分（Fubini 定理）
 
 > [!IMPORTANT]
 > **定理 13.2.1（矩形区域上的累次积分定理）**
@@ -78,7 +78,7 @@ tags:
 
 ---
 
-## 3. 重积分的变量代换
+## 重积分的变量代换
 
 > [!IMPORTANT]
 > **定理 13.3.1（$n$ 重积分变量代换公式）**
@@ -101,9 +101,9 @@ tags:
 
 ---
 
-## 4. 反常重积分
+## 反常重积分
 
-### 4.1 无界区域与无界函数的反常重积分
+### 无界区域与无界函数的反常重积分
 
 - **无界区域**：用零面积曲线 $\Gamma$ 割出有界子区域 $D_\Gamma$，记 $d(\Gamma) = \inf_{P \in \Gamma} |P|$。若当 $d(\Gamma) \to +\infty$ 时 $\iint_{D_\Gamma} f\,\mathrm{d}x\mathrm{d}y$ 对**任意**穷竭方式均趋于同一极限，则称反常二重积分 $\iint_D f\,\mathrm{d}x\mathrm{d}y$ 收敛。
 - **无界函数（奇点 $P_0$）**：用包含 $P_0$ 的零面积闭曲线 $\gamma$ 挖去小区域 $\sigma$，记 $\rho(\gamma) = \sup_{P \in \gamma} |P - P_0|$。若当 $\rho(\gamma) \to 0$ 时 $\iint_{D \setminus \sigma} f\,\mathrm{d}x\mathrm{d}y$ 对**任意**挖洞方式均趋于同一极限，则称反常二重积分收敛。
@@ -128,11 +128,11 @@ tags:
 
 ---
 
-## 5. 微分形式
+## 微分形式
 
 为使重积分变量代换中的 Jacobi 行列式自然保留定向信息（去除绝对值符号），引入**微分形式**与**外积**代数结构。
 
-### 5.1 $k$-形式空间与外积运算
+### $k$-形式空间与外积运算
 
 设 $U \subset \mathbb{R}^n$ 为区域。以 $C^1(U)$ 为系数环：
 

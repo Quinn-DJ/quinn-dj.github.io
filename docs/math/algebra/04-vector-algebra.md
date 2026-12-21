@@ -24,9 +24,9 @@ tags:
 
 ---
 
-## 1. 向量及其线性运算
+## 向量及其线性运算
 
-### 1.1 向量及其表示
+### 向量及其表示
 
 现实世界中的量按是否具有方向分为两类：在取定单位后仅用一个实数即可刻画的量（如距离、时间、温度、体积、质量）称为**数量（scalar）**；兼具大小与方向的量（如位移、力、速度、加速度）称为**向量（vector）**（或**矢量**）。
 
@@ -53,7 +53,7 @@ tags:
 > 2. 三维空间中，若两个向量经平行移动后可落在同一直线上，则称它们**共线（collinear）**或**平行（parallel）**，记作 $\boldsymbol{a} \parallel \boldsymbol{b}$。
 > 3. 平行于同一平面的一组向量称为**共面向量（coplanar vectors）**。
 
-### 1.2 向量的加法与减法
+### 向量的加法与减法
 
 物理学中力的合成遵循平行四边形法则，位移的合成遵循三角形法则。在自由向量的意义下，这两种法则可以互推。
 
@@ -123,7 +123,7 @@ $$
 >
 > 几何意义：平行四边形两条对角线长度的平方和等于其四条边长度的平方和（即两邻边平方和的两倍）。
 
-### 1.3 向量的数乘
+### 向量的数乘
 
 > [!IMPORTANT]
 > **定义 4.6（向量的数乘）**
@@ -160,7 +160,7 @@ $$
 >
 > 命题得证。
 
-### 1.4 向量的线性关系与向量的分解
+### 向量的线性关系与向量的分解
 
 向量的加法与数乘合称为**向量的线性运算**。
 
@@ -288,9 +288,9 @@ $$
 
 ---
 
-## 2. 标架与坐标
+## 标架与坐标
 
-### 2.1 标架与坐标系
+### 标架与坐标系
 
 > [!IMPORTANT]
 > **定义 4.9（仿射标架与直角标架）**
@@ -319,7 +319,7 @@ $$
 | $y$ | $+$ | $+$ | $-$ | $-$ | $+$ | $+$ | $-$ | $-$ |
 | $z$ | $+$ | $+$ | $+$ | $+$ | $-$ | $-$ | $-$ | $-$ |
 
-### 2.2 向量及其线性运算的坐标表示
+### 向量及其线性运算的坐标表示
 
 在仿射标架 $\{O; \boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3\}$ 下：
 
@@ -423,9 +423,9 @@ $$
 
 ---
 
-## 3. 向量的内积
+## 向量的内积
 
-### 3.1 向量在轴上的射影
+### 向量在轴上的射影
 
 > [!IMPORTANT]
 > **定义 4.10（射影与射影向量）**
@@ -471,7 +471,7 @@ $$
 >
 > *证明*：设 $\overrightarrow{OP} = \boldsymbol{r}$，过 $P$ 分别作垂直于 $x, y, z$ 轴的平面交三坐标轴于 $A, B, C$，由长方体对角线关系有 $\overrightarrow{OP} = \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC}$。而 $\overrightarrow{OA} = (\operatorname{Prj}_{\boldsymbol{i}}\boldsymbol{r})\boldsymbol{i}$，$\overrightarrow{OB} = (\operatorname{Prj}_{\boldsymbol{j}}\boldsymbol{r})\boldsymbol{j}$，$\overrightarrow{OC} = (\operatorname{Prj}_{\boldsymbol{k}}\boldsymbol{r})\boldsymbol{k}$，代入即证。这说明在直角坐标系下，向量的三个坐标分量恰好是它在三个坐标轴上的射影。
 
-### 3.2 内积的定义与运算规律
+### 内积的定义与运算规律
 
 物理学中力 $\boldsymbol{f}$ 使质点产生位移 $\boldsymbol{s}$ 时所做的功为 $W = |\boldsymbol{f}|\,|\boldsymbol{s}|\cos\angle(\boldsymbol{f}, \boldsymbol{s})$，由此抽象出内积的定义。
 
@@ -554,7 +554,7 @@ $$
 >
 > 故中线长 $|\overrightarrow{AD}| = \dfrac{1}{2}\sqrt{2\big(|\overrightarrow{AB}|^2 + |\overrightarrow{AC}|^2\big) - |\overrightarrow{BC}|^2}$。
 
-### 3.3 内积的坐标表示
+### 内积的坐标表示
 
 在一般仿射标架 $\{O; \boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3\}$ 下，设 $\boldsymbol{r}_1 = x_1\boldsymbol{e}_1 + y_1\boldsymbol{e}_2 + z_1\boldsymbol{e}_3$，$\boldsymbol{r}_2 = x_2\boldsymbol{e}_1 + y_2\boldsymbol{e}_2 + z_2\boldsymbol{e}_3$，展开内积会产生 $9$ 项 $\boldsymbol{e}_i \cdot \boldsymbol{e}_j$。
 
@@ -598,9 +598,9 @@ $$
 
 ---
 
-## 4. 向量的外积
+## 向量的外积
 
-### 4.1 外积的定义与运算规律
+### 外积的定义与运算规律
 
 物理学中作用点为 $P$（$\overrightarrow{OP} = \boldsymbol{r}$）的力 $\boldsymbol{f}$ 对点 $O$ 的力矩 $\boldsymbol{m}$ 是一个向量：大小为 $|\boldsymbol{r}|\,|\boldsymbol{f}|\sin\angle(\boldsymbol{r}, \boldsymbol{f})$，方向垂直于 $\boldsymbol{r}, \boldsymbol{f}$ 所定平面，且 $\boldsymbol{r}, \boldsymbol{f}, \boldsymbol{m}$ 构成右手系。由此引出外积的定义。
 
@@ -673,7 +673,7 @@ $$
 >     (\overrightarrow{OB} - \overrightarrow{OA}) \times (\overrightarrow{OC} - \overrightarrow{OA}) = \overrightarrow{OB} \times \overrightarrow{OC} - \overrightarrow{OB} \times \overrightarrow{OA} - \overrightarrow{OA} \times \overrightarrow{OC} = \overrightarrow{OA} \times \overrightarrow{OB} + \overrightarrow{OB} \times \overrightarrow{OC} + \overrightarrow{OC} \times \overrightarrow{OA}.
 >     $$
 
-### 4.2 外积的坐标表示
+### 外积的坐标表示
 
 在右手直角坐标系 $\{O; \boldsymbol{i}, \boldsymbol{j}, \boldsymbol{k}\}$ 中，坐标基向量的外积满足：
 
@@ -721,9 +721,9 @@ $$
 
 ---
 
-## 5. 向量的多重乘积
+## 向量的多重乘积
 
-### 5.1 向量的混合积及其坐标表示
+### 向量的混合积及其坐标表示
 
 > [!IMPORTANT]
 > **定义 4.13（向量的混合积）**
@@ -802,7 +802,7 @@ $$
 >
 > 在直角坐标系下用行列式写出各混合积，上式恰好就是三元线性方程组的 **Cramer 法则**。
 
-### 5.2 双重外积
+### 双重外积
 
 > [!IMPORTANT]
 > **定义 4.14（双重外积）**

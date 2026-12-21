@@ -14,9 +14,9 @@ tags:
 >
 > 本章记 $\mathbb{R}^n = \{(x_1, x_2, \dots, x_n) \mid x_i \in \mathbb{R}\}$ 为 $n$ 维 Euclid 空间，点或向量用粗体 $\boldsymbol{x}, \boldsymbol{y}, \boldsymbol{a}$ 表示，内积记为 $\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \sum_{k=1}^n x_k y_k$，Euclid 范数记为 $\|\boldsymbol{x}\| = \sqrt{\langle \boldsymbol{x}, \boldsymbol{x} \rangle}$，两点距离记为 $|\boldsymbol{x} - \boldsymbol{y}| = \|\boldsymbol{x} - \boldsymbol{y}\|$。记点 $\boldsymbol{a}$ 的 $\delta$ 邻域为 $O(\boldsymbol{a}, \delta) = \{\boldsymbol{x} \in \mathbb{R}^n \mid |\boldsymbol{x} - \boldsymbol{a}| < \delta\}$。
 
-## 1. Euclid 空间上的基本定理
+## Euclid 空间上的基本定理
 
-### 1.1 距离、点列收敛与点集拓扑基础
+### 距离、点列收敛与点集拓扑基础
 
 内积满足正定性、对称性、双线性性与 Cauchy-Schwarz 不等式 $\langle \boldsymbol{x}, \boldsymbol{y} \rangle^2 \leqslant \langle \boldsymbol{x}, \boldsymbol{x} \rangle \langle \boldsymbol{y}, \boldsymbol{y} \rangle$，由此导出的 Euclid 距离 $|\boldsymbol{x} - \boldsymbol{y}|$ 满足正定性、对称性与三角不等式 $|\boldsymbol{x} - \boldsymbol{z}| \leqslant |\boldsymbol{x} - \boldsymbol{y}| + |\boldsymbol{y} - \boldsymbol{z}|$。
 
@@ -52,7 +52,7 @@ tags:
 > 2. 任意多个开集的并是开集，有限个开集的交是开集。
 > 3. 任意多个闭集的交是闭集，有限个闭集的并是闭集。
 
-### 1.2 Euclid 空间上的完备性基本定理与紧集
+### Euclid 空间上的完备性基本定理与紧集
 
 记非空集合 $S$ 的直径为 $\operatorname{diam} S = \sup \{|\boldsymbol{x} - \boldsymbol{y}| \mid \boldsymbol{x}, \boldsymbol{y} \in S\}$。若开集族 $\{U_\alpha\}$ 满足 $S \subset \bigcup_\alpha U_\alpha$，称其为 $S$ 的一个**开覆盖**；若 $S$ 的任意开覆盖都存在有限子覆盖，称 $S$ 为**紧集**（compact set）。
 
@@ -76,9 +76,9 @@ tags:
 
 ---
 
-## 2. 多元连续函数
+## 多元连续函数
 
-### 2.1 多元函数的重极限与累次极限
+### 多元函数的重极限与累次极限
 
 > [!IMPORTANT]
 > **定义 11.2.1（多元函数的重极限）**
@@ -99,7 +99,7 @@ tags:
 >
 > 特别地，若二重极限与两个累次极限都存在，则三者必相等。
 
-### 2.2 连续性与向量值函数
+### 连续性与向量值函数
 
 若 $\lim_{\boldsymbol{x} \to \boldsymbol{x}_0} f(\boldsymbol{x}) = f(\boldsymbol{x}_0)$，称 $f$ 在 $\boldsymbol{x}_0$ 处**连续**。推广到映射（**向量值函数**）$\boldsymbol{f} = (f_1, \dots, f_m): D \to \mathbb{R}^m$，定义 $\lim_{\boldsymbol{x} \to \boldsymbol{x}_0} \boldsymbol{f}(\boldsymbol{x}) = \boldsymbol{A}$ 为 $|\boldsymbol{f}(\boldsymbol{x}) - \boldsymbol{A}| \to 0$，并在 $\boldsymbol{A} = \boldsymbol{f}(\boldsymbol{x}_0)$ 时称 $\boldsymbol{f}$ 在 $\boldsymbol{x}_0$ 处连续。
 
@@ -111,11 +111,11 @@ tags:
 
 ---
 
-## 3. 连续函数的性质
+## 连续函数的性质
 
 将连续性推广至一般点集 $K \subset \mathbb{R}^n$（含边界点）：称 $\boldsymbol{f}: K \to \mathbb{R}^m$ 在 $\boldsymbol{x}_0 \in K$ 处连续，若 $\forall \varepsilon > 0, \exists \delta > 0$，对一切 $\boldsymbol{x} \in O(\boldsymbol{x}_0, \delta) \cap K$ 有 $|\boldsymbol{f}(\boldsymbol{x}) - \boldsymbol{f}(\boldsymbol{x}_0)| < \varepsilon$。
 
-### 3.1 紧集上的连续映射
+### 紧集上的连续映射
 
 > [!IMPORTANT]
 > **定理 11.3.1（紧集上连续映射的性质）**
@@ -128,7 +128,7 @@ tags:
 
 *保紧性证明*：任取 $\boldsymbol{f}(K)$ 中点列 $\{\boldsymbol{y}_k = \boldsymbol{f}(\boldsymbol{x}_k)\}$。因 $K$ 紧，存在收敛子列 $\boldsymbol{x}_{k_l} \to \boldsymbol{a} \in K$；由连续性得 $\boldsymbol{y}_{k_l} \to \boldsymbol{f}(\boldsymbol{a}) \in \boldsymbol{f}(K)$，故 $\boldsymbol{f}(K)$ 紧。一致连续性则用有限子覆盖 $\{O(\boldsymbol{a}_j, \delta_{\boldsymbol{a}_j}/2)\}_{j=1}^p$ 与 $\delta = \frac{1}{2}\min_j \delta_{\boldsymbol{a}_j}$ 证得。
 
-### 3.2 连通集与中间值定理
+### 连通集与中间值定理
 
 > [!IMPORTANT]
 > **定义 11.3.1（道路连通集与区域）**

@@ -6,7 +6,7 @@ title: "ODE 数学环境样式预览"
 
 这页用于检查 Zensical 与 Typora 2.0 兼容的 GitHub Callout 数学环境渲染效果，涵盖四类映射（`IMPORTANT` / `NOTE` / `TIP` / `WARNING`），方便对比日间与夜间主题。
 
-## 1. 一阶线性方程
+## 一阶线性方程
 
 > [!IMPORTANT]
 > **Definition 2.1**
@@ -97,14 +97,14 @@ $$
 >
 > 两边同除以 $y$ 之前，必须先单独检查 $y \equiv 0$ 是否满足原方程，否则会漏掉常数解。
 
-## 2. 无编号定理
+## 无编号定理
 
 > [!IMPORTANT]
 > **Theorem（Arzelà-Ascoli）**
 >
 > 若函数列一致有界且等度连续，则存在一致收敛的子列。
 
-## 3. 行内结构
+## 行内结构
 
 > [!IMPORTANT]
 > **Definition 3.1**

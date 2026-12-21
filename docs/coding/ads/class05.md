@@ -12,9 +12,9 @@ tags:
 
 ---
 
-## 1. 为什么还要一种堆
+## 为什么还要一种堆
 
-### 1.1 二叉堆的插入：平均快，最坏不快
+### 二叉堆的插入：平均快，最坏不快
 
 二叉堆的插入（percolate up）最坏是 O(log N)：如果新元素比堆里所有元素都小，它要一路上浮到根。平均情况好得多，教材（Weiss）给的统计是平均 2.607 次比较、平均上移 1.607 层，可以说"平均是常数"。但平均不是保证，N 次插入的最坏情况仍然是 O(N log N)。
 
@@ -22,7 +22,7 @@ tags:
 
 顺带对比一下二叉堆的建堆：把 N 个元素一次性自底向上 `PercolateDown`（BuildHeap）是 O(N) 的，因为所有节点的高度之和是 O(N)。Weiss 的 Theorem 5.1 给出了完美二叉树的高度和：高度为 $b$、有 $2^{b+1}-1$ 个节点的完美二叉树，所有节点高度之和是 $2^{b+1}-1-(b+1)$；对一般的完全二叉树，这个和是 $N - b(N)$（$b(N)$ 是 $N$ 的二进制表示里 1 的个数），同样不超过 $N$。
 
-### 1.2 二项树（Binomial Tree）
+### 二项树（Binomial Tree）
 
 > [!NOTE]
 > **定义：二项树**
@@ -42,7 +42,7 @@ tags:
 
 ---
 
-## 2. 二项队列：一片二项树
+## 二项队列：一片二项树
 
 二项队列（binomial queue）其实是一片二项树组成的森林（forest）。每棵树各自满足堆序，根不比孩子大。
 
@@ -59,13 +59,13 @@ tags:
 
 ---
 
-## 3. 操作
+## 操作
 
-### 3.1 FindMin
+### FindMin
 
 堆序保证最小值一定在某个根上，而队列里最多有 $\lceil \log N \rceil + 1$ 个根，所以扫一遍是 $O(\log N)$。如果额外记一个最小值指针，插入和删除时顺手更新，FindMin 就是 $O(1)$。
 
-### 3.2 Merge：二进制加法
+### Merge：二进制加法
 
 两个二项队列合并，很像二进制加法：从低位（矮树）往高位（高树）逐位处理，遇到两棵同高的树就合并成一棵更高的树，也就是进位。
 
@@ -97,7 +97,7 @@ BinTree CombineTrees( BinTree T1, BinTree T2 )
 
 合并的总代价是两条"进位链"的长度，不超过两边的树数，也就是 $O(\log N)$。例如 $6 + 7$：$110_2 + 111_2 = 1101_2 = 13$。
 
-### 3.3 Insert：和单节点队列合并
+### Insert：和单节点队列合并
 
 插入就是把新元素当成一个只有 $B_0$ 的队列，和原队列合并。如果当前队列里"最小的空树"是 $B_i$，这次插入要一路进位到第 $i$ 位，代价是 $Const \cdot (i+1)$。
 
@@ -113,9 +113,9 @@ BinTree CombineTrees( BinTree T1, BinTree T2 )
 | 6 = 110₂ | $B_2 + B_1$ |
 | 7 = 111₂ | $B_2 + B_1 + B_0$ |
 
-N 次插入的总时间是 $O(N)$（见第 4 节的两个证明），所以插入均摊 $O(1)$；但单次插入仍然可能进位 $\log N$ 次，最坏是 $O(\log N)$。
+N 次插入的总时间是 $O(N)$（见下文均摊分析的两个证明），所以插入均摊 $O(1)$；但单次插入仍然可能进位 $\log N$ 次，最坏是 $O(\log N)$。
 
-### 3.4 DeleteMin
+### DeleteMin
 
 删除最小值分四步：
 
@@ -130,9 +130,9 @@ N 次插入的总时间是 $O(N)$（见第 4 节的两个证明），所以插�
 
 ---
 
-## 4. 插入的均摊分析：N 次插入 O(N)
+## 插入的均摊分析：N 次插入 O(N)
 
-### 4.1 聚合分析（aggregate analysis）
+### 聚合分析（aggregate analysis）
 
 一次插入的代价 = 1（新建 $B_0$）+ 进位次数。进位次数等于"插入后元素个数 $i$ 的二进制末尾有多少个连续的 1"。
 
@@ -143,7 +143,7 @@ N 次插入的总时间是 $O(N)$（见第 4 节的两个证明），所以插�
 
 两步加起来 $O(N)$，所以平均每次插入 $O(1)$。贵的那次会一路清空低位，便宜的插入只多加一棵树，平均下来就把总账摊平了。
 
-### 4.2 势能法（potential method）
+### 势能法（potential method）
 
 取势能函数 $\Phi(D_i) =$ 第 $i$ 次插入后森林里的树数（从空队列开始 $\Phi(D_0) = 0$，任何时刻非负）。
 
@@ -163,9 +163,9 @@ $$\sum_{i=1}^{N} c_i = \sum_{i=1}^{N} \hat c_i + \Phi(D_0) - \Phi(D_N) = 2N - \P
 
 ---
 
-## 5. 实现
+## 实现
 
-### 5.1 数据结构：数组 + 孩子-兄弟表示
+### 数据结构：数组 + 孩子-兄弟表示
 
 队列本身就是一个数组，`TheTrees[i]` 指向那棵 $B_i$ 的根，同时记一下总节点数：
 
@@ -195,7 +195,7 @@ struct Collection {
 - DeleteMin 要快速拿到所有子树：摘掉根之后，顺着 `NextSibling` 走一遍就得到 $B_{k-1}, B_{k-2}, \dots, B_0$，恰好是数组里从高到低的一段；
 - Merge 时要合并得便宜：`CombineTrees` 把新树插到孩子链表的最前面就够了，不用遍历孩子。因为合并出来的树总是越来越大，放在链头的正好是最大的子树，符合"孩子按高度从大到小排列"的顺序。
 
-### 5.2 Merge 的代码
+### Merge 的代码
 
 ```c
 BinQueue Merge( BinQueue H1, BinQueue H2 )
@@ -228,9 +228,9 @@ BinQueue Merge( BinQueue H1, BinQueue H2 )
 }
 ```
 
-`switch` 里那三个感叹号是把指针变成 0/1，三种来源正好凑成一个八进制数，这就是 3.2 节那张表。
+`switch` 里那三个感叹号是把指针变成 0/1，三种来源正好凑成一个八进制数，这就是前面 Merge 一节那张表。
 
-### 5.3 DeleteMin 的代码
+### DeleteMin 的代码
 
 ```c
 ElementType DeleteMin( BinQueue H )
@@ -274,7 +274,7 @@ ElementType DeleteMin( BinQueue H )
 
 ---
 
-## 6. 小结
+## 小结
 
 和前面几种堆放在一起：
 
@@ -291,5 +291,5 @@ ElementType DeleteMin( BinQueue H )
 
 1. M. A. Weiss, *Data Structure and Algorithm Analysis in C* (2nd Edition): Ch.5（p.170–180，二项队列），Ch.11（p.430–435，均摊分析）。补充材料是教材的 p.150–151（二叉堆的插入、平均只上移 1.607 层）和 p.156–157（Theorem 5.1 与高度和的证明）。
 2. T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein, *Introduction to Algorithms* (3rd Edition): Ch.19（p.505–530，二项堆）。
-3. [OI Wiki](https://oi-wiki.org/)：[堆简介](https://oi-wiki.org/ds/heap/)，里面有一张二叉堆、左偏树、二项堆、斐波那契堆的复杂度对照表，可以和第 6 节的结果互相印证；另外 [pb_ds 优先队列](https://oi-wiki.org/lang/pb-ds/pq/) 里可以直接用 `binomial_heap_tag` 声明一个二项堆。
+3. [OI Wiki](https://oi-wiki.org/)：[堆简介](https://oi-wiki.org/ds/heap/)，里面有一张二叉堆、左偏树、二项堆、斐波那契堆的复杂度对照表，可以和“小结”里的结果互相印证；另外 [pb_ds 优先队列](https://oi-wiki.org/lang/pb-ds/pq/) 里可以直接用 `binomial_heap_tag` 声明一个二项堆。
 4. 课程材料：第五讲课件《Binomial Queue》，以及随课件发的两份教材页扫描。

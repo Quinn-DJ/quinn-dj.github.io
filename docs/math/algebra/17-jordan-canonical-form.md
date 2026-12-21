@@ -25,11 +25,11 @@ tags:
 
 ---
 
-## 1. 不变子空间
+## 不变子空间
 
 在线性空间 $V$ 上化简线性变换 $\mathcal{A}$ 的矩阵，等价于为 $V$ 寻找一组使 $\mathcal{A}$ 的作用尽可能解耦的基。如果 $V$ 中存在一个子空间在 $\mathcal{A}$ 作用下封闭，就能把 $\mathcal{A}$ 的研究局部化到该子空间上。
 
-### 1.1 不变子空间与限制变换
+### 不变子空间与限制变换
 
 > [!IMPORTANT]
 > **定义 17.1.1（不变子空间）**
@@ -88,7 +88,7 @@ $$
 >
 > 设 $W = L(\alpha_1, \alpha_2, \dots, \alpha_s)$ 是 $V$ 的子空间，则 $W$ 是 $\mathcal{A}$-不变的当且仅当对所有 $i = 1, 2, \dots, s$ 均有 $\mathcal{A}(\alpha_i) \in W$。
 
-### 1.2 不变子空间与矩阵的分块化简
+### 不变子空间与矩阵的分块化简
 
 不变子空间直接决定了线性变换在适当基下的矩阵分块结构。
 
@@ -126,7 +126,7 @@ $$
 
 *证明*：若 $V = \bigoplus_{i=1}^s W_i$ 且各 $W_i$ 为 $\mathcal{A}$-子空间，将各 $W_i$ 的基 $\varepsilon_{i1}, \dots, \varepsilon_{i n_i}$ 依次拼成 $V$ 的基。因为 $\mathcal{A}(\varepsilon_{ij}) \in W_i$，仅需用 $W_i$ 自身的基线性表出，故 $\mathcal{A}$ 的矩阵为 $\operatorname{diag}(A_1, \dots, A_s)$。反之，若 $\mathcal{A}$ 在基 $\{\varepsilon_{11}, \dots, \varepsilon_{1 n_1}, \dots, \varepsilon_{s1}, \dots, \varepsilon_{s n_s}\}$ 下的矩阵为 $\operatorname{diag}(A_1, \dots, A_s)$，令 $W_i = L(\varepsilon_{i1}, \dots, \varepsilon_{i n_i})$，则 $V = \bigoplus_{i=1}^s W_i$ 且每个 $W_i$ 都是 $\mathcal{A}$-不变的。$\square$
 
-### 1.3 根子空间与准素分解
+### 根子空间与准素分解
 
 为了将定理 17.1.5 落到实处，我们需要把线性空间自然地拆成一组不变子空间的直和。特征子空间 $V_\lambda = \ker(\mathcal{A} - \lambda \operatorname{id})$ 往往不够大，无法拼出整个空间 $V$。若 $\lambda$ 是特征多项式 $f(x)$ 的 $r$ 重根，将幂次提高到 $r$ 就得到根子空间。
 
@@ -191,11 +191,11 @@ $$
 
 ---
 
-## 2. Jordan 标准形的存在性和 Jordan–Chevalley 分解
+## Jordan 标准形的存在性和 Jordan–Chevalley 分解
 
 经过根子空间分解后，线性变换 $\mathcal{A}$ 在每个根子空间 $V^{\lambda_i}$ 上的限制满足 $(\mathcal{A}|_{V^{\lambda_i}} - \lambda_i \operatorname{id})^{r_i} = \mathcal{O}$，也就是说，减去一个数乘变换 $\lambda_i \operatorname{id}$ 后，剩下的是一个幂零变换。因此，化简一般复线性变换的问题归结为化简幂零线性变换。
 
-### 2.1 Jordan 块、Jordan 形矩阵与幂零线性变换
+### Jordan 块、Jordan 形矩阵与幂零线性变换
 
 > [!IMPORTANT]
 > **定义 17.2.1（Jordan 块与 Jordan 形矩阵）**
@@ -284,7 +284,7 @@ $$
 
 就得到 $V$ 的一组基，且每条链末尾向量经 $\mathcal{B}$ 作用均为 $\theta$。直接验证基向量在 $\mathcal{B}$ 下的像即知矩阵为 $\operatorname{diag}(J(0, k_1+1), \dots, J(0, k_t+1), J(0, 1), \dots, J(0, 1))$。$\square$
 
-### 2.2 Jordan 标准形的存在性
+### Jordan 标准形的存在性
 
 将根子空间分解定理与引理 17.2.1 结合，立即得到 Jordan 标准形的存在性。
 
@@ -317,7 +317,7 @@ $$
 >
 > $\mathbb{C}$ 上有限维线性空间 $V$ 关于线性变换 $\mathcal{A}$ 的特征值 $\lambda$ 的根子空间 $V^{\lambda}$ 的维数，等于 $\lambda$ 作为特征值的代数重数。
 
-### 2.3 Jordan–Chevalley 分解
+### Jordan–Chevalley 分解
 
 观察 Jordan 形矩阵 $J$ 的结构：它的主对角线构成一个对角阵 $J_s$，严格下三角部分构成一个幂零矩阵 $J_n$，且由于同一个 Jordan 块内主对角元相同（为 $\lambda_i E$），有 $J_s J_n = J_n J_s$。将这一结构提升为与基无关的线性变换分解，便是著名的 Jordan–Chevalley 分解。
 
@@ -340,15 +340,15 @@ $$
 > [!TIP]
 > **注**
 >
-> 结论 (2) 可借助多项式的中国剩余定理对 $(x - \lambda_i)^{r_i}$ 构造满足 $f(x) \equiv \lambda_i \pmod{(x - \lambda_i)^{r_i}}$ 与 $f(x) \equiv 0 \pmod{x}$ 的多项式来证明；进而利用结论 (2) 可直接导出分解的唯一性（若另有 $\mathcal{A} = \mathcal{A}'_s + \mathcal{A}'_n$，则 $\mathcal{A}'_s, \mathcal{A}'_n$ 与 $\mathcal{A}$ 可交换，从而与 $\mathcal{A}_s, \mathcal{A}_n$ 可交换，于是 $\mathcal{A}_s - \mathcal{A}'_s = \mathcal{A}'_n - \mathcal{A}_n$ 既可对角化又幂零，必为零变换）。唯一性也可从第 7 节 Jordan 标准形的唯一性得到。
+> 结论 (2) 可借助多项式的中国剩余定理对 $(x - \lambda_i)^{r_i}$ 构造满足 $f(x) \equiv \lambda_i \pmod{(x - \lambda_i)^{r_i}}$ 与 $f(x) \equiv 0 \pmod{x}$ 的多项式来证明；进而利用结论 (2) 可直接导出分解的唯一性（若另有 $\mathcal{A} = \mathcal{A}'_s + \mathcal{A}'_n$，则 $\mathcal{A}'_s, \mathcal{A}'_n$ 与 $\mathcal{A}$ 可交换，从而与 $\mathcal{A}_s, \mathcal{A}_n$ 可交换，于是 $\mathcal{A}_s - \mathcal{A}'_s = \mathcal{A}'_n - \mathcal{A}_n$ 既可对角化又幂零，必为零变换）。唯一性也可从下文“Jordan 标准形的唯一性和计算”得到。
 
 ---
 
-## 3. 方阵的相似对角化与最小多项式
+## 方阵的相似对角化与最小多项式
 
 对角矩阵是所有 Jordan 块都为 $1 \times 1$ 的特殊 Jordan 形矩阵。本节先用根子空间刻画对角化条件，再引入最小多项式，给出不依赖求特征向量的代数判别准则。
 
-### 3.1 根子空间与相似对角化
+### 根子空间与相似对角化
 
 设 $\mathcal{A}$ 是 $\mathbb{C}$ 上 $n$ 维空间 $V$ 的线性变换，互不相同的特征值为 $\lambda_1, \dots, \lambda_s$。由于 $V_{\lambda_i} \subseteq V^{\lambda_i}$ 且 $V = \bigoplus_{i=1}^s V^{\lambda_i}$，有
 
@@ -363,7 +363,7 @@ $$
 >
 > $\mathbb{C}$ 上有限维线性空间的线性变换 $\mathcal{A}$（或复方阵 $A$）可对角化，当且仅当它的每个特征值的特征子空间都等于该特征值的根子空间，即 $V_{\lambda_i} = V^{\lambda_i}$。
 
-### 3.2 最小多项式的定义与基本性质
+### 最小多项式的定义与基本性质
 
 > [!IMPORTANT]
 > **定义 17.3.1（最小多项式）**
@@ -458,7 +458,7 @@ $$
 >
 > 若 $A = \operatorname{diag}(A_1, A_2, \dots, A_m)$，则 $g_A(x) = [g_{A_1}(x), g_{A_2}(x), \dots, g_{A_m}(x)]$。特别地，若复方阵 $A$ 的 Jordan 标准形为 $J = \operatorname{diag}(J_1, \dots, J_m)$，则 $g_A(x) = [g_{J_1}(x), \dots, g_{J_m}(x)]$，其中每个特征值 $\lambda_i$ 在 $g_A(x)$ 中的重数恰等于对应于 $\lambda_i$ 的**最大 Jordan 块的阶数**。
 
-### 3.3 相似对角化的最小多项式判别法
+### 相似对角化的最小多项式判别法
 
 > [!IMPORTANT]
 > **定理 17.3.8（相似对角化的最小多项式判别定理）**
@@ -492,11 +492,11 @@ $$
 
 ---
 
-## 4. $\lambda$-矩阵及其标准形
+## $\lambda$-矩阵及其标准形
 
-第 2 节虽然证明了复方阵 Jordan 标准形的存在性，但尚未回答两个关键问题：Jordan 标准形是否唯一？给定一个具体矩阵，如何高效算出它的 Jordan 标准形？为此，本节起引入以多项式为元素的 $\lambda$-矩阵理论。
+前文虽然证明了复方阵 Jordan 标准形的存在性，但尚未回答两个关键问题：Jordan 标准形是否唯一？给定一个具体矩阵，如何高效算出它的 Jordan 标准形？为此，本节起引入以多项式为元素的 $\lambda$-矩阵理论。
 
-### 4.1 $\lambda$-矩阵的运算、秩与可逆性
+### $\lambda$-矩阵的运算、秩与可逆性
 
 设 $\mathbb{F}[\lambda]$ 是数域 $\mathbb{F}$ 上的一元多项式环。如果矩阵 $A(\lambda) = (a_{ij}(\lambda))_{m \times n}$ 的每个元素都是 $\mathbb{F}[\lambda]$ 中的多项式，则称 $A(\lambda)$ 为 **$\lambda$-矩阵（$\lambda$-matrix）**，也称**多项式矩阵（polynomial matrix）**。普通的数域 $\mathbb{F}$ 上的矩阵相应称为**数字矩阵**，它是 $\lambda$-矩阵的特例。全体 $m \times n$ 的 $\lambda$-矩阵记作 $\mathbb{F}[\lambda]^{m \times n}$。
 
@@ -524,7 +524,7 @@ $\lambda$-矩阵的加法、乘法、行列式、子式、代数余子式、伴�
 
 *证明*：设 $A^*(\lambda)$ 是 $A(\lambda)$ 的伴随矩阵，由 Laplace 展开得 $A(\lambda)A^*(\lambda) = A^*(\lambda)A(\lambda) = d E$，其中 $d = \det A(\lambda)$。若 $d$ 为非零常数，则 $d^{-1} A^*(\lambda) \in \mathbb{F}[\lambda]^{n \times n}$ 即为 $A(\lambda)$ 的逆矩阵。反之，若存在 $B(\lambda) \in \mathbb{F}[\lambda]^{n \times n}$ 使 $A(\lambda)B(\lambda) = E$，取行列式得 $\det A(\lambda) \det B(\lambda) = 1$，故 $\det A(\lambda)$ 必为非零常数。$\square$
 
-### 4.2 $\lambda$-矩阵的初等变换与等价
+### $\lambda$-矩阵的初等变换与等价
 
 $\lambda$-矩阵的**初等变换（elementary transformations）**包含以下三种行（列）操作：
 
@@ -549,9 +549,9 @@ $\lambda$-矩阵的等价关系具有反身性、对称性与传递性。由初�
 > 1. 存在可逆 $\lambda$-矩阵 $X(\lambda), Y(\lambda)$ 使得 $B(\lambda) = X(\lambda) A(\lambda) Y(\lambda)$；
 > 2. 当两者为方阵时，$\det A(\lambda)$ 与 $\det B(\lambda)$ 至多相差一个非零常数倍。
 
-第 5 节定理 17.5.4 将说明条件 (1) 也是充分的。
+下文定理 17.5.4 将说明条件 (1) 也是充分的。
 
-### 4.3 $\lambda$-矩阵的 Smith 标准形
+### $\lambda$-矩阵的 Smith 标准形
 
 与数字矩阵可经初等变换化为相抵标准形类似，任意 $\lambda$-矩阵也可经初等变换化为对角形，并且对角元之间满足依次整除关系。先证明关键的降次引理。
 
@@ -658,11 +658,11 @@ $$
 
 ---
 
-## 5. 行列式因子与标准形的唯一性
+## 行列式因子与标准形的唯一性
 
 为了证明 Smith 标准形的唯一性并建立 $\lambda$-矩阵等价的完全不变量，本节引入三组紧密相连的多项式不变量：行列式因子、不变因子与初等因子。
 
-### 5.1 行列式因子及其初等变换不变性
+### 行列式因子及其初等变换不变性
 
 > [!IMPORTANT]
 > **定义 17.5.1（行列式因子）**
@@ -684,7 +684,7 @@ $$
 
 三种情形下，$f(\lambda)$ 都整除 $B(\lambda)$ 的全部 $k$ 阶子式，故 $f(\lambda) \mid g(\lambda)$ 且 $r \geqslant s$。因初等变换可逆，同理得 $g(\lambda) \mid f(\lambda)$ 且 $s \geqslant r$。又两者均首 $1$，故 $f(\lambda) = g(\lambda)$ 且 $r = s$。$\square$
 
-### 5.2 标准形的唯一性与不变因子
+### 标准形的唯一性与不变因子
 
 设 $S(\lambda) = \operatorname{diag}(d_1(\lambda), \dots, d_r(\lambda), O)$ 是 $A(\lambda)$ 的一个 Smith 标准形，满足 $d_1(\lambda) \mid d_2(\lambda) \mid \dots \mid d_r(\lambda)$。
 
@@ -729,7 +729,7 @@ $$
 >
 > 由此，两个 $\lambda$-矩阵 $A(\lambda)$ 与 $B(\lambda)$ 等价，当且仅当存在可逆 $\lambda$-矩阵 $X(\lambda), Y(\lambda)$ 使得 $B(\lambda) = X(\lambda) A(\lambda) Y(\lambda)$。
 
-### 5.3 初等因子及其与不变因子的相互转换
+### 初等因子及其与不变因子的相互转换
 
 当数域为 $\mathbb{C}$ 时，每个非常数不变因子 $d_i(\lambda)$ 都可以唯一分解为互不相同的一次因式方幂的乘积。
 
@@ -808,11 +808,11 @@ $$
 
 ---
 
-## 6. 数字矩阵相似的刻画
+## 数字矩阵相似的刻画
 
 本节建立 $\lambda$-矩阵理论与数字矩阵相似理论之间的桥梁：两个数字方阵相似，当且仅当它们的特征矩阵作为 $\lambda$-矩阵等价。
 
-### 6.1 特征矩阵与矩阵多项式的带余除法
+### 特征矩阵与矩阵多项式的带余除法
 
 > [!IMPORTANT]
 > **定义 17.6.1（特征矩阵）**
@@ -849,7 +849,7 @@ $$
 Q_0 = D_0, \quad Q_k = D_k + A Q_{k-1} \ (1 \leqslant k \leqslant m - 1), \quad U_0 = D_m + A Q_{m-1}. \qquad \square
 $$
 
-### 6.2 相似与特征矩阵等价的充要条件
+### 相似与特征矩阵等价的充要条件
 
 > [!IMPORTANT]
 > **定理 17.6.3（矩阵相似的充要条件）**
@@ -915,11 +915,11 @@ $$
 
 ---
 
-## 7. Jordan 标准形的唯一性和计算
+## Jordan 标准形的唯一性和计算
 
 现在具备了全部工具，我们可以一步证明 Jordan 标准形的唯一性，把最小多项式、不变因子与对角化条件统一起来，并整理出一套可直接用于解题的计算流程。
 
-### 7.1 Jordan 块的初等因子与 Jordan 标准形的唯一性
+### Jordan 块的初等因子与 Jordan 标准形的唯一性
 
 > [!IMPORTANT]
 > **引理 17.7.1（单个 Jordan 块的初等因子）**
@@ -978,7 +978,7 @@ $$
 >
 > 设 $\mathcal{A}$ 是 $\mathbb{C}$ 上 $n$ 维线性空间 $V$ 的线性变换，则存在 $V$ 的一组基使 $\mathcal{A}$ 的矩阵为 Jordan 形矩阵，且在不计 Jordan 块排列次序时该矩阵由 $\mathcal{A}$ 唯一确定。
 
-### 7.2 最小多项式与相似对角化的统一刻画
+### 最小多项式与相似对角化的统一刻画
 
 借助初等因子与 Jordan 标准形，最小多项式可以直接从不变因子中读出。
 
@@ -987,7 +987,7 @@ $$
 >
 > 设 $A$ 是 $n$ 阶复方阵，则 $A$ 的最小多项式 $g_A(\lambda)$ 等于特征矩阵 $\lambda E - A$ 的最高次不变因子 $d_n(\lambda)$。
 
-*证明*：设 $A$ 的 Jordan 标准形为 $J = \operatorname{diag}(J(\lambda_1, k_1), \dots, J(\lambda_s, k_s))$。由推论 17.3.7，$g_A(\lambda) = g_J(\lambda) = [(\lambda - \lambda_1)^{k_1}, \dots, (\lambda - \lambda_s)^{k_s}]$，即对每个不同特征值取其初等因子的最高次幂再相乘。按 5.3 节由初等因子还原不变因子的法则，这恰是 $J$（也是 $A$）的最高次不变因子 $d_n(\lambda)$。$\square$
+*证明*：设 $A$ 的 Jordan 标准形为 $J = \operatorname{diag}(J(\lambda_1, k_1), \dots, J(\lambda_s, k_s))$。由推论 17.3.7，$g_A(\lambda) = g_J(\lambda) = [(\lambda - \lambda_1)^{k_1}, \dots, (\lambda - \lambda_s)^{k_s}]$，即对每个不同特征值取其初等因子的最高次幂再相乘。按前文由初等因子还原不变因子的法则，这恰是 $J$（也是 $A$）的最高次不变因子 $d_n(\lambda)$。$\square$
 
 > [!IMPORTANT]
 > **命题 17.7.6（复方阵相似对角化的等价刻画）**
@@ -1000,7 +1000,7 @@ $$
 > 4. $A$ 的全部不变因子都没有重根；
 > 5. $A$ 的最小多项式 $g_A(\lambda)$ 是互素一次因式的乘积（无重根）。
 
-### 7.3 Jordan 标准形与过渡矩阵 $P$ 的实用计算方法
+### Jordan 标准形与过渡矩阵 $P$ 的实用计算方法
 
 在具体解题中，求复方阵 $A$ 的 Jordan 标准形 $J$ 与可逆过渡矩阵 $P$（满足 $P^{-1} A P = J$，即 $A P = P J$）通常分两步进行。
 

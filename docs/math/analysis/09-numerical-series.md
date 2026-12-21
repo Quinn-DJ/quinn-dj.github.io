@@ -14,9 +14,9 @@ tags:
 >
 > 本章讨论实数项无穷级数 $\sum_{n=1}^{\infty} x_n$ 与无穷乘积 $\prod_{n=1}^{\infty} p_n$ 的敛散性及运算性质。记级数的部分和为 $S_n = \sum_{k=1}^n x_k$，收敛时的余和为 $r_n = \sum_{k=n+1}^{\infty} x_k = S - S_n$；记无穷乘积的部分积为 $P_n = \prod_{k=1}^n p_k$。
 
-## 1. 数项级数的收敛性
+## 数项级数的收敛性
 
-### 1.1 基本定义与经典级数
+### 基本定义与经典级数
 
 > [!IMPORTANT]
 > **定义 9.1.1（数项级数的收敛与发散）**
@@ -35,7 +35,7 @@ tags:
 | $p$-级数 | $\sum_{n=1}^{\infty} \dfrac{1}{n^p}$ | $p > 1$ | $p \leqslant 1$（$p = 1$ 为调和级数） |
 | 交错等值级数 | $\sum_{n=1}^{\infty} (-1)^{n-1}$ | 无 | 恒发散（部分和在 $1, 0$ 间摆动） |
 
-### 1.2 级数的基本性质
+### 级数的基本性质
 
 > [!IMPORTANT]
 > **定理 9.1.1（级数收敛的必要条件）**
@@ -59,9 +59,9 @@ tags:
 
 ---
 
-## 2. 上极限与下极限
+## 上极限与下极限
 
-### 2.1 定义与等价刻画
+### 定义与等价刻画
 
 > [!IMPORTANT]
 > **定义 9.2.1（极限点、上极限与下极限）**
@@ -82,7 +82,7 @@ tags:
 >
 > 3. **$\varepsilon$-$N$ 刻画**（对有界数列，定理 9.2.3）：$\varlimsup_{n \to \infty} x_n = H$ 当且仅当对任意 $\varepsilon > 0$，存在 $N$ 使一切 $n > N$ 均有 $x_n < H + \varepsilon$，且有无穷多项满足 $x_n > H - \varepsilon$。下极限 $\varliminf_{n \to \infty} x_n = h$ 对称地刻画为：存在 $N$ 使一切 $n > N$ 均有 $x_n > h - \varepsilon$，且有无穷多项满足 $x_n < h + \varepsilon$。
 
-### 2.2 上极限与下极限的运算性质
+### 上极限与下极限的运算性质
 
 > [!IMPORTANT]
 > **定理 9.2.2（上、下极限的不等式与运算）**
@@ -102,7 +102,7 @@ tags:
 
 ---
 
-## 3. 正项级数
+## 正项级数
 
 若对一切 $n \geqslant 1$ 有 $x_n \geqslant 0$，则称 $\sum_{n=1}^{\infty} x_n$ 为**正项级数**。其部分和数列 $\{S_n\}$ 单调递增，故有最基本的判别准则：
 
@@ -111,7 +111,7 @@ tags:
 >
 > 正项级数 $\sum_{n=1}^{\infty} x_n$ 收敛的充要条件是其部分和数列 $\{S_n\}$ 有上界；否则发散于 $+\infty$。
 
-### 3.1 比较判别法
+### 比较判别法
 
 > [!IMPORTANT]
 > **定理 9.3.2（比较判别法及其极限形式）**
@@ -121,7 +121,7 @@ tags:
 > 1. **不等式形式**：若存在 $N$ 与常数 $A > 0$ 使一切 $n > N$ 有 $x_n \leqslant A y_n$，则 $\sum y_n$ 收敛推出 $\sum x_n$ 收敛；$\sum x_n$ 发散推出 $\sum y_n$ 发散。
 > 2. **极限形式**：设 $\lim_{n \to \infty} \frac{x_n}{y_n} = l$（$0 \leqslant l \leqslant +\infty$）。若 $0 \leqslant l < +\infty$ 且 $\sum y_n$ 收敛，则 $\sum x_n$ 收敛；若 $0 < l \leqslant +\infty$ 且 $\sum y_n$ 发散，则 $\sum x_n$ 发散。特别地，当 $0 < l < +\infty$ 时两者同敛散。
 
-### 3.2 Cauchy 根值判别法与 d'Alembert 比值判别法
+### Cauchy 根值判别法与 d'Alembert 比值判别法
 
 > [!IMPORTANT]
 > **引理 9.3.1（比值极限与根值极限的序关系）**
@@ -142,7 +142,7 @@ tags:
 
 由引理 9.3.1，凡 d'Alembert 判别法能判定的正项级数，Cauchy 判别法必能判定，反之不然（例如交替等比级数 $\frac{1}{2} + \frac{1}{3} + \frac{1}{2^2} + \frac{1}{3^2} + \dots$ 的根值上极限为 $\frac{1}{\sqrt{2}} < 1$，但比值下极限为 $0$、上极限为 $+\infty$）。
 
-### 3.3 Raabe 判别法与积分判别法
+### Raabe 判别法与积分判别法
 
 当 $\lim_{n \to \infty} \frac{x_{n+1}}{x_n} = 1$ 时，根值与比值判别法均失效，需进一步比较与 $p$-级数的衰减阶：
 
@@ -168,9 +168,9 @@ tags:
 
 ---
 
-## 4. 任意项级数
+## 任意项级数
 
-### 4.1 Cauchy 收敛原理、Leibniz 与 A-D 判别法
+### Cauchy 收敛原理、Leibniz 与 A-D 判别法
 
 > [!IMPORTANT]
 > **定理 9.4.1（级数的 Cauchy 收敛原理）**
@@ -211,7 +211,7 @@ tags:
 
 典型应用：利用三角求和公式 $2\sin\frac{x}{2}\sum_{k=1}^n \sin kx = \cos\frac{x}{2} - \cos\frac{2n+1}{2}x$，得 $\left|\sum_{k=1}^n \sin kx\right| \leqslant \frac{1}{|\sin(x/2)|}$（$x \ne 2k\pi$）。故只要 $\{a_n\}$ 单调趋于 $0$，就有 $\sum_{n=1}^{\infty} a_n \sin nx$ 对一切 $x \in \mathbb{R}$ 收敛，$\sum_{n=1}^{\infty} a_n \cos nx$ 对一切 $x \ne 2k\pi$ 收敛。
 
-### 4.2 绝对收敛、条件收敛与重排定理
+### 绝对收敛、条件收敛与重排定理
 
 > [!IMPORTANT]
 > **定义 9.4.1（绝对收敛与条件收敛）**
@@ -235,7 +235,7 @@ tags:
 
 *Riemann 重排定理证明思路*（有限 $a$）：因 $\sum x_n^+ = \sum x_n^- = +\infty$，依次取最少正项使部分和刚超过 $a$，再取最少负项使部分和刚低于 $a$，如此交替。由于 $x_n^+, x_n^- \to 0$，每一步越过 $a$ 的幅度趋于 $0$，故重排后的部分和收敛于 $a$。例如交错调和级数 $\sum \frac{(-1)^{n+1}}{n} = \ln 2$，按「一正两负」重排后其和变为 $\frac{1}{2}\ln 2$。
 
-### 4.3 级数的乘法（Cauchy 乘积）
+### 级数的乘法（Cauchy 乘积）
 
 对两个级数 $\sum_{n=1}^{\infty} a_n$ 与 $\sum_{n=1}^{\infty} b_n$，所有乘积项 $a_i b_j$ 构成无穷矩阵。按反对角线分组求和得到的级数
 
@@ -250,9 +250,9 @@ $$\sum_{n=1}^{\infty} c_n, \qquad c_n = \sum_{i+j=n+1} a_i b_j = a_1 b_n + a_2 b
 
 ---
 
-## 5. 无穷乘积
+## 无穷乘积
 
-### 5.1 定义与基本必要条件
+### 定义与基本必要条件
 
 > [!IMPORTANT]
 > **定义 9.5.1（无穷乘积的收敛与发散）**
@@ -269,7 +269,7 @@ $$\sum_{n=1}^{\infty} c_n, \qquad c_n = \sum_{i+j=n+1} a_i b_j = a_1 b_n + a_2 b
 - **Wallis 公式**：$\prod_{n=1}^{\infty} \left(1 - \frac{1}{(2n)^2}\right) = \frac{2}{\pi}$，即 $\frac{\pi}{2} = \frac{2}{1}\cdot\frac{2}{3}\cdot\frac{4}{3}\cdot\frac{4}{5}\cdots$；
 - **Viète 公式**：由 $\prod_{n=1}^{\infty} \cos\frac{x}{2^n} = \frac{\sin x}{x}$（$0 < x < \pi$）取 $x = \frac{\pi}{2}$ 得 $\frac{2}{\pi} = \cos\frac{\pi}{4}\cdot\cos\frac{\pi}{8}\cdot\cos\frac{\pi}{16}\cdots$。
 
-### 5.2 无穷乘积与无穷级数的联系
+### 无穷乘积与无穷级数的联系
 
 因收敛必要条件蕴含 $p_n$ 最终恒正，讨论敛散性时可不妨设 $p_n = 1 + a_n > 0$。取对数即把乘积转化为级数：
 

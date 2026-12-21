@@ -99,16 +99,16 @@ Runtime dependency: MathJax 3 is loaded from the unpkg CDN, so pages with formul
 
   | Series | Top-level heading | Sections | Heading English | Example |
   |--------|-------------------|----------|-----------------|---------|
-  | ADS | `# 第 N 讲：中文标题` | `## N. 中文（English）` + `### N.M 中文` | Yes (`##`) | `class01.md` |
+  | ADS | `# 第 N 讲：中文标题` | `## 中文（English）` + `### 中文` (unnumbered) | Yes (`##`) | `class01.md` |
   | OOP | `# NN: 中文 (English)` | `## 中文` + `### 中文` | Yes (`#`) | `04-operator-overloading.md` |
   | DSA | `# 第 N 章：中文` | `## 中文` (unnumbered) | No | `chap-06.md` |
   | Numerical linear algebra | `# NN: 中文` | `## 中文: $formula$` | No | `02-matrix-decomposition.md` |
   | Numerical analysis (`math/na`) | `# 第 N 章：中文标题` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-computer-arithmetic.md` |
-  | ODE | `# 第N章：中文` | `## N. 中文` + GitHub callouts | No | `01-basic-concepts.md` |
+  | ODE | `# 第N章：中文` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-basic-concepts.md` |
   | Analysis / Algebra / Prob | `# 第N章：中文` | `## 中文` + `### 中文` (unnumbered) + GitHub callouts | No | `01-sets-and-mappings.md` |
   | Future / new series | `# 第 N 讲/章：中文标题` | `## 中文` + `### 中文` (unnumbered) | No | |
 
-- **No section heading numbers**: For new notes (including Numerical Analysis and future series), do not add numeric prefixes (`1.`, `1.1`, etc.) to `##` / `###` headings. Keep section headings unnumbered (`## 中文`, `### 中文`).
+- **No section heading numbers**: Across all articles on the site, do not add numeric or Chinese-numeral prefixes (`1.`, `1.1`, `一、`, etc.) to `##` / `###` / `####` headings. Keep section headings unnumbered (`## 中文`, `### 中文`) so the right-hand TOC stays clean.
 
 - Notes must be directly usable for review and problem solving (the user works exercises such as 2-3 tree insertions and B+ tree true/false questions from these notes). Definitions, properties, procedures, edge cases, and complexity must all be findable, not just conclusions.
 

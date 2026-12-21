@@ -14,9 +14,9 @@ tags:
 >
 > 本章讨论两类突破 Riemann 积分限制的反常积分（广义积分）：积分区间无界的**无穷限反常积分**与被积函数在局部无界的**无界函数反常积分**。此前讨论的有限闭区间上有界函数的 Riemann 积分相应称为**正常积分**。
 
-## 1. 反常积分的概念和计算
+## 反常积分的概念和计算
 
-### 1.1 无穷限反常积分与无界函数反常积分
+### 无穷限反常积分与无界函数反常积分
 
 > [!IMPORTANT]
 > **定义 8.1.1（无穷限反常积分）**
@@ -52,7 +52,7 @@ $$\int_a^{+\infty} f(x)\,\mathrm{d}x = \int_0^{1/a} \frac{1}{t^2} f\!\left(\frac
 
 无穷限反常积分转化为奇点在 $t = 0$ 处的无界函数反常积分。
 
-### 1.2 基准 $p$-积分与收敛的常见误区
+### 基准 $p$-积分与收敛的常见误区
 
 两类 $p$-积分是后续比较判别法的基本标尺，其敛散性结论汇总如下：
 
@@ -76,9 +76,9 @@ $$\int_a^{+\infty} f(x)\,\mathrm{d}x = \int_0^{1/a} \frac{1}{t^2} f\!\left(\frac
 >
 > 对任意 $A \in [n, n + 1)$，因 $f \geqslant 0$ 有 $\int_1^n f \leqslant \int_1^A f \leqslant \int_1^{n+1} f$，两端的裂项和均收敛于 $1$，故 $\int_1^{+\infty} f(x)\,\mathrm{d}x = 1$，但 $f$ 在 $[1, +\infty)$ 上无界。将每个矩形改为光滑窄峰，同样可构造光滑无界但反常积分收敛的函数。
 
-若附加上**一致连续**条件，则可保证趋于零（见本节末尾或 2.4 节例 8.2.3）。
+若附加上**一致连续**条件，则可保证趋于零（见本节末尾或下文“无界函数反常积分的判别法与一致连续性推论”例 8.2.3）。
 
-### 1.3 反常积分的计算、性质与 Cauchy 主值
+### 反常积分的计算、性质与 Cauchy 主值
 
 正常积分的线性性、保序性、区间可加性、换元法与分部积分法对收敛的反常积分均相应成立，形式上可沿用 Newton-Leibniz 记号 $\int_a^{+\infty} f(x)\,\mathrm{d}x = F(x)\big|_a^{+\infty} = \lim_{x\to+\infty}F(x) - F(a)$ 及 $\int_a^b f(x)\,\mathrm{d}x = F(b^-) - F(a)$。但**乘积可积性不再成立**（例如 $f(x) = g(x) = x^{-1/2}$ 在 $(0, 1]$ 上反常可积，但 $f(x)g(x) = x^{-1}$ 在 $(0, 1]$ 上发散）。
 
@@ -105,11 +105,11 @@ $$\int_a^{+\infty} f(x)\,\mathrm{d}x = \int_0^{1/a} \frac{1}{t^2} f\!\left(\frac
 
 ---
 
-## 2. 反常积分的收敛判别法
+## 反常积分的收敛判别法
 
-以下定理均以 $\int_a^{+\infty} f(x)\,\mathrm{d}x$ 为主陈述，并在 2.4 节给出无界函数情形的平行结果。
+以下定理均以 $\int_a^{+\infty} f(x)\,\mathrm{d}x$ 为主陈述，并在下文“无界函数反常积分的判别法与一致连续性推论”中给出无界函数情形的平行结果。
 
-### 2.1 Cauchy 收敛原理与绝对收敛
+### Cauchy 收敛原理与绝对收敛
 
 > [!IMPORTANT]
 > **定理 8.2.1（反常积分的 Cauchy 收敛原理）**
@@ -130,7 +130,7 @@ $$\int_a^{+\infty} f(x)\,\mathrm{d}x = \int_0^{1/a} \frac{1}{t^2} f\!\left(\frac
 
 *证明*：由 $\left|\int_A^{A'} f(x)\,\mathrm{d}x\right| \leqslant \int_A^{A'} |f(x)|\,\mathrm{d}x$ 与 Cauchy 收敛原理即得。
 
-### 2.2 非负函数反常积分的收敛判别法
+### 非负函数反常积分的收敛判别法
 
 当 $f(x) \geqslant 0$ 时，变上限积分 $F(A) = \int_a^A f(x)\,\mathrm{d}x$ 单调递增，故 $\int_a^{+\infty} f(x)\,\mathrm{d}x$ 收敛当且仅当 $F(A)$ 在 $[a, +\infty)$ 上有上界。
 
@@ -152,7 +152,7 @@ $$\int_a^{+\infty} f(x)\,\mathrm{d}x = \int_0^{1/a} \frac{1}{t^2} f\!\left(\frac
 > 1. **不等式形式**：若在某 $[A, +\infty)$ 上有 $f(x) \leqslant \frac{K}{x^p}$ 且 $p > 1$，则 $\int_a^{+\infty} f(x)\,\mathrm{d}x$ 收敛；若 $f(x) \geqslant \frac{K}{x^p}$ 且 $p \leqslant 1$，则发散。
 > 2. **极限形式**：设 $\lim_{x \to +\infty} x^p f(x) = l$。若 $0 \leqslant l < +\infty$ 且 $p > 1$，则收敛；若 $0 < l \leqslant +\infty$ 且 $p \leqslant 1$，则发散。
 
-### 2.3 一般函数反常积分的判别法（Dirichlet 与 Abel 判别法）
+### 一般函数反常积分的判别法（Dirichlet 与 Abel 判别法）
 
 对变号函数，先建立积分第二中值定理作为工具。
 
@@ -202,7 +202,7 @@ $$\left| \int_A^{A'} f(x)g(x)\,\mathrm{d}x \right| \leqslant |g(A)|\left|\int_A^
 >
 > 综上，$\int_1^{+\infty} \frac{\sin x}{x}\,\mathrm{d}x$ **条件收敛**。再乘以 $[1, +\infty)$ 上单调有界函数 $\arctan x$，由 Abel 判别法知 $\int_1^{+\infty}\frac{\sin x\arctan x}{x}\,\mathrm{d}x$ 同样条件收敛。
 
-### 2.4 无界函数反常积分的判别法与一致连续性推论
+### 无界函数反常积分的判别法与一致连续性推论
 
 对在 $[a, b]$ 上仅有右端点 $x = b$ 为奇点的无界函数 $f$，全部判别法平行成立（奇点在 $a$ 时只需把 $b - x$ 换为 $x - a$）：
 

@@ -17,9 +17,9 @@ tags:
 
 ---
 
-## 1. 含参变量的常义积分
+## 含参变量的常义积分
 
-### 1.1 定义
+### 定义
 
 设 $f(x, y)$ 在闭矩形 $[a, b] \times [c, d]$ 上连续，对任意固定的 $y \in [c, d]$，积分
 
@@ -29,7 +29,7 @@ $$
 
 确定一个关于参变量 $y$ 的一元函数，称为**含参变量常义积分**（proper parametric integral）。例如椭圆 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$（$b > a > 0$）的四分之一周长可表为 $b\int_0^{\pi/2}\sqrt{1 - k^2\sin^2 t}\,\mathrm{d}t$（$k = \frac{\sqrt{b^2 - a^2}}{b}$），其中积分即为第二类完全椭圆积分。
 
-### 1.2 分析性质
+### 分析性质
 
 > [!IMPORTANT]
 > **定理 15.1.1（连续性定理）**
@@ -117,9 +117,9 @@ $$
 
 ---
 
-## 2. 含参变量的反常积分
+## 含参变量的反常积分
 
-### 2.1 一致收敛的定义
+### 一致收敛的定义
 
 > [!IMPORTANT]
 > **定义 15.2.1（含参变量反常积分的一致收敛）**
@@ -141,7 +141,7 @@ $$
 
 若含参反常积分在开区间 $(c, d)$ 的任意闭子区间 $[c_1, d_1] \subset (c, d)$ 上一致收敛，则称它在 $(c, d)$ 上**内闭一致收敛**。例如 $\int_0^{+\infty}\mathrm{e}^{-\alpha x}\,\mathrm{d}x$ 在 $[\alpha_0, +\infty)$（$\alpha_0 > 0$）上一致收敛，从而在 $(0, +\infty)$ 上内闭一致收敛，但在 $(0, +\infty)$ 上不一致收敛（因为对任意 $A > 0$，$\lim_{\alpha \to 0^+}\int_A^{+\infty}\mathrm{e}^{-\alpha x}\,\mathrm{d}x = \lim_{\alpha \to 0^+}\frac{\mathrm{e}^{-\alpha A}}{\alpha} = +\infty$）。
 
-### 2.2 一致收敛的判别法
+### 一致收敛的判别法
 
 以下均以无穷区间 $\int_a^{+\infty} f(x, y)\,\mathrm{d}x$ 为例陈述，无界函数情形完全平行。
 
@@ -209,7 +209,7 @@ $$
 > - 对 $I_1$，在 $(0, 1] \times [p_0, p_1]$ 上有 $\left|\frac{\cos x^2}{x^p}\right| \leqslant \frac{1}{x^{p_1}}$，因 $p_1 < 1$ 故 $\int_0^1 x^{-p_1}\,\mathrm{d}x$ 收敛，由 Weierstrass 判别法知 $I_1$ 一致收敛。
 > - 对 $I_2$，作代换 $t = x^2$ 得 $I_2 = \frac{1}{2}\int_1^{+\infty}\frac{\cos t}{t^{(p+1)/2}}\,\mathrm{d}t$。因 $\left|\int_1^A \cos t\,\mathrm{d}t\right| \leqslant 2$，且 $t^{-(p+1)/2}$ 关于 $t$ 单调递减并被 $t^{-(p_0+1)/2}$ 控制（$p_0 + 1 > 0$），一致趋于 $0$，由 Dirichlet 判别法知 $I_2$ 一致收敛。
 
-### 2.3 一致收敛积分的分析性质
+### 一致收敛积分的分析性质
 
 任取严格递增数列 $\{a_n\}$ 满足 $a_0 = a, a_n \to +\infty$，置 $u_n(y) = \int_{a_{n-1}}^{a_n} f(x, y)\,\mathrm{d}x$，则 $\int_a^{+\infty} f(x, y)\,\mathrm{d}x = \sum_{n=1}^\infty u_n(y)$。
 
@@ -285,9 +285,9 @@ $$
 
 ---
 
-## 3. Euler 积分
+## Euler 积分
 
-### 3.1 Beta 函数（第一类 Euler 积分）
+### Beta 函数（第一类 Euler 积分）
 
 > [!IMPORTANT]
 > **定义 15.3.1（Beta 函数）**
@@ -318,7 +318,7 @@ Beta 函数的基本性质：
         \mathrm{B}(p, q) = \int_0^{+\infty}\frac{t^{q-1}}{(1 + t)^{p+q}}\,\mathrm{d}t = \int_0^1 \frac{t^{p-1} + t^{q-1}}{(1 + t)^{p+q}}\,\mathrm{d}t.
         $$
 
-### 3.2 Gamma 函数（第二类 Euler 积分）
+### Gamma 函数（第二类 Euler 积分）
 
 > [!IMPORTANT]
 > **定义 15.3.2（Gamma 函数）**
@@ -345,7 +345,7 @@ Gamma 函数的基本性质：
     - 令 $x = \alpha t$（$\alpha > 0$）：$\Gamma(s) = \alpha^s\int_0^{+\infty} t^{s-1}\mathrm{e}^{-\alpha t}\,\mathrm{d}t$。
 4. **定义域延拓**：反复利用 $\Gamma(s) = \frac{\Gamma(s + 1)}{s}$ 可将 $\Gamma(s)$ 逐段延拓到 $\mathbb{R} \setminus \{0, -1, -2, \dots\}$ 上。
 
-### 3.3 Beta 与 Gamma 函数的关系及重要公式
+### Beta 与 Gamma 函数的关系及重要公式
 
 > [!IMPORTANT]
 > **定理 15.3.1（Beta 与 Gamma 函数的关系）**

@@ -14,9 +14,9 @@ tags:
 >
 > 本章向量默认视作列向量 $\boldsymbol{x} = (x_1, \dots, x_n)^{\mathrm{T}}$。函数 $f$ 关于第 $i$ 个变量的偏导数记为 $\frac{\partial f}{\partial x_i}$ 或 $f_{x_i}$（复合抽象函数有时记为 $f_i$）。映射 $\boldsymbol{f}: D \subset \mathbb{R}^n \to \mathbb{R}^m$ 的导数（Jacobi 矩阵）记为 $\boldsymbol{f}'(\boldsymbol{x})$ 或 $J_{\boldsymbol{f}}(\boldsymbol{x}) = \left(\frac{\partial f_i}{\partial x_j}\right)_{m \times n}$。
 
-## 1. 偏导数与全微分
+## 偏导数与全微分
 
-### 1.1 偏导数、方向导数与全微分
+### 偏导数、方向导数与全微分
 
 > [!IMPORTANT]
 > **定义 12.1.1（偏导数、方向导数与全微分）**
@@ -55,7 +55,7 @@ tags:
 
 *证明要点*（二元情形）：将增量拆为 $[f(x_0+\Delta x, y_0+\Delta y) - f(x_0, y_0+\Delta y)] + [f(x_0, y_0+\Delta y) - f(x_0, y_0)]$，分别应用一元 Lagrange 中值定理，再利用 $f_x, f_y$ 在 $(x_0, y_0)$ 处的连续性即得 $f_x(x_0, y_0)\Delta x + f_y(x_0, y_0)\Delta y + o(\sqrt{\Delta x^2 + \Delta y^2})$。
 
-### 1.2 高阶偏导数、高阶微分与向量值函数的导数
+### 高阶偏导数、高阶微分与向量值函数的导数
 
 混合偏导数一般依赖于求导次序（反例：$f(x, y) = xy\frac{x^2 - y^2}{x^2 + y^2}$ 在原点取 $0$，有 $f_{xy}(0, 0) = -1 \ne 1 = f_{yx}(0, 0)$），但在连续性条件下可交换：
 
@@ -74,7 +74,7 @@ $$\mathrm{d}\boldsymbol{y} = \boldsymbol{f}'(\boldsymbol{x}_0)\,\mathrm{d}\bolds
 
 ---
 
-## 2. 多元复合函数的求导法则
+## 多元复合函数的求导法则
 
 > [!IMPORTANT]
 > **定理 12.2.1（链式法则）**
@@ -99,7 +99,7 @@ $$\mathrm{d}^2 z = \frac{\partial^2 z}{\partial x^2}\mathrm{d}x^2 + 2\frac{\part
 
 ---
 
-## 3. 中值定理和 Taylor 公式
+## 中值定理和 Taylor 公式
 
 若连接区域 $D \subset \mathbb{R}^n$ 中任意两点的线段完全含于 $D$，称 $D$ 为**凸区域**。对辅助一元函数 $\varphi(t) = f(\boldsymbol{x}_0 + t\Delta\boldsymbol{x})$（$t \in [0, 1]$）应用一元 Lagrange 中值定理与一元 Taylor 公式，即得高维推广：
 
@@ -119,9 +119,9 @@ $$\mathrm{d}^2 z = \frac{\partial^2 z}{\partial x^2}\mathrm{d}x^2 + 2\frac{\part
 
 ---
 
-## 4. 隐函数与逆映射定理
+## 隐函数与逆映射定理
 
-### 4.1 单个方程与方程组的隐函数存在定理
+### 单个方程与方程组的隐函数存在定理
 
 > [!IMPORTANT]
 > **定理 12.4.1（多元隐函数存在定理：单个方程）**
@@ -145,7 +145,7 @@ $$\mathrm{d}^2 z = \frac{\partial^2 z}{\partial x^2}\mathrm{d}x^2 + 2\frac{\part
 >
 > 按 Cramer 法则展开的分量形式为 $\frac{\partial y_k}{\partial x_j} = -\frac{\partial(F_1, \dots, F_m)/\partial(y_1, \dots, y_{k-1}, x_j, y_{k+1}, \dots, y_m)}{\partial(F_1, \dots, F_m)/\partial(y_1, \dots, y_m)}$。
 
-### 4.2 逆映射定理与开映射推论
+### 逆映射定理与开映射推论
 
 > [!IMPORTANT]
 > **定理 12.4.3（逆映射定理）**
@@ -158,7 +158,7 @@ $$\mathrm{d}^2 z = \frac{\partial^2 z}{\partial x^2}\mathrm{d}x^2 + 2\frac{\part
 
 ---
 
-## 5. 偏导数在几何中的应用
+## 偏导数在几何中的应用
 
 空间光滑曲线与光滑曲面在点 $P_0(x_0, y_0, z_0)$ 处的切线、法平面、切平面与法线公式汇总如下：
 
@@ -174,9 +174,9 @@ $$\mathrm{d}^2 z = \frac{\partial^2 z}{\partial x^2}\mathrm{d}x^2 + 2\frac{\part
 
 ---
 
-## 6. 无条件极值
+## 无条件极值
 
-### 6.1 极值的必要条件与二阶充分条件
+### 极值的必要条件与二阶充分条件
 
 > [!IMPORTANT]
 > **定理 12.6.1（极值的必要条件与 Hessian 充分条件）**
@@ -192,7 +192,7 @@ $$\mathrm{d}^2 z = \frac{\partial^2 z}{\partial x^2}\mathrm{d}x^2 + 2\frac{\part
 
 二元情形特例：记 $A = f_{xx}(x_0, y_0), B = f_{xy}(x_0, y_0), C = f_{yy}(x_0, y_0)$ 与 $H = AC - B^2$。当 $H > 0$ 时，$A > 0$ 为极小值、$A < 0$ 为极大值；当 $H < 0$ 时非极值；$H = 0$ 时不定。
 
-### 6.2 最值与最小二乘法
+### 最值与最小二乘法
 
 - **闭区域上的最值**：先求区域内部的驻点与不可偏导点，再求边界上的最值（可化为低维或条件极值问题），最后比较全部候选点函数值。
 - **线性最小二乘法**：给定数据 $(x_i, y_i)$（$i = 1, \dots, n$），极小化误差平方和 $Q(a, b) = \sum_{i=1}^n (y_i - a x_i - b)^2$，由 $\frac{\partial Q}{\partial a} = \frac{\partial Q}{\partial b} = 0$ 得正规方程组
@@ -201,7 +201,7 @@ $$\mathrm{d}^2 z = \frac{\partial^2 z}{\partial x^2}\mathrm{d}x^2 + 2\frac{\part
 
 ---
 
-## 7. 条件极值问题与 Lagrange 乘数法
+## 条件极值问题与 Lagrange 乘数法
 
 考虑求目标函数 $f(x_1, \dots, x_n)$ 在 $m$（$m < n$）个等式约束 $g_i(x_1, \dots, x_n) = 0$（$i = 1, \dots, m$）下的极值，设 $f, g_i \in C^1$ 且约束 Jacobi 矩阵 $\left(\frac{\partial g_i}{\partial x_j}\right)_{m \times n}$ 在约束集上恒满秩（秩为 $m$）。
 
