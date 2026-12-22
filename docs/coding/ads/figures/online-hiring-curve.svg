@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-label="左图展示在线雇佣事件 Si 的成功条件，右图展示成功概率下界 (k/N) ln(N/k) 在 k/N = 1/e 处取最大值 1/e">
+  <style>
+    text{font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif}
+    .panel{fill:#f7f8fb;stroke:#d9dde7;stroke-width:1.2}
+    .box{fill:#ffffff;stroke:#5f6c82;stroke-width:1.5}
+    .box-obs{fill:#eef1ff;stroke:#4b5bb7;stroke-width:1.8}
+    .box-skip{fill:#f2f4f8;stroke:#8c95a6;stroke-width:1.5;stroke-dasharray:5 3}
+    .box-good{fill:#e7f4e8;stroke:#2e7d32;stroke-width:2}
+    .box-warn{fill:#fdecec;stroke:#b94a48;stroke-width:1.6}
+    .box-mid{fill:#fff4e2;stroke:#c47a1c;stroke-width:2}
+    .axis{stroke:#8c95a6;stroke-width:1.4;fill:none}
+    .curve{fill:none;stroke:#4b5bb7;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#2e7d32;stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+    .edge{stroke:#8c95a6;stroke-width:1.6;fill:none}
+    .title{fill:#1f2330;font-size:17px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .txt{fill:#1f2330;font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+    .lbl{fill:#3c4043;font-size:13px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#5f6673;font-size:12px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .good{fill:#1f6f2c;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .accent{fill:#3b4ca8;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .bad{fill:#a83333;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#222635;stroke:#41485c}
+      .box{fill:#292e3d;stroke:#c2c7d2}
+      .box-obs{fill:#29345f;stroke:#aeb8ff}
+      .box-skip{fill:#2b3040;stroke:#98a0b2}
+      .box-good{fill:#24452f;stroke:#81c784}
+      .box-warn{fill:#4a292b;stroke:#ef9a9a}
+      .box-mid{fill:#4a3920;stroke:#f3b562}
+      .axis{stroke:#a0a8b8}
+      .curve{stroke:#9aa8ff}
+      .guide{stroke:#81c784}
+      .edge{stroke:#a0a8b8}
+      .title{fill:#eef0f6}
+      .txt{fill:#eef0f6}
+      .lbl{fill:#d6d9e2}
+      .small{fill:#b7bcc9}
+      .good{fill:#a5d6a7}
+      .accent{fill:#aeb8ff}
+      .bad{fill:#ef9a9a}
+    }
+  </style>  <rect class="panel" x="20" y="20" width="515" height="380" rx="12"/>
+  <text class="title" x="277" y="52">事件 Si：第 i 位是最佳且恰好被雇佣</text>
+  <rect class="box-obs" x="48" y="155" width="150" height="56" rx="8"/>
+  <text class="txt" x="123" y="175">1 … k</text>
+  <text class="small" x="123" y="195">只面试，取 BestQ</text>
+  <rect class="box-skip" x="206" y="155" width="128" height="56" rx="8"/>
+  <text class="txt" x="270" y="175">k+1 … i-1</text>
+  <text class="small" x="270" y="195">无人超过 BestQ</text>
+  <rect class="box-good" x="342" y="155" width="64" height="56" rx="8"/>
+  <text class="good" x="374" y="175">第 i 位</text>
+  <text class="small" x="374" y="195">全场最佳</text>
+  <rect class="box" x="414" y="155" width="92" height="56" rx="8"/>
+  <text class="txt" x="460" y="175">i+1 … N</text>
+  <text class="small" x="460" y="195">已结束</text>
+  <text class="accent" x="277" y="262">事件 Bi（前 i-1 人中的最佳落在 1…k）：概率 = k / (i - 1)</text>
+  <text class="good" x="277" y="294">事件 Ai（全场最佳恰好在位置 i）：概率 = 1 / N</text>
+  <text class="lbl" x="277" y="330">Ai 与 Bi 相互独立，故 Pr[Si] = (1 / N) · k / (i - 1)</text>
+  <text class="small" x="277" y="360">对 i = k+1 … N 求和，积分放缩得下界 (k / N) ln(N / k)</text>
+  <rect class="panel" x="555" y="20" width="465" height="380" rx="12"/>
+  <text class="title" x="787" y="52">成功概率下界 f(x) = -x ln x（x = k / N）</text>
+  <line class="axis" x1="615" y1="335" x2="991" y2="335"/>
+  <line class="axis" x1="615" y1="335" x2="615" y2="94"/>
+  <text class="small" x="981" y="357">x = k/N</text>
+  <text class="small" x="643" y="98">概率下界</text>
+  <polyline class="curve" points="615.0,335.0 619.5,307.6 624.0,288.9 628.5,273.4 633.0,260.1 637.5,248.4 642.0,237.9 646.5,228.4 651.0,219.9 655.5,212.1 660.0,205.0 664.5,198.6 669.0,192.7 673.5,187.4 678.0,182.5 682.5,178.1 687.0,174.1 691.5,170.4 696.0,167.2 700.5,164.3 705.0,161.7 709.5,159.5 714.0,157.5 718.5,155.8 723.0,154.4 727.5,153.3 732.0,152.4 736.5,151.7 741.0,151.3 745.5,151.1 750.0,151.1 754.5,151.3 759.0,151.7 763.5,152.4 768.0,153.2 772.5,154.2 777.0,155.3 781.5,156.7 786.0,158.2 790.5,159.9 795.0,161.7 799.5,163.7 804.0,165.9 808.5,168.2 813.0,170.6 817.5,173.2 822.0,175.9 826.5,178.8 831.0,181.8 835.5,184.9 840.0,188.1 844.5,191.5 849.0,195.0 853.5,198.6 858.0,202.3 862.5,206.2 867.0,210.2 871.5,214.2 876.0,218.4 880.5,222.7 885.0,227.1 889.5,231.6 894.0,236.2 898.5,240.9 903.0,245.7 907.5,250.6 912.0,255.6 916.5,260.7 921.0,265.9 925.5,271.2 930.0,276.6 934.5,282.0 939.0,287.6 943.5,293.2 948.0,298.9 952.5,304.7 957.0,310.6 961.5,316.6 966.0,322.7 970.5,328.8 975.0,335.0"/>
+  <line class="guide" x1="747.4" y1="335" x2="747.4" y2="151.1"/>
+  <line class="guide" x1="615" y1="151.1" x2="747.4" y2="151.1"/>
+  <circle class="box-good" cx="747.4" cy="151.1" r="6.5"/>
+  <text class="good" x="829.4" y="139.1">峰值 (1/e, 1/e)</text>
+  <text class="small" x="829.4" y="161.1">≈ (0.368, 0.368)</text>
+  <text class="small" x="615" y="353">0</text>
+  <text class="good" x="747.4" y="353">1/e</text>
+  <text class="small" x="975" y="353">1</text>
+  <text class="good" x="591" y="151.1">1/e</text>
+</svg>

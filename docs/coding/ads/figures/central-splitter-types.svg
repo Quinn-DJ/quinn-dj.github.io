@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img" aria-label="左图展示排序后位于中间 N/2 区间的中心分割元，右图展示按规模分层的 Type j 子问题互不相交">
+  <style>
+    text{font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif}
+    .panel{fill:#f7f8fb;stroke:#d9dde7;stroke-width:1.2}
+    .box{fill:#ffffff;stroke:#5f6c82;stroke-width:1.5}
+    .box-obs{fill:#eef1ff;stroke:#4b5bb7;stroke-width:1.8}
+    .box-skip{fill:#f2f4f8;stroke:#8c95a6;stroke-width:1.5;stroke-dasharray:5 3}
+    .box-good{fill:#e7f4e8;stroke:#2e7d32;stroke-width:2}
+    .box-warn{fill:#fdecec;stroke:#b94a48;stroke-width:1.6}
+    .box-mid{fill:#fff4e2;stroke:#c47a1c;stroke-width:2}
+    .axis{stroke:#8c95a6;stroke-width:1.4;fill:none}
+    .curve{fill:none;stroke:#4b5bb7;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#2e7d32;stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+    .edge{stroke:#8c95a6;stroke-width:1.6;fill:none}
+    .title{fill:#1f2330;font-size:17px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .txt{fill:#1f2330;font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+    .lbl{fill:#3c4043;font-size:13px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#5f6673;font-size:12px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .good{fill:#1f6f2c;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .accent{fill:#3b4ca8;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .bad{fill:#a83333;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#222635;stroke:#41485c}
+      .box{fill:#292e3d;stroke:#c2c7d2}
+      .box-obs{fill:#29345f;stroke:#aeb8ff}
+      .box-skip{fill:#2b3040;stroke:#98a0b2}
+      .box-good{fill:#24452f;stroke:#81c784}
+      .box-warn{fill:#4a292b;stroke:#ef9a9a}
+      .box-mid{fill:#4a3920;stroke:#f3b562}
+      .axis{stroke:#a0a8b8}
+      .curve{stroke:#9aa8ff}
+      .guide{stroke:#81c784}
+      .edge{stroke:#a0a8b8}
+      .title{fill:#eef0f6}
+      .txt{fill:#eef0f6}
+      .lbl{fill:#d6d9e2}
+      .small{fill:#b7bcc9}
+      .good{fill:#a5d6a7}
+      .accent{fill:#aeb8ff}
+      .bad{fill:#ef9a9a}
+    }
+  </style>  <rect class="panel" x="20" y="20" width="465" height="360" rx="12"/>
+  <text class="title" x="252" y="52">中心分割元（Central Splitter）</text>
+  <rect class="box-warn" x="55" y="148" width="98.75" height="58" rx="6"/>
+  <rect class="box-good" x="153.75" y="148" width="197.5" height="58" rx="6"/>
+  <rect class="box-warn" x="351.25" y="148" width="98.75" height="58" rx="6"/>
+  <text class="bad" x="104.375" y="177">前 N/4</text>
+  <text class="good" x="252.5" y="168">中间 N/2 个元素</text>
+  <text class="small" x="252.5" y="189">两侧各至少 N/4</text>
+  <text class="bad" x="400.625" y="177">后 N/4</text>
+  <text class="lbl" x="252" y="122">按值排序后的当前集合 S（大小 |S| = N）</text>
+  <text class="good" x="252" y="248">随机选主元命中的概率 Pr = 1/2</text>
+  <text class="lbl" x="252" y="280">期望尝试次数 ≤ 2，单子问题期望耗时 O(|S|)</text>
+  <text class="small" x="252" y="314">拆分后左右子问题规模均 ≤ (3/4)|S|</text>
+  <rect class="panel" x="505" y="20" width="515" height="360" rx="12"/>
+  <text class="title" x="762" y="52">按规模分型（Type j）汇总期望工作量</text>
+  <text class="accent" x="955" y="107">Type 0</text>
+  <text class="small" x="955" y="127">总期望 O(N)</text>
+  <text class="small" x="715" y="89">(3/4)N < |S| ≤ N</text>
+  <rect class="box-obs" x="535" y="101" width="360" height="36" rx="7"/>
+  <text class="txt" x="715" y="119">≤ 1 个子问题</text>
+  <text class="accent" x="955" y="185">Type 1</text>
+  <text class="small" x="955" y="205">总期望 O(N)</text>
+  <text class="small" x="715" y="167">(3/4)²N < |S| ≤ (3/4)N</text>
+  <rect class="box-good" x="535" y="179" width="172" height="36" rx="7"/>
+  <text class="txt" x="621" y="197">子问题 A</text>
+  <rect class="box-good" x="717" y="179" width="178" height="36" rx="7"/>
+  <text class="txt" x="806" y="197">子问题 B</text>
+  <text class="accent" x="955" y="263">Type j</text>
+  <text class="small" x="955" y="283">总期望 O(N)</text>
+  <text class="small" x="715" y="245">(3/4)^(j+1)N < |S| ≤ (3/4)^j N</text>
+  <rect class="box-mid" x="535" y="257" width="82" height="36" rx="7"/>
+  <text class="txt" x="576" y="275">S₁</text>
+  <rect class="box-mid" x="625" y="257" width="82" height="36" rx="7"/>
+  <text class="txt" x="666" y="275">S₂</text>
+  <rect class="box-mid" x="715" y="257" width="82" height="36" rx="7"/>
+  <text class="txt" x="756" y="275">…</text>
+  <rect class="box-mid" x="805" y="257" width="90" height="36" rx="7"/>
+  <text class="txt" x="850" y="275">≤ (4/3)^(j+1) 个</text>
+  <text class="lbl" x="762" y="330">同一 Type j 的子问题两两不相交，每个期望耗时 O(N·(3/4)^j)</text>
+  <text class="good" x="762" y="356">共 ≤ log_{4/3} N 个类型 ⇒ 总期望运行时间 O(N log N)</text>
+</svg>
