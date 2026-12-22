@@ -149,7 +149,8 @@ nav = [
       { "11. 近似算法" = "coding/ads/class11.md" },
       { "12. 局部搜索" = "coding/ads/class12.md" },
       { "13. 随机算法" = "coding/ads/class13.md" },
-      { "14. 并行算法" = "coding/ads/class14.md" }
+      { "14. 并行算法" = "coding/ads/class14.md" },
+      { "15. 外部排序" = "coding/ads/class15.md" }
     ] }
   ] },
 

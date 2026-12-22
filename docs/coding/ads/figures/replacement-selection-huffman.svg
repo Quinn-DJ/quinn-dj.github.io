@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img" aria-label="左图展示置换选择最小堆与冻结区如何生成超过内存容量 M=3 的顺串；右图展示长度 2、4、5、15 的 Huffman 最优归并树">
+  <style>
+    text{font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif}
+    .panel{fill:#f7f8fb;stroke:#d9dde7;stroke-width:1.2}
+    .hdr{fill:#eef1ff;stroke:#4b5bb7;stroke-width:1.4}
+    .cell{fill:#ffffff;stroke:#cfd5e2;stroke-width:1.1}
+    .cell-zero{fill:#f2f4f8;stroke:#cfd5e2;stroke-width:1.1}
+    .cell-out{fill:#e7f4e8;stroke:#2e7d32;stroke-width:1.5}
+    .cell-done{fill:#fff4e2;stroke:#c47a1c;stroke-width:1.8}
+    .node-int{fill:#eef1ff;stroke:#4b5bb7;stroke-width:1.8}
+    .node-leaf{fill:#e7f4e8;stroke:#2e7d32;stroke-width:1.8}
+    .box-act{fill:#eef1ff;stroke:#4b5bb7;stroke-width:1.8}
+    .box-frz{fill:#fdecec;stroke:#b94a48;stroke-width:1.8;stroke-dasharray:5 3}
+    .edge{stroke:#8c95a6;stroke-width:1.7;fill:none}
+    .title{fill:#1f2330;font-size:17px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .txt{fill:#1f2330;font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+    .lbl{fill:#3c4043;font-size:13px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#5f6673;font-size:12px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .accent{fill:#3b4ca8;font-size:13.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .good{fill:#1f6f2c;font-size:13.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .bad{fill:#a83333;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#222635;stroke:#41485c}
+      .hdr{fill:#29345f;stroke:#aeb8ff}
+      .cell{fill:#292e3d;stroke:#485066}
+      .cell-zero{fill:#252938;stroke:#485066}
+      .cell-out{fill:#24452f;stroke:#81c784}
+      .cell-done{fill:#4a3920;stroke:#f3b562}
+      .node-int{fill:#29345f;stroke:#aeb8ff}
+      .node-leaf{fill:#24452f;stroke:#81c784}
+      .box-act{fill:#29345f;stroke:#aeb8ff}
+      .box-frz{fill:#4a292b;stroke:#ef9a9a}
+      .edge{stroke:#a0a8b8}
+      .title{fill:#eef0f6}
+      .txt{fill:#eef0f6}
+      .lbl{fill:#d6d9e2}
+      .small{fill:#b7bcc9}
+      .accent{fill:#aeb8ff}
+      .good{fill:#a5d6a7}
+      .bad{fill:#ef9a9a}
+    }
+  </style>  <rect class="panel" x="20" y="20" width="535" height="360" rx="12"/>
+  <text class="title" x="287" y="50">置换选择（M = 3）：生成 Run 1 过程</text>
+  <text class="small" x="287" y="74">蓝框为当前顺串活跃堆，红虚框为冻结区（留给下一顺串）</text>
+  <text class="lbl" x="92" y="120">初始堆</text>
+  <rect class="box-act" x="162" y="104" width="54" height="32" rx="6"/>
+  <text class="accent" x="189" y="120">11</text>
+  <rect class="box-act" x="224" y="104" width="54" height="32" rx="6"/>
+  <text class="accent" x="251" y="120">81</text>
+  <rect class="box-act" x="286" y="104" width="54" height="32" rx="6"/>
+  <text class="accent" x="313" y="120">94</text>
+  <text class="good" x="452" y="120">—</text>
+  <text class="lbl" x="92" y="170">出 11 读 96</text>
+  <rect class="box-act" x="162" y="154" width="54" height="32" rx="6"/>
+  <text class="accent" x="189" y="170">81</text>
+  <rect class="box-act" x="224" y="154" width="54" height="32" rx="6"/>
+  <text class="accent" x="251" y="170">94</text>
+  <rect class="box-act" x="286" y="154" width="54" height="32" rx="6"/>
+  <text class="accent" x="313" y="170">96</text>
+  <text class="good" x="452" y="170">11</text>
+  <text class="lbl" x="92" y="220">出 81 读 12</text>
+  <rect class="box-act" x="162" y="204" width="54" height="32" rx="6"/>
+  <text class="accent" x="189" y="220">94</text>
+  <rect class="box-act" x="224" y="204" width="54" height="32" rx="6"/>
+  <text class="accent" x="251" y="220">96</text>
+  <rect class="box-frz" x="286" y="204" width="54" height="32" rx="6"/>
+  <text class="bad" x="313" y="220">12</text>
+  <text class="good" x="452" y="220">11, 81</text>
+  <text class="lbl" x="92" y="270">出 94 读 35</text>
+  <rect class="box-act" x="162" y="254" width="54" height="32" rx="6"/>
+  <text class="accent" x="189" y="270">96</text>
+  <rect class="box-frz" x="224" y="254" width="54" height="32" rx="6"/>
+  <text class="bad" x="251" y="270">12</text>
+  <rect class="box-frz" x="286" y="254" width="54" height="32" rx="6"/>
+  <text class="bad" x="313" y="270">35</text>
+  <text class="good" x="452" y="270">11, 81, 94</text>
+  <text class="lbl" x="92" y="320">出 96 读 17</text>
+  <rect class="box-frz" x="162" y="304" width="54" height="32" rx="6"/>
+  <text class="bad" x="189" y="320">12</text>
+  <rect class="box-frz" x="224" y="304" width="54" height="32" rx="6"/>
+  <text class="bad" x="251" y="320">35</text>
+  <rect class="box-frz" x="286" y="304" width="54" height="32" rx="6"/>
+  <text class="bad" x="313" y="320">17</text>
+  <text class="good" x="452" y="320">11, 81, 94, 96</text>
+  <text class="small" x="452" y="92">当前 Run 1 输出</text>
+  <text class="lbl" x="287" y="356">Run 1 长度 4；解冻 [12, 35, 17] 后 Run 2 长达 8，总顺串数由 5 降为 3</text>
+  <rect class="panel" x="575" y="20" width="445" height="360" rx="12"/>
+  <text class="title" x="797" y="50">不等长顺串最优归并（Huffman 树）</text>
+  <line class="edge" x1="810" y1="110" x2="740" y2="185"/>
+  <line class="edge" x1="810" y1="110" x2="890" y2="185"/>
+  <line class="edge" x1="740" y1="185" x2="680" y2="260"/>
+  <line class="edge" x1="740" y1="185" x2="800" y2="260"/>
+  <line class="edge" x1="680" y1="260" x2="635" y2="328"/>
+  <line class="edge" x1="680" y1="260" x2="725" y2="328"/>
+  <circle class="node-int" cx="810" cy="110" r="21"/>
+  <text class="txt" x="810" y="110">26</text>
+  <circle class="node-int" cx="740" cy="185" r="21"/>
+  <text class="txt" x="740" y="185">11</text>
+  <circle class="node-leaf" cx="890" cy="185" r="21"/>
+  <text class="txt" x="890" y="185">15</text>
+  <circle class="node-int" cx="680" cy="260" r="21"/>
+  <text class="txt" x="680" y="260">6</text>
+  <circle class="node-leaf" cx="800" cy="260" r="21"/>
+  <text class="txt" x="800" y="260">5</text>
+  <circle class="node-leaf" cx="635" cy="328" r="21"/>
+  <text class="txt" x="635" y="328">2</text>
+  <circle class="node-leaf" cx="725" cy="328" r="21"/>
+  <text class="txt" x="725" y="328">4</text>
+  <text class="good" x="885" y="316">总归并记录数：</text>
+  <text class="lbl" x="885" y="340">6 + 11 + 26 = 43</text>
+  <text class="small" x="885" y="362">(= 2×3 + 4×3 + 5×2 + 15×1)</text>
+</svg>
