@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img" aria-label="MAX-CUT 单点翻转示例：翻转不满意节点 u 使割值从 7 增至 13，所有节点达到满意状态">
+  <style>
+    text{font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif}
+    .panel{fill:#f7f8fb;stroke:#d9dde7;stroke-width:1.2}
+    .curve{fill:none;stroke:#4b5bb7;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .axis{stroke:#8c95a6;stroke-width:1.4;fill:none}
+    .edge{stroke:#8c95a6;stroke-width:1.8;fill:none}
+    .edge-good{stroke:#2e7d32;stroke-width:2.4;fill:none}
+    .edge-bad{stroke:#b94a48;stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+    .jump{fill:none;stroke:#c47a1c;stroke-width:2.2;stroke-dasharray:6 4}
+    .node{fill:#ffffff;stroke:#5f6c82;stroke-width:1.8}
+    .node-a{fill:#eef1ff;stroke:#4b5bb7;stroke-width:2.2}
+    .node-b{fill:#e7f4e8;stroke:#2e7d32;stroke-width:2.2}
+    .node-warn{fill:#fdecec;stroke:#b94a48;stroke-width:2.2}
+    .node-sel{fill:#fff4e2;stroke:#c47a1c;stroke-width:2.4}
+    .cut-line{stroke:#4b5bb7;stroke-width:1.8;stroke-dasharray:6 5;fill:none}
+    .title{fill:#1f2330;font-size:17px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .txt{fill:#1f2330;font-size:14.5px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+    .lbl{fill:#3c4043;font-size:13px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#5f6673;font-size:12px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .good{fill:#1f6f2c;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .bad{fill:#a83333;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .orange{fill:#a8640f;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#222635;stroke:#41485c}
+      .curve{stroke:#9aa8ff}
+      .axis{stroke:#a0a8b8}
+      .edge{stroke:#a0a8b8}
+      .edge-good{stroke:#81c784}
+      .edge-bad{stroke:#ef9a9a}
+      .jump{stroke:#f3b562}
+      .node{fill:#292e3d;stroke:#c2c7d2}
+      .node-a{fill:#29345f;stroke:#aeb8ff}
+      .node-b{fill:#24452f;stroke:#81c784}
+      .node-warn{fill:#4a292b;stroke:#ef9a9a}
+      .node-sel{fill:#4a3920;stroke:#f3b562}
+      .cut-line{stroke:#aeb8ff}
+      .title{fill:#eef0f6}
+      .txt{fill:#eef0f6}
+      .lbl{fill:#d6d9e2}
+      .small{fill:#b7bcc9}
+      .good{fill:#a5d6a7}
+      .bad{fill:#ef9a9a}
+      .orange{fill:#f3b562}
+    }
+  </style>
+  <defs>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c47a1c"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8c95a6"/>
+    </marker>
+  </defs>  <rect class="panel" x="20" y="20" width="465" height="350" rx="12"/>
+  <text class="title" x="252" y="50">翻转前：节点 u 不满意</text>
+  <line class="cut-line" x1="252" y1="78" x2="252" y2="295"/>
+  <text class="lbl" x="135" y="82">集合 A (+1)</text>
+  <text class="lbl" x="370" y="82">集合 B (-1)</text>
+  <line class="edge-bad" x1="115" y1="135" x2="198" y2="195"/>
+  <text class="bad" x="156.5" y="154">5</text>
+  <line class="edge-bad" x1="115" y1="255" x2="198" y2="195"/>
+  <text class="bad" x="156.5" y="214">4</text>
+  <line class="edge-good" x1="198" y1="195" x2="395" y2="195"/>
+  <text class="good" x="296.5" y="184">3</text>
+  <line class="edge-good" x1="115" y1="135" x2="395" y2="195"/>
+  <text class="good" x="255" y="151">4</text>
+  <circle class="node-a" cx="115" cy="135" r="20"/>
+  <text class="txt" x="115" y="135">a</text>
+  <circle class="node-a" cx="115" cy="255" r="20"/>
+  <text class="txt" x="115" y="255">b</text>
+  <circle class="node-sel" cx="198" cy="195" r="20"/>
+  <text class="txt" x="198" y="195">u</text>
+  <circle class="node-b" cx="395" cy="195" r="20"/>
+  <text class="txt" x="395" y="195">d</text>
+  <text class="lbl" x="252" y="316">u 的好边权和 = 3，坏边权和 = 5 + 4 = 9</text>
+  <text class="bad" x="252" y="344">割值 w(A, B) = 3 + 4 = 7</text>
+  <line class="jump" x1="495" y1="195" x2="545" y2="195" marker-end="url(#arr-orange)"/>
+  <text class="orange" x="520" y="172">翻转 u</text>
+  <rect class="panel" x="555" y="20" width="465" height="350" rx="12"/>
+  <text class="title" x="787" y="50">翻转后：u 移入集合 B</text>
+  <line class="cut-line" x1="787" y1="78" x2="787" y2="295"/>
+  <text class="lbl" x="670" y="82">集合 A (+1)</text>
+  <text class="lbl" x="905" y="82">集合 B (-1)</text>
+  <line class="edge-good" x1="650" y1="135" x2="843" y2="195"/>
+  <text class="good" x="746.5" y="154">5</text>
+  <line class="edge-good" x1="650" y1="255" x2="843" y2="195"/>
+  <text class="good" x="746.5" y="214">4</text>
+  <line class="edge-bad" x1="843" y1="195" x2="930" y2="195"/>
+  <text class="bad" x="886.5" y="184">3</text>
+  <line class="edge-good" x1="650" y1="135" x2="930" y2="195"/>
+  <text class="good" x="790" y="151">4</text>
+  <circle class="node-a" cx="650" cy="135" r="20"/>
+  <text class="txt" x="650" y="135">a</text>
+  <circle class="node-a" cx="650" cy="255" r="20"/>
+  <text class="txt" x="650" y="255">b</text>
+  <circle class="node-b" cx="843" cy="195" r="20"/>
+  <text class="txt" x="843" y="195">u</text>
+  <circle class="node-b" cx="930" cy="195" r="20"/>
+  <text class="txt" x="930" y="195">d</text>
+  <text class="lbl" x="787" y="316">u 的好边权和 = 5 + 4 = 9，坏边权和 = 3（所有点均满意）</text>
+  <text class="good" x="787" y="344">割值 w(A, B) = 5 + 4 + 4 = 13（增量为 +6）</text>
+</svg>

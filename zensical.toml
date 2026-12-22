@@ -146,7 +146,8 @@ nav = [
       { "08. 动态规划" = "coding/ads/class08.md" },
       { "09. 贪心算法" = "coding/ads/class09.md" },
       { "10. NP 完全性" = "coding/ads/class10.md" },
-      { "11. 近似算法" = "coding/ads/class11.md" }
+      { "11. 近似算法" = "coding/ads/class11.md" },
+      { "12. 局部搜索" = "coding/ads/class12.md" }
     ] }
   ] },
 
