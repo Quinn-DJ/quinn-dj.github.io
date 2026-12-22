@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="450" viewBox="0 0 1040 450" role="img" aria-label="平衡二叉树并行前缀和示例：输入 [1, 1, 2, 3, 6, 2, 0, 1]，上行计算子树和 B，下行计算前缀和 C 得到 [1, 2, 4, 7, 13, 15, 15, 16]">
+  <style>
+    text{font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif}
+    .panel{fill:#f7f8fb;stroke:#d9dde7;stroke-width:1.2}
+    .edge{stroke:#8c95a6;stroke-width:1.6;fill:none}
+    .node-b{fill:#eef1ff;stroke:#4b5bb7;stroke-width:1.8}
+    .node-c{fill:#e7f4e8;stroke:#2e7d32;stroke-width:1.8}
+    .box{fill:#ffffff;stroke:#5f6c82;stroke-width:1.6}
+    .box-a{fill:#eef1ff;stroke:#4b5bb7;stroke-width:1.8}
+    .box-g{fill:#e7f4e8;stroke:#2e7d32;stroke-width:1.8}
+    .box-o{fill:#fff4e2;stroke:#c47a1c;stroke-width:1.8}
+    .arrow{stroke:#4b5bb7;stroke-width:2;fill:none}
+    .title{fill:#1f2330;font-size:17px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .txt{fill:#1f2330;font-size:13.5px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+    .lbl{fill:#3c4043;font-size:13px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#5f6673;font-size:11.5px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .accent{fill:#3b4ca8;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .good{fill:#1f6f2c;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .orange{fill:#a8640f;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#222635;stroke:#41485c}
+      .edge{stroke:#a0a8b8}
+      .node-b{fill:#29345f;stroke:#aeb8ff}
+      .node-c{fill:#24452f;stroke:#81c784}
+      .box{fill:#292e3d;stroke:#c2c7d2}
+      .box-a{fill:#29345f;stroke:#aeb8ff}
+      .box-g{fill:#24452f;stroke:#81c784}
+      .box-o{fill:#4a3920;stroke:#f3b562}
+      .arrow{stroke:#9aa8ff}
+      .title{fill:#eef0f6}
+      .txt{fill:#eef0f6}
+      .lbl{fill:#d6d9e2}
+      .small{fill:#b7bcc9}
+      .accent{fill:#aeb8ff}
+      .good{fill:#a5d6a7}
+      .orange{fill:#f3b562}
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4b5bb7"/>
+    </marker>
+  </defs>  <rect class="panel" x="20" y="20" width="1000" height="410" rx="12"/>
+  <text class="title" x="520" y="50">平衡二叉树求前缀和：上行算 B(h, i)，下行算 C(h, i)</text>
+  <text class="small" x="520" y="74">蓝格为子树和 B（自底向上），绿格为该子树最右叶子的前缀和 C（自顶向下）</text>
+  <line class="edge" x1="160" y1="293" x2="100" y2="342"/>
+  <line class="edge" x1="160" y1="293" x2="220" y2="342"/>
+  <line class="edge" x1="400" y1="293" x2="340" y2="342"/>
+  <line class="edge" x1="400" y1="293" x2="460" y2="342"/>
+  <line class="edge" x1="640" y1="293" x2="580" y2="342"/>
+  <line class="edge" x1="640" y1="293" x2="700" y2="342"/>
+  <line class="edge" x1="880" y1="293" x2="820" y2="342"/>
+  <line class="edge" x1="880" y1="293" x2="940" y2="342"/>
+  <line class="edge" x1="280" y1="208" x2="160" y2="257"/>
+  <line class="edge" x1="280" y1="208" x2="400" y2="257"/>
+  <line class="edge" x1="760" y1="208" x2="640" y2="257"/>
+  <line class="edge" x1="760" y1="208" x2="880" y2="257"/>
+  <line class="edge" x1="520" y1="130" x2="280" y2="172"/>
+  <line class="edge" x1="520" y1="130" x2="760" y2="172"/>
+  <text class="small" x="45" y="360">h = 0</text>
+  <rect class="node-b" x="62" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="101" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="80.5" y="360">1</text>
+  <text class="good" x="119.5" y="360">1</text>
+  <rect class="node-b" x="182" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="221" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="200.5" y="360">1</text>
+  <text class="good" x="239.5" y="360">2</text>
+  <rect class="node-b" x="302" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="341" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="320.5" y="360">2</text>
+  <text class="good" x="359.5" y="360">4</text>
+  <rect class="node-b" x="422" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="461" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="440.5" y="360">3</text>
+  <text class="good" x="479.5" y="360">7</text>
+  <rect class="node-b" x="542" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="581" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="560.5" y="360">6</text>
+  <text class="good" x="599.5" y="360">13</text>
+  <rect class="node-b" x="662" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="701" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="680.5" y="360">2</text>
+  <text class="good" x="719.5" y="360">15</text>
+  <rect class="node-b" x="782" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="821" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="800.5" y="360">0</text>
+  <text class="good" x="839.5" y="360">15</text>
+  <rect class="node-b" x="902" y="343" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="941" y="343" width="37" height="34" rx="5"/>
+  <text class="accent" x="920.5" y="360">1</text>
+  <text class="good" x="959.5" y="360">16</text>
+  <text class="small" x="45" y="275">h = 1</text>
+  <rect class="node-b" x="122" y="258" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="161" y="258" width="37" height="34" rx="5"/>
+  <text class="accent" x="140.5" y="275">2</text>
+  <text class="good" x="179.5" y="275">2</text>
+  <rect class="node-b" x="362" y="258" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="401" y="258" width="37" height="34" rx="5"/>
+  <text class="accent" x="380.5" y="275">5</text>
+  <text class="good" x="419.5" y="275">7</text>
+  <rect class="node-b" x="602" y="258" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="641" y="258" width="37" height="34" rx="5"/>
+  <text class="accent" x="620.5" y="275">8</text>
+  <text class="good" x="659.5" y="275">15</text>
+  <rect class="node-b" x="842" y="258" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="881" y="258" width="37" height="34" rx="5"/>
+  <text class="accent" x="860.5" y="275">1</text>
+  <text class="good" x="899.5" y="275">16</text>
+  <text class="small" x="45" y="190">h = 2</text>
+  <rect class="node-b" x="242" y="173" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="281" y="173" width="37" height="34" rx="5"/>
+  <text class="accent" x="260.5" y="190">7</text>
+  <text class="good" x="299.5" y="190">7</text>
+  <rect class="node-b" x="722" y="173" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="761" y="173" width="37" height="34" rx="5"/>
+  <text class="accent" x="740.5" y="190">9</text>
+  <text class="good" x="779.5" y="190">16</text>
+  <text class="small" x="45" y="112">h = 3</text>
+  <rect class="node-b" x="482" y="95" width="37" height="34" rx="5"/>
+  <rect class="node-c" x="521" y="95" width="37" height="34" rx="5"/>
+  <text class="accent" x="500.5" y="112">16</text>
+  <text class="good" x="539.5" y="112">16</text>
+  <text class="lbl" x="520" y="408">输出 C(0, 1..8) = [1, 2, 4, 7, 13, 15, 15, 16]；深度 T(n) = O(log n)，总工作量 W(n) = O(n)</text>
+</svg>
