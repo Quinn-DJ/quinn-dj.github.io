@@ -109,7 +109,10 @@ function makeChart({ filename, aria, title, yLabel, yMax, yTicks, yFmt, xTicks, 
   if (band) {
     const x1 = sx(band.x1), x2 = sx(band.x2);
     out += `  <rect class="band" x="${x1.toFixed(1)}" y="${padT}" width="${(x2 - x1).toFixed(1)}" height="${ph}"/>\n`;
-    out += `  <text class="annot" x="${((x1 + x2) / 2).toFixed(1)}" y="${padT + 16}" text-anchor="middle">${band.label}</text>\n`;
+    const lines = Array.isArray(band.label) ? band.label : [band.label];
+    lines.forEach((ln, idx) => {
+      out += `  <text class="annot" x="${((x1 + x2) / 2).toFixed(1)}" y="${padT + 16 + idx * 15}" text-anchor="middle">${ln}</text>\n`;
+    });
   }
 
   for (const yt of yTicks) {
@@ -198,7 +201,7 @@ makeChart({
   yTicks: [0, 1, 2, 3, 4, 5, 6],
   yFmt: v => `${v}`,
   xTicks: [200, 500, 800, 1100, 1400, 1700, 2000],
-  band: { x1: 500, x2: 700, label: '矩阵溢出 2 MiB L3' },
+  band: { x1: 500, x2: 700, label: ['矩阵溢出', '2 MiB L3'] },
   series: [
     { label: 'gauss_row (-O2)',               data: PI5.gauss_row.map(v => v / 1000),      cls: 'c-gauss', fcls: 'f-gauss' },
     { label: 'chol_dot_col (列主序/真步长n)', data: PI5.chol_dot_col.map(v => v / 1000),   cls: 'c-col',   fcls: 'f-col' },
@@ -225,7 +228,7 @@ makeChart({
     { y: 1.0, label: '1.0x（与 gauss_row 持平）', align: 'right' },
     { y: 0.5, label: '0.5x（理论 FLOPs 比）', align: 'right' }
   ],
-  band: { x1: 500, x2: 700, label: '树莓派 L3 溢出区' },
+  band: { x1: 500, x2: 700, label: ['树莓派', 'L3 溢出区'] },
   series: [
     { label: 'Mac chol_dot (-O2)',            data: ratio(MAC.chol_dot, MAC.gauss_row),             cls: 'c-dot',   fcls: 'f-dot' },
     { label: 'Mac chol_upper_row (-O2)',      data: ratio(MAC.chol_upper_row, MAC.gauss_row),       cls: 'c-upper', fcls: 'f-upper' },
