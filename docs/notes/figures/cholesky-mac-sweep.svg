@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" role="img" aria-label="Mac M3 上不同 Cholesky 与 Gauss 实现的耗时随矩阵阶数 n 的变化曲线">
+  <style>
+    .bg{fill:#ffffff}
+    .grid{stroke:#e4e7ee;stroke-width:1}
+    .axis{stroke:#6c7280;stroke-width:1.4;fill:none}
+    .ref{stroke:#8b92a1;stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+    .txt{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px}
+    .muted{fill:#636b7a;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:600;text-anchor:middle}
+    .legend{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px}
+    .annot{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .band{fill:#eef1ff;opacity:0.7}
+    .c-gauss{stroke:#3f51b5}
+    .c-dot{stroke:#d94848}
+    .c-dotfm{stroke:#16a34a}
+    .c-u4{stroke:#d97706}
+    .c-upper{stroke:#0284c7}
+    .c-col{stroke:#7c3aed}
+    .ln{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .ln-dash{stroke-dasharray:6 4}
+    .dot{stroke-width:0}
+    .f-gauss{fill:#3f51b5}
+    .f-dot{fill:#d94848}
+    .f-dotfm{fill:#16a34a}
+    .f-u4{fill:#d97706}
+    .f-upper{fill:#0284c7}
+    .f-col{fill:#7c3aed}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1b1e28}
+      .grid{stroke:#2f3445}
+      .axis{stroke:#9aa0b0}
+      .ref{stroke:#8e96a8}
+      .txt{fill:#e6e8f2}
+      .muted{fill:#a4abbc}
+      .title{fill:#eef0f8}
+      .legend{fill:#dde0ec}
+      .annot{fill:#b7bdd0}
+      .band{fill:#2a314c;opacity:0.55}
+      .c-gauss{stroke:#8fa0f5}
+      .c-dot{stroke:#f87171}
+      .c-dotfm{stroke:#4ade80}
+      .c-u4{stroke:#fbbf24}
+      .c-upper{stroke:#38bdf8}
+      .c-col{stroke:#c084fc}
+      .f-gauss{fill:#8fa0f5}
+      .f-dot{fill:#f87171}
+      .f-dotfm{fill:#4ade80}
+      .f-u4{fill:#fbbf24}
+      .f-upper{fill:#38bdf8}
+      .f-col{fill:#c084fc}
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="780" height="430" rx="10"/>
+  <text class="title" x="390" y="27">Mac M3（Apple Clang 21.0）：耗时随 n 变化</text>
+  <line class="grid" x1="66" y1="326.0" x2="754" y2="326.0"/>
+  <text class="muted" x="58" y="330.0" text-anchor="end">0</text>
+  <line class="grid" x1="66" y1="286.0" x2="754" y2="286.0"/>
+  <text class="muted" x="58" y="290.0" text-anchor="end">200</text>
+  <line class="grid" x1="66" y1="246.0" x2="754" y2="246.0"/>
+  <text class="muted" x="58" y="250.0" text-anchor="end">400</text>
+  <line class="grid" x1="66" y1="206.0" x2="754" y2="206.0"/>
+  <text class="muted" x="58" y="210.0" text-anchor="end">600</text>
+  <line class="grid" x1="66" y1="166.0" x2="754" y2="166.0"/>
+  <text class="muted" x="58" y="170.0" text-anchor="end">800</text>
+  <line class="grid" x1="66" y1="126.0" x2="754" y2="126.0"/>
+  <text class="muted" x="58" y="130.0" text-anchor="end">1000</text>
+  <line class="grid" x1="66" y1="86.0" x2="754" y2="86.0"/>
+  <text class="muted" x="58" y="90.0" text-anchor="end">1200</text>
+  <line class="grid" x1="66" y1="46.0" x2="754" y2="46.0"/>
+  <text class="muted" x="58" y="50.0" text-anchor="end">1400</text>
+  <line class="grid" x1="102.2" y1="46" x2="102.2" y2="326"/>
+  <text class="muted" x="102.2" y="344" text-anchor="middle">200</text>
+  <line class="grid" x1="210.8" y1="46" x2="210.8" y2="326"/>
+  <text class="muted" x="210.8" y="344" text-anchor="middle">500</text>
+  <line class="grid" x1="319.5" y1="46" x2="319.5" y2="326"/>
+  <text class="muted" x="319.5" y="344" text-anchor="middle">800</text>
+  <line class="grid" x1="428.1" y1="46" x2="428.1" y2="326"/>
+  <text class="muted" x="428.1" y="344" text-anchor="middle">1100</text>
+  <line class="grid" x1="536.7" y1="46" x2="536.7" y2="326"/>
+  <text class="muted" x="536.7" y="344" text-anchor="middle">1400</text>
+  <line class="grid" x1="645.4" y1="46" x2="645.4" y2="326"/>
+  <text class="muted" x="645.4" y="344" text-anchor="middle">1700</text>
+  <line class="grid" x1="754.0" y1="46" x2="754.0" y2="326"/>
+  <text class="muted" x="754.0" y="344" text-anchor="middle">2000</text>
+  <line class="axis" x1="66" y1="46" x2="66" y2="326"/>
+  <line class="axis" x1="66" y1="326" x2="754" y2="326"/>
+  <text class="txt" x="410" y="364" text-anchor="middle">矩阵阶数 n</text>
+  <text class="txt" x="18" y="186" text-anchor="middle" transform="rotate(-90 18 186)">耗时 (ms)</text>
+  <polyline class="ln c-col" points="66.0,326.0 102.2,325.8 138.4,325.4 174.6,324.6 210.8,323.1 247.1,320.8 283.3,317.3 319.5,312.4 355.7,306.0 391.9,298.1 428.1,288.2 464.3,276.0 500.5,262.2 536.7,245.3 572.9,226.0 609.2,197.2 645.4,178.3 681.6,148.2 717.8,111.3 754.0,68.2"/>
+  <circle class="dot f-col" cx="754.0" cy="68.2" r="3.2"/>
+  <polyline class="ln c-dot" points="66.0,326.0 102.2,325.8 138.4,325.6 174.6,325.1 210.8,324.1 247.1,322.6 283.3,320.4 319.5,317.3 355.7,313.2 391.9,308.1 428.1,301.6 464.3,293.6 500.5,284.5 536.7,273.4 572.9,260.6 609.2,245.8 645.4,228.6 681.6,209.7 717.8,188.4 754.0,163.1"/>
+  <circle class="dot f-dot" cx="754.0" cy="163.1" r="3.2"/>
+  <polyline class="ln c-gauss" points="66.0,326.0 102.2,325.8 138.4,325.6 174.6,325.3 210.8,324.6 247.1,323.5 283.3,322.1 319.5,320.0 355.7,317.2 391.9,313.9 428.1,310.3 464.3,305.4 500.5,299.1 536.7,292.8 572.9,284.8 609.2,275.7 645.4,265.4 681.6,253.8 717.8,240.4 754.0,224.7"/>
+  <circle class="dot f-gauss" cx="754.0" cy="224.7" r="3.2"/>
+  <polyline class="ln c-u4" points="66.0,326.0 102.2,325.9 138.4,325.7 174.6,325.4 210.8,324.9 247.1,324.0 283.3,322.9 319.5,321.4 355.7,319.3 391.9,316.7 428.1,313.8 464.3,309.9 500.5,305.6 536.7,300.1 572.9,294.2 609.2,287.1 645.4,279.5 681.6,270.3 717.8,260.7 754.0,247.5"/>
+  <circle class="dot f-u4" cx="754.0" cy="247.5" r="3.2"/>
+  <polyline class="ln c-upper" points="66.0,326.0 102.2,325.9 138.4,325.8 174.6,325.6 210.8,325.3 247.1,324.7 283.3,324.0 319.5,323.0 355.7,321.7 391.9,320.0 428.1,318.1 464.3,315.6 500.5,312.7 536.7,309.2 572.9,305.3 609.2,301.0 645.4,295.4 681.6,289.4 717.8,282.6 754.0,274.4"/>
+  <circle class="dot f-upper" cx="754.0" cy="274.4" r="3.2"/>
+  <polyline class="ln c-dotfm ln-dash" points="66.0,326.0 102.2,325.9 138.4,325.8 174.6,325.6 210.8,325.4 247.1,324.9 283.3,324.4 319.5,323.5 355.7,322.4 391.9,321.1 428.1,319.6 464.3,317.7 500.5,315.5 536.7,313.0 572.9,310.4 609.2,306.8 645.4,302.7 681.6,298.6 717.8,291.3 754.0,284.1"/>
+  <circle class="dot f-dotfm" cx="754.0" cy="284.1" r="3.2"/>
+  <line class="ln c-col" x1="66.0" y1="384" x2="88.0" y2="384"/>
+  <text class="legend" x="94.0" y="388">chol_dot_col (列主序/真步长n)</text>
+  <line class="ln c-dot" x1="295.3" y1="384" x2="317.3" y2="384"/>
+  <text class="legend" x="323.3" y="388">chol_dot (-O2)</text>
+  <line class="ln c-gauss" x1="524.7" y1="384" x2="546.7" y2="384"/>
+  <text class="legend" x="552.7" y="388">gauss_row (-O2)</text>
+  <line class="ln c-u4" x1="66.0" y1="406" x2="88.0" y2="406"/>
+  <text class="legend" x="94.0" y="410">chol_dot_u4 (4累加器)</text>
+  <line class="ln c-upper" x1="295.3" y1="406" x2="317.3" y2="406"/>
+  <text class="legend" x="323.3" y="410">chol_upper_row (-O2)</text>
+  <line class="ln c-dotfm ln-dash" x1="524.7" y1="406" x2="546.7" y2="406"/>
+  <text class="legend" x="552.7" y="410">chol_dot (-O2 -ffast-math)</text>
+</svg>

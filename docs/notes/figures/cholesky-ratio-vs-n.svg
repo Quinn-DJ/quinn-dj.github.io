@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" role="img" aria-label="Cholesky 各实现相对 gauss_row 的耗时比随 n 变化，对比理论 0.5x 与 1.0x">
+  <style>
+    .bg{fill:#ffffff}
+    .grid{stroke:#e4e7ee;stroke-width:1}
+    .axis{stroke:#6c7280;stroke-width:1.4;fill:none}
+    .ref{stroke:#8b92a1;stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+    .txt{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px}
+    .muted{fill:#636b7a;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:600;text-anchor:middle}
+    .legend{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px}
+    .annot{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .band{fill:#eef1ff;opacity:0.7}
+    .c-gauss{stroke:#3f51b5}
+    .c-dot{stroke:#d94848}
+    .c-dotfm{stroke:#16a34a}
+    .c-u4{stroke:#d97706}
+    .c-upper{stroke:#0284c7}
+    .c-col{stroke:#7c3aed}
+    .ln{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .ln-dash{stroke-dasharray:6 4}
+    .dot{stroke-width:0}
+    .f-gauss{fill:#3f51b5}
+    .f-dot{fill:#d94848}
+    .f-dotfm{fill:#16a34a}
+    .f-u4{fill:#d97706}
+    .f-upper{fill:#0284c7}
+    .f-col{fill:#7c3aed}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1b1e28}
+      .grid{stroke:#2f3445}
+      .axis{stroke:#9aa0b0}
+      .ref{stroke:#8e96a8}
+      .txt{fill:#e6e8f2}
+      .muted{fill:#a4abbc}
+      .title{fill:#eef0f8}
+      .legend{fill:#dde0ec}
+      .annot{fill:#b7bdd0}
+      .band{fill:#2a314c;opacity:0.55}
+      .c-gauss{stroke:#8fa0f5}
+      .c-dot{stroke:#f87171}
+      .c-dotfm{stroke:#4ade80}
+      .c-u4{stroke:#fbbf24}
+      .c-upper{stroke:#38bdf8}
+      .c-col{stroke:#c084fc}
+      .f-gauss{fill:#8fa0f5}
+      .f-dot{fill:#f87171}
+      .f-dotfm{fill:#4ade80}
+      .f-u4{fill:#fbbf24}
+      .f-upper{fill:#38bdf8}
+      .f-col{fill:#c084fc}
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="780" height="430" rx="10"/>
+  <text class="title" x="390" y="27">相对 gauss_row 耗时比（越小越快）</text>
+  <rect class="band" x="210.8" y="46" width="72.4" height="280"/>
+  <text class="annot" x="247.1" y="62" text-anchor="middle">树莓派 L3 溢出区</text>
+  <line class="grid" x1="66" y1="326.0" x2="754" y2="326.0"/>
+  <text class="muted" x="58" y="330.0" text-anchor="end">0.0x</text>
+  <line class="grid" x1="66" y1="252.3" x2="754" y2="252.3"/>
+  <text class="muted" x="58" y="256.3" text-anchor="end">0.5x</text>
+  <line class="grid" x1="66" y1="178.6" x2="754" y2="178.6"/>
+  <text class="muted" x="58" y="182.6" text-anchor="end">1.0x</text>
+  <line class="grid" x1="66" y1="104.9" x2="754" y2="104.9"/>
+  <text class="muted" x="58" y="108.9" text-anchor="end">1.5x</text>
+  <line class="grid" x1="102.2" y1="46" x2="102.2" y2="326"/>
+  <text class="muted" x="102.2" y="344" text-anchor="middle">200</text>
+  <line class="grid" x1="210.8" y1="46" x2="210.8" y2="326"/>
+  <text class="muted" x="210.8" y="344" text-anchor="middle">500</text>
+  <line class="grid" x1="319.5" y1="46" x2="319.5" y2="326"/>
+  <text class="muted" x="319.5" y="344" text-anchor="middle">800</text>
+  <line class="grid" x1="428.1" y1="46" x2="428.1" y2="326"/>
+  <text class="muted" x="428.1" y="344" text-anchor="middle">1100</text>
+  <line class="grid" x1="536.7" y1="46" x2="536.7" y2="326"/>
+  <text class="muted" x="536.7" y="344" text-anchor="middle">1400</text>
+  <line class="grid" x1="645.4" y1="46" x2="645.4" y2="326"/>
+  <text class="muted" x="645.4" y="344" text-anchor="middle">1700</text>
+  <line class="grid" x1="754.0" y1="46" x2="754.0" y2="326"/>
+  <text class="muted" x="754.0" y="344" text-anchor="middle">2000</text>
+  <line class="ref" x1="66" y1="178.6" x2="754" y2="178.6"/>
+  <text class="annot" x="748" y="172.6" text-anchor="end">1.0x（与 gauss_row 持平）</text>
+  <line class="ref" x1="66" y1="252.3" x2="754" y2="252.3"/>
+  <text class="annot" x="748" y="246.3" text-anchor="end">0.5x（理论 FLOPs 比）</text>
+  <line class="axis" x1="66" y1="46" x2="66" y2="326"/>
+  <line class="axis" x1="66" y1="326" x2="754" y2="326"/>
+  <text class="txt" x="410" y="364" text-anchor="middle">矩阵阶数 n</text>
+  <text class="txt" x="18" y="186" text-anchor="middle" transform="rotate(-90 18 186)">耗时比 t / t_gauss</text>
+  <polyline class="ln c-dot" points="66.0,151.0 102.2,190.4 138.4,183.3 174.6,144.2 210.8,135.1 247.1,126.9 283.3,115.0 319.5,113.1 355.7,112.0 391.9,108.0 428.1,97.2 464.3,94.1 500.5,98.5 536.7,92.4 572.9,92.3 609.2,91.0 645.4,89.1 681.6,88.6 717.8,89.1 754.0,89.0"/>
+  <circle class="dot f-dot" cx="754.0" cy="89.0" r="3.2"/>
+  <polyline class="ln c-upper" points="66.0,243.1 102.2,276.4 138.4,270.0 174.6,251.9 210.8,250.2 247.1,252.1 283.3,249.4 319.5,251.9 355.7,254.1 391.9,253.2 428.1,252.1 464.3,251.8 500.5,252.8 536.7,251.5 572.9,252.1 609.2,252.8 645.4,251.5 681.6,251.3 717.8,251.2 754.0,250.9"/>
+  <circle class="dot f-upper" cx="754.0" cy="250.9" r="3.2"/>
+  <polyline class="ln c-dotfm ln-dash" points="66.0,248.0 102.2,269.0 138.4,271.7 174.6,267.8 210.8,266.0 247.1,265.3 283.3,267.3 319.5,267.2 355.7,268.4 391.9,267.3 428.1,269.1 464.3,270.6 500.5,269.0 536.7,269.5 572.9,270.9 609.2,270.4 645.4,269.8 681.6,270.2 717.8,266.5 754.0,266.4"/>
+  <circle class="dot f-dotfm" cx="754.0" cy="266.4" r="3.2"/>
+  <polyline class="ln c-gauss ln-dash" points="66.0,254.9 102.2,255.2 138.4,255.3 174.6,254.5 210.8,254.5 247.1,256.9 283.3,262.1 319.5,263.8 355.7,260.0 391.9,257.9 428.1,254.6 464.3,254.8 500.5,252.6 536.7,252.4 572.9,252.0 609.2,253.0 645.4,251.8 681.6,252.5 717.8,252.1 754.0,253.0"/>
+  <circle class="dot f-gauss" cx="754.0" cy="253.0" r="3.2"/>
+  <polyline class="ln c-u4" points="66.0,259.9 102.2,256.5 138.4,254.3 174.6,252.1 210.8,250.7 247.1,253.3 283.3,261.6 319.5,266.3 355.7,269.5 391.9,271.0 428.1,271.3 464.3,272.6 500.5,272.7 536.7,274.1 572.9,275.2 609.2,276.9 645.4,276.7 681.6,277.8 717.8,279.1 754.0,279.7"/>
+  <circle class="dot f-u4" cx="754.0" cy="279.7" r="3.2"/>
+  <line class="ln c-dot" x1="66.0" y1="384" x2="88.0" y2="384"/>
+  <text class="legend" x="94.0" y="388">Mac chol_dot (-O2)</text>
+  <line class="ln c-upper" x1="295.3" y1="384" x2="317.3" y2="384"/>
+  <text class="legend" x="323.3" y="388">Mac chol_upper_row (-O2)</text>
+  <line class="ln c-dotfm ln-dash" x1="524.7" y1="384" x2="546.7" y2="384"/>
+  <text class="legend" x="552.7" y="388">Mac chol_dot (-ffast-math)</text>
+  <line class="ln c-gauss ln-dash" x1="66.0" y1="406" x2="88.0" y2="406"/>
+  <text class="legend" x="94.0" y="410">Pi5 chol_upper_row (-O2)</text>
+  <line class="ln c-u4" x1="295.3" y1="406" x2="317.3" y2="406"/>
+  <text class="legend" x="323.3" y="410">Pi5 chol_dot (-O2)</text>
+</svg>

@@ -7,172 +7,181 @@ tags:
   - 数值代数
   - 矩阵分解
   - 性能优化
-description: Gauss 消元法、列主元Gauss 消元法和 Cholesky 分解在不同平台上的性能异常分析
+description: Gauss 消元法、列主元 Gauss 消元法和 Cholesky 分解在不同平台上的性能异常复测与根因分析
 ---
 
 # Cholesky 分解在不同平台上的性能异常
 
-> 一个其实很不严谨的对比测试hhh
+> 在实现数值代数课程的算法时，我发现 Cholesky 分解在 macOS 上的耗时比 Gauss 消元法还高，与教材结论相反。这篇文章最初的归因其实写错了，2026 年 12 月我用同一套测试程序在 Mac M3 和树莓派 5 上重跑了完整对照，把当时没想明白的问题补清楚。
 
-> 在实现数值代数课程的算法时，我发现 Cholesky 分解在 macOS 上的表现与教材的结论截然相反，于是就有了这篇分析。
+---
 
-## 教材结论
+## 教材结论与最初的现象
 
-教材图 1.1 的基准测试显示，Cholesky 的耗时远低于 Gauss 消元法和列主元 Gauss 消元法的，n 越大差距越明显。理论复杂度也支持这一点：Cholesky 的时间复杂度大约是 $O(\frac{n^3}{3})$，Gauss 是 $O(\frac{2n^3}{3})$，浮点运算量少了一半。
+教材图 1.1 的基准测试显示，Cholesky 的耗时远低于 Gauss 消元法和列主元 Gauss 消元法，$n$ 越大差距越明显。理论浮点运算量也支持这一点：Cholesky 大约是 $O(\frac{n^3}{3})$，Gauss 是 $O(\frac{2n^3}{3})$，少了一半。
 
 ![教材图 1.1](../coding/pics/textbook.png)
 
-## 测试方式
+我最初在两台机器上跑 $n=2000$ 的实现（MacBook Air M3 + Apple Clang，以及树莓派 5 + GCC 14.2.0），得到的结果却截然相反：
 
-### 随机数设置
-
-为保证数据生成的随机性，我们将随机数种子设置为
-
-```cpp
-srand(time(0));
-```
-
-### 数据生成
-
-对于 $n * n$ 的正定矩阵 $A$，$A = L L^T$，其中 $L$ 是一个随机生成的下三角矩阵，$L$ 的元素是服从区间 $[1, 2]$ 上的均匀分布的随机数。
-
-对于 $n$ 维的向量 $b$，元素是服从区间 $[0, 1]$ 上的均匀分布的随机数。
-
-### 耗时测试
-
-我们在调用求解函数前后分别记录时间，从而计算出求解函数的耗时。
-
-```cpp
-clock_t start = clock();
-/* 调用相应的求解函数 */
-clock_t end = clock();
-double time_SOLVE = static_cast<double>(end - start) / CLOCKS_PER_SEC;
-```
-
-## 测试结果
-
-我们只关注 gaussSolve、PgaussSolve 和 choleskySolve 的数据。
-
-### macOS
-
-**测试环境**: MacBook Air M3，Apple Clang 17.0.0
-
-![Mac 上的结果](../coding/pics/time_consuming(mac).png)
-
-从图上能够看出，Gauss（蓝线） 和 Pgauss（橙线） 的耗时非常接近，而 Cholesky（绿线） 的耗时竟然比 Gauss 还高。
-
-一开始我以为是代码实现有问题，但仔细检查了算法实现，确认没有错误。于是我决定在 Linux 系统上也跑一下同样的代码。
-
-### Linux
-
-**测试环境**： Debian GNU/Linux 13 (trixie) aarch64，GCC 14.2.0 \
-其中硬件为 Raspberry Pi 5 Model B Rev 1.1
-
-![Debian 上的结果](../coding/pics/time_consuming(debian).png)
-
-这个结果完全符合教材的结论，Cholesky 的耗时明显低于 Gauss。
-
-### 结果比较
-
-比较 $n=2000$ 时的数据：
-
-| 算法 | Debian | Mac |
-|------|--------|-----|
+| 算法 | 树莓派 5（旧测） | Mac M3（旧测） |
+| :--- | :---: | :---: |
 | gaussSolve | 5.576s | 0.509s |
 | PgaussSolve | 5.502s | 0.501s |
 | choleskySolve | 1.790s | 0.852s |
 
-树莓派上 Cholesky 比 Gauss 快 3 倍，跟教材结论大致一致。但 M3 上 Cholesky 反而比 Gauss 慢了 1.67 倍，跟教材的结论完全相反。
+树莓派上 Cholesky 比 Gauss 快了 3.1 倍，比理论的 2 倍还夸张。Mac M3 上 Cholesky 反而慢了 1.67 倍。
 
-## 原因探究
+> [!WARNING]
+> **旧版分析里的两处硬伤**
+>
+> 回看初稿，原来的解释根本站不住脚。
+>
+> 1. **把行主序步长写反了**：初稿引用的内层循环是 `sum += L(i, k) * L(j, k)`，然后说 `data[i*n + k]` 随着 `k` 递增每次跳 `n` 个元素。其实固定行 `i`、递增列 `k` 时，`data[i*n + k]` 和 `data[j*n + k]` 的步长都是 1，内存完全连续。如果照初稿的建议把 `L` 改成列主序，才会真正变成步长 `n` 的跨行访问。
+> 2. **编译器归因被自己的对照表否定了**：初稿在 M3 上对比过 Clang `-O2`（`0.852 / 0.509 = 1.67`）和 GCC-13 `-O2`（`1.300 / 0.810 = 1.60`）。换编译器后两个算法同比例变慢，比值几乎没变，说明根因在循环结构和硬件瓶颈本身。
 
-### 编译器不同
+---
 
-我一开始是怀疑编译器不同导致的性能差异。树莓派上用的是 GCC，Mac 上用的是 Apple Clang。于是在 Mac 上换成了 GCC 13 进行编译运行：
+## 对照实验设计
 
-| $n=2000$ | Clang -O2 | GCC-13 -O2 |
-|--------|-----------|-------------|
-| gaussSolve | 0.509s | 0.810s |
-| choleskySolve | 0.852s | 1.300s |
+为了把变量拆开，我写了一份独立的复现程序，在两台机器上用同一份源码从 $n=100$ 扫到 $n=2000$（步长 100）：
 
-结果发现，换成 GCC 后 Gauss 变慢了，但 Cholesky 也变慢了，并且还是比 Gauss 慢。
+- **Mac**：Apple M3，L1d 128 KiB，L2 16 MiB，Apple Clang 21.0.0。
+- **树莓派 5**：Cortex-A76（最高 2.4 GHz），L1d 64 KiB/核，L2 512 KiB/核，共享 L3 2 MiB，GCC 14.2.0。
 
-接着在 M3 上又试了 Clang `-O3`，结果跟 `-O2` 基本没差别，可以排除优化级别的问题。
+输入矩阵固定为良态对称正定矩阵（$A = M + (n+1)I$，`double` 行主序存储），`n <= 400` 取 5 次最快，`500 <= n <= 800` 取 3 次最快，`n >= 900` 跑 1 次。共测 6 种写法：
 
-**结论**：Apple Clang 相比 GCC 对 Gauss 的行连续循环做了更激进的优化，而 Cholesky 的列跳跃访问本身就难以被 SIMD 向量化，导致 Gauss 的耗时反而比 Cholesky 更低。
+| 名称 | 做法 | 用来隔离什么变量 |
+| :--- | :--- | :--- |
+| gauss_row | 标准无主元 Gauss 消元（行主序） | 基准线 |
+| pgauss_row | 列主元 Gauss 消元（行主序） | 选主元与换行的额外开销 |
+| chol_dot | 点积型 Cholesky（行主序，`sum -= L(i,k) * L(j,k)`） | 复现初稿的写法（步长 1，有归约依赖） |
+| chol_dot_u4 | 点积型 Cholesky，手动拆 4 个累加器 | 在不开 `-ffast-math` 下打破依赖链 |
+| chol_upper_row | 右看型上三角 Cholesky（$A = U^T U$，行主序） | 步长 1 且无归约依赖，Gauss 的纯半量孪生版 |
+| chol_dot_col | 点积型 Cholesky，但 `L` 改为列主序存储 | 真正的步长 `n` 跨行访问对照 |
 
-### 内存访问模式
+编译选项上，全量测 `-O2`，再额外用 `-O2 -ffast-math` 测一遍 `gauss_row` 和 `chol_dot`，看放开浮点加法重排（associative reduction）后会发生什么。
 
-既然换了编译器和优化级别都无法让 Cholesky 反超 Gauss，那问题可能出在代码本身。翻了一下代码，发现关键在 Matrix 的存储方式和各算法的循环结构上。
+---
 
-Matrix 用的是行主序（`data[i * n + j]`），同一行在内存里是挨着的。
+## 随 $n$ 变化的实测曲线
 
-Gauss 消元的内层循环：
+### Mac M3（Apple Clang 21.0.0）
+
+下面图里展示了 6 条曲线从 $n=100$ 到 $n=2000$ 的耗时变化。看图时重点盯三条线：红色的 `chol_dot (-O2)`、蓝色的 `gauss_row (-O2)`，以及绿色虚线的 `chol_dot (-O2 -ffast-math)`。
+
+![Mac M3 耗时随 n 变化](figures/cholesky-mac-sweep.svg)
+
+`chol_dot` 在 `-O2` 下全程压在 `gauss_row` 上面（$n=2000$ 时 814.3 ms 对 506.4 ms，慢 1.61 倍）。只加一个 `-ffast-math`，红色实线就掉到了绿色虚线（209.8 ms），快了将近 4 倍。
+
+### 树莓派 5（Cortex-A76，GCC 14.2.0）
+
+树莓派 5 的画风完全不同。图上用浅蓝底标出了 $n=500\text{--}700$ 这段区间：一个 $n=500$ 的 `double` 矩阵占 $500^2 \times 8 = 2\text{ MB}$，刚好塞进树莓派 5 的 2 MiB 共享 L3；超过这个阶数，矩阵就开始不断溢出到内存。
+
+![树莓派 5 耗时随 n 变化](figures/cholesky-pi5-sweep.svg)
+
+两个细节非常显眼：
+
+- `chol_dot (-O2)` 和 `chol_dot (-O2 -ffast-math)` 几乎完全重合（$n=2000$ 时 1766.1 ms 对 1765.3 ms），说明树莓派上根本不受这条浮点依赖链主导。
+- `chol_dot_col`（紫色，真正的步长 `n`）不仅远慢于行主序版本，还在 $n=800$ 和 $n=1600$ 处冒出了明显的尖峰，这是典型的 2 的幂次步长触发缓存组冲突（set aliasing）的表现。
+
+### 相对耗时比（$t / t_{\text{gauss}}$）
+
+把两边的数据都除以各自的 `gauss_row` 耗时，放在同一张图里看，两条虚线分别是 0.5x（理论 FLOPs 比）和 1.0x（与 Gauss 持平）。
+
+![相对 gauss_row 耗时比随 n 变化](figures/cholesky-ratio-vs-n.svg)
+
+这张图把所有问题一次讲透了：
+
+- `chol_upper_row` 在两边都紧贴着 0.5x 虚线走（Mac 0.51x，树莓派 0.50x）。
+- Mac 上 `chol_dot (-O2)` 一路稳在 1.5x 到 1.6x，加上 `-ffast-math` 后立刻落到 0.40x 左右。
+- 树莓派上 `chol_dot (-O2)` 在 $n \le 600$（矩阵还在 L3 里）时正好是 0.50x；一旦超过 $n=600$ 溢出 L3，它反而一路往下掉到 0.31x。
+
+---
+
+## 关键阶数数据表
+
+单位均为毫秒（ms），括号里是相对同平台 `-O2` 版 `gauss_row` 的倍数。
+
+### Mac M3
+
+| n | gauss_row | pgauss_row | chol_dot (-O2) | chol_dot (-ffast-math) | chol_dot_u4 | chol_upper_row | chol_dot_col |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 500 | 7.17 | 7.21 (1.01x) | 9.29 (1.30x) | 3.15 (0.44x) | 5.66 (0.79x) | 3.69 (0.51x) | 14.37 (2.00x) |
+| 1000 | 60.48 | 60.04 (0.99x) | 89.47 (1.48x) | 24.39 (0.40x) | 46.61 (0.77x) | 29.88 (0.49x) | 139.44 (2.31x) |
+| 1500 | 206.24 | 204.29 (0.99x) | 327.00 (1.59x) | 78.08 (0.38x) | 159.10 (0.77x) | 103.39 (0.50x) | 500.10 (2.42x) |
+| 2000 | 506.42 | 509.30 (1.01x) | 814.33 (1.61x) | 209.75 (0.41x) | 392.49 (0.78x) | 258.14 (0.51x) | 1288.90 (2.55x) |
+
+### 树莓派 5
+
+| n | gauss_row | pgauss_row | chol_dot (-O2) | chol_dot (-ffast-math) | chol_dot_u4 | chol_upper_row | chol_dot_col |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 500 | 35.84 | 35.91 (1.00x) | 18.31 (0.51x) | 18.34 (0.51x) | 9.04 (0.25x) | 17.40 (0.49x) | 21.18 (0.59x) |
+| 1000 | 555.50 | 540.27 (0.97x) | 207.48 (0.37x) | 206.25 (0.37x) | 141.10 (0.25x) | 256.74 (0.46x) | 305.63 (0.55x) |
+| 1500 | 2187.41 | 2149.10 (0.98x) | 754.23 (0.34x) | 754.13 (0.34x) | 523.82 (0.24x) | 1098.21 (0.50x) | 1427.88 (0.65x) |
+| 2000 | 5618.53 | 5407.66 (0.96x) | 1766.08 (0.31x) | 1765.33 (0.31x) | 1221.95 (0.22x) | 2781.93 (0.50x) | 4660.85 (0.83x) |
+
+*(单次对照还补测了 `-O3`：M3 上 `chol_dot` 仍是 857.1 ms，树莓派上仍是 1667.0 ms，规律和 `-O2` 一致。)*
+
+---
+
+## 为什么会这样
+
+这次的现象是两股不同效应叠加出来的。
+
+### Mac M3：浮点累加的循环携带依赖卡死了宽发射核心
+
+`chol_dot` 的内层循环是：
 
 ```cpp
-for (j = k; j < n; ++j)
-    U(i, j) -= factor * U(k, j);  // U(k, j) 在同一行，步长=1
+for (std::size_t k = 0; k < j; ++k) {
+    sum -= L(i, k) * L(j, k);
+}
 ```
 
-j 每次加 1，访问的是同一行相邻的元素，内存连续，CPU 预取器工作得很舒服。
+内存访问确实是连续的（步长 1），但它存在循环携带依赖（loop-carried dependency）：每一轮都要等上一轮的 `sum` 算完。在 `-O2` 和 `-O3` 下，IEEE 754 不允许编译器擅自重排浮点加法顺序，所以 Clang 和 GCC 都不能把它向量化，也不能自动拆出多个累加器。
 
-但 Cholesky 的内层循环：
+相比之下，Gauss 消元的内层更新：
 
 ```cpp
-for (k = 0; k < j; ++k)
-    sum += L(i, k) * L(j, k);  // 地址步长=n，每次跳一整行
+for (std::size_t j = k + 1; j < n; ++j) {
+    A(i, j) -= f * A(k, j);
+}
 ```
 
-k 每次加 1，但 `L(i, k)` 的地址是 `data[i*n + k]`，步长是 n。n=2000 的时候每次跳 16000 字节，缓存根本跟不上。
+不同 `j` 之间完全独立，没有依赖链。编译器直接就能向量化并多路并行，把 M3 宽发射核心和 16 MiB 大 L2 缓存的优势几乎吃满。所以换到 M3 后，`gauss_row` 比树莓派快了 11.1 倍，`chol_dot` 却只快了 2.17 倍（差不多就是主频与单指令延迟的差距）。
 
-所以 Gauss 的循环天然缓存友好，Cholesky 天然不友好。理论上 Cholesky 算得少，但实际花在等内存上的时间把优势吃掉了。
+只要打破这条依赖链，异常立刻消失：
 
-而 Apple Clang 对自家 ARM 芯片的 SIMD 向量化做了很深的优化，Gauss 那种规整的行连续循环被充分向量化，进一步放大了缓存优势。Cholesky 的列跳跃访问模式不适合 SIMD，也就没法从中受益。反观 GCC 在树莓派的 Cortex-A76 上比较保守，向量化没那么激进，两种算法的表现更接近理论值，Cholesky 的复杂度优势才得以体现。
+- 加 `-ffast-math` 允许浮点加法重排：`chol_dot` 从 814.3 ms 降到 209.8 ms（快 3.88 倍）。
+- 不开 `-ffast-math`，手动拆 4 个累加器（`chol_dot_u4`）：直接砍半到 392.5 ms。
+- 改成无依赖链的右看型 `chol_upper_row`：在 `-O2` 下就是 258.1 ms（0.51x），严格贴合理论。
 
-## 缓存问题的学术背景
+### 树莓派 5：32 MB 矩阵溢出 2 MiB L3，写流量成了主导
 
-这个现象其实不稀奇，"理论复杂度和实际性能对不上"在矩阵算法里是个老话题了。
+那为什么树莓派 5 上 `chol_dot` 反而比 `gauss_row` 快了 3.2 倍（超过理论的 2 倍）？
 
-### 循环顺序决定缓存命运
+`n=2000` 的 `double` 矩阵占 32 MB，远超 Cortex-A76 的 2 MiB 共享 L3。在 `n <= 500`（矩阵不超过 2 MB）时，树莓派上的 `chol_dot`（18.3 ms）和 `chol_upper_row`（17.4 ms）都老老实实落在 `gauss_row`（35.8 ms）的一半左右。
 
-MIT 18.337 课程（Applied Parallel Computing）的讲义里专门讨论过这个问题：Gaussian elimination 换一种循环嵌套顺序（比如从 ijk 换成 kij），性能就能差好几倍。中国力学期刊《有限元分析快速直接求解技术进展》也提到过，列主元存储 + KJI 消元和行主元存储 + IJK 消元的性能差异很大。说白了都是同一件事——内存连续不连续。
+一旦超过 2 MiB 阈值：
 
-### Cache-Oblivious Algorithms
+- `gauss_row` 和 `chol_upper_row` 每轮消元都要对剩余子矩阵逐行读写，内存写流量大，两者严格维持 0.50x 的比例（2782 ms 对 5619 ms）。
+- `chol_dot` 的内层循环只读不写，算完一整行点积才写一次 `L(i, j)`。在带宽紧张的树莓派上，这点写流量优势让它甩开了同样步长 1、同样 FLOPs 的 `chol_upper_row`（1766 ms 对 2782 ms）。
 
-Frigo 和 Leiserson 在 1999 年提了个思路：能不能设计一种算法，不需要知道具体硬件的缓存大小，在任何机器上都能自动跑出接近最优的 I/O 效率？他们管这叫 Cache-Oblivious 算法。对矩阵运算来说，做法就是把矩阵递归地切成小块，让每次操作的数据刚好塞进缓存。BLAS 的 Level-3 实现（比如 LAPACK 里的 Cholesky 分解）就是这么干的。
+---
 
-所以我们测试里用的朴素实现（无分块、无 padding）恰好就是 cache-oblivious 算法要解决的问题。BLAS/LAPACK 比手写代码快几十倍，缓存优化占了很大功劳。
+## 总结与做法建议
 
-### Apple Silicon 为什么差距更大
+FLOPs 不等于耗时，但这次真正让结论翻车的因素更具体：Mac M3 上是**浮点归约的依赖链**，树莓派 5 上是**小缓存下的子矩阵写流量**，而不是初稿里误写的“行主序步长等于 `n`”。
 
-Apple Clang 对自家芯片的向量化优化非常激进。Apple 的 NEON SIMD 单元支持 128-bit 向量操作，M3 之后还有矩阵乘法硬件加速。Gauss 消元那种内层循环步长为 1 的规整访问，编译器直接上 SIMD 指令，一次处理好几个浮点数，缓存优势被进一步放大。
+如果自己手写 Cholesky：
 
-Cholesky 就没这个待遇了——列跳跃访问不连续，SIMD 预取器根本没法工作，编译器的向量化优化无从下手。而 GCC 在树莓派 Cortex-A76 上本身就保守得多，SIMD 加速没那么多戏可以唱，两种算法反而更接近理论值，Cholesky 的复杂度优势才体现出来。
-
-### 相关资料
-
-- AlgoWiki: [Cholesky decomposition - 算法的内存访问模式和并行策略分析](https://algowiki-project.org/en/Cholesky_decomposition)
-- MIT 18.337: [Lecture Notes - 矩阵算法中的缓存问题](https://dspace.mit.edu/bitstream/handle/1721.1/77902/18-337j-spring-2005/contents/lecture-notes/lecture_notes_04.pdf)
-- Frigo et al., 1999: [*Cache-Oblivious Algorithms*](https://dspace.mit.edu/bitstream/handle/1721.1/80594/44273982-MIT.pdf) - 不依赖硬件参数的缓存最优算法
-- UT Austin: [The Cache-Oblivious Gaussian Elimination Paradigm](https://www.cs.utexas.edu/~vlr/papers/tocs10.pdf)
-- Matlab 社区: [Why is the built-in chol() so much faster than my implementation?](https://www.mathworks.com/matlabcentral/answers/254931)
-
-## 总结
-
-教材的结论没问题，Cholesky 理论上就是更快。但教材没说清楚的是，实际跑起来不光看运算量，还得看内存访问模式、编译器优化和 CPU 微架构。在 Apple Silicon + Apple Clang 上，Gauss 的行连续访问被硬件和编译器吃得死死的，Cholesky 的理论优势反而被盖过去了。
-
-说到底就是一句话：**FLOPs ≠ Performance**。运算量只是一个维度，内存带宽、缓存命中率、向量化和指令级并行同样关键。这也是为什么 BLAS/LAPACK 这种优化了几十年的库才是工程首选，手写朴素实现基本没戏。
-
-### 可能的优化方案
-
-1. **列主序存储 L**：用列主序单独存储下三角矩阵，让 Cholesky 点积的内层循环变成连续访问（代价是需要额外的转置或存储开销）
-2. **Cache Blocking（分块）**：将矩阵分为适合 L1/L2 缓存大小的子块，在块内进行计算。这是 BLAS Level-3 实现的核心策略
-3. **调用优化库**：直接调用 BLAS（Mac 上可用 Accelerate 框架，Linux 上用 OpenBLAS），这些库已经做了分块、向量化、多线程等全套优化
-4. **循环交换**：尝试交换 Cholesky 的循环嵌套顺序（ijk → jki 等），使内层循环变为行连续访问
-5. **手动优化**：编译器提示（如 `#pragma omp simd`）、手动预取指令（`__builtin_prefetch`）或循环展开
+1. **行主序下优先写右看型上三角版（`chol_upper_row`）**：内层步长 1 且各列独立，不开 `-ffast-math` 也能在两边稳定跑出理论的 0.5x。
+2. **如果保留点积型（`chol_dot`）**：不要把 `L` 改成列主序（那样真的变成步长 `n`）。想提速就手动拆 4 到 8 个累加器打破依赖链，或者在能接受浮点重排时开 `-ffast-math`。
+3. **工程上直接调库**：macOS 用 Accelerate，Linux 用 OpenBLAS，分块、向量化和多线程都已经做好了。
 
 ---
 
 ## 相关笔记
 
-- DSA 的[算法分析](../coding/dsa/chap-01.md)从渐进复杂度出发，正好解释了为什么理论运算量不能完全代表实际耗时。
+- DSA 的[算法分析](../coding/dsa/chap-01.md)从渐进复杂度出发，正好和这里“同样是 $O(n^3)$，常数项差别能差出一个数量级”互为对照。

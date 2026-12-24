@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" role="img" aria-label="树莓派 5 上不同 Cholesky 与 Gauss 实现的耗时随矩阵阶数 n 的变化曲线">
+  <style>
+    .bg{fill:#ffffff}
+    .grid{stroke:#e4e7ee;stroke-width:1}
+    .axis{stroke:#6c7280;stroke-width:1.4;fill:none}
+    .ref{stroke:#8b92a1;stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+    .txt{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px}
+    .muted{fill:#636b7a;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:600;text-anchor:middle}
+    .legend{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px}
+    .annot{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .band{fill:#eef1ff;opacity:0.7}
+    .c-gauss{stroke:#3f51b5}
+    .c-dot{stroke:#d94848}
+    .c-dotfm{stroke:#16a34a}
+    .c-u4{stroke:#d97706}
+    .c-upper{stroke:#0284c7}
+    .c-col{stroke:#7c3aed}
+    .ln{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .ln-dash{stroke-dasharray:6 4}
+    .dot{stroke-width:0}
+    .f-gauss{fill:#3f51b5}
+    .f-dot{fill:#d94848}
+    .f-dotfm{fill:#16a34a}
+    .f-u4{fill:#d97706}
+    .f-upper{fill:#0284c7}
+    .f-col{fill:#7c3aed}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1b1e28}
+      .grid{stroke:#2f3445}
+      .axis{stroke:#9aa0b0}
+      .ref{stroke:#8e96a8}
+      .txt{fill:#e6e8f2}
+      .muted{fill:#a4abbc}
+      .title{fill:#eef0f8}
+      .legend{fill:#dde0ec}
+      .annot{fill:#b7bdd0}
+      .band{fill:#2a314c;opacity:0.55}
+      .c-gauss{stroke:#8fa0f5}
+      .c-dot{stroke:#f87171}
+      .c-dotfm{stroke:#4ade80}
+      .c-u4{stroke:#fbbf24}
+      .c-upper{stroke:#38bdf8}
+      .c-col{stroke:#c084fc}
+      .f-gauss{fill:#8fa0f5}
+      .f-dot{fill:#f87171}
+      .f-dotfm{fill:#4ade80}
+      .f-u4{fill:#fbbf24}
+      .f-upper{fill:#38bdf8}
+      .f-col{fill:#c084fc}
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="780" height="430" rx="10"/>
+  <text class="title" x="390" y="27">树莓派 5（Cortex-A76, GCC 14.2）：耗时随 n 变化</text>
+  <rect class="band" x="210.8" y="46" width="72.4" height="280"/>
+  <text class="annot" x="247.1" y="62" text-anchor="middle">矩阵溢出 2 MiB L3</text>
+  <line class="grid" x1="66" y1="326.0" x2="754" y2="326.0"/>
+  <text class="muted" x="58" y="330.0" text-anchor="end">0</text>
+  <line class="grid" x1="66" y1="279.3" x2="754" y2="279.3"/>
+  <text class="muted" x="58" y="283.3" text-anchor="end">1</text>
+  <line class="grid" x1="66" y1="232.7" x2="754" y2="232.7"/>
+  <text class="muted" x="58" y="236.7" text-anchor="end">2</text>
+  <line class="grid" x1="66" y1="186.0" x2="754" y2="186.0"/>
+  <text class="muted" x="58" y="190.0" text-anchor="end">3</text>
+  <line class="grid" x1="66" y1="139.3" x2="754" y2="139.3"/>
+  <text class="muted" x="58" y="143.3" text-anchor="end">4</text>
+  <line class="grid" x1="66" y1="92.7" x2="754" y2="92.7"/>
+  <text class="muted" x="58" y="96.7" text-anchor="end">5</text>
+  <line class="grid" x1="66" y1="46.0" x2="754" y2="46.0"/>
+  <text class="muted" x="58" y="50.0" text-anchor="end">6</text>
+  <line class="grid" x1="102.2" y1="46" x2="102.2" y2="326"/>
+  <text class="muted" x="102.2" y="344" text-anchor="middle">200</text>
+  <line class="grid" x1="210.8" y1="46" x2="210.8" y2="326"/>
+  <text class="muted" x="210.8" y="344" text-anchor="middle">500</text>
+  <line class="grid" x1="319.5" y1="46" x2="319.5" y2="326"/>
+  <text class="muted" x="319.5" y="344" text-anchor="middle">800</text>
+  <line class="grid" x1="428.1" y1="46" x2="428.1" y2="326"/>
+  <text class="muted" x="428.1" y="344" text-anchor="middle">1100</text>
+  <line class="grid" x1="536.7" y1="46" x2="536.7" y2="326"/>
+  <text class="muted" x="536.7" y="344" text-anchor="middle">1400</text>
+  <line class="grid" x1="645.4" y1="46" x2="645.4" y2="326"/>
+  <text class="muted" x="645.4" y="344" text-anchor="middle">1700</text>
+  <line class="grid" x1="754.0" y1="46" x2="754.0" y2="326"/>
+  <text class="muted" x="754.0" y="344" text-anchor="middle">2000</text>
+  <line class="axis" x1="66" y1="46" x2="66" y2="326"/>
+  <line class="axis" x1="66" y1="326" x2="754" y2="326"/>
+  <text class="txt" x="410" y="364" text-anchor="middle">矩阵阶数 n</text>
+  <text class="txt" x="18" y="186" text-anchor="middle" transform="rotate(-90 18 186)">耗时 (s)</text>
+  <polyline class="ln c-gauss" points="66.0,326.0 102.2,325.9 138.4,325.6 174.6,325.1 210.8,324.3 247.1,322.9 283.3,320.1 319.5,315.2 355.7,308.4 391.9,300.1 428.1,290.1 464.3,276.9 500.5,262.3 536.7,244.9 572.9,223.9 609.2,198.7 645.4,171.7 681.6,139.9 717.8,103.2 754.0,63.8"/>
+  <circle class="dot f-gauss" cx="754.0" cy="63.8" r="3.2"/>
+  <polyline class="ln c-col" points="66.0,326.0 102.2,325.9 138.4,325.8 174.6,325.4 210.8,325.0 247.1,324.1 283.3,322.9 319.5,315.9 355.7,316.2 391.9,311.7 428.1,303.5 464.3,287.5 500.5,285.2 536.7,277.2 572.9,259.4 609.2,184.6 645.4,225.1 681.6,211.8 717.8,176.5 754.0,108.5"/>
+  <circle class="dot f-col" cx="754.0" cy="108.5" r="3.2"/>
+  <polyline class="ln c-upper" points="66.0,326.0 102.2,325.9 138.4,325.8 174.6,325.6 210.8,325.2 247.1,324.6 283.3,323.4 319.5,321.4 355.7,318.1 391.9,314.0 428.1,308.6 464.3,302.3 500.5,294.3 536.7,285.5 572.9,274.8 609.2,262.9 645.4,248.4 681.6,233.2 717.8,214.2 754.0,196.2"/>
+  <circle class="dot f-upper" cx="754.0" cy="196.2" r="3.2"/>
+  <polyline class="ln c-dot" points="66.0,326.0 102.2,326.0 138.4,325.8 174.6,325.6 210.8,325.1 247.1,324.5 283.3,323.4 319.5,321.6 355.7,319.2 391.9,316.3 428.1,312.7 464.3,308.2 500.5,303.0 536.7,297.4 572.9,290.8 609.2,283.6 645.4,274.4 681.6,265.2 717.8,255.1 754.0,243.6"/>
+  <circle class="dot f-dot" cx="754.0" cy="243.6" r="3.2"/>
+  <polyline class="ln c-dotfm ln-dash" points="66.0,326.0 102.2,325.9 138.4,325.8 174.6,325.6 210.8,325.1 247.1,324.5 283.3,323.4 319.5,321.6 355.7,319.3 391.9,316.4 428.1,312.5 464.3,308.2 500.5,303.0 536.7,297.4 572.9,290.8 609.2,283.5 645.4,274.4 681.6,265.1 717.8,255.0 754.0,243.6"/>
+  <circle class="dot f-dotfm" cx="754.0" cy="243.6" r="3.2"/>
+  <polyline class="ln c-u4" points="66.0,326.0 102.2,326.0 138.4,325.9 174.6,325.8 210.8,325.6 247.1,325.2 283.3,324.4 319.5,323.2 355.7,321.5 391.9,319.4 428.1,316.9 464.3,313.9 500.5,310.3 536.7,306.3 572.9,301.6 609.2,296.3 645.4,290.4 681.6,283.9 717.8,276.7 754.0,269.0"/>
+  <circle class="dot f-u4" cx="754.0" cy="269.0" r="3.2"/>
+  <line class="ln c-gauss" x1="66.0" y1="384" x2="88.0" y2="384"/>
+  <text class="legend" x="94.0" y="388">gauss_row (-O2)</text>
+  <line class="ln c-col" x1="295.3" y1="384" x2="317.3" y2="384"/>
+  <text class="legend" x="323.3" y="388">chol_dot_col (列主序/真步长n)</text>
+  <line class="ln c-upper" x1="524.7" y1="384" x2="546.7" y2="384"/>
+  <text class="legend" x="552.7" y="388">chol_upper_row (-O2)</text>
+  <line class="ln c-dot" x1="66.0" y1="406" x2="88.0" y2="406"/>
+  <text class="legend" x="94.0" y="410">chol_dot (-O2)</text>
+  <line class="ln c-dotfm ln-dash" x1="295.3" y1="406" x2="317.3" y2="406"/>
+  <text class="legend" x="323.3" y="410">chol_dot (-O2 -ffast-math)</text>
+  <line class="ln c-u4" x1="524.7" y1="406" x2="546.7" y2="406"/>
+  <text class="legend" x="552.7" y="410">chol_dot_u4 (4累加器)</text>
+</svg>
