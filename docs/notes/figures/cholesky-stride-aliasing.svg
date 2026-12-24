@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="410" viewBox="0 0 780 410" role="img" aria-label="树莓派 5 固定 n=1600 时不同列跨度 stride 触发的周期性缓存组冲突尖峰">
+  <style>
+    .bg{fill:#ffffff}
+    .grid{stroke:#e4e7ee;stroke-width:1}
+    .axis{stroke:#6c7280;stroke-width:1.4;fill:none}
+    .ref{stroke:#8b92a1;stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+    .txt{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px}
+    .muted{fill:#636b7a;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:600;text-anchor:middle}
+    .legend{fill:#262b36;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px}
+    .annot{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px}
+    .band{fill:#eef1ff;opacity:0.7}
+    .c-gauss{stroke:#3f51b5}
+    .c-dot{stroke:#d94848}
+    .c-dotfm{stroke:#16a34a}
+    .c-u4{stroke:#d97706}
+    .c-upper{stroke:#0284c7}
+    .c-col{stroke:#7c3aed}
+    .ln{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .ln-dash{stroke-dasharray:6 4}
+    .dot{stroke-width:0}
+    .f-gauss{fill:#3f51b5}
+    .f-dot{fill:#d94848}
+    .f-dotfm{fill:#16a34a}
+    .f-u4{fill:#d97706}
+    .f-upper{fill:#0284c7}
+    .f-col{fill:#7c3aed}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1b1e28}
+      .grid{stroke:#2f3445}
+      .axis{stroke:#9aa0b0}
+      .ref{stroke:#8e96a8}
+      .txt{fill:#e6e8f2}
+      .muted{fill:#a4abbc}
+      .title{fill:#eef0f8}
+      .legend{fill:#dde0ec}
+      .annot{fill:#b7bdd0}
+      .band{fill:#2a314c;opacity:0.55}
+      .c-gauss{stroke:#8fa0f5}
+      .c-dot{stroke:#f87171}
+      .c-dotfm{stroke:#4ade80}
+      .c-u4{stroke:#fbbf24}
+      .c-upper{stroke:#38bdf8}
+      .c-col{stroke:#c084fc}
+      .f-gauss{fill:#8fa0f5}
+      .f-dot{fill:#f87171}
+      .f-dotfm{fill:#4ade80}
+      .f-u4{fill:#fbbf24}
+      .f-upper{fill:#38bdf8}
+      .f-col{fill:#c084fc}
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="780" height="410" rx="10"/>
+  <text class="title" x="390" y="27">树莓派 5（固定 n=1600，FLOPs 相同）：列跨度 stride 细扫</text>
+  <line class="grid" x1="62" y1="338.0" x2="754" y2="338.0"/>
+  <text class="muted" x="54" y="342.0" text-anchor="end">0</text>
+  <line class="grid" x1="62" y1="273.6" x2="754" y2="273.6"/>
+  <text class="muted" x="54" y="277.6" text-anchor="end">2</text>
+  <line class="grid" x1="62" y1="209.1" x2="754" y2="209.1"/>
+  <text class="muted" x="54" y="213.1" text-anchor="end">4</text>
+  <line class="grid" x1="62" y1="144.7" x2="754" y2="144.7"/>
+  <text class="muted" x="54" y="148.7" text-anchor="end">6</text>
+  <line class="grid" x1="62" y1="80.2" x2="754" y2="80.2"/>
+  <text class="muted" x="54" y="84.2" text-anchor="end">8</text>
+  <line class="ref" x1="62" y1="285.2" x2="754" y2="285.2"/>
+  <text class="annot" x="748" y="66" text-anchor="end">虚线：奇数 × 64 B 基线 ≈ 1.64 s</text>
+  <rect class="f-dot" x="68.5" y="73.3" width="20.0" height="264.7" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="78.5" y="67.3" text-anchor="middle">4096 B</text>
+  <text class="muted" x="78.5" y="354" text-anchor="middle">1536</text>
+  <rect class="f-upper" x="101.4" y="284.4" width="20.0" height="53.6" rx="2.5" opacity="0.9"/>
+  <rect class="f-u4" x="134.4" y="267.4" width="20.0" height="70.6" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="144.4" y="261.4" text-anchor="middle">128 B</text>
+  <text class="muted" x="144.4" y="354" text-anchor="middle">1552</text>
+  <rect class="f-upper" x="167.3" y="284.8" width="20.0" height="53.2" rx="2.5" opacity="0.9"/>
+  <rect class="f-u4" x="200.3" y="259.7" width="20.0" height="78.3" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="210.3" y="253.7" text-anchor="middle">256 B</text>
+  <text class="muted" x="210.3" y="354" text-anchor="middle">1568</text>
+  <rect class="f-upper" x="233.2" y="285.3" width="20.0" height="52.7" rx="2.5" opacity="0.9"/>
+  <rect class="f-u4" x="266.2" y="268.0" width="20.0" height="70.0" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="276.2" y="262.0" text-anchor="middle">128 B</text>
+  <text class="muted" x="276.2" y="354" text-anchor="middle">1584</text>
+  <rect class="f-upper" x="299.1" y="285.5" width="20.0" height="52.5" rx="2.5" opacity="0.9"/>
+  <rect class="f-upper" x="332.1" y="281.0" width="20.0" height="57.0" rx="2.5" opacity="0.9"/>
+  <rect class="f-col" x="365.0" y="240.9" width="20.0" height="97.1" rx="2.5" opacity="0.9"/>
+  <text class="muted" x="375.0" y="368" text-anchor="middle">1599</text>
+  <rect class="f-col" x="398.0" y="241.4" width="20.0" height="96.6" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="408.0" y="235.4" text-anchor="middle">512 B</text>
+  <text class="muted" x="408.0" y="354" text-anchor="middle">1600</text>
+  <rect class="f-col" x="431.0" y="242.9" width="20.0" height="95.1" rx="2.5" opacity="0.9"/>
+  <text class="muted" x="441.0" y="368" text-anchor="middle">1601</text>
+  <rect class="f-upper" x="463.9" y="280.3" width="20.0" height="57.7" rx="2.5" opacity="0.9"/>
+  <rect class="f-upper" x="496.9" y="285.3" width="20.0" height="52.7" rx="2.5" opacity="0.9"/>
+  <rect class="f-u4" x="529.8" y="268.1" width="20.0" height="69.9" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="539.8" y="262.1" text-anchor="middle">128 B</text>
+  <text class="muted" x="539.8" y="354" text-anchor="middle">1616</text>
+  <rect class="f-upper" x="562.8" y="285.2" width="20.0" height="52.8" rx="2.5" opacity="0.9"/>
+  <rect class="f-u4" x="595.7" y="259.2" width="20.0" height="78.8" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="605.7" y="253.2" text-anchor="middle">256 B</text>
+  <text class="muted" x="605.7" y="354" text-anchor="middle">1632</text>
+  <rect class="f-upper" x="628.7" y="284.9" width="20.0" height="53.1" rx="2.5" opacity="0.9"/>
+  <rect class="f-u4" x="661.6" y="267.5" width="20.0" height="70.5" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="671.6" y="261.5" text-anchor="middle">128 B</text>
+  <text class="muted" x="671.6" y="354" text-anchor="middle">1648</text>
+  <rect class="f-upper" x="694.6" y="285.2" width="20.0" height="52.8" rx="2.5" opacity="0.9"/>
+  <rect class="f-dot" x="727.5" y="205.4" width="20.0" height="132.6" rx="2.5" opacity="0.9"/>
+  <text class="annot" x="737.5" y="199.4" text-anchor="middle">1024 B</text>
+  <text class="muted" x="737.5" y="354" text-anchor="middle">1664</text>
+  <line class="axis" x1="62" y1="48" x2="62" y2="338"/>
+  <line class="axis" x1="62" y1="338" x2="754" y2="338"/>
+  <text class="txt" x="408" y="390" text-anchor="middle">列跨度 stride（元素个数，1536–1664，每格约 64 B）</text>
+  <text class="txt" x="18" y="193" text-anchor="middle" transform="rotate(-90 18 193)">耗时 (s)</text>
+</svg>

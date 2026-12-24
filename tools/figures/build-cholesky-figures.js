@@ -238,3 +238,85 @@ makeChart({
   ],
   legendCols: 3
 });
+
+// 4. Fine-grained stride aliasing zoom at fixed n=1600 on Raspberry Pi 5
+const STRIDE_ZOOM = [
+  { s: 1536, b: 12288, ms: 8215.17, tag: '4096 B' },
+  { s: 1544, b: 12352, ms: 1662.95, tag: '' },
+  { s: 1552, b: 12416, ms: 2190.77, tag: '128 B' },
+  { s: 1560, b: 12480, ms: 1649.90, tag: '' },
+  { s: 1568, b: 12544, ms: 2429.50, tag: '256 B' },
+  { s: 1576, b: 12608, ms: 1635.90, tag: '' },
+  { s: 1584, b: 12672, ms: 2170.89, tag: '128 B' },
+  { s: 1592, b: 12736, ms: 1627.91, tag: '' },
+  { s: 1596, b: 12768, ms: 1767.66, tag: '' },
+  { s: 1599, b: 12792, ms: 3013.67, tag: '' },
+  { s: 1600, b: 12800, ms: 2998.13, tag: '512 B' },
+  { s: 1601, b: 12808, ms: 2952.66, tag: '' },
+  { s: 1604, b: 12832, ms: 1789.32, tag: '' },
+  { s: 1608, b: 12864, ms: 1636.49, tag: '' },
+  { s: 1616, b: 12928, ms: 2169.38, tag: '128 B' },
+  { s: 1624, b: 12992, ms: 1638.27, tag: '' },
+  { s: 1632, b: 13056, ms: 2444.04, tag: '256 B' },
+  { s: 1640, b: 13120, ms: 1647.06, tag: '' },
+  { s: 1648, b: 13184, ms: 2186.56, tag: '128 B' },
+  { s: 1656, b: 13248, ms: 1640.09, tag: '' },
+  { s: 1664, b: 13312, ms: 4114.03, tag: '1024 B' }
+];
+
+function makeStrideChart() {
+  const W = 780, H = 410;
+  const padL = 62, padR = 26, padT = 48, padB = 72;
+  const pw = W - padL - padR;
+  const ph = H - padT - padB;
+  const yMax = 9.0;
+  const count = STRIDE_ZOOM.length;
+  const slot = pw / count;
+  const bw = Math.min(20, slot * 0.66);
+  const sy = s => padT + ph - (s / yMax) * ph;
+
+  let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="树莓派 5 固定 n=1600 时不同列跨度 stride 触发的周期性缓存组冲突尖峰">\n`;
+  out += `  <style>${STYLE}\n  </style>\n`;
+  out += `  <rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="10"/>\n`;
+  out += `  <text class="title" x="${W / 2}" y="27">树莓派 5（固定 n=1600，FLOPs 相同）：列跨度 stride 细扫</text>\n`;
+
+  for (const yt of [0, 2, 4, 6, 8]) {
+    const y = sy(yt);
+    out += `  <line class="grid" x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + pw}" y2="${y.toFixed(1)}"/>\n`;
+    out += `  <text class="muted" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${yt}</text>\n`;
+  }
+
+  // Baseline ~1.64s
+  const yBase = sy(1.64);
+  out += `  <line class="ref" x1="${padL}" y1="${yBase.toFixed(1)}" x2="${padL + pw}" y2="${yBase.toFixed(1)}"/>\n`;
+  out += `  <text class="annot" x="${padL + pw - 6}" y="${padT + 18}" text-anchor="end">虚线：奇数 × 64 B 基线 ≈ 1.64 s</text>\n`;
+
+  STRIDE_ZOOM.forEach((d, i) => {
+    const sec = d.ms / 1000;
+    const cx = padL + (i + 0.5) * slot;
+    const y = sy(sec);
+    const h = padT + ph - y;
+    const fillCls = d.ms > 3500 ? 'f-dot' : (d.ms > 2700 ? 'f-col' : (d.ms > 2000 ? 'f-u4' : 'f-upper'));
+    out += `  <rect class="${fillCls}" x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" opacity="0.9"/>\n`;
+    if (d.tag) {
+      out += `  <text class="annot" x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle">${d.tag}</text>\n`;
+    }
+    const showTick = (d.s % 16 === 0) || d.s === 1599 || d.s === 1601;
+    if (showTick) {
+      const ty = (d.s === 1599 || d.s === 1601) ? padT + ph + 30 : padT + ph + 16;
+      out += `  <text class="muted" x="${cx.toFixed(1)}" y="${ty}" text-anchor="middle">${d.s}</text>\n`;
+    }
+  });
+
+  out += `  <line class="axis" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}"/>\n`;
+  out += `  <line class="axis" x1="${padL}" y1="${padT + ph}" x2="${padL + pw}" y2="${padT + ph}"/>\n`;
+  out += `  <text class="txt" x="${padL + pw / 2}" y="${padT + ph + 52}" text-anchor="middle">列跨度 stride（元素个数，1536–1664，每格约 64 B）</text>\n`;
+  out += `  <text class="txt" x="18" y="${padT + ph / 2}" text-anchor="middle" transform="rotate(-90 18 ${padT + ph / 2})">耗时 (s)</text>\n`;
+  out += `</svg>\n`;
+
+  const filename = 'cholesky-stride-aliasing.svg';
+  fs.writeFileSync(path.join(OUT_DIR, filename), out);
+  console.log(`wrote ${filename} (${(out.length / 1024).toFixed(1)} KB)`);
+}
+
+makeStrideChart();
