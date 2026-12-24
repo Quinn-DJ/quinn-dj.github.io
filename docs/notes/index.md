@@ -30,6 +30,13 @@ tags:
 - [字节级 BPE：为什么 DeepSeek 的分词表里没有中文？](tokenizer_byte_level_bpe.md)
 - [Azure IPv6 提速与订阅修复](azure-xray-ipv6.md)
 
+## 图形与渲染
+
+- [把 Minecraft 26.3 渲染管线迁到 Apple Metal：后端接入与 FFM 桥接](cider-metal-backend.md)
+- [着色器翻译、统一内存与分节间接绘制：cidercore 渲染管线深潜](cider-shader-translation-and-sections.md)
+- [为 Apple Silicon 写一套原生 Metal 光影：Ciderlight 帧图设计与数学推导](ciderlight-framegraph-and-shading.md)
+- [Apple Silicon 性能画像：cidercore 与 ciderlight 的 CPU/GPU 瓶颈拆解与优化实战](cider-apple-silicon-profiling.md)
+
 ## DSA 解题报告
 
 - [DS-1 斐波那契数列](DS-1.md)

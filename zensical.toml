@@ -173,6 +173,14 @@ nav = [
       { "字节级 BPE 与中文分词" = "notes/tokenizer_byte_level_bpe.md" },
       { "Azure Xray IPv6 提速与订阅修复" = "notes/azure-xray-ipv6.md" }
     ] },
+    { "图形与渲染" = [
+      { "MC 渲染管线 Metal 迁移与优化" = [
+        { "01. 后端接入与 FFM 桥接" = "notes/cider-metal-backend.md" },
+        { "02. 着色器翻译、统一内存与分节间接绘制" = "notes/cider-shader-translation-and-sections.md" },
+        { "03. Ciderlight 帧图设计与数学推导" = "notes/ciderlight-framegraph-and-shading.md" },
+        { "04. Apple Silicon 性能画像与抗锯齿权衡" = "notes/cider-apple-silicon-profiling.md" }
+      ] }
+    ] },
     { "DSA 解题报告" = [
       { "DS-1 斐波那契数列" = "notes/DS-1.md" },
       { "DS-2 完善 Array List" = "notes/DS-2.md" },

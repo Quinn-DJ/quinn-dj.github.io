@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="450"
+  viewBox="0 0 820 450" role="img" aria-label="屏幕空间 GTAO 地平线积分几何与 Minecraft 适配示意图">
+  <style>
+    .bg-band{fill:#3f51b5;opacity:.055}
+    .axis{stroke:#5f6368;stroke-width:1.6;fill:none}
+    .grid{stroke:#b8bdc5;stroke-width:0.8;fill:none;opacity:.55}
+    .ref-linear{stroke:#8c939e;stroke-width:1.4;fill:none;stroke-dasharray:5 5}
+    .asymptote{stroke:#2e7d32;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+    .curve-clamp{stroke:#d17a22;stroke-width:2.3;fill:none;stroke-dasharray:8 5;stroke-linecap:round;stroke-linejoin:round}
+    .curve-rolloff{stroke:#3f51b5;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#6b7280;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+    .legend-box{fill:#ffffff;fill-opacity:.92;stroke:#d1d5db;stroke-width:1.1}
+    .text{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .label{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13.5px;font-weight:600}
+    .note{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500}
+    .note-accent{fill:#3f51b5;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .note-warn{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .mono{fill:#1f2330;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:500}
+    .dot-knee{fill:#3f51b5;stroke:#ffffff;stroke-width:1.8}
+    .dot-corner{fill:#d17a22;stroke:#ffffff;stroke-width:1.8}
+    .arrow-head{fill:#5f6368}
+    @media (prefers-color-scheme: dark){
+      .bg-band{fill:#9fa8da;opacity:.08}
+      .axis{stroke:#b0b5bf}
+      .grid{stroke:#69707f;opacity:.45}
+      .ref-linear{stroke:#8b92a0}
+      .asymptote{stroke:#81c784}
+      .curve-clamp{stroke:#ffb74d}
+      .curve-rolloff{stroke:#9fa8da}
+      .guide{stroke:#9aa1ae}
+      .legend-box{fill:#1e2128;fill-opacity:.92;stroke:#424856}
+      .text,.label,.mono{fill:#e8eaf6}
+      .small,.note{fill:#c7cad6}
+      .note-accent{fill:#9fa8da}
+      .note-warn{fill:#ffb74d}
+      .dot-knee{fill:#9fa8da;stroke:#1e2128}
+      .dot-corner{fill:#ffb74d;stroke:#1e2128}
+      .arrow-head{fill:#b0b5bf}
+    }
+    .panel{fill:#f8f9fc;stroke:#d8dde6;stroke-width:1.1}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:700;text-anchor:middle}
+    .sub{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500;text-anchor:middle}
+    .terrain-fill{fill:#e4e7ef;stroke:#5f6368;stroke-width:1.5;stroke-linejoin:round}
+    .hemi{stroke:#8c939e;stroke-width:1.3;fill:none;stroke-dasharray:5 4}
+    .vis-wedge{fill:#3f51b5;opacity:.16}
+    .occ-wedge{fill:#d17a22;opacity:.18}
+    .ray-v{stroke:#5f6368;stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+    .ray-n{stroke:#3f51b5;stroke-width:2.3;fill:none}
+    .ray-h{stroke:#d17a22;stroke-width:2.1;fill:none}
+    .angle-arc{stroke:#3f51b5;stroke-width:1.4;fill:none}
+    .angle-arc-h{stroke:#d17a22;stroke-width:1.4;fill:none}
+    .step-dot{fill:#d17a22;stroke:#ffffff;stroke-width:1.2}
+    .p-dot{fill:#3f51b5;stroke:#ffffff;stroke-width:1.8}
+    .slice-line{stroke:#3f51b5;stroke-width:1.8;fill:none;opacity:.85}
+    .slice-line2{stroke:#2e7d32;stroke-width:1.8;fill:none;opacity:.85}
+    .slice-dot1{fill:#3f51b5}
+    .slice-dot2{fill:#2e7d32}
+    .grid-thin{stroke:#cfd5e0;stroke-width:0.8;fill:none}
+    .rad-ring-lg{fill:#3f51b5;fill-opacity:.14;stroke:#3f51b5;stroke-width:1.6}
+    .rad-ring-sm{fill:#d17a22;fill-opacity:.18;stroke:#d17a22;stroke-width:1.6}
+    .rad-skip{stroke:#8c939e;stroke-width:1.6;fill:none;stroke-dasharray:3 3}
+    .lbl-b{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13px;font-weight:600}
+    .lbl-s{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500}
+    .lbl-accent{fill:#3f51b5;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .lbl-warn{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .head-v{fill:#5f6368}
+    .head-n{fill:#3f51b5}
+    .head-h{fill:#d17a22}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#232731;stroke:#3b4150}
+      .title,.lbl-b{fill:#e8eaf6}
+      .sub,.lbl-s{fill:#b8becd}
+      .terrain-fill{fill:#2f3442;stroke:#9aa1ae}
+      .hemi{stroke:#8b92a0}
+      .vis-wedge{fill:#9fa8da;opacity:.22}
+      .occ-wedge{fill:#ffb74d;opacity:.20}
+      .ray-v{stroke:#b0b5bf}
+      .ray-n{stroke:#9fa8da}
+      .ray-h{stroke:#ffb74d}
+      .angle-arc{stroke:#9fa8da}
+      .angle-arc-h{stroke:#ffb74d}
+      .step-dot{fill:#ffb74d;stroke:#232731}
+      .p-dot{fill:#9fa8da;stroke:#232731}
+      .slice-line{stroke:#9fa8da}
+      .slice-line2{stroke:#81c784}
+      .slice-dot1{fill:#9fa8da}
+      .slice-dot2{fill:#81c784}
+      .grid-thin{stroke:#3a404f}
+      .rad-ring-lg{fill:#9fa8da;fill-opacity:.20;stroke:#9fa8da}
+      .rad-ring-sm{fill:#ffb74d;fill-opacity:.22;stroke:#ffb74d}
+      .rad-skip{stroke:#9aa1ae}
+      .lbl-accent{fill:#9fa8da}
+      .lbl-warn{fill:#ffb74d}
+      .head-v{fill:#b0b5bf}
+      .head-n{fill:#9fa8da}
+      .head-h{fill:#ffb74d}
+    }
+  </style>
+  <defs>
+    <marker id="arr-v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" class="head-v"/>
+    </marker>
+    <marker id="arr-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" class="head-n"/>
+    </marker>
+    <marker id="arr-h" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" class="head-h"/>
+    </marker>
+  </defs>
+  <rect class="panel" x="18" y="16" width="496" height="418" rx="12"/>
+  <text class="title" x="266" y="42">单个切片平面内的地平线积分几何</text>
+  <text class="sub" x="266" y="61">以视线方向 v 为 0°，向两侧步进找最大遮挡角 h₁ ≤ 0 ≤ h₂</text>
+  <path class="occ-wedge" d="M 266,312 L 122.4,276.2 A 148,148 0 0 1 155.5,213.55 Z"/>
+  <path class="vis-wedge" d="M 266,312 L 155.5,213.55 A 148,148 0 0 1 399.91,248.98 Z"/>
+  <path class="occ-wedge" d="M 266,312 L 399.91,248.98 A 148,148 0 0 1 409.6,347.8 Z"/>
+  <polygon class="terrain-fill" points="36,412 36,198 138,198 138,250 186,250 186,304 226,304 318,326 364,326 364,266 452,266 452,240 496,240 496,412"/>
+  <path class="hemi" d="M 122.4,276.2 A 148,148 0 0 1 409.6,347.8"/>
+  <line class="ray-v" x1="266" y1="312" x2="266" y2="140" marker-end="url(#arr-v)"/>
+  <text class="lbl-b" x="248" y="144">v</text>
+  <text class="lbl-s" x="214" y="130">视线方向</text>
+  <line class="ray-n" x1="266" y1="312" x2="305.68" y2="152.87" marker-end="url(#arr-n)"/>
+  <text class="lbl-accent" x="311.68" y="154.87">n (投影法线)</text>
+  <line class="ray-h" x1="266" y1="312" x2="151.02" y2="209.55" marker-end="url(#arr-h)"/>
+  <line class="ray-h" x1="266" y1="312" x2="405.34" y2="246.43" marker-end="url(#arr-h)"/>
+  <path class="angle-arc-h" d="M 224.19,274.75 A 56,56 0 0 1 266,256"/>
+  <text class="lbl-warn" x="231.36" y="248.13">h₁</text>
+  <path class="angle-arc" d="M 266,230 A 82,82 0 0 1 285.84,232.44"/>
+  <text class="lbl-accent" x="275.7" y="216.72">n</text>
+  <path class="angle-arc-h" d="M 266,256 A 56,56 0 0 1 316.67,288.16"/>
+  <text class="lbl-warn" x="309.48" y="257.14">h₂</text>
+  <circle class="step-dot" cx="224" cy="304" r="3.6"/>
+  <circle class="step-dot" cx="190" cy="294" r="3.6"/>
+  <circle class="step-dot" cx="156" cy="250" r="3.6"/>
+  <circle class="step-dot" cx="138" cy="198" r="3.6"/>
+  <circle class="step-dot" cx="306" cy="322" r="3.6"/>
+  <circle class="step-dot" cx="344" cy="326" r="3.6"/>
+  <circle class="step-dot" cx="364" cy="266" r="3.6"/>
+  <circle class="step-dot" cx="428" cy="266" r="3.6"/>
+  <circle class="p-dot" cx="266" cy="312" r="5"/>
+  <text class="lbl-accent" x="248" y="334">像素点 P</text>
+  <text class="lbl-accent" x="300" y="220">可见弧度（天空光）</text>
+  <text class="lbl-warn" x="72" y="294">被地形遮挡</text>
+  <text class="lbl-warn" x="406" y="316">被地形遮挡</text>
+  <text class="sub" x="266" y="394">可见度 = [ arc(h₁, n) + arc(h₂, n) ] / open(n)</text>
+  <rect class="panel" x="530" y="16" width="272" height="202" rx="12"/>
+  <text class="title" x="666" y="42">屏幕空间切片采样</text>
+  <text class="sub" x="666" y="60">AO_SLICES = 2，每侧 AO_STEPS = 4</text>
+  <line class="grid-thin" x1="612" y1="88" x2="720" y2="88"/>
+  <line class="grid-thin" x1="618" y1="88" x2="618" y2="184"/>
+  <line class="grid-thin" x1="612" y1="104" x2="720" y2="104"/>
+  <line class="grid-thin" x1="634" y1="88" x2="634" y2="184"/>
+  <line class="grid-thin" x1="612" y1="120" x2="720" y2="120"/>
+  <line class="grid-thin" x1="650" y1="88" x2="650" y2="184"/>
+  <line class="grid-thin" x1="612" y1="136" x2="720" y2="136"/>
+  <line class="grid-thin" x1="666" y1="88" x2="666" y2="184"/>
+  <line class="grid-thin" x1="612" y1="152" x2="720" y2="152"/>
+  <line class="grid-thin" x1="682" y1="88" x2="682" y2="184"/>
+  <line class="grid-thin" x1="612" y1="168" x2="720" y2="168"/>
+  <line class="grid-thin" x1="698" y1="88" x2="698" y2="184"/>
+  <line class="grid-thin" x1="612" y1="184" x2="720" y2="184"/>
+  <line class="grid-thin" x1="714" y1="88" x2="714" y2="184"/>
+  <line class="slice-line" x1="619.26" y1="113.2" x2="712.74" y2="158.8"/>
+  <circle class="slice-dot1" cx="624.66" cy="115.83" r="2.7"/>
+  <circle class="slice-dot1" cx="636.34" cy="121.53" r="2.7"/>
+  <circle class="slice-dot1" cx="647.13" cy="126.79" r="2.7"/>
+  <circle class="slice-dot1" cx="656.11" cy="131.18" r="2.7"/>
+  <circle class="slice-dot1" cx="675.89" cy="140.82" r="2.7"/>
+  <circle class="slice-dot1" cx="684.87" cy="145.21" r="2.7"/>
+  <circle class="slice-dot1" cx="695.66" cy="150.47" r="2.7"/>
+  <circle class="slice-dot1" cx="707.34" cy="156.17" r="2.7"/>
+  <line class="slice-line2" x1="688.8" y1="89.26" x2="643.2" y2="182.74"/>
+  <circle class="slice-dot2" cx="686.17" cy="94.66" r="2.7"/>
+  <circle class="slice-dot2" cx="680.47" cy="106.34" r="2.7"/>
+  <circle class="slice-dot2" cx="675.21" cy="117.13" r="2.7"/>
+  <circle class="slice-dot2" cx="670.82" cy="126.11" r="2.7"/>
+  <circle class="slice-dot2" cx="661.18" cy="145.89" r="2.7"/>
+  <circle class="slice-dot2" cx="656.79" cy="154.87" r="2.7"/>
+  <circle class="slice-dot2" cx="651.53" cy="165.66" r="2.7"/>
+  <circle class="slice-dot2" cx="645.83" cy="177.34" r="2.7"/>
+  <circle class="p-dot" cx="666" cy="136" r="4.2"/>
+  <text class="sub" x="666" y="204">每帧旋转切片角度 + 时域累积去噪</text>
+  <rect class="panel" x="530" y="232" width="272" height="202" rx="12"/>
+  <text class="title" x="666" y="258">Alpha 掩码差异化半径</text>
+  <text class="sub" x="666" y="276">AoSceneMask 按像素身份分档</text>
+  <circle class="rad-ring-lg" cx="574" cy="312" r="21"/>
+  <circle class="p-dot" cx="574" cy="312" r="3.2"/>
+  <text class="lbl-b" x="610" y="307">普通地形：半径 2.0 格</text>
+  <text class="lbl-s" x="610" y="324">完整保留墙角与洞口压暗</text>
+  <circle class="rad-ring-sm" cx="574" cy="364" r="10"/>
+  <circle class="step-dot" cx="574" cy="364" r="3.0"/>
+  <text class="lbl-b" x="610" y="359">实体 / 生物：半径 0.5 格</text>
+  <text class="lbl-s" x="610" y="376">防日落时四周出现黑晕</text>
+  <circle class="rad-skip" cx="574" cy="408" r="11"/>
+  <line class="rad-skip" x1="566" y1="400" x2="582" y2="416" stroke-dasharray="none"/>
+  <text class="lbl-b" x="610" y="404">细薄植被：半径 0.0</text>
+  <text class="lbl-s" x="610" y="421">草花跳过遮挡，不投黑斑</text>
+</svg>

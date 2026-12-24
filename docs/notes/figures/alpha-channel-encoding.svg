@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="376"
+  viewBox="0 0 820 376" role="img" aria-label="RGBA8 Alpha 通道 0 到 255 分段语义编码与零量化误差示意">
+  <style>
+    .bg-band{fill:#3f51b5;opacity:.055}
+    .axis{stroke:#5f6368;stroke-width:1.6;fill:none}
+    .grid{stroke:#b8bdc5;stroke-width:0.8;fill:none;opacity:.55}
+    .ref-linear{stroke:#8c939e;stroke-width:1.4;fill:none;stroke-dasharray:5 5}
+    .asymptote{stroke:#2e7d32;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+    .curve-clamp{stroke:#d17a22;stroke-width:2.3;fill:none;stroke-dasharray:8 5;stroke-linecap:round;stroke-linejoin:round}
+    .curve-rolloff{stroke:#3f51b5;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#6b7280;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+    .legend-box{fill:#ffffff;fill-opacity:.92;stroke:#d1d5db;stroke-width:1.1}
+    .text{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .label{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13.5px;font-weight:600}
+    .note{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500}
+    .note-accent{fill:#3f51b5;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .note-warn{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .mono{fill:#1f2330;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:500}
+    .dot-knee{fill:#3f51b5;stroke:#ffffff;stroke-width:1.8}
+    .dot-corner{fill:#d17a22;stroke:#ffffff;stroke-width:1.8}
+    .arrow-head{fill:#5f6368}
+    @media (prefers-color-scheme: dark){
+      .bg-band{fill:#9fa8da;opacity:.08}
+      .axis{stroke:#b0b5bf}
+      .grid{stroke:#69707f;opacity:.45}
+      .ref-linear{stroke:#8b92a0}
+      .asymptote{stroke:#81c784}
+      .curve-clamp{stroke:#ffb74d}
+      .curve-rolloff{stroke:#9fa8da}
+      .guide{stroke:#9aa1ae}
+      .legend-box{fill:#1e2128;fill-opacity:.92;stroke:#424856}
+      .text,.label,.mono{fill:#e8eaf6}
+      .small,.note{fill:#c7cad6}
+      .note-accent{fill:#9fa8da}
+      .note-warn{fill:#ffb74d}
+      .dot-knee{fill:#9fa8da;stroke:#1e2128}
+      .dot-corner{fill:#ffb74d;stroke:#1e2128}
+      .arrow-head{fill:#b0b5bf}
+    }
+    .panel{fill:#f8f9fc;stroke:#d8dde6;stroke-width:1.1}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:700;text-anchor:middle}
+    .sub{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500;text-anchor:middle}
+    .strip-bg{fill:#e5e8f0;stroke:#9aa1ae;stroke-width:1.1}
+    .seg-terrain{fill:#3f51b5}
+    .seg-veg{fill:#2e7d32}
+    .seg-out{fill:#d17a22}
+    .seg-cave{fill:#7b1fa2}
+    .seg-emis{fill:#d84343}
+    .seg-unk{fill:#607d8b}
+    .seg-txt{fill:#ffffff;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+    .lbl-t{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600;text-anchor:middle}
+    .lbl-m{fill:#4b5563;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:500;text-anchor:middle}
+    .zoom-box{fill:#fff8ef;stroke:#d17a22;stroke-width:1.3;stroke-dasharray:4 3}
+    .tick-cell{fill:#d17a22;fill-opacity:.22;stroke:#d17a22;stroke-width:1.0}
+    .tick-center{fill:#d17a22}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#232731;stroke:#3b4150}
+      .title,.lbl-t{fill:#e8eaf6}
+      .sub,.lbl-m{fill:#b8becd}
+      .strip-bg{fill:#323746;stroke:#5d6577}
+      .seg-terrain{fill:#5c6bc0}
+      .seg-veg{fill:#43a047}
+      .seg-out{fill:#ef9a3e}
+      .seg-cave{fill:#ab47bc}
+      .seg-emis{fill:#e57373}
+      .seg-unk{fill:#78909c}
+      .zoom-box{fill:#2d261d;stroke:#ffb74d}
+      .tick-cell{fill:#ffb74d;fill-opacity:.20;stroke:#ffb74d}
+      .tick-center{fill:#ffb74d}
+    }
+  </style>
+  <rect class="panel" x="16" y="14" width="788" height="202" rx="12"/>
+  <text class="title" x="410" y="38">RGBA8 单字节 Alpha 通道分段编码（0 ~ 255，共 256 个离散刻度）</text>
+  <text class="sub" x="410" y="56">6 类语义互不重叠，留出安全空隙防止量化串段，省去独立 G-Buffer</text>
+  <rect class="strip-bg" x="44" y="112" width="732" height="40" rx="5"/>
+  <rect class="seg-terrain" x="44" y="112" width="321.51" height="40" rx="2"/>
+  <text class="seg-txt" x="204.75" y="132">普通地形 (0..112)</text>
+  <rect class="seg-veg" x="382.73" y="112" width="11.48" height="40" rx="2"/>
+  <rect class="seg-out" x="411.44" y="112" width="129.18" height="40" rx="2"/>
+  <text class="seg-txt" x="476.03" y="132">室外实体</text>
+  <rect class="seg-cave" x="583.67" y="112" width="129.18" height="40" rx="2"/>
+  <text class="seg-txt" x="648.26" y="132">洞穴实体</text>
+  <rect class="seg-emis" x="753.04" y="112" width="11.48" height="40" rx="2"/>
+  <rect class="seg-unk" x="770.26" y="112" width="5.74" height="40" rx="2"/>
+  <text class="lbl-m" x="204.75" y="172">GTAO 压暗比例 (0.00 ~ 0.44)</text>
+  <line class="guide" x1="388.47" y1="112" x2="388.47" y2="94"/>
+  <text class="lbl-t" x="388.47" y="88">细薄植被 ≈120</text>
+  <text class="lbl-m" x="476.02" y="102">128..173 (宽 45)</text>
+  <text class="lbl-m" x="648.26" y="102">188..233 (宽 45)</text>
+  <text class="lbl-m" x="648.26" y="172">天空光 &lt; 4/15，0..15 方块光</text>
+  <line class="guide" x1="758.78" y1="112" x2="740.78" y2="92"/>
+  <text class="lbl-t" x="726.78" y="86">自发光 249</text>
+  <line class="guide" x1="774.56" y1="152" x2="774.56" y2="168"/>
+  <text class="lbl-m" x="754.56" y="182">未知 255</text>
+  <rect class="panel" x="16" y="232" width="788" height="130" rx="12"/>
+  <text class="title" x="410" y="256">局部放大：室外实体区间 128..173 如何做到零量化误差</text>
+  <text class="sub" x="410" y="274">Minecraft 方块光共 16 级（0..15），每级占 3 个 8-bit 整数刻度（15 × 3 = 45），写入再读回精确落回原档</text>
+  <line class="guide" x1="411.44" y1="152" x2="210" y2="232"/>
+  <line class="guide" x1="540.61" y1="152" x2="610" y2="232"/>
+  <rect class="tick-cell" x="55.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="76.25" y="309">0</text>
+  <text class="lbl-m" x="76.25" y="340">128</text>
+  <rect class="tick-cell" x="100" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="120.75" y="309">1</text>
+  <text class="lbl-m" x="120.75" y="340">131</text>
+  <rect class="tick-cell" x="144.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="165.25" y="309">2</text>
+  <text class="lbl-m" x="165.25" y="340">134</text>
+  <rect class="tick-cell" x="189" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="209.75" y="309">3</text>
+  <text class="lbl-m" x="209.75" y="340">137</text>
+  <rect class="tick-cell" x="233.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="254.25" y="309">4</text>
+  <text class="lbl-m" x="254.25" y="340">140</text>
+  <rect class="tick-cell" x="278" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="298.75" y="309">5</text>
+  <text class="lbl-m" x="298.75" y="340">143</text>
+  <rect class="tick-cell" x="322.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="343.25" y="309">6</text>
+  <text class="lbl-m" x="343.25" y="340">146</text>
+  <rect class="tick-cell" x="367" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="387.75" y="309">7</text>
+  <text class="lbl-m" x="387.75" y="340">149</text>
+  <rect class="tick-cell" x="411.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="432.25" y="309">8</text>
+  <text class="lbl-m" x="432.25" y="340">152</text>
+  <rect class="tick-cell" x="456" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="476.75" y="309">9</text>
+  <text class="lbl-m" x="476.75" y="340">155</text>
+  <rect class="tick-cell" x="500.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="521.25" y="309">10</text>
+  <text class="lbl-m" x="521.25" y="340">158</text>
+  <rect class="tick-cell" x="545" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="565.75" y="309">11</text>
+  <text class="lbl-m" x="565.75" y="340">161</text>
+  <rect class="tick-cell" x="589.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="610.25" y="309">12</text>
+  <text class="lbl-m" x="610.25" y="340">164</text>
+  <rect class="tick-cell" x="634" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="654.75" y="309">13</text>
+  <text class="lbl-m" x="654.75" y="340">167</text>
+  <rect class="tick-cell" x="678.5" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="699.25" y="309">14</text>
+  <text class="lbl-m" x="699.25" y="340">170</text>
+  <rect class="tick-cell" x="723" y="290" width="41.5" height="32" rx="4"/>
+  <text class="lbl-t" x="743.75" y="309">15</text>
+  <text class="lbl-m" x="743.75" y="340">173</text>
+  <text class="lbl-m" x="34" y="309">光照</text>
+  <text class="lbl-m" x="34" y="340">刻度</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="370"
+  viewBox="0 0 820 370" role="img" aria-label="Apple Silicon TBDR 架构下清屏合并与独立空 Clear Pass 的主存带宽对比">
+  <style>
+    .bg-band{fill:#3f51b5;opacity:.055}
+    .axis{stroke:#5f6368;stroke-width:1.6;fill:none}
+    .grid{stroke:#b8bdc5;stroke-width:0.8;fill:none;opacity:.55}
+    .ref-linear{stroke:#8c939e;stroke-width:1.4;fill:none;stroke-dasharray:5 5}
+    .asymptote{stroke:#2e7d32;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+    .curve-clamp{stroke:#d17a22;stroke-width:2.3;fill:none;stroke-dasharray:8 5;stroke-linecap:round;stroke-linejoin:round}
+    .curve-rolloff{stroke:#3f51b5;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#6b7280;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+    .legend-box{fill:#ffffff;fill-opacity:.92;stroke:#d1d5db;stroke-width:1.1}
+    .text{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .label{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13.5px;font-weight:600}
+    .note{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500}
+    .note-accent{fill:#3f51b5;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .note-warn{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .mono{fill:#1f2330;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:500}
+    .dot-knee{fill:#3f51b5;stroke:#ffffff;stroke-width:1.8}
+    .dot-corner{fill:#d17a22;stroke:#ffffff;stroke-width:1.8}
+    .arrow-head{fill:#5f6368}
+    @media (prefers-color-scheme: dark){
+      .bg-band{fill:#9fa8da;opacity:.08}
+      .axis{stroke:#b0b5bf}
+      .grid{stroke:#69707f;opacity:.45}
+      .ref-linear{stroke:#8b92a0}
+      .asymptote{stroke:#81c784}
+      .curve-clamp{stroke:#ffb74d}
+      .curve-rolloff{stroke:#9fa8da}
+      .guide{stroke:#9aa1ae}
+      .legend-box{fill:#1e2128;fill-opacity:.92;stroke:#424856}
+      .text,.label,.mono{fill:#e8eaf6}
+      .small,.note{fill:#c7cad6}
+      .note-accent{fill:#9fa8da}
+      .note-warn{fill:#ffb74d}
+      .dot-knee{fill:#9fa8da;stroke:#1e2128}
+      .dot-corner{fill:#ffb74d;stroke:#1e2128}
+      .arrow-head{fill:#b0b5bf}
+    }
+    .panel{fill:#f8f9fc;stroke:#d8dde6;stroke-width:1.1}
+    .title-l{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:14.5px;font-weight:700}
+    .badge-bad{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .badge-good{fill:#2e7d32;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .box-tile{fill:#eef1fa;stroke:#3f51b5;stroke-width:1.5}
+    .box-ram{fill:#fff4e8;stroke:#d17a22;stroke-width:1.5}
+    .box-soft{fill:#f1f5f9;stroke:#64748b;stroke-width:1.4;stroke-dasharray:5 4}
+    .box-ok{fill:#e8f5e9;stroke:#2e7d32;stroke-width:1.6}
+    .b-title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13px;font-weight:700;text-anchor:middle}
+    .b-sub{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px;font-weight:500;text-anchor:middle}
+    .arr-bad{stroke:#d17a22;stroke-width:2.3;fill:none}
+    .arr-ok{stroke:#2e7d32;stroke-width:2.3;fill:none}
+    .arr-neutral{stroke:#5f6368;stroke-width:1.8;fill:none}
+    .head-bad{fill:#d17a22}
+    .head-ok{fill:#2e7d32}
+    .head-neu{fill:#5f6368}
+    .edge-bad{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px;font-weight:600;text-anchor:middle}
+    .edge-ok{fill:#2e7d32;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:11.5px;font-weight:600;text-anchor:middle}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#232731;stroke:#3b4150}
+      .title-l,.b-title{fill:#e8eaf6}
+      .b-sub{fill:#b8becd}
+      .badge-bad,.edge-bad{fill:#ffb74d}
+      .badge-good,.edge-ok{fill:#81c784}
+      .box-tile{fill:#2a3048;stroke:#9fa8da}
+      .box-ram{fill:#35291d;stroke:#ffb74d}
+      .box-soft{fill:#2b303c;stroke:#94a3b8}
+      .box-ok{fill:#1f3324;stroke:#81c784}
+      .arr-bad{stroke:#ffb74d}
+      .arr-ok{stroke:#81c784}
+      .arr-neutral{stroke:#b0b5bf}
+      .head-bad{fill:#ffb74d}
+      .head-ok{fill:#81c784}
+      .head-neu{fill:#b0b5bf}
+    }
+  </style>
+  <defs>
+    <marker id="ah-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" class="head-bad"/>
+    </marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" class="head-ok"/>
+    </marker>
+    <marker id="ah-neu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" class="head-neu"/>
+    </marker>
+  </defs>
+  <rect class="panel" x="16" y="14" width="788" height="162" rx="12"/>
+  <text class="title-l" x="36" y="40">未合并：独立编排空 Clear Pass</text>
+  <text class="badge-bad" x="505" y="40">白白多出一整轮全屏主存 Store + Load</text>
+  <rect class="box-tile" x="36" y="72" width="140" height="68" rx="9"/>
+  <text class="b-title" x="106" y="99">空 Clear Pass</text>
+  <text class="b-sub" x="106" y="118">片上 Tile 清空</text>
+  <line class="arr-bad" x1="176" y1="106" x2="236" y2="106" marker-end="url(#ah-bad)"/>
+  <text class="edge-bad" x="206" y="96">Store</text>
+  <text class="edge-bad" x="206" y="124">写回主存</text>
+  <rect class="box-ram" x="240" y="72" width="130" height="68" rx="9"/>
+  <text class="b-title" x="305" y="99">主存纹理</text>
+  <text class="b-sub" x="305" y="118">统一内存 RAM</text>
+  <line class="arr-bad" x1="370" y1="106" x2="430" y2="106" marker-end="url(#ah-bad)"/>
+  <text class="edge-bad" x="400" y="96">Load</text>
+  <text class="edge-bad" x="400" y="124">读回片上</text>
+  <rect class="box-tile" x="434" y="72" width="152" height="68" rx="9"/>
+  <text class="b-title" x="510" y="99">主 Render Pass</text>
+  <text class="b-sub" x="510" y="118">片上 Tile 绘制</text>
+  <line class="arr-neutral" x1="586" y1="106" x2="646" y2="106" marker-end="url(#ah-neu)"/>
+  <text class="b-sub" x="616" y="96">Store</text>
+  <rect class="box-ram" x="650" y="72" width="134" height="68" rx="9"/>
+  <text class="b-title" x="717" y="99">主存纹理</text>
+  <text class="b-sub" x="717" y="118">最终帧结果</text>
+  <rect class="panel" x="16" y="194" width="788" height="162" rx="12"/>
+  <text class="title-l" x="36" y="220">清屏合并：MetalCommandEncoder 折叠为 MTLLoadActionClear</text>
+  <text class="badge-good" x="528" y="220">零额外 Pass，全程留在片上内存</text>
+  <rect class="box-soft" x="36" y="252" width="186" height="68" rx="9"/>
+  <text class="b-title" x="129" y="279">暂存 pendingClear</text>
+  <text class="b-sub" x="129" y="298">CPU 仅记标记，不发 GPU Pass</text>
+  <line class="arr-ok" x1="222" y1="286" x2="296" y2="286" marker-end="url(#ah-ok)"/>
+  <text class="edge-ok" x="259" y="276">命中同纹理</text>
+  <text class="edge-ok" x="259" y="304">直接折叠</text>
+  <rect class="box-ok" x="296" y="252" width="266" height="68" rx="9"/>
+  <text class="b-title" x="429" y="279">主 Render Pass（MTLLoadActionClear）</text>
+  <text class="b-sub" x="429" y="298">片上 Tile 直接清零 → 原地绘制，无需 Load</text>
+  <line class="arr-ok" x1="562" y1="286" x2="646" y2="286" marker-end="url(#ah-ok)"/>
+  <text class="edge-ok" x="604" y="276">仅 1 次 Store</text>
+  <rect class="box-ram" x="650" y="252" width="134" height="68" rx="9"/>
+  <text class="b-title" x="717" y="279">主存纹理</text>
+  <text class="b-sub" x="717" y="298">最终帧结果</text>
+</svg>

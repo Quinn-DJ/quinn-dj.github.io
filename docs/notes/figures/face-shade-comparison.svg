@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470"
+  viewBox="0 0 820 470" role="img" aria-label="原版固定面阴影与 Ciderlight 天空半球环境光权重对比图">
+  <style>
+    .bg-band{fill:#3f51b5;opacity:.055}
+    .axis{stroke:#5f6368;stroke-width:1.6;fill:none}
+    .grid{stroke:#b8bdc5;stroke-width:0.8;fill:none;opacity:.55}
+    .ref-linear{stroke:#8c939e;stroke-width:1.4;fill:none;stroke-dasharray:5 5}
+    .asymptote{stroke:#2e7d32;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+    .curve-clamp{stroke:#d17a22;stroke-width:2.3;fill:none;stroke-dasharray:8 5;stroke-linecap:round;stroke-linejoin:round}
+    .curve-rolloff{stroke:#3f51b5;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#6b7280;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+    .legend-box{fill:#ffffff;fill-opacity:.92;stroke:#d1d5db;stroke-width:1.1}
+    .text{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .small{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .label{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13.5px;font-weight:600}
+    .note{fill:#3c4043;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500}
+    .note-accent{fill:#3f51b5;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .note-warn{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:600}
+    .mono{fill:#1f2330;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:500}
+    .dot-knee{fill:#3f51b5;stroke:#ffffff;stroke-width:1.8}
+    .dot-corner{fill:#d17a22;stroke:#ffffff;stroke-width:1.8}
+    .arrow-head{fill:#5f6368}
+    @media (prefers-color-scheme: dark){
+      .bg-band{fill:#9fa8da;opacity:.08}
+      .axis{stroke:#b0b5bf}
+      .grid{stroke:#69707f;opacity:.45}
+      .ref-linear{stroke:#8b92a0}
+      .asymptote{stroke:#81c784}
+      .curve-clamp{stroke:#ffb74d}
+      .curve-rolloff{stroke:#9fa8da}
+      .guide{stroke:#9aa1ae}
+      .legend-box{fill:#1e2128;fill-opacity:.92;stroke:#424856}
+      .text,.label,.mono{fill:#e8eaf6}
+      .small,.note{fill:#c7cad6}
+      .note-accent{fill:#9fa8da}
+      .note-warn{fill:#ffb74d}
+      .dot-knee{fill:#9fa8da;stroke:#1e2128}
+      .dot-corner{fill:#ffb74d;stroke:#1e2128}
+      .arrow-head{fill:#b0b5bf}
+    }
+    .panel{fill:#f8f9fc;stroke:#d8dde6;stroke-width:1.1}
+    .cube-edge{stroke:#4a4e5a;stroke-width:1.25;stroke-linejoin:round}
+    .cube-lbl{fill:#262934;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    .cube-val{fill:#11131a;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+    .cube-bot{fill:#ffffff;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+    .title{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:15px;font-weight:700;text-anchor:middle}
+    .sub{fill:#4b5563;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12.5px;font-weight:500;text-anchor:middle}
+    .bar-bg{fill:#e5e8f0}
+    .bar-vanilla{fill:#d17a22}
+    .bar-cider{fill:#3f51b5}
+    .bar-lbl{fill:#1f2330;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:13px;font-weight:600;text-anchor:end;dominant-baseline:central}
+    .bar-num{fill:#3c4043;font-family:'LXGW WenKai Mono','LXGW WenKai',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;dominant-baseline:central}
+    .flow-arrow{stroke:#3f51b5;stroke-width:2.2;fill:none}
+    .flow-head{fill:#3f51b5}
+    .badge-warn{fill:#b85d12;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:600;text-anchor:middle}
+    .badge-ok{fill:#2e7d32;font-family:'LXGW WenKai','LXGW WenKai Screen','PingFang SC','Noto Sans SC',ui-sans-serif,-apple-system,Arial,sans-serif;font-size:12px;font-weight:600;text-anchor:middle}
+    @media (prefers-color-scheme: dark){
+      .panel{fill:#232731;stroke:#3b4150}
+      .cube-edge{stroke:#2a2e38}
+      .title{fill:#e8eaf6}
+      .sub{fill:#b8becd}
+      .bar-bg{fill:#323746}
+      .bar-vanilla{fill:#ffb74d}
+      .bar-cider{fill:#9fa8da}
+      .bar-lbl{fill:#e8eaf6}
+      .bar-num{fill:#c7cad6}
+      .flow-arrow{stroke:#9fa8da}
+      .flow-head{fill:#9fa8da}
+      .badge-warn{fill:#ffb74d}
+      .badge-ok{fill:#81c784}
+    }
+  </style>
+  <defs>
+    <marker id="flow-arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5"
+      markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" class="flow-head"/>
+    </marker>
+  </defs>
+  <rect class="panel" x="20" y="18" width="335" height="252" rx="12"/>
+  <rect class="panel" x="465" y="18" width="335" height="252" rx="12"/>
+  <text class="title" x="187.5" y="45">原版 CardinalLighting.DEFAULT</text>
+  <text class="badge-warn" x="187.5" y="65">东西面偏暗 25%，叠太阳光易穿帮</text>
+  <text class="title" x="632.5" y="45">Ciderlight sky_face_shade(n)</text>
+  <text class="badge-ok" x="632.5" y="65">立面仅差 7.7%，保留棱角不抢直射光</text>
+  <polygon points="187.5,94 244.66,127 187.5,160 130.34,127" fill="rgb(240,234,222)" class="cube-edge"/>
+  <polygon points="130.34,127 187.5,160 187.5,226 130.34,193" fill="rgb(192,187,178)" class="cube-edge"/>
+  <polygon points="187.5,160 244.66,127 244.66,193 187.5,226" fill="rgb(144,140,133)" class="cube-edge"/>
+  <text class="cube-lbl" x="187.5" y="123.04">顶面 +Y</text>
+  <text class="cube-val" x="187.5" y="136.24">1.00</text>
+  <text class="cube-lbl" x="158.92" y="166.6">南北 ±Z</text>
+  <text class="cube-val" x="158.92" y="180.46">0.80</text>
+  <text class="cube-lbl" x="216.08" y="166.6">东西 ±X</text>
+  <text class="cube-val" x="216.08" y="180.46">0.60</text>
+  <rect x="129.5" y="236" width="116" height="24" rx="12" fill="rgb(120,117,111)" class="cube-edge"/>
+  <text class="cube-bot" x="187.5" y="249">底面 -Y：0.50</text>
+  <polygon points="632.5,94 689.66,127 632.5,160 575.34,127" fill="rgb(240,234,222)" class="cube-edge"/>
+  <polygon points="575.34,127 632.5,160 632.5,226 575.34,193" fill="rgb(193,189,179)" class="cube-edge"/>
+  <polygon points="632.5,160 689.66,127 689.66,193 632.5,226" fill="rgb(179,174,165)" class="cube-edge"/>
+  <text class="cube-lbl" x="632.5" y="123.04">顶面 +Y</text>
+  <text class="cube-val" x="632.5" y="136.24">1.000</text>
+  <text class="cube-lbl" x="603.92" y="166.6">南北 ±Z</text>
+  <text class="cube-val" x="603.92" y="180.46">0.806</text>
+  <text class="cube-lbl" x="661.08" y="166.6">东西 ±X</text>
+  <text class="cube-val" x="661.08" y="180.46">0.744</text>
+  <rect x="574.5" y="236" width="116" height="24" rx="12" fill="rgb(132,129,122)" class="cube-edge"/>
+  <text class="cube-bot" x="632.5" y="249">底面 -Y：0.550</text>
+  <line class="flow-arrow" x1="366" y1="154" x2="452" y2="154" marker-end="url(#flow-arrow-head)"/>
+  <text class="sub" x="410" y="138">反除原版</text>
+  <text class="sub" x="410" y="174">重算半球光</text>
+  <rect class="panel" x="20" y="286" width="780" height="166" rx="12"/>
+  <text class="label" x="40" y="312">各朝向面亮度权重对比（范围 0 ~ 1）</text>
+  <rect class="bar-vanilla" x="470" y="301" width="14" height="10" rx="2"/>
+  <text class="note" x="490" y="310">原版固定面阴影</text>
+  <rect class="bar-cider" x="598" y="301" width="14" height="10" rx="2"/>
+  <text class="note" x="618" y="310">Ciderlight sky_face_shade</text>
+  <text class="bar-lbl" x="134" y="340">顶面 (+Y)</text>
+  <rect class="bar-bg" x="148" y="330" width="540" height="9" rx="4.5"/>
+  <rect class="bar-vanilla" x="148" y="330" width="540" height="9" rx="4.5"/>
+  <text class="bar-num" x="696" y="334.5">1.00</text>
+  <rect class="bar-bg" x="148" y="341" width="540" height="9" rx="4.5"/>
+  <rect class="bar-cider" x="148" y="341" width="540" height="9" rx="4.5"/>
+  <text class="bar-num" x="696" y="345.5">1.000</text>
+  <text class="bar-lbl" x="134" y="369">南北面 (±Z)</text>
+  <rect class="bar-bg" x="148" y="359" width="540" height="9" rx="4.5"/>
+  <rect class="bar-vanilla" x="148" y="359" width="432" height="9" rx="4.5"/>
+  <text class="bar-num" x="588" y="363.5">0.80</text>
+  <rect class="bar-bg" x="148" y="370" width="540" height="9" rx="4.5"/>
+  <rect class="bar-cider" x="148" y="370" width="435.24" height="9" rx="4.5"/>
+  <text class="bar-num" x="591.24" y="374.5">0.806</text>
+  <text class="bar-lbl" x="134" y="398">东西面 (±X)</text>
+  <rect class="bar-bg" x="148" y="388" width="540" height="9" rx="4.5"/>
+  <rect class="bar-vanilla" x="148" y="388" width="324" height="9" rx="4.5"/>
+  <text class="bar-num" x="480" y="392.5">0.60</text>
+  <rect class="bar-bg" x="148" y="399" width="540" height="9" rx="4.5"/>
+  <rect class="bar-cider" x="148" y="399" width="401.76" height="9" rx="4.5"/>
+  <text class="bar-num" x="557.76" y="403.5">0.744</text>
+  <text class="bar-lbl" x="134" y="427">底面 (-Y)</text>
+  <rect class="bar-bg" x="148" y="417" width="540" height="9" rx="4.5"/>
+  <rect class="bar-vanilla" x="148" y="417" width="270" height="9" rx="4.5"/>
+  <text class="bar-num" x="426" y="421.5">0.50</text>
+  <rect class="bar-bg" x="148" y="428" width="540" height="9" rx="4.5"/>
+  <rect class="bar-cider" x="148" y="428" width="297" height="9" rx="4.5"/>
+  <text class="bar-num" x="453" y="432.5">0.550</text>
+</svg>
