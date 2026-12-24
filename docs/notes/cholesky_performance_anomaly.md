@@ -18,7 +18,7 @@ description: Gauss 消元法、列主元 Gauss 消元法和 Cholesky 分解在�
 
 ## 教材结论与最初的现象
 
-教材图 1.1 的基准测试显示，Cholesky 的耗时远低于 Gauss 消元法和列主元 Gauss 消元法，$n$ 越大差距越明显。理论浮点运算量也支持这一点：Cholesky 大约是 $O(\frac{n^3}{3})$，Gauss 是 $O(\frac{2n^3}{3})$，少了一半。
+教材图 1.1 的基准测试显示，Cholesky 的耗时远低于 Gauss 消元法和列主元 Gauss 消元法，$n$ 越大差距越明显。理论浮点运算量也支持这一点：Cholesky 大约是 $O(n^3/3)$，比 Gauss 的 $O(2n^3/3)$ 少了一半。
 
 ![教材图 1.1](../coding/pics/textbook.png)
 
@@ -31,14 +31,6 @@ description: Gauss 消元法、列主元 Gauss 消元法和 Cholesky 分解在�
 | choleskySolve | 1.790s | 0.852s |
 
 树莓派上 Cholesky 比 Gauss 快了 3.1 倍，比理论的 2 倍还夸张。Mac M3 上 Cholesky 反而慢了 1.67 倍。
-
-> [!WARNING]
-> **旧版分析里的两处硬伤**
->
-> 回看初稿，原来的解释根本站不住脚。
->
-> 1. **把行主序步长写反了**：初稿引用的内层循环是 `sum += L(i, k) * L(j, k)`，然后说 `data[i*n + k]` 随着 `k` 递增每次跳 `n` 个元素。其实固定行 `i`、递增列 `k` 时，`data[i*n + k]` 和 `data[j*n + k]` 的步长都是 1，内存完全连续。如果照初稿的建议把 `L` 改成列主序，才会真正变成步长 `n` 的跨行访问。
-> 2. **编译器归因被自己的对照表否定了**：初稿在 M3 上对比过 Clang `-O2`（`0.852 / 0.509 = 1.67`）和 GCC-13 `-O2`（`1.300 / 0.810 = 1.60`）。换编译器后两个算法同比例变慢，比值几乎没变，说明根因在循环结构和硬件瓶颈本身。
 
 ---
 
@@ -70,17 +62,17 @@ description: Gauss 消元法、列主元 Gauss 消元法和 Cholesky 分解在�
 
 下面图里展示了 6 条曲线从 $n=100$ 到 $n=2000$ 的耗时变化。看图时重点盯三条线：红色的 `chol_dot (-O2)`、蓝色的 `gauss_row (-O2)`，以及绿色虚线的 `chol_dot (-O2 -ffast-math)`。
 
-![Mac M3 耗时随 n 变化](figures/cholesky-mac-sweep.svg)
+![Mac M3 耗时随 n 变化](figures/cholesky-mac-sweep.svg "Mac M3 耗时随 n 变化")
 
 `chol_dot` 在 `-O2` 下全程压在 `gauss_row` 上面（$n=2000$ 时 814.3 ms 对 506.4 ms，慢 1.61 倍）。只加一个 `-ffast-math`，红色实线就掉到了绿色虚线（209.8 ms），快了将近 4 倍。
 
 ### 树莓派 5（Cortex-A76，GCC 14.2.0）
 
-树莓派 5 的画风完全不同。图上用浅蓝底标出了 $n=500\text{--}700$ 这段区间：一个 $n=500$ 的 `double` 矩阵占 $500^2 \times 8 = 2\text{ MB}$，刚好塞进树莓派 5 的 2 MiB 共享 L3；超过这个阶数，矩阵就开始不断溢出到内存。
+树莓派 5 的画风完全不同。图上用浅蓝底标出了 $n=500\text{--}700$ 这段区间。一个 $n=500$ 的 `double` 矩阵占 $500^2 \times 8 \approx 1.91\text{ MiB}$，刚好塞进树莓派 5 的 2 MiB 共享 L3；超过这个阶数，矩阵就装不下 L3，只能不断回主内存读写。
 
 ![树莓派 5 耗时随 n 变化](figures/cholesky-pi5-sweep.svg)
 
-两个细节非常显眼：
+图上有两个地方很显眼。
 
 - `chol_dot (-O2)` 和 `chol_dot (-O2 -ffast-math)` 几乎完全重合（$n=2000$ 时 1766.1 ms 对 1765.3 ms），说明树莓派上根本不受这条浮点依赖链主导。
 - `chol_dot_col`（紫色，真正的步长 `n`）不仅远慢于行主序版本，还在 $n=800$ 和 $n=1600$ 处冒出了明显的尖峰。为了看清规律，我在树莓派 5 上固定 $n=1600$（保证 FLOPs 完全一致），按 64 B 缓存行步长细扫了 `stride = 1536..1664`（并保留 `1596 / 1599 / 1601 / 1604` 几个邻近点）：
@@ -106,7 +98,7 @@ description: Gauss 消元法、列主元 Gauss 消元法和 Cholesky 分解在�
 
 ![相对 gauss_row 耗时比随 n 变化](figures/cholesky-ratio-vs-n.svg)
 
-这张图把所有问题一次讲透了：
+从图上能直接看出三条规律。
 
 - `chol_upper_row` 在两边都紧贴着 0.5x 虚线走（Mac 0.51x，树莓派 0.50x）。
 - Mac 上 `chol_dot (-O2)` 一路稳在 1.5x 到 1.6x，加上 `-ffast-math` 后立刻落到 0.40x 左右。
@@ -166,7 +158,7 @@ for (std::size_t j = k + 1; j < n; ++j) {
 
 不同 `j` 之间完全独立，没有依赖链。编译器直接就能向量化并多路并行，把 M3 宽发射核心和 16 MiB 大 L2 缓存的优势几乎吃满。所以换到 M3 后，`gauss_row` 比树莓派快了 11.1 倍，`chol_dot` 却只快了 2.17 倍（差不多就是主频与单指令延迟的差距）。
 
-只要打破这条依赖链，异常立刻消失：
+只要打破这条依赖链，M3 上的异常就会消失。
 
 - 加 `-ffast-math` 允许浮点加法重排：`chol_dot` 从 814.3 ms 降到 209.8 ms（快 3.88 倍）。
 - 不开 `-ffast-math`，手动拆 4 个累加器（`chol_dot_u4`）：直接砍半到 392.5 ms。
@@ -178,22 +170,55 @@ for (std::size_t j = k + 1; j < n; ++j) {
 
 `n=2000` 的 `double` 矩阵占 32 MB，远超 Cortex-A76 的 2 MiB 共享 L3。在 `n <= 500`（矩阵不超过 2 MB）时，树莓派上的 `chol_dot`（18.3 ms）和 `chol_upper_row`（17.4 ms）都老老实实落在 `gauss_row`（35.8 ms）的一半左右。
 
-一旦超过 2 MiB 阈值：
+超过 2 MiB 阈值后，两类写法的差距就拉开了。
 
 - `gauss_row` 和 `chol_upper_row` 每轮消元都要对剩余子矩阵逐行读写，内存写流量大，两者严格维持 0.50x 的比例（2782 ms 对 5619 ms）。
 - `chol_dot` 的内层循环只读不写，算完一整行点积才写一次 `L(i, j)`。在带宽紧张的树莓派上，这点写流量优势让它甩开了同样步长 1、同样 FLOPs 的 `chol_upper_row`（1766 ms 对 2782 ms）。
 
 ---
 
-## 总结与做法建议
+## 优化方式探寻：以 macOS（Apple Silicon）为例
 
-FLOPs 不等于耗时，但这次真正让结论翻车的因素更具体：Mac M3 上是**浮点归约的依赖链**，树莓派 5 上是**小缓存下的子矩阵写流量**，而不是初稿里误写的“行主序步长等于 `n`”。
+在 M3 上确认根因之后，我顺手把同一个 $n=2000$ 的 `double` 矩阵又往深处压了一遍，看看从手写朴素循环到调用 macOS 原生库，每一层能榨出多少性能。
 
-如果自己手写 Cholesky：
+![Mac M3 Cholesky 优化阶梯](figures/cholesky-mac-opt-ladder.svg)
 
-1. **行主序下优先写右看型上三角版（`chol_upper_row`）**：内层步长 1 且各列独立，不开 `-ffast-math` 也能在两边稳定跑出理论的 0.5x。
-2. **如果保留点积型（`chol_dot`）**：不要把 `L` 改成列主序（那样真的变成步长 `n`）。想提速就手动拆 4 到 8 个累加器打破依赖链，或者在能接受浮点重排时开 `-ffast-math`。
-3. **工程上直接调库**：macOS 用 Accelerate，Linux 用 OpenBLAS，分块、向量化和多线程都已经做好了。
+| 优化阶段 | 耗时 | 相对 chol_dot (-O2) | 主要改动 |
+| :--- | :---: | :---: | :--- |
+| chol_dot (-O2) | 817.30 ms | 1.0x | 原始点积型，存在浮点累加依赖链 |
+| chol_dot_u4 (-O2) | 390.23 ms | 2.1x | 手动拆 4 个累加器，打破单条依赖链 |
+| chol_upper_row (-O2) | 269.19 ms | 3.0x | 改写为右看型上三角，内层步长 1 且各列独立 |
+| chol_blocked64 (-O2) | 229.41 ms | 3.6x | 按 $B=64$ 分块，把热数据留在 L1d/L2 |
+| chol_dot (-O2 -ffast-math -mcpu=native) | 206.48 ms | 4.0x | 放开浮点加法重排并针对本机 M3 编译 |
+| Accelerate `dpotrf_` | 11.03 ms | 74.1x | 链接 `-framework Accelerate` |
+
+*(注：前五项都是单线程手写循环；`dpotrf_` 是 Accelerate 里的 LAPACK 接口，底层结合了 Level-3 BLAS 分块、苹果芯片的矩阵加速指令以及内部调度。这里测的是对称矩阵 `A`，`uplo = 'U'` 对应的上三角列主序和下三角行主序内存布局相同。)*
+
+### 每一层到底改了什么
+
+1. **先拆依赖链，再谈向量化**：在不改算法结构的前提下，手动拆 4 个累加器就能在 `-O2` 下直接砍掉一半时间（817 ms 到 390 ms）。如果允许浮点加法重排，加 `-ffast-math -mcpu=native` 可以让 Clang 自动把点积循环向量化到 206 ms。
+2. **改写循环形状比调参数更省心**：`chol_upper_row` 不开 `-ffast-math` 就能跑到 269 ms，而且在树莓派 5 上同样严格贴合理论的 0.50x。按 $B=64$ 做分块后还能再省约 15%（降到 229 ms）。
+3. **macOS 上直接用 Accelerate**：哪怕把单线程手写循环改到分块 + `-ffast-math`，和 `dpotrf_` 之间依然差了近 20 倍（206 ms 对 11.03 ms）。工程里没必要和平台原生的 BLAS/LAPACK 较劲。
+
+### macOS 上调用 Accelerate 的最小示例
+
+编译时加上 `-framework Accelerate`（macOS 13.3 之后 CLAPACK 旧头文件会提示 deprecated，新项目也可以加 `-DACCELERATE_NEW_LAPACK` 用新接口）：
+
+```cpp
+#include <Accelerate/Accelerate.h>
+#include <vector>
+
+void cholesky_accelerate(std::vector<double>& A, int n) {
+    char uplo = 'U';
+    int lda = n;
+    int info = 0;
+    dpotrf_(&uplo, &n, A.data(), &lda, &info);
+}
+```
+
+Linux 上对应的做法是链接 OpenBLAS 或 LAPACKE。如果确实是在写课程作业、要求手写分解，行主序下优先写 `chol_upper_row`，保留点积型就手动拆累加器或加 `-ffast-math`；不要把 `L` 改成列主序。
+
+FLOPs 只是衡量性能的一个维度。这次在 Mac M3 上卡住手写点积型 Cholesky 的是**浮点归约的依赖链**，在树莓派 5 上拉大差距的是**小缓存下的子矩阵写流量**，而在 `stride = 1536 / 1600 / 1664` 上让列主序版本突然变慢的则是**缓存组冲突**。
 
 ---
 

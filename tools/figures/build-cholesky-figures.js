@@ -320,3 +320,61 @@ function makeStrideChart() {
 }
 
 makeStrideChart();
+
+// 5. macOS M3 optimization ladder (horizontal bars, n=2000)
+const MAC_OPT = [
+  { name: 'chol_dot (-O2)',                    sub: '原始点积型，浮点累加依赖链',   ms: 817.30, spd: '1.0x',  cls: 'f-dot' },
+  { name: 'chol_dot_u4 (-O2)',                 sub: '手动拆 4 个累加器',           ms: 390.23, spd: '2.1x',  cls: 'f-u4' },
+  { name: 'chol_upper_row (-O2)',              sub: '右看型上三角，无归约依赖',     ms: 269.19, spd: '3.0x',  cls: 'f-upper' },
+  { name: 'chol_blocked64 (-O2)',              sub: '分块 B=64，提升缓存复用',      ms: 229.41, spd: '3.6x',  cls: 'f-gauss' },
+  { name: 'chol_dot (-ffast-math -mcpu=native)', sub: '允许重排并针对 M3 编译',     ms: 206.48, spd: '4.0x',  cls: 'f-col' },
+  { name: 'Accelerate dpotrf_',                sub: '苹果原生 BLAS/LAPACK 库',     ms: 11.03,  spd: '74.1x', cls: 'f-dotfm' }
+];
+
+function makeOptLadderChart() {
+  const W = 780, H = 370;
+  const padL = 266, padR = 112, padT = 56, padB = 52;
+  const pw = W - padL - padR;
+  const ph = H - padT - padB;
+  const maxMs = 850;
+  const rowH = ph / MAC_OPT.length;
+  const bh = 24;
+  const sx = v => padL + (v / maxMs) * pw;
+
+  let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mac M3 上 n=2000 的 Cholesky 优化阶梯横向条形图，从 817.3 ms 降到 11.03 ms">\n`;
+  out += `  <style>${STYLE}\n  </style>\n`;
+  out += `  <rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="10"/>\n`;
+  out += `  <text class="title" x="${W / 2}" y="28">Mac M3（n=2000）：Cholesky 优化阶梯（线性尺度）</text>\n`;
+
+  for (const xt of [0, 200, 400, 600, 800]) {
+    const x = sx(xt);
+    out += `  <line class="grid" x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + ph}"/>\n`;
+    out += `  <text class="muted" x="${x.toFixed(1)}" y="${padT + ph + 18}" text-anchor="middle">${xt}</text>\n`;
+  }
+  out += `  <text class="txt" x="${padL + pw / 2}" y="${padT + ph + 40}" text-anchor="middle">耗时 (ms，越短越快)</text>\n`;
+
+  MAC_OPT.forEach((d, i) => {
+    const cy = padT + (i + 0.5) * rowH;
+    const barW = Math.max(4, (d.ms / maxMs) * pw);
+    // Label on the left
+    out += `  <text class="txt" x="${padL - 12}" y="${(cy - 3).toFixed(1)}" text-anchor="end">${d.name}</text>\n`;
+    out += `  <text class="muted" x="${padL - 12}" y="${(cy + 13).toFixed(1)}" text-anchor="end">${d.sub}</text>\n`;
+    // Subtle track
+    out += `  <rect class="band" x="${padL}" y="${(cy - bh / 2).toFixed(1)}" width="${pw}" height="${bh}" rx="4" opacity="0.35"/>\n`;
+    // Bar
+    out += `  <rect class="${d.cls}" x="${padL}" y="${(cy - bh / 2).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh}" rx="4" opacity="0.92"/>\n`;
+    // Value + speedup label right of bar
+    const lx = padL + barW + 8;
+    const isLast = i === MAC_OPT.length - 1;
+    out += `  <text class="txt" x="${lx.toFixed(1)}" y="${(cy + 4.5).toFixed(1)}"${isLast ? ' font-weight="600"' : ''}>${d.ms.toFixed(2)} ms · ${d.spd}</text>\n`;
+  });
+
+  out += `  <line class="axis" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}"/>\n`;
+  out += `</svg>\n`;
+
+  const filename = 'cholesky-mac-opt-ladder.svg';
+  fs.writeFileSync(path.join(OUT_DIR, filename), out);
+  console.log(`wrote ${filename} (${(out.length / 1024).toFixed(1)} KB)`);
+}
+
+makeOptLadderChart();
